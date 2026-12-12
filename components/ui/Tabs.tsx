@@ -1,0 +1,101 @@
+'use client';
+
+import * as React from 'react';
+import { cn } from '@/lib/utils';
+
+interface TabsContextValue {
+  value: string;
+  onValueChange: (val: string) => void;
+  baseId: string;
+}
+
+const TabsContext = React.createContext<TabsContextValue | null>(null);
+
+export interface TabsProps {
+  value: string;
+  onValueChange: (val: string) => void;
+  children: React.ReactNode;
+  className?: string;
+}
+
+export function Tabs({ value, onValueChange, children, className }: TabsProps) {
+  const baseId = React.useId();
+  return (
+    <TabsContext.Provider value={{ value, onValueChange, baseId }}>
+      <div className={cn('w-full', className)}>{children}</div>
+    </TabsContext.Provider>
+  );
+}
+
+export interface TabsListProps extends React.HTMLAttributes<HTMLDivElement> {
+  label?: string;
+}
+
+export function TabsList({ className, label, ...props }: TabsListProps) {
+  return (
+    <div
+      role="tablist"
+      aria-label={label}
+      className={cn(
+        'inline-flex flex-wrap items-center gap-1 rounded-lg border border-[#A5A7C4]/15 bg-[#090B1B] p-1',
+        className
+      )}
+      {...props}
+    />
+  );
+}
+
+export interface TabsTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  value: string;
+}
+
+export function TabsTrigger({ value, className, children, ...props }: TabsTriggerProps) {
+  const ctx = React.useContext(TabsContext);
+  if (!ctx) {
+    throw new Error('TabsTrigger must be used inside Tabs');
+  }
+  const active = ctx.value === value;
+  return (
+    <button
+      id={`${ctx.baseId}-tab-${value}`}
+      type="button"
+      role="tab"
+      aria-selected={active}
+      aria-controls={`${ctx.baseId}-panel-${value}`}
+      onClick={() => ctx.onValueChange(value)}
+      className={cn(
+        'rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer',
+        active
+          ? 'bg-[#6D4AFF] text-[#F5F4FF]'
+          : 'text-[#A5A7C4] hover:bg-[#17182B] hover:text-[#F5F4FF]',
+        className
+      )}
+      {...props}
+    >
+      {children}
+    </button>
+  );
+}
+
+export interface TabsContentProps extends React.HTMLAttributes<HTMLDivElement> {
+  value: string;
+}
+
+export function TabsContent({ value, className, children, ...props }: TabsContentProps) {
+  const ctx = React.useContext(TabsContext);
+  if (!ctx) {
+    throw new Error('TabsContent must be used inside Tabs');
+  }
+  if (ctx.value !== value) return null;
+  return (
+    <div
+      id={`${ctx.baseId}-panel-${value}`}
+      role="tabpanel"
+      aria-labelledby={`${ctx.baseId}-tab-${value}`}
+      className={cn('mt-4', className)}
+      {...props}
+    >
+      {children}
+    </div>
+  );
+}

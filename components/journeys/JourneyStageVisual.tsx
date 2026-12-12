@@ -1,0 +1,779 @@
+'use client';
+
+import * as React from 'react';
+import Image from 'next/image';
+import { Eye, Info } from 'lucide-react';
+import { JOURNEY_COVER_IMAGES } from '@/lib/data/media-assets';
+import { computeRelativityMetrics } from '@/lib/physics/relativity';
+import type { CosmicJourney, JourneyChapter } from '@/lib/types';
+import { cn } from '@/lib/utils';
+
+interface JourneyStageVisualProps {
+  journey: CosmicJourney;
+  stage: JourneyChapter;
+  isPaused: boolean;
+}
+
+/**
+ * Interactive deterministic visualizers for "Into the Abyss" stages, plus
+ * responsible artistic/scientific representation disclosures on every stage.
+ */
+export default function JourneyStageVisual({
+  journey,
+  stage,
+  isPaused,
+}: JourneyStageVisualProps) {
+  // Stage 1: Approach radius in Schwarzschild radii (100 R_s down to 3.2 R_s)
+  const [approachRs, setApproachRs] = React.useState<number>(18);
+
+  // Stage 2: Photon impact parameter b in R_s (1.8 R_s to 7.5 R_s)
+  const [impactParamRs, setImpactParamRs] = React.useState<number>(3.4);
+
+  // Stage 3: Hovering probe altitude in R_s (1.05 R_s to 20 R_s) + ticking clocks
+  const [dilationRs, setDilationRs] = React.useState<number>(1.35);
+  const [distantSeconds, setDistantSeconds] = React.useState<number>(0);
+  const [probeSeconds, setProbeSeconds] = React.useState<number>(0);
+
+  // Stage 4: Probe radius for light-cone tilt (4.0 R_s down to 0.70 R_s)
+  const [coneRs, setConeRs] = React.useState<number>(1.4);
+
+  // Stage 5: Observer perspective & mass selector
+  const [perspective, setPerspective] = React.useState<'distant' | 'infalling'>('distant');
+  const [massPreset, setMassPreset] = React.useState<'stellar' | 'supermassive'>('supermassive');
+
+  const dilationMetrics = React.useMemo(
+    () =>
+      computeRelativityMetrics({
+        massSolar: 4.3e6,
+        observerDistanceRs: dilationRs,
+      }),
+    [dilationRs]
+  );
+
+  // Smooth ticking clock effect for Stage 3 (respects journey pause state)
+  React.useEffect(() => {
+    if (stage.interactiveType !== 'bh-time-dilation' || isPaused) return;
+    let lastTs = performance.now();
+    let rafId = 0;
+
+    const tick = (now: number) => {
+      const dt = Math.min(0.1, (now - lastTs) / 1000);
+      lastTs = now;
+      setDistantSeconds((s) => (s + dt) % 60);
+      setProbeSeconds((s) => (s + dt * dilationMetrics.timeDilationFactor) % 60);
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [stage.interactiveType, isPaused, dilationMetrics.timeDilationFactor]);
+
+  const stage5Metrics = React.useMemo(
+    () =>
+      computeRelativityMetrics({
+        massSolar: massPreset === 'stellar' ? 10 : 6.5e9,
+        observerDistanceRs: 1.05,
+      }),
+    [massPreset]
+  );
+
+  // Stage 1 derived deterministic values (Schwarzschild exterior)
+  const escapeSpeedFracC = Math.sqrt(1 / Math.max(approachRs, 1.01));
+  const circularSpeedFracC = Math.sqrt(1 / (2 * Math.max(approachRs - 1.5, 1.5)));
+  const approachRelMetrics = React.useMemo(
+    () =>
+      computeRelativityMetrics({
+        massSolar: 4.3e6,
+        observerDistanceRs: approachRs,
+      }),
+    [approachRs]
+  );
+
+  // Stage 2 deterministic bending path
+  const isPhotonCaptured = impactParamRs <= 2.6;
+  const deflectionStrength = Math.min(1.6, 2.5 / Math.max(impactParamRs, 1.2));
+
+  // Stage 4 light cone tilt angle (degrees): 0° far away, 45° at r = R_s, >55° inside
+  const coneTiltDeg = Math.min(68, Math.max(4, 45 * (1 / Math.max(coneRs, 0.55))));
+  const insideHorizon = coneRs <= 1.0;
+
+  return (
+    <div className="overflow-hidden rounded-xl border border-[#A5A7C4]/18 bg-[#080A18]">
+      {/* Scene Top Bar with Representation Basis */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#A5A7C4]/12 bg-[#0D1023] px-4 py-2.5 text-xs">
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+          <span className="font-mono text-[#50C6E8]">{stage.coordinateLabel}</span>
+          <span aria-hidden="true" className="text-[#A5A7C4]/45">
+            ·
+          </span>
+          <span className="text-[#A5A7C4]">{stage.distanceFromEarth}</span>
+        </div>
+        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#E5A952]">
+          <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+          {stage.representationBasis}
+        </span>
+      </div>
+
+      {/* Interactive Stage Visual Canvas / Scene */}
+      {stage.interactiveType === 'bh-approach' && (
+        <div className="p-5 sm:p-6">
+          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <svg
+                viewBox="0 0 460 220"
+                role="img"
+                aria-label="Interactive approach schematic showing spacecraft distance from a supermassive black hole"
+                className="h-56 w-full rounded-lg border border-[#A5A7C4]/12 bg-[#060814]"
+              >
+                <defs>
+                  <radialGradient id="bhApproachHalo" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stopColor="#000000" stopOpacity="1" />
+                    <stop offset="46%" stopColor="#000000" stopOpacity="1" />
+                    <stop offset="60%" stopColor="#E5A952" stopOpacity="0.65" />
+                    <stop offset="78%" stopColor="#6D4AFF" stopOpacity="0.22" />
+                    <stop offset="100%" stopColor="#060814" stopOpacity="0" />
+                  </radialGradient>
+                </defs>
+                {/* Reference distance rings */}
+                {[52, 92, 138, 186].map((rx) => (
+                  <circle
+                    key={rx}
+                    cx="118"
+                    cy="110"
+                    r={rx}
+                    fill="none"
+                    stroke="rgba(165,167,196,0.12)"
+                    strokeDasharray="3 4"
+                  />
+                ))}
+                {/* Black hole & accretion glow */}
+                <circle cx="118" cy="110" r="56" fill="url(#bhApproachHalo)" />
+                <circle
+                  cx="118"
+                  cy="110"
+                  r="24"
+                  fill="#04050B"
+                  stroke="#E5A952"
+                  strokeOpacity="0.65"
+                  strokeWidth="1.5"
+                />
+                <text x="108" y="114" fill="#A5A7C4" fontSize="9.5" fontFamily="monospace">
+                  R_s
+                </text>
+
+                {/* Spacecraft marker mapped smoothly from 3.2 R_s to 100 R_s */}
+                {(() => {
+                  const norm = Math.log(approachRs / 3.2) / Math.log(100 / 3.2);
+                  const shipX = 166 + norm * 255;
+                  return (
+                    <g>
+                      <line
+                        x1="142"
+                        y1="110"
+                        x2={shipX}
+                        y2="110"
+                        stroke="#50C6E8"
+                        strokeOpacity="0.45"
+                        strokeDasharray="4 3"
+                      />
+                      <circle cx={shipX} cy="110" r="11" fill="rgba(80,198,232,0.18)" />
+                      <circle
+                        cx={shipX}
+                        cy="110"
+                        r="5.5"
+                        fill="#F5F4FF"
+                        stroke="#50C6E8"
+                        strokeWidth="2"
+                      />
+                      <text
+                        x={Math.min(390, shipX - 24)}
+                        y="88"
+                        fill="#50C6E8"
+                        fontSize="10.5"
+                        fontFamily="monospace"
+                      >
+                        r = {approachRs.toFixed(1)} R_s
+                      </text>
+                    </g>
+                  );
+                })()}
+                <text x="16" y="204" fill="#A5A7C4" fontSize="9.5" fontFamily="monospace">
+                  Sgr A* analog (4.3M M☉) · Exterior Schwarzschild Field
+                </text>
+              </svg>
+            </div>
+
+            <div className="space-y-4 lg:col-span-5">
+              <div>
+                <div className="flex items-center justify-between text-xs">
+                  <label htmlFor="stage1-approach-slider" className="font-medium text-[#F5F4FF]">
+                    Spacecraft Orbital Distance
+                  </label>
+                  <span className="font-mono text-[#50C6E8] tabular-nums">
+                    {approachRs.toFixed(1)} R_s
+                  </span>
+                </div>
+                <input
+                  id="stage1-approach-slider"
+                  type="range"
+                  min={3.2}
+                  max={100}
+                  step={0.4}
+                  value={approachRs}
+                  onChange={(e) => setApproachRs(Number(e.target.value))}
+                  className="mt-2 w-full accent-[#6D4AFF]"
+                />
+                <div className="mt-0.5 flex justify-between font-mono text-[10px] text-[#A5A7C4]">
+                  <span>3.2 R_s (near ISCO)</span>
+                  <span>100 R_s (calm exterior)</span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div className="rounded-lg border border-[#A5A7C4]/14 bg-[#101329] p-3">
+                  <p className="text-[11px] text-[#A5A7C4]">Escape Velocity</p>
+                  <p className="mt-1 font-mono text-base font-semibold text-[#50C6E8] tabular-nums">
+                    {(escapeSpeedFracC * 100).toFixed(1)}% c
+                  </p>
+                </div>
+                <div className="rounded-lg border border-[#A5A7C4]/14 bg-[#101329] p-3">
+                  <p className="text-[11px] text-[#A5A7C4]">Clock Rate (dτ/dt)</p>
+                  <p className="mt-1 font-mono text-base font-semibold text-[#F5F4FF] tabular-nums">
+                    {approachRelMetrics.timeDilationFactor.toFixed(3)}×
+                  </p>
+                </div>
+              </div>
+
+              <p className="text-xs leading-relaxed text-[#A5A7C4]">
+                {approachRs > 30
+                  ? `At ${approachRs.toFixed(0)} R_s, orbital speed (~${(circularSpeedFracC * 100).toFixed(1)}% c) and clock rate (${approachRelMetrics.timeDilationFactor.toFixed(3)}×) remain nearly Newtonian.`
+                  : `Inside ${approachRs.toFixed(1)} R_s, spacetime curvature steepens rapidly: local escape speed climbs to ${(escapeSpeedFracC * 100).toFixed(1)}% the speed of light.`}
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {stage.interactiveType === 'bh-lensing' && (
+        <div className="p-5 sm:p-6">
+          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <svg
+                viewBox="0 0 460 220"
+                role="img"
+                aria-label="Interactive light-bending visualizer around a black hole photon sphere"
+                className="h-56 w-full rounded-lg border border-[#A5A7C4]/12 bg-[#060814]"
+              >
+                {/* Critical capture & photon sphere rings */}
+                <circle
+                  cx="230"
+                  cy="110"
+                  r="58"
+                  fill="none"
+                  stroke="#E5A952"
+                  strokeOpacity="0.35"
+                  strokeDasharray="4 4"
+                />
+                <circle
+                  cx="230"
+                  cy="110"
+                  r="34"
+                  fill="none"
+                  stroke="#A78BFA"
+                  strokeOpacity="0.55"
+                  strokeDasharray="2 3"
+                />
+                <circle cx="230" cy="110" r="22" fill="#030408" stroke="#F5F4FF" strokeOpacity="0.45" />
+
+                {/* Interactive Photon Path */}
+                {(() => {
+                  const yStart = 110 - impactParamRs * 13.5;
+                  if (isPhotonCaptured) {
+                    return (
+                      <path
+                        d={`M 24 ${yStart} Q 190 ${yStart + 4}, 230 110`}
+                        fill="none"
+                        stroke="#FB7185"
+                        strokeWidth="2.5"
+                      />
+                    );
+                  }
+                  const yMid = yStart + deflectionStrength * 16;
+                  const yEnd = Math.min(205, yStart + deflectionStrength * 56);
+                  return (
+                    <>
+                      {/* Straight undeflected reference */}
+                      <line
+                        x1="24"
+                        y1={yStart}
+                        x2="436"
+                        y2={yStart}
+                        stroke="rgba(165,167,196,0.18)"
+                        strokeDasharray="4 4"
+                      />
+                      {/* Curved deflected light path */}
+                      <path
+                        d={`M 24 ${yStart} Q 230 ${yMid}, 436 ${yEnd}`}
+                        fill="none"
+                        stroke="#50C6E8"
+                        strokeWidth="2.5"
+                      />
+                    </>
+                  );
+                })()}
+
+                <circle
+                  cx="24"
+                  cy={110 - impactParamRs * 13.5}
+                  r="4.5"
+                  fill={isPhotonCaptured ? '#FB7185' : '#50C6E8'}
+                />
+                <text x="16" y="204" fill="#A5A7C4" fontSize="9.5" fontFamily="monospace">
+                  Horizon (1.0 R_s) · Photon Sphere (1.5 R_s) · Shadow Capture (~2.60 R_s)
+                </text>
+              </svg>
+            </div>
+
+            <div className="space-y-4 lg:col-span-5">
+              <div>
+                <div className="flex items-center justify-between text-xs">
+                  <label htmlFor="stage2-impact-slider" className="font-medium text-[#F5F4FF]">
+                    Light-Ray Impact Parameter (b)
+                  </label>
+                  <span className="font-mono text-[#50C6E8] tabular-nums">
+                    {impactParamRs.toFixed(2)} R_s
+                  </span>
+                </div>
+                <input
+                  id="stage2-impact-slider"
+                  type="range"
+                  min={1.8}
+                  max={7.5}
+                  step={0.1}
+                  value={impactParamRs}
+                  onChange={(e) => setImpactParamRs(Number(e.target.value))}
+                  className="mt-2 w-full accent-[#6D4AFF]"
+                />
+                <div className="mt-0.5 flex justify-between font-mono text-[10px] text-[#A5A7C4]">
+                  <span>1.8 R_s (captured)</span>
+                  <span>2.60 R_s (shadow edge)</span>
+                  <span>7.5 R_s</span>
+                </div>
+              </div>
+
+              <div
+                className={cn(
+                  'rounded-lg border p-3.5 text-xs leading-relaxed',
+                  isPhotonCaptured
+                    ? 'border-rose-400/40 bg-rose-500/10 text-rose-100'
+                    : 'border-[#50C6E8]/35 bg-[#50C6E8]/10 text-[#F5F4FF]'
+                )}
+              >
+                <p className="font-mono font-semibold">
+                  {isPhotonCaptured
+                    ? 'Outcome: Photon Captured by Black Hole'
+                    : 'Outcome: Deflected & Escapes to Distant Telescope'}
+                </p>
+                <p className="mt-1 text-[#A5A7C4]">
+                  {isPhotonCaptured
+                    ? 'At b ≤ 2.60 R_s, curved spacetime bends the photon inward past the photon sphere so it plunges into the horizon—creating the enlarged ~5.2 R_s dark shadow.'
+                    : `At b = ${impactParamRs.toFixed(2)} R_s, gravity bends the ray inward toward the mass, creating lensed arcs and shifted mirror images of background stars.`}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {stage.interactiveType === 'bh-time-dilation' && (
+        <div className="p-5 sm:p-6">
+          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+            <div className="grid grid-cols-2 gap-4 lg:col-span-7">
+              {[
+                {
+                  label: 'Distant Ship Clock',
+                  sub: 'Far from black hole (1.000×)',
+                  seconds: distantSeconds,
+                  accent: '#50C6E8',
+                },
+                {
+                  label: 'Hovering Probe Clock',
+                  sub: `At ${dilationRs.toFixed(2)} R_s (${dilationMetrics.timeDilationFactor.toFixed(3)}×)`,
+                  seconds: probeSeconds,
+                  accent: '#E5A952',
+                },
+              ].map((clock) => {
+                const angleRad = ((clock.seconds / 60) * 360 - 90) * (Math.PI / 180);
+                const handX = 60 + Math.cos(angleRad) * 36;
+                const handY = 60 + Math.sin(angleRad) * 36;
+                return (
+                  <div
+                    key={clock.label}
+                    className="flex flex-col items-center rounded-xl border border-[#A5A7C4]/14 bg-[#0D1023] p-4 text-center"
+                  >
+                    <svg
+                      viewBox="0 0 120 120"
+                      aria-hidden="true"
+                      className="h-28 w-28"
+                    >
+                      <circle
+                        cx="60"
+                        cy="60"
+                        r="50"
+                        fill="#060814"
+                        stroke={clock.accent}
+                        strokeOpacity="0.45"
+                        strokeWidth="2"
+                      />
+                      {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map(
+                        (deg) => {
+                          const rad = (deg * Math.PI) / 180;
+                          return (
+                            <line
+                              key={deg}
+                              x1={60 + Math.cos(rad) * 42}
+                              y1={60 + Math.sin(rad) * 42}
+                              x2={60 + Math.cos(rad) * 47}
+                              y2={60 + Math.sin(rad) * 47}
+                              stroke="rgba(165,167,196,0.4)"
+                              strokeWidth="1.5"
+                            />
+                          );
+                        }
+                      )}
+                      <line
+                        x1="60"
+                        y1="60"
+                        x2={handX}
+                        y2={handY}
+                        stroke={clock.accent}
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                      />
+                      <circle cx="60" cy="60" r="3.5" fill={clock.accent} />
+                    </svg>
+                    <p className="mt-2 text-xs font-semibold text-[#F5F4FF]">
+                      {clock.label}
+                    </p>
+                    <p className="mt-0.5 font-mono text-[11px] text-[#A5A7C4] tabular-nums">
+                      {clock.sub}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="space-y-4 lg:col-span-5">
+              <div>
+                <div className="flex items-center justify-between text-xs">
+                  <label htmlFor="stage3-dilation-slider" className="font-medium text-[#F5F4FF]">
+                    Hovering Probe Altitude
+                  </label>
+                  <span className="font-mono text-[#E5A952] tabular-nums">
+                    {dilationRs.toFixed(2)} R_s
+                  </span>
+                </div>
+                <input
+                  id="stage3-dilation-slider"
+                  type="range"
+                  min={1.05}
+                  max={20}
+                  step={0.05}
+                  value={dilationRs}
+                  onChange={(e) => setDilationRs(Number(e.target.value))}
+                  className="mt-2 w-full accent-[#6D4AFF]"
+                />
+                <div className="mt-0.5 flex justify-between font-mono text-[10px] text-[#A5A7C4]">
+                  <span>1.05 R_s (extreme)</span>
+                  <span>20.0 R_s (mild)</span>
+                </div>
+              </div>
+
+              <div className="rounded-lg border border-[#A5A7C4]/14 bg-[#101329] p-3.5 text-xs leading-relaxed">
+                <p className="font-mono text-[#50C6E8] tabular-nums">
+                  1.00 hr distant = {(dilationMetrics.timeDilationFactor * 60).toFixed(1)} min on probe
+                </p>
+                <p className="mt-1.5 text-[#A5A7C4]">
+                  Gravitational redshift factor{' '}
+                  <span className="font-mono text-[#F5F4FF] tabular-nums">
+                    z = {dilationMetrics.gravitationalRedshiftZ.toFixed(2)}
+                  </span>
+                  . Slide closer to 1.05 R_s to watch the probe clock slow dramatically relative to the distant ship.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {stage.interactiveType === 'bh-event-horizon' && (
+        <div className="p-5 sm:p-6">
+          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <svg
+                viewBox="0 0 460 220"
+                role="img"
+                aria-label="Spacetime light-cone diagram illustrating why no future path escapes inside the event horizon"
+                className="h-56 w-full rounded-lg border border-[#A5A7C4]/12 bg-[#060814]"
+              >
+                {/* Interior horizon shaded region */}
+                <rect x="20" y="16" width="150" height="170" fill="rgba(251,113,133,0.08)" />
+                {/* Event Horizon vertical boundary at x = 170 */}
+                <line
+                  x1="170"
+                  y1="16"
+                  x2="170"
+                  y2="186"
+                  stroke="#FB7185"
+                  strokeWidth="2"
+                  strokeDasharray="5 4"
+                />
+                <text x="176" y="32" fill="#FB7185" fontSize="10" fontFamily="monospace">
+                  Event Horizon (r = 1.0 R_s)
+                </text>
+                <text x="30" y="32" fill="#A5A7C4" fontSize="9.5" fontFamily="monospace">
+                  Interior (r &lt; R_s)
+                </text>
+                <text x="345" y="32" fill="#A5A7C4" fontSize="9.5" fontFamily="monospace">
+                  Exterior Space →
+                </text>
+
+                {/* Interactive Probe & Tilted Future Light Cone */}
+                {(() => {
+                  const probeX = 60 + ((coneRs - 0.6) / (4.0 - 0.6)) * 340;
+                  const probeY = 148;
+                  const len = 56;
+                  const leftAngle = (-118 - coneTiltDeg * 0.55) * (Math.PI / 180);
+                  const rightAngle = (-62 - coneTiltDeg * 1.05) * (Math.PI / 180);
+                  const lx = probeX + Math.cos(leftAngle) * len;
+                  const ly = probeY + Math.sin(leftAngle) * len;
+                  const rx = probeX + Math.cos(rightAngle) * len;
+                  const ry = probeY + Math.sin(rightAngle) * len;
+                  const fillColor = insideHorizon
+                    ? 'rgba(251,113,133,0.28)'
+                    : 'rgba(80,198,232,0.22)';
+                  const strokeColor = insideHorizon ? '#FB7185' : '#50C6E8';
+
+                  return (
+                    <g>
+                      <polygon
+                        points={`${probeX},${probeY} ${lx},${ly} ${rx},${ry}`}
+                        fill={fillColor}
+                        stroke={strokeColor}
+                        strokeWidth="1.8"
+                      />
+                      <circle cx={probeX} cy={probeY} r="5.5" fill="#F5F4FF" stroke={strokeColor} strokeWidth="2" />
+                      <text
+                        x={Math.max(24, Math.min(340, probeX - 36))}
+                        y={probeY + 20}
+                        fill={strokeColor}
+                        fontSize="10"
+                        fontFamily="monospace"
+                      >
+                        Future light cone ({coneRs.toFixed(2)} R_s)
+                      </text>
+                    </g>
+                  );
+                })()}
+
+                <text x="16" y="206" fill="#A5A7C4" fontSize="9.5" fontFamily="monospace">
+                  Vertical axis = Time (future upward) · Horizontal axis = Radius from black hole
+                </text>
+              </svg>
+            </div>
+
+            <div className="space-y-4 lg:col-span-5">
+              <div>
+                <div className="flex items-center justify-between text-xs">
+                  <label htmlFor="stage4-cone-slider" className="font-medium text-[#F5F4FF]">
+                    Probe Radial Position (r)
+                  </label>
+                  <span
+                    className={cn(
+                      'font-mono tabular-nums',
+                      insideHorizon ? 'text-rose-300' : 'text-[#50C6E8]'
+                    )}
+                  >
+                    {coneRs.toFixed(2)} R_s
+                  </span>
+                </div>
+                <input
+                  id="stage4-cone-slider"
+                  type="range"
+                  min={0.65}
+                  max={4.0}
+                  step={0.05}
+                  value={coneRs}
+                  onChange={(e) => setConeRs(Number(e.target.value))}
+                  className="mt-2 w-full accent-[#6D4AFF]"
+                />
+                <div className="mt-0.5 flex justify-between font-mono text-[10px] text-[#A5A7C4]">
+                  <span>0.65 R_s (inside)</span>
+                  <span>1.00 R_s (horizon)</span>
+                  <span>4.00 R_s</span>
+                </div>
+              </div>
+
+              <div
+                className={cn(
+                  'rounded-lg border p-3.5 text-xs leading-relaxed',
+                  insideHorizon
+                    ? 'border-rose-400/40 bg-rose-500/10 text-rose-100'
+                    : 'border-[#50C6E8]/35 bg-[#50C6E8]/10 text-[#F5F4FF]'
+                )}
+              >
+                <p className="font-mono font-semibold">
+                  {insideHorizon
+                    ? 'Inside the Event Horizon: All Future Paths Point Inward'
+                    : 'Outside the Horizon: Outward Light Can Still Escape'}
+                </p>
+                <p className="mt-1 text-[#A5A7C4]">
+                  {insideHorizon
+                    ? 'Even a laser aimed directly outward remains inside the tilted future light cone and moves strictly toward smaller radius.'
+                    : 'The right edge of the light cone still extends toward larger radius, allowing outgoing light signals to reach distant observers.'}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {stage.interactiveType === 'bh-observer-perspectives' && (
+        <div className="p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div
+              role="tablist"
+              aria-label="Choose observer perspective"
+              className="inline-flex rounded-lg bg-[#101329] p-1"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={perspective === 'distant'}
+                onClick={() => setPerspective('distant')}
+                className={cn(
+                  'rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap',
+                  perspective === 'distant'
+                    ? 'bg-[#6D4AFF] text-[#F5F4FF]'
+                    : 'text-[#A5A7C4] hover:text-[#F5F4FF]'
+                )}
+              >
+                Distant Telescope View
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={perspective === 'infalling'}
+                onClick={() => setPerspective('infalling')}
+                className={cn(
+                  'rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap',
+                  perspective === 'infalling'
+                    ? 'bg-[#6D4AFF] text-[#F5F4FF]'
+                    : 'text-[#A5A7C4] hover:text-[#F5F4FF]'
+                )}
+              >
+                Infalling Probe View
+              </button>
+            </div>
+
+            <div className="inline-flex items-center gap-1.5 text-xs">
+              <span className="text-[#A5A7C4]">Mass scale:</span>
+              <button
+                type="button"
+                onClick={() => setMassPreset('stellar')}
+                className={cn(
+                  'rounded-md border px-2.5 py-1 font-mono text-[11px] transition-colors',
+                  massPreset === 'stellar'
+                    ? 'border-[#50C6E8] bg-[#50C6E8]/15 text-[#50C6E8]'
+                    : 'border-[#A5A7C4]/20 text-[#A5A7C4] hover:text-[#F5F4FF]'
+                )}
+              >
+                10 M☉ Stellar
+              </button>
+              <button
+                type="button"
+                onClick={() => setMassPreset('supermassive')}
+                className={cn(
+                  'rounded-md border px-2.5 py-1 font-mono text-[11px] transition-colors',
+                  massPreset === 'supermassive'
+                    ? 'border-[#50C6E8] bg-[#50C6E8]/15 text-[#50C6E8]'
+                    : 'border-[#A5A7C4]/20 text-[#A5A7C4] hover:text-[#F5F4FF]'
+                )}
+              >
+                6.5B M☉ (M87*)
+              </button>
+            </div>
+          </div>
+
+          <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div className="rounded-lg border border-[#A5A7C4]/15 bg-[#101329] p-4">
+              <p className="font-mono text-[11px] text-[#50C6E8]">What Is Observed</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#F5F4FF]">
+                {perspective === 'distant'
+                  ? 'The infalling probe appears to decelerate, redden into infrared and radio wavelengths, and dim exponentially just outside r = R_s—never visibly crossing.'
+                  : 'The probe’s onboard clock ticks completely normally. It crosses r = R_s smoothly in finite proper time with no physical wall or pause at the boundary.'}
+              </p>
+            </div>
+            <div className="rounded-lg border border-[#A5A7C4]/15 bg-[#101329] p-4">
+              <p className="font-mono text-[11px] text-[#A78BFA]">Horizon Scale (R_s)</p>
+              <p className="mt-1.5 font-mono text-lg font-semibold text-[#F5F4FF] tabular-nums">
+                {massPreset === 'stellar'
+                  ? `${stage5Metrics.schwarzschildRadiusKm.toFixed(1)} km`
+                  : `${stage5Metrics.schwarzschildRadiusAu.toFixed(1)} AU`}
+              </p>
+              <p className="mt-1 text-[11px] text-[#A5A7C4]">
+                {massPreset === 'stellar'
+                  ? 'About the width of a large city'
+                  : 'Wider than Pluto’s entire Solar System orbit'}
+              </p>
+            </div>
+            <div className="rounded-lg border border-[#A5A7C4]/15 bg-[#101329] p-4">
+              <p className="font-mono text-[11px] text-[#E5A952]">Tidal Gradient at Horizon</p>
+              <p className="mt-1.5 font-mono text-lg font-semibold text-[#F5F4FF] tabular-nums">
+                {(stage5Metrics.tidalAcceleration2mMS2 / 2).toExponential(1)} s⁻²
+              </p>
+              <p className="mt-1 text-[11px] text-[#A5A7C4]">
+                {massPreset === 'stellar'
+                  ? 'Extreme stretching destroys matter far outside R_s.'
+                  : 'Gentler than Earth’s ocean tides when crossing R_s.'}
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {(!stage.interactiveType || stage.interactiveType === 'none') && (
+        <div className="relative h-56 w-full sm:h-64">
+          <Image
+            src={JOURNEY_COVER_IMAGES[journey.imageKey]}
+            alt={journey.imageAlt}
+            fill
+            sizes="(max-width: 1024px) 100vw, 880px"
+            referrerPolicy="no-referrer"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#080A18] via-[#080A18]/35 to-transparent" />
+          <div className="absolute right-5 bottom-4 left-5">
+            <p className="font-mono text-xs text-[#50C6E8]">
+              Stage {stage.chapterNumber} of {journey.chapters.length}
+            </p>
+            <p className="mt-0.5 font-display text-lg font-semibold text-[#F5F4FF]">
+              {stage.title}
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* Honest Representation Disclosure Footer */}
+      <div className="flex items-start gap-2 border-t border-[#A5A7C4]/12 bg-[#0B0E20] px-4 py-2.5 text-[11px] leading-relaxed text-[#A5A7C4]">
+        <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#50C6E8]" aria-hidden="true" />
+        <span>
+          <strong className="font-medium text-[#F5F4FF]/90">
+            Visual Note ({stage.representationBasis}):
+          </strong>{' '}
+          {stage.representationNote}
+        </span>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,139 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Core ABYSS Palette Tokens */
+  --color-abyss-bg: #090B1B;
+  --color-abyss-secondary: #101329;
+  --color-abyss-card: #17182B;
+  --color-abyss-elevated: #1D2038;
+  --color-abyss-primary: #6D4AFF;
+  --color-abyss-primary-hover: #5C39F0;
+  --color-abyss-secondary-accent: #A78BFA;
+  --color-abyss-tech: #50C6E8;
+  --color-abyss-amber: #E5A952;
+  --color-abyss-text: #F5F4FF;
+  --color-abyss-muted: #A5A7C4;
+  --color-abyss-subtle: #6E7196;
+
+  /* Semantic Borders & Radii */
+  --radius-card: 0.75rem;
+  --radius-control: 0.5rem;
+  --radius-modal: 0.875rem;
+
+  /* Restrained Observatory Shadows */
+  --shadow-surface: 0 12px 32px -12px rgba(4, 6, 18, 0.72);
+  --shadow-modal: 0 24px 64px -16px rgba(2, 4, 14, 0.88);
+  --shadow-focus: 0 0 0 2px #090B1B, 0 0 0 4px #6D4AFF;
+}
+
+@layer base {
+  html {
+    background-color: #090B1B;
+    color: #F5F4FF;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #090B1B;
+    color: #F5F4FF;
+  }
+
+  html[data-theme="midnight-indigo"],
+  html[data-theme="midnight-indigo"] body {
+    background-color: #070B1E;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+
+  /* Accessible default keyboard focus ring across all interactive elements */
+  :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid #50C6E8;
+    outline-offset: 2px;
+  }
+
+  input[type="range"] {
+    accent-color: #6D4AFF;
+  }
+}
+
+/* Reduced motion compliance for both OS preference and in-app setting */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html[data-reduced-motion="true"] *,
+html[data-reduced-motion="true"] *::before,
+html[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Optional alternate dark theme persisted via user_preferences.preferred_theme */
+html[data-theme="midnight-indigo"],
+html[data-theme="midnight-indigo"] body {
+  background-color: #060916;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Restrained observatory glass & surface utilities (never over WebGL canvases) */
+.abyss-surface {
+  background-color: #101329;
+  border: 1px solid rgba(165, 167, 196, 0.14);
+}
+
+.abyss-card {
+  background-color: #17182B;
+  border: 1px solid rgba(165, 167, 196, 0.14);
+}
+
+.abyss-glass {
+  background-color: rgba(16, 19, 41, 0.84);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(165, 167, 196, 0.16);
+}
+
+/* Subtle custom scrollbars for observatory panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090B1B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(165, 167, 196, 0.22);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(167, 139, 250, 0.45);
+}

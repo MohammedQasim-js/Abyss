@@ -1,0 +1,6 @@
+{
+  "name": "ABYSS",
+  "description": "Learn the depths of the Universe. An interactive digital observatory combining 3D cosmic exploration, deterministic astrophysics simulations, guided space journeys, and an AI learning companion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
