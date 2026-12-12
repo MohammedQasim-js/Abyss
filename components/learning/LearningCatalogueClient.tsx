@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import LessonIllustration from '@/components/learning/LessonIllustration';
+import NasaApodCard from '@/components/nasa/NasaApodCard';
 import { useAbyss } from '@/components/providers/AbyssProvider';
 import {
   ASTRONOMY_LESSONS,
@@ -536,6 +537,35 @@ export default function LearningCatalogueClient({
             })}
           </div>
         )}
+      </section>
+
+      {/* NASA Daily Astronomy Picture of the Day & Reference Briefing */}
+      <section
+        aria-labelledby="learning-nasa-apod-heading"
+        className="space-y-4 border-t border-[#A5A7C4]/14 pt-8"
+      >
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <p className="font-mono text-xs text-[#50C6E8]">
+              Real Astronomy Imagery &amp; Daily Observation
+            </p>
+            <h2
+              id="learning-nasa-apod-heading"
+              className="mt-1 font-display text-xl font-semibold text-[#F5F4FF]"
+            >
+              NASA Observatory Highlight
+            </h2>
+          </div>
+          <Link
+            href="/learning/exoplanet-detection"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#A78BFA] hover:text-[#F5F4FF]"
+          >
+            <span>Explore Live Exoplanet Data in Curriculum</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </div>
+
+        <NasaApodCard compact />
       </section>
     </div>
   );

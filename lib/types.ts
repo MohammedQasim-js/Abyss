@@ -279,4 +279,7 @@ export interface ExoplanetRecord {
   distanceParsecs: number | null;
   discoveryMethod: string;
   discoveryYear: number;
+  discoveryFacility?: string | null;
+  stellarType?: string | null;
+  stellarTempK?: number | null;
 }

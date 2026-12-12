@@ -43,6 +43,8 @@ import {
   EXPLORER_OBJECT_IMAGES,
   JOURNEY_COVER_IMAGES,
 } from '@/lib/data/media-assets';
+import NasaExoplanetPanel from '@/components/nasa/NasaExoplanetPanel';
+import NasaMediaGallerySection from '@/components/nasa/NasaMediaGallerySection';
 import { Button, Card } from '@/components/ui';
 import { cn } from '@/lib/utils';
 
@@ -407,6 +409,12 @@ export default function CelestialDossierView({
           )}
         </div>
       </section>
+
+      <NasaMediaGallerySection targetType="object" targetKey={object.slug} />
+
+      {object.slug === 'trappist-1e' && (
+        <NasaExoplanetPanel fixedHost="TRAPPIST-1" compact />
+      )}
 
       {suggestedJourneys.length > 0 && (
         <section aria-labelledby="suggested-journeys-heading" className="space-y-4">

@@ -43,6 +43,7 @@ import {
   type ExplorerObject,
 } from '@/lib/data/explorer-objects';
 import { EXPLORER_OBJECT_IMAGES } from '@/lib/data/media-assets';
+import ExplorerNasaHubSection from '@/components/nasa/ExplorerNasaHubSection';
 import { Button, Card, Input } from '@/components/ui';
 import { cn } from '@/lib/utils';
 
@@ -535,6 +536,8 @@ export default function ExplorerLandingView({
           </div>
         )}
       </section>
+
+      <ExplorerNasaHubSection />
     </div>
   );
 }

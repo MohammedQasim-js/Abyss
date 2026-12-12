@@ -13,6 +13,8 @@ import {
 } from 'lucide-react';
 import LessonIllustration from '@/components/learning/LessonIllustration';
 import QuizWidget from '@/components/learning/QuizWidget';
+import NasaExoplanetPanel from '@/components/nasa/NasaExoplanetPanel';
+import NasaMediaGallerySection from '@/components/nasa/NasaMediaGallerySection';
 import { useAbyss } from '@/components/providers/AbyssProvider';
 import { ASTRONOMY_LESSONS } from '@/lib/data/curriculum';
 import { getExplorerObjectBySlug } from '@/lib/data/explorer-objects';
@@ -248,6 +250,16 @@ export default function LessonDetailClient({
               Scientific Reference: {lesson.sourceCitation}
             </p>
           </section>
+
+          <NasaMediaGallerySection
+            targetType="lesson"
+            targetKey={lesson.id}
+            limit={2}
+          />
+
+          {lesson.id === 'exoplanet-detection' && (
+            <NasaExoplanetPanel compact />
+          )}
 
           {/* Knowledge-Check Quiz */}
           <QuizWidget

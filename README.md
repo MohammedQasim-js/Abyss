@@ -16,6 +16,7 @@ ABYSS is an interactive astronomy learning platform combining 3D celestial explo
 - **Cosmic Journeys (`/journeys`, `/journeys/[slug]`)**: Multi-stage interactive narratives with embedded concept checks, end-of-journey assessments, and interactive Schwarzschild spacetime demonstrations (`JourneyStageVisual.tsx`).
 - **Learning Hub (`/learning`, `/learning/[slug]`)**: Structured curriculum modules with difficulty filtering, reading/completion tracking, and scored multiple-choice quizzes with immediate feedback.
 - **Progress & Account (`/progress`, `/settings`, `/auth`, `/auth/reset-password`)**: Guest learning continues locally in `localStorage` without forced registration. Signed-in users sync profiles, preferences, avatars, completed lessons/journeys, quiz history, and AI chat sessions via Supabase with Row Level Security (RLS), and can safely merge prior local guest activity on sign-in.
+- **NASA Scientific Data Integrations (`/api/nasa/apod`, `/api/nasa/exoplanets`, `/api/nasa/media`)**: Integrates NASA Astronomy Picture of the Day (APOD), Caltech/IPAC NASA Exoplanet Archive TAP (`pscomppars`), NASA Image & Video Library, and NASA Eyes companion destinations (`science.nasa.gov/eyes/`, `eyes.nasa.gov`) with response validation, deduplication, server-side caching, retrieval timestamps, observed vs. artistic badges, and curated fallbacks.
 - **AI Astronomy Companion (`POST /api/ai/chat`)**: Context-aware educational tutor powered server-side via OpenRouter (`meta/muse-ember-1.1:free`) with strict scientific disclaimers (does not fabricate calculations) and an explicit offline/demo mode when no API key is configured.
 
 ---
@@ -57,6 +58,7 @@ Configure these in `.env` (for local development) or in your hosting platform's 
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Client & Server | For auth/cloud sync | Public anonymous / publishable key enforced by Supabase RLS. |
 | `SUPABASE_SERVICE_ROLE_KEY` | Server only | Server admin tasks | Privileged Supabase service-role key (`lib/supabase/admin.ts`). **Never expose to browser code.** |
 | `OPENROUTER_API_KEY` | Server only | For live AI Companion | Secret key used by `app/api/ai/chat/route.ts` for OpenRouter requests. Without it, the companion offers offline Demo Mode. |
+| `NASA_API_KEY` | Server only | Optional | Server-only key from [api.nasa.gov](https://api.nasa.gov/) for higher APOD rate limits (defaults server-side to `DEMO_KEY`). Never prefix with `NEXT_PUBLIC_`. |
 | `GEMINI_API_KEY` | Server only | Optional | Legacy optional key placeholder preserved in `.env.example`. |
 | `APP_URL` | Server / Build | Recommended in prod | Canonical deployed application URL for self-referential links and auth callbacks. |
 
