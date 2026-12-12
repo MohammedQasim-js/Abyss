@@ -133,7 +133,7 @@ export const EXPLORER_OBJECTS: readonly ExplorerObject[] = [
     suggestedJourneyIds: ['outer-giants'],
     relatedSimulation: {
       labId: 'stellar',
-      presetId: 'sun',
+      presetId: 'sun-earth',
       label: 'Model Solar Evolution',
       description: 'Compare the Sun’s luminosity, habitable zone, and main-sequence lifetime against red dwarfs and blue giants.',
     },
@@ -465,7 +465,7 @@ export const EXPLORER_OBJECTS: readonly ExplorerObject[] = [
     suggestedJourneyIds: ['exoplanet-worlds'],
     relatedSimulation: {
       labId: 'stellar',
-      presetId: 'rigel',
+      presetId: 'rigel-progenitor',
       label: 'Explore Massive Star Birth',
       description: 'Model high-mass O- and B-type stars like those ionizing the Trapezium core of the Orion Nebula.',
     },
@@ -514,7 +514,7 @@ export const EXPLORER_OBJECTS: readonly ExplorerObject[] = [
     suggestedJourneyIds: ['event-horizon'],
     relatedSimulation: {
       labId: 'stellar',
-      presetId: 'rigel',
+      presetId: 'rigel-progenitor',
       label: 'Trace Supernova Progenitors',
       description: 'Increase stellar mass above 8 solar masses in the Stellar Lab to see which stars end as neutron stars and supernovae.',
     },
@@ -658,7 +658,7 @@ export const EXPLORER_OBJECTS: readonly ExplorerObject[] = [
     suggestedJourneyIds: ['event-horizon'],
     relatedSimulation: {
       labId: 'relativity',
-      presetId: 'm87',
+      presetId: 'm87-star',
       label: 'Simulate M87* Spacetime',
       description: 'Inspect why M87* has gentle horizon tidal forces compared with stellar-mass black holes.',
     },
@@ -707,7 +707,7 @@ export const EXPLORER_OBJECTS: readonly ExplorerObject[] = [
     suggestedJourneyIds: ['exoplanet-worlds'],
     relatedSimulation: {
       labId: 'stellar',
-      presetId: 'trappist-1',
+      presetId: 'trappist-1-star',
       label: 'Model Red Dwarf Habitable Zone',
       description: 'See why TRAPPIST-1’s faint luminosity pulls its temperate zone inward to a few percent of 1 AU.',
     },
@@ -780,11 +780,16 @@ export const EXTENDED_DOSSIER_OBJECTS: readonly ExplorerObject[] = [
 
 const SLUG_ALIASES: Record<string, string> = {
   'sgr-a': 'sagittarius-a',
+  'sgr-a-star': 'sagittarius-a',
   'sagittarius-a-star': 'sagittarius-a',
+  'star-s2': 'sagittarius-a',
   m87: 'm87-star',
   andromeda: 'andromeda-galaxy',
   orion: 'orion-nebula',
+  'saturn-detail': 'saturn',
+  'cassini-probe': 'saturn',
   'trappist-1': 'trappist-1e',
+  'trappist-1-host': 'trappist-1e',
   'crab-pulsar': 'crab-nebula',
 };
 

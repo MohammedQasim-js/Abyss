@@ -12,7 +12,7 @@ SUPABASE_SERVICE_ROLE_KEY=<your-service-role-key>
 `SUPABASE_SERVICE_ROLE_KEY` is strictly server-side (`lib/supabase/admin.ts`) and is never exposed to client bundles.
 
 ## 2. Run Non-Destructive SQL Migrations
-Execute both migration files in order via the Supabase SQL Editor or Supabase CLI (`supabase db push`):
+Execute all four migration files in order via the Supabase SQL Editor or Supabase CLI (`supabase db push`):
 
 1. `supabase/migrations/20261212000001_initial_abyss_schema.sql`
    - Creates `profiles`, `user_preferences`, `celestial_objects`, `learning_modules`, `journeys`, `journey_steps`, `journey_sessions`, `quiz_attempts`, `user_progress`, `chat_sessions`, and `chat_messages`.

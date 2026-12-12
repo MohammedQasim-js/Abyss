@@ -49,20 +49,62 @@ export interface TabsTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonE
   value: string;
 }
 
-export function TabsTrigger({ value, className, children, ...props }: TabsTriggerProps) {
+export function TabsTrigger({
+  value,
+  className,
+  children,
+  onKeyDown,
+  ...props
+}: TabsTriggerProps) {
   const ctx = React.useContext(TabsContext);
   if (!ctx) {
     throw new Error('TabsTrigger must be used inside Tabs');
   }
   const active = ctx.value === value;
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
+    onKeyDown?.(event);
+    if (event.defaultPrevented) return;
+
+    const list = event.currentTarget.closest('[role="tablist"]');
+    if (!list) return;
+    const tabs = Array.from(
+      list.querySelectorAll<HTMLButtonElement>('[role="tab"]:not([disabled])')
+    );
+    if (tabs.length < 2) return;
+
+    const currentIndex = tabs.indexOf(event.currentTarget);
+    if (currentIndex === -1) return;
+
+    let targetIndex: number | null = null;
+    if (event.key === 'ArrowRight') {
+      targetIndex = (currentIndex + 1) % tabs.length;
+    } else if (event.key === 'ArrowLeft') {
+      targetIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+    } else if (event.key === 'Home') {
+      targetIndex = 0;
+    } else if (event.key === 'End') {
+      targetIndex = tabs.length - 1;
+    }
+
+    if (targetIndex !== null) {
+      event.preventDefault();
+      const targetTab = tabs[targetIndex];
+      targetTab.focus();
+      targetTab.click();
+    }
+  };
+
   return (
     <button
       id={`${ctx.baseId}-tab-${value}`}
       type="button"
       role="tab"
       aria-selected={active}
+      tabIndex={active ? 0 : -1}
       aria-controls={`${ctx.baseId}-panel-${value}`}
       onClick={() => ctx.onValueChange(value)}
+      onKeyDown={handleKeyDown}
       className={cn(
         'rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer',
         active

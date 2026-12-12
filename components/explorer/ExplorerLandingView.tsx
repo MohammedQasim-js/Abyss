@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -13,8 +14,23 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import Celestial3DViewer from '@/components/explorer/Celestial3DViewer';
 import { useAbyss } from '@/components/providers/AbyssProvider';
+
+const Celestial3DViewer = dynamic(
+  () => import('@/components/explorer/Celestial3DViewer'),
+  {
+    ssr: false,
+    loading: () => (
+      <div
+        role="status"
+        aria-label="Loading 3D celestial scene"
+        className="flex h-[340px] w-full items-center justify-center rounded-2xl border border-[#A5A7C4]/16 bg-[#060714] p-6 text-xs font-mono text-[#A5A7C4] sm:h-[430px] lg:h-[470px]"
+      >
+        Initializing 3D Observatory Scene...
+      </div>
+    ),
+  }
+);
 import {
   EXPLORER_CATEGORIES,
   EXPLORER_OBJECTS,

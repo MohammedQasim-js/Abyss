@@ -16,10 +16,42 @@ export default function RelativityLabVisual({
 
   // Twin clock visual ticker advancing distant time at 1x and probe time at exact sqrt(1 - Rs/r)
   useEffect(() => {
-    const interval = window.setInterval(() => {
-      setDistantSeconds((s) => (s + 0.1) % 60);
-    }, 100);
-    return () => window.clearInterval(interval);
+    const isReducedMotion = () =>
+      document.documentElement.getAttribute('data-reduced-motion') === 'true' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let interval: number | null = null;
+
+    const syncTicker = () => {
+      if (isReducedMotion()) {
+        if (interval !== null) {
+          window.clearInterval(interval);
+          interval = null;
+        }
+        return;
+      }
+      if (interval === null) {
+        interval = window.setInterval(() => {
+          setDistantSeconds((s) => (s + 0.1) % 60);
+        }, 100);
+      }
+    };
+
+    syncTicker();
+
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    mediaQuery.addEventListener?.('change', syncTicker);
+    const observer = new MutationObserver(syncTicker);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-reduced-motion'],
+    });
+
+    return () => {
+      if (interval !== null) window.clearInterval(interval);
+      mediaQuery.removeEventListener?.('change', syncTicker);
+      observer.disconnect();
+    };
   }, []);
 
   const probeSeconds = (distantSeconds * metrics.timeDilationFactor) % 60;

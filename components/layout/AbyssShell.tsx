@@ -409,7 +409,7 @@ export default function AbyssShell({ children }: { children: React.ReactNode }) 
             key={pathname}
             initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: settings.reducedMotion ? 0 : 0.16, ease: [0.16, 1, 0.3, 1] }}
             className="h-full"
           >
             {children}

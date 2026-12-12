@@ -644,13 +644,20 @@ export default function JourneyStageVisual({
             <div
               role="tablist"
               aria-label="Choose observer perspective"
-              className="inline-flex rounded-lg bg-[#101329] p-1"
+              className="inline-flex flex-wrap gap-1 rounded-lg bg-[#101329] p-1"
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={perspective === 'distant'}
+                tabIndex={perspective === 'distant' ? 0 : -1}
                 onClick={() => setPerspective('distant')}
+                onKeyDown={(e) => {
+                  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    setPerspective('infalling');
+                  }
+                }}
                 className={cn(
                   'rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap',
                   perspective === 'distant'
@@ -664,7 +671,14 @@ export default function JourneyStageVisual({
                 type="button"
                 role="tab"
                 aria-selected={perspective === 'infalling'}
+                tabIndex={perspective === 'infalling' ? 0 : -1}
                 onClick={() => setPerspective('infalling')}
+                onKeyDown={(e) => {
+                  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    setPerspective('distant');
+                  }
+                }}
                 className={cn(
                   'rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap',
                   perspective === 'infalling'

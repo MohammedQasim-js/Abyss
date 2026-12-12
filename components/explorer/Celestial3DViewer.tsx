@@ -414,6 +414,7 @@ export default function Celestial3DViewer({
                 <button
                   key={item.id}
                   type="button"
+                  aria-pressed={activeView === item.id}
                   onClick={() => applyCameraPreset(item.id)}
                   className={cn(
                     'rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors whitespace-nowrap shrink-0',

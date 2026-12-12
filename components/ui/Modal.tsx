@@ -25,16 +25,35 @@ export function Modal({
 }: ModalProps) {
   const titleId = React.useId();
   const descId = React.useId();
+  const dialogPanelRef = React.useRef<HTMLDivElement | null>(null);
+  const previousFocusRef = React.useRef<HTMLElement | null>(null);
 
   React.useEffect(() => {
     if (!open) return;
+
+    previousFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+
+    const rafId = window.requestAnimationFrame(() => {
+      const panel = dialogPanelRef.current;
+      if (!panel) return;
+      const firstFocusable = panel.querySelector<HTMLElement>(
+        'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      (firstFocusable ?? panel).focus();
+    });
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         onClose();
       }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('keydown', onKeyDown);
+      previousFocusRef.current?.focus();
+    };
   }, [open, onClose]);
 
   if (!open) return null;
@@ -51,8 +70,10 @@ export function Modal({
       }}
     >
       <div
+        ref={dialogPanelRef}
+        tabIndex={-1}
         className={cn(
-          'flex max-h-[88vh] w-full flex-col overflow-hidden rounded-2xl border border-[#A5A7C4]/22 bg-[#101329] shadow-[0_24px_64px_-16px_rgba(2,4,14,0.88)]',
+          'flex max-h-[88vh] w-full flex-col overflow-hidden rounded-2xl border border-[#A5A7C4]/22 bg-[#101329] shadow-[0_24px_64px_-16px_rgba(2,4,14,0.88)] focus:outline-none',
           maxWidthClassName
         )}
       >

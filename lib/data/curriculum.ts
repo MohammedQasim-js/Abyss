@@ -441,7 +441,7 @@ export const ASTRONOMY_LESSONS: AstronomyLesson[] = [
     relatedSimulations: [
       {
         labId: 'stellar',
-        presetId: 'trappist-1e',
+        presetId: 'trappist-1-star',
         title: 'Habitable Zone & Equilibrium Simulator',
         description: 'Adjust stellar mass, orbital distance, and Bond albedo to test surface temperature regimes.',
       },

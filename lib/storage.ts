@@ -20,7 +20,7 @@ export const DEFAULT_PROGRESS: LearningProgress = {
   recentlyViewedLessonIds: [],
   quizRecords: {},
   quizAttempts: [],
-  bookmarkedObjectIds: ['saturn-detail', 'sgr-a-star'],
+  bookmarkedObjectIds: ['saturn', 'sagittarius-a'],
   simulationsRunCount: 0,
   lastActiveModule: 'explorer',
 };

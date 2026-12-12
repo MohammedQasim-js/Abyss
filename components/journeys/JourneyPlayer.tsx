@@ -18,6 +18,7 @@ import {
 import JourneyStageVisual from '@/components/journeys/JourneyStageVisual';
 import QuizWidget from '@/components/learning/QuizWidget';
 import { useAbyss } from '@/components/providers/AbyssProvider';
+import { getExplorerObjectBySlug } from '@/lib/data/explorer-objects';
 import type { CosmicJourney } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
@@ -531,11 +532,9 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
                 {activeStage.sceneLink && (
                   <Link
                     href={`/explorer/${
-                      activeStage.sceneLink.objectId === 'sgr-a-star'
-                        ? 'sagittarius-a'
-                        : activeStage.sceneLink.objectId === 'saturn-detail'
-                          ? 'saturn'
-                          : activeStage.sceneLink.objectId ?? 'sagittarius-a'
+                      getExplorerObjectBySlug(
+                        activeStage.sceneLink.objectId ?? 'sagittarius-a'
+                      )?.slug ?? 'sagittarius-a'
                     }`}
                     className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#50C6E8]/35 bg-[#17182B] px-3.5 text-xs font-medium text-[#50C6E8] transition-colors hover:border-[#50C6E8] hover:text-[#F5F4FF] whitespace-nowrap"
                   >

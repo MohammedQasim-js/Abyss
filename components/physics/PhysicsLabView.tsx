@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import dynamic from 'next/dynamic';
 import {
   ArrowLeft,
   Eye,
@@ -10,11 +11,48 @@ import {
   RotateCcw,
   Waves,
 } from 'lucide-react';
-import OrbitalDynamicsCanvas from '@/components/physics/OrbitalDynamicsCanvas';
-import GravitationalLensingCanvas from '@/components/physics/GravitationalLensingCanvas';
-import RelativityLabVisual from '@/components/physics/RelativityLabVisual';
-import StellarLabVisual from '@/components/physics/StellarLabVisual';
 import SimulationLearningGuide from '@/components/physics/SimulationLearningGuide';
+
+function SimulationStageSkeleton({ label }: { label: string }) {
+  return (
+    <div
+      role="status"
+      aria-label={label}
+      className="flex min-h-[380px] w-full items-center justify-center rounded-xl border border-[#A5A7C4]/14 bg-[#060714] p-6 text-xs font-mono text-[#A5A7C4]"
+    >
+      {label}
+    </div>
+  );
+}
+
+const OrbitalDynamicsCanvas = dynamic(
+  () => import('@/components/physics/OrbitalDynamicsCanvas'),
+  {
+    ssr: false,
+    loading: () => <SimulationStageSkeleton label="Initializing Orbital Dynamics solver..." />,
+  }
+);
+const GravitationalLensingCanvas = dynamic(
+  () => import('@/components/physics/GravitationalLensingCanvas'),
+  {
+    ssr: false,
+    loading: () => <SimulationStageSkeleton label="Initializing Gravitational Lensing optics..." />,
+  }
+);
+const RelativityLabVisual = dynamic(
+  () => import('@/components/physics/RelativityLabVisual'),
+  {
+    ssr: false,
+    loading: () => <SimulationStageSkeleton label="Initializing Schwarzschild spacetime diagram..." />,
+  }
+);
+const StellarLabVisual = dynamic(
+  () => import('@/components/physics/StellarLabVisual'),
+  {
+    ssr: false,
+    loading: () => <SimulationStageSkeleton label="Initializing Stellar Evolution model..." />,
+  }
+);
 import {
   computeOrbitalAnalyticalSummary,
   DEFAULT_ORBITAL_DYNAMICS_PARAMS,
@@ -153,6 +191,34 @@ const LENSING_QUICK_PRESETS: ReadonlyArray<{
   },
 ];
 
+const ORBITAL_PRESET_ALIASES: Record<string, string> = {
+  sun: 'earth',
+  mars: 'elliptical',
+  mercury: 'elliptical',
+  'trappist-1e': 'earth',
+  'solar-system': 'earth',
+};
+
+const LENSING_PRESET_ALIASES: Record<string, string> = {
+  'sgr-a': 'double-image',
+  'sagittarius-a': 'double-image',
+  m87: 'einstein-ring',
+  'm87-star': 'einstein-ring',
+};
+
+const RELATIVITY_PRESET_ALIASES: Record<string, string> = {
+  m87: 'm87-star',
+  'sagittarius-a': 'sgr-a',
+  'sgr-a-star': 'sgr-a',
+};
+
+const STELLAR_PRESET_ALIASES: Record<string, string> = {
+  sun: 'sun-earth',
+  'trappist-1': 'trappist-1-star',
+  'trappist-1e': 'trappist-1-star',
+  rigel: 'rigel-progenitor',
+};
+
 function formatScientific(val: number): string {
   if (!Number.isFinite(val)) return '—';
   if (val === 0) return '0';
@@ -177,7 +243,8 @@ export default function PhysicsLabView({
   // 1. Orbital Mechanics State (Newtonian two-body Velocity-Verlet)
   const [orbitalParams, setOrbitalParams] = React.useState<OrbitalDynamicsParams>(() => {
     if (activeLabId === 'orbital' && initialPresetId) {
-      const match = ORBITAL_QUICK_PRESETS.find((p) => p.id === initialPresetId);
+      const resolvedId = ORBITAL_PRESET_ALIASES[initialPresetId] ?? initialPresetId;
+      const match = ORBITAL_QUICK_PRESETS.find((p) => p.id === resolvedId);
       if (match) return match.params;
     }
     return DEFAULT_ORBITAL_DYNAMICS_PARAMS;
@@ -204,7 +271,8 @@ export default function PhysicsLabView({
   // 2. Gravitational Lensing State
   const [lensingParams, setLensingParams] = React.useState<LensingParams>(() => {
     if (activeLabId === 'lensing' && initialPresetId) {
-      const match = LENSING_QUICK_PRESETS.find((p) => p.id === initialPresetId);
+      const resolvedId = LENSING_PRESET_ALIASES[initialPresetId] ?? initialPresetId;
+      const match = LENSING_QUICK_PRESETS.find((p) => p.id === resolvedId);
       if (match) return match.params;
     }
     return DEFAULT_LENSING_PARAMS;
@@ -217,7 +285,8 @@ export default function PhysicsLabView({
   // 3. Relativity Lab State
   const [relativityParams, setRelativityParams] = React.useState<RelativityParams>(() => {
     if (activeLabId === 'relativity' && initialPresetId) {
-      const found = RELATIVITY_PRESETS.find((p) => p.id === initialPresetId);
+      const resolvedId = RELATIVITY_PRESET_ALIASES[initialPresetId] ?? initialPresetId;
+      const found = RELATIVITY_PRESETS.find((p) => p.id === resolvedId);
       if (found) {
         return {
           massSolar: found.massSolar,
@@ -234,7 +303,8 @@ export default function PhysicsLabView({
   // 4. Stellar Lab State
   const [stellarParams, setStellarParams] = React.useState<StellarParams>(() => {
     if (activeLabId === 'stellar' && initialPresetId) {
-      const found = STELLAR_PRESETS.find((p) => p.id === initialPresetId);
+      const resolvedId = STELLAR_PRESET_ALIASES[initialPresetId] ?? initialPresetId;
+      const found = STELLAR_PRESETS.find((p) => p.id === resolvedId);
       if (found) return found.params;
     }
     return STELLAR_PRESETS[0].params;
