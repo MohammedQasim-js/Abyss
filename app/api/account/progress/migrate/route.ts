@@ -2,7 +2,11 @@ import { NextRequest, NextResponse } from 'next/server';
 import { normalizeLearningProgress } from '@/lib/storage';
 import { loadCloudProgress, persistCloudProgress } from '@/lib/supabase/progress-store';
 import { mergeGuestProgressWithCloud } from '@/lib/supabase/progress-sync';
-import { requireAuthenticatedUser, verifySameOriginRequest } from '@/lib/supabase/server';
+import {
+  formatSupabaseDbError,
+  requireAuthenticatedUser,
+  verifySameOriginRequest,
+} from '@/lib/supabase/server';
 import type { LearningProgress } from '@/lib/types';
 
 /**
@@ -38,9 +42,13 @@ export async function POST(req: NextRequest) {
       ok: true,
       progress: merged,
     });
-  } catch {
+  } catch (err) {
     return NextResponse.json(
-      { error: 'Unable to migrate guest progress to Supabase right now.' },
+      formatSupabaseDbError(
+        err,
+        'Unable to migrate guest progress to Supabase right now.',
+        'progress:migrate'
+      ),
       { status: 500 }
     );
   }

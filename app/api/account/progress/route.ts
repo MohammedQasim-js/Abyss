@@ -2,7 +2,11 @@ import { NextRequest, NextResponse } from 'next/server';
 import { normalizeLearningProgress } from '@/lib/storage';
 import { loadCloudProgress, persistCloudProgress } from '@/lib/supabase/progress-store';
 import { createEmptyCloudProgress } from '@/lib/supabase/progress-sync';
-import { requireAuthenticatedUser, verifySameOriginRequest } from '@/lib/supabase/server';
+import {
+  formatSupabaseDbError,
+  requireAuthenticatedUser,
+  verifySameOriginRequest,
+} from '@/lib/supabase/server';
 import type { LearningProgress } from '@/lib/types';
 
 export async function GET() {
@@ -12,9 +16,13 @@ export async function GET() {
   try {
     const progress = await loadCloudProgress(auth.supabase, auth.user.id);
     return NextResponse.json({ progress });
-  } catch {
+  } catch (err) {
     return NextResponse.json(
-      { error: 'Unable to load your saved progress from Supabase.' },
+      formatSupabaseDbError(
+        err,
+        'Unable to load your saved progress from Supabase.',
+        'progress:GET'
+      ),
       { status: 500 }
     );
   }
@@ -43,9 +51,9 @@ export async function PUT(req: NextRequest) {
   try {
     await persistCloudProgress(auth.supabase, auth.user.id, normalized);
     return NextResponse.json({ ok: true, progress: normalized });
-  } catch {
+  } catch (err) {
     return NextResponse.json(
-      { error: 'Unable to persist progress to Supabase.' },
+      formatSupabaseDbError(err, 'Unable to persist progress to Supabase.', 'progress:PUT'),
       { status: 500 }
     );
   }
@@ -59,15 +67,17 @@ export async function DELETE(req: NextRequest) {
   if (!auth.ok) return auth.response;
 
   try {
-    await Promise.all([
+    const [pRes, jRes, qRes] = await Promise.all([
       auth.supabase.from('user_progress').delete().eq('user_id', auth.user.id),
       auth.supabase.from('journey_sessions').delete().eq('user_id', auth.user.id),
       auth.supabase.from('quiz_attempts').delete().eq('user_id', auth.user.id),
     ]);
+    const deleteError = pRes.error || jRes.error || qRes.error;
+    if (deleteError) throw deleteError;
     return NextResponse.json({ ok: true, progress: createEmptyCloudProgress() });
-  } catch {
+  } catch (err) {
     return NextResponse.json(
-      { error: 'Unable to reset cloud progress right now.' },
+      formatSupabaseDbError(err, 'Unable to reset cloud progress right now.', 'progress:DELETE'),
       { status: 500 }
     );
   }

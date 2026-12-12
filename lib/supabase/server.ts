@@ -103,3 +103,51 @@ export function verifySameOriginRequest(req: NextRequest): NextResponse | null {
 
   return null;
 }
+
+interface PostgrestErrorLike {
+  code?: unknown;
+  message?: unknown;
+  hint?: unknown;
+  details?: unknown;
+}
+
+/**
+ * Logs Supabase/PostgREST errors server-side and maps known schema/permission
+ * codes to actionable messages without exposing secrets or raw SQL.
+ */
+export function formatSupabaseDbError(
+  error: unknown,
+  fallbackMessage: string,
+  contextLabel: string
+): { error: string; code?: string } {
+  const err = (error && typeof error === 'object' ? error : {}) as PostgrestErrorLike;
+  const code = typeof err.code === 'string' ? err.code : undefined;
+  const message = typeof err.message === 'string' ? err.message : undefined;
+  const hint = typeof err.hint === 'string' ? err.hint : undefined;
+
+  console.error(`[ABYSS Supabase:${contextLabel}]`, { code, message, hint });
+
+  if (code === '42501') {
+    return {
+      code: 'SUPABASE_PERMISSION_DENIED',
+      error:
+        'Supabase table permission denied (42501). Run supabase/migrations/20261212000004_grant_table_privileges.sql in the Supabase SQL Editor.',
+    };
+  }
+  if (code === '42P01' || code === 'PGRST205') {
+    return {
+      code: 'SUPABASE_SCHEMA_MISSING',
+      error:
+        'Supabase schema tables are missing. Run the migrations in supabase/migrations/ in order.',
+    };
+  }
+  if (code === '42703' || code === 'PGRST204') {
+    return {
+      code: 'SUPABASE_SCHEMA_OUTDATED',
+      error:
+        'Supabase schema is missing an expected column. Run the latest migrations in supabase/migrations/.',
+    };
+  }
+
+  return { error: fallbackMessage };
+}

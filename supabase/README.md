@@ -22,6 +22,8 @@ Execute both migration files in order via the Supabase SQL Editor or Supabase CL
    - Seeds initial baseline public reference records idempotently (`ON CONFLICT DO NOTHING`).
 3. `supabase/migrations/20261212000003_align_public_catalog.sql`
    - Adds `journeys.metadata` and upserts the full application catalog (14 `celestial_objects`, 8 `learning_modules`, 3 `journeys`, and 15 `journey_steps`) non-destructively.
+4. `supabase/migrations/20261212000004_grant_table_privileges.sql`
+   - Grants `USAGE` on `public` and required `SELECT`/`INSERT`/`UPDATE`/`DELETE` privileges to `anon`, `authenticated`, and `service_role` (fixing PostgreSQL `42501` permission denied errors), and backfills missing `profiles`/`user_preferences` rows for existing `auth.users`.
 
 ## 3. Auth Redirect URLs
 In **Supabase Dashboard → Authentication → URL Configuration**, add your application callback URLs:

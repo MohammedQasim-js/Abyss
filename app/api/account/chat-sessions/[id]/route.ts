@@ -1,5 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { requireAuthenticatedUser, verifySameOriginRequest } from '@/lib/supabase/server';
+import {
+  formatSupabaseDbError,
+  requireAuthenticatedUser,
+  verifySameOriginRequest,
+} from '@/lib/supabase/server';
 
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -28,7 +32,10 @@ export async function GET(
     .maybeSingle();
 
   if (sessionError) {
-    return NextResponse.json({ error: 'Unable to load chat session.' }, { status: 500 });
+    return NextResponse.json(
+      formatSupabaseDbError(sessionError, 'Unable to load chat session.', 'chat-session:GET'),
+      { status: 500 }
+    );
   }
   if (!session) {
     return NextResponse.json({ error: 'Chat session not found.' }, { status: 404 });
@@ -43,7 +50,10 @@ export async function GET(
     .limit(100);
 
   if (msgError) {
-    return NextResponse.json({ error: 'Unable to load chat messages.' }, { status: 500 });
+    return NextResponse.json(
+      formatSupabaseDbError(msgError, 'Unable to load chat messages.', 'chat-messages:GET'),
+      { status: 500 }
+    );
   }
 
   return NextResponse.json({ session, messages: messages ?? [] });
@@ -123,7 +133,10 @@ export async function POST(
     .select('id, role, content, context_title, model, is_demo, created_at');
 
   if (error) {
-    return NextResponse.json({ error: 'Unable to save chat messages.' }, { status: 500 });
+    return NextResponse.json(
+      formatSupabaseDbError(error, 'Unable to save chat messages.', 'chat-messages:POST'),
+      { status: 500 }
+    );
   }
 
   await auth.supabase
@@ -157,7 +170,10 @@ export async function DELETE(
     .eq('user_id', auth.user.id);
 
   if (error) {
-    return NextResponse.json({ error: 'Unable to delete chat session.' }, { status: 500 });
+    return NextResponse.json(
+      formatSupabaseDbError(error, 'Unable to delete chat session.', 'chat-session:DELETE'),
+      { status: 500 }
+    );
   }
 
   return NextResponse.json({ ok: true });

@@ -1,5 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { requireAuthenticatedUser, verifySameOriginRequest } from '@/lib/supabase/server';
+import {
+  formatSupabaseDbError,
+  requireAuthenticatedUser,
+  verifySameOriginRequest,
+} from '@/lib/supabase/server';
 
 export async function GET() {
   const auth = await requireAuthenticatedUser();
@@ -14,7 +18,11 @@ export async function GET() {
 
   if (error) {
     return NextResponse.json(
-      { error: 'Unable to load saved Abyss AI conversations.' },
+      formatSupabaseDbError(
+        error,
+        'Unable to load saved Abyss AI conversations.',
+        'chat-sessions:GET'
+      ),
       { status: 500 }
     );
   }
@@ -64,7 +72,7 @@ export async function POST(req: NextRequest) {
 
   if (error) {
     return NextResponse.json(
-      { error: 'Unable to create chat session.' },
+      formatSupabaseDbError(error, 'Unable to create chat session.', 'chat-sessions:POST'),
       { status: 500 }
     );
   }

@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { sanitizeSafeImageUrl, validateDisplayName } from '@/lib/supabase/config';
-import { requireAuthenticatedUser, verifySameOriginRequest } from '@/lib/supabase/server';
+import {
+  formatSupabaseDbError,
+  requireAuthenticatedUser,
+  verifySameOriginRequest,
+} from '@/lib/supabase/server';
 
 export async function GET() {
   const auth = await requireAuthenticatedUser();
@@ -15,7 +19,7 @@ export async function GET() {
 
   if (error) {
     return NextResponse.json(
-      { error: 'Unable to load account profile right now.' },
+      formatSupabaseDbError(error, 'Unable to load account profile right now.', 'profile:GET'),
       { status: 500 }
     );
   }
@@ -79,7 +83,7 @@ export async function PATCH(req: NextRequest) {
 
   if (error) {
     return NextResponse.json(
-      { error: 'Unable to save profile updates right now.' },
+      formatSupabaseDbError(error, 'Unable to save profile updates right now.', 'profile:PATCH'),
       { status: 500 }
     );
   }

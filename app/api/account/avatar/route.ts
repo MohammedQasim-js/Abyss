@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { validateAvatarUploadMeta } from '@/lib/supabase/config';
-import { requireAuthenticatedUser, verifySameOriginRequest } from '@/lib/supabase/server';
+import {
+  formatSupabaseDbError,
+  requireAuthenticatedUser,
+  verifySameOriginRequest,
+} from '@/lib/supabase/server';
 
 const AVATAR_BUCKET = 'avatars';
 
@@ -70,7 +74,11 @@ export async function POST(req: NextRequest) {
 
   if (profileError) {
     return NextResponse.json(
-      { error: 'Avatar uploaded, but profile link could not be saved.' },
+      formatSupabaseDbError(
+        profileError,
+        'Avatar uploaded, but profile link could not be saved.',
+        'avatar:POST'
+      ),
       { status: 500 }
     );
   }
@@ -101,7 +109,7 @@ export async function DELETE(req: NextRequest) {
 
   if (error) {
     return NextResponse.json(
-      { error: 'Unable to clear avatar right now.' },
+      formatSupabaseDbError(error, 'Unable to clear avatar right now.', 'avatar:DELETE'),
       { status: 500 }
     );
   }
