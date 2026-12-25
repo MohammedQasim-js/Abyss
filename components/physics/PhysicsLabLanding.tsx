@@ -7,6 +7,12 @@ import {
   type PhysicsLabModuleMeta,
 } from '@/lib/physics/lab-modules';
 import type { PhysicsLabId } from '@/lib/types';
+import {
+  Magnetic,
+  Reveal,
+  Stagger,
+  StaggerItem,
+} from '@/components/motion/Reveal';
 
 interface PhysicsLabLandingProps {
   onLaunchSimulation: (labId: PhysicsLabId) => void;
@@ -18,7 +24,7 @@ function ModuleSchematicPreview({ id }: { id: PhysicsLabId }) {
       <svg
         viewBox="0 0 360 150"
         aria-hidden="true"
-        className="h-36 w-full rounded-lg border border-[#A5A7C4]/12 bg-[#070916]"
+        className="h-36 w-full rounded-xl border border-[#A5A7C4]/12 bg-[#070916] shadow-[inset_0_0_32px_rgba(109,74,255,0.12)]"
       >
         <defs>
           <radialGradient id="orbStarGlow" cx="50%" cy="50%" r="50%">
@@ -62,7 +68,7 @@ function ModuleSchematicPreview({ id }: { id: PhysicsLabId }) {
       <svg
         viewBox="0 0 360 150"
         aria-hidden="true"
-        className="h-36 w-full rounded-lg border border-[#A5A7C4]/12 bg-[#070916]"
+        className="h-36 w-full rounded-xl border border-[#A5A7C4]/12 bg-[#070916] shadow-[inset_0_0_32px_rgba(109,74,255,0.12)]"
       >
         <defs>
           <radialGradient id="lensWellGlow" cx="50%" cy="50%" r="50%">
@@ -115,23 +121,27 @@ function SimulationModuleCard({
   return (
     <article
       data-testid={`physics-module-card-${mod.id}`}
-      className="flex flex-col justify-between rounded-xl border border-[#A5A7C4]/16 bg-[#101329] p-6 transition-colors hover:border-[#6D4AFF]/60"
+      className="abyss-card abyss-card-hover group relative flex h-full flex-col justify-between overflow-hidden rounded-[26px] p-6"
     >
-      <div className="space-y-4">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 -right-20 h-52 w-52 rounded-full bg-[#6D4AFF]/14 blur-[80px] transition-opacity duration-500 group-hover:bg-[#6D4AFF]/22"
+      />
+      <div className="relative space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span className={`font-mono font-medium ${difficultyTone}`}>
+          <span className={`font-mono text-[11px] font-medium tracking-[0.08em] ${difficultyTone}`}>
             Difficulty: {mod.difficulty}
           </span>
-          <span className="font-mono text-[11px] text-[#A5A7C4]">
+          <span className="abyss-pill rounded-full px-2.5 py-1 font-mono text-[11px] text-[#A5A7C4]">
             {mod.durationLabel}
           </span>
         </div>
 
         <div>
-          <h2 className="font-display text-xl font-semibold text-[#F5F4FF]">
+          <h2 className="font-display text-xl font-semibold tracking-[-0.015em] text-[#F5F4FF] transition-colors group-hover:text-[#D8CCFF]">
             {mod.title}
           </h2>
-          <p className="mt-0.5 text-xs font-medium text-[#A78BFA]">{mod.subtitle}</p>
+          <p className="mt-1 text-xs font-medium text-[#A78BFA]">{mod.subtitle}</p>
         </div>
 
         {mod.featured && <ModuleSchematicPreview id={mod.id} />}
@@ -143,7 +153,7 @@ function SimulationModuleCard({
             <li key={concept} className="flex items-center gap-2">
               <span
                 aria-hidden="true"
-                className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#50C6E8]"
+                className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#50C6E8] shadow-[0_0_8px_rgba(80,198,232,0.7)]"
               />
               <span>{concept}</span>
             </li>
@@ -151,7 +161,7 @@ function SimulationModuleCard({
         </ul>
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#A5A7C4]/12 pt-4">
+      <div className="relative mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#A5A7C4]/12 pt-4">
         <p className="max-w-[260px] text-[11px] leading-snug text-[#A5A7C4]/85">
           {mod.modelSummary}
         </p>
@@ -160,10 +170,13 @@ function SimulationModuleCard({
           type="button"
           onClick={() => onLaunch(mod.id)}
           aria-label={`Launch ${mod.title} simulation`}
-          className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#6D4AFF] px-4 text-xs font-medium text-[#F5F4FF] transition-colors hover:bg-[#5B38EE] whitespace-nowrap shrink-0"
+          className="abyss-liquid inline-flex h-10 shrink-0 items-center gap-2 rounded-xl px-4 text-xs font-semibold whitespace-nowrap text-[#F5F4FF] transition-transform duration-200 hover:-translate-y-0.5"
         >
           <span>Launch Simulation</span>
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          <ArrowRight
+            className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
         </button>
       </div>
     </article>
@@ -175,100 +188,162 @@ export default function PhysicsLabLanding({
 }: PhysicsLabLandingProps) {
   const featuredModules = PHYSICS_LAB_MODULES.filter((m) => m.featured);
   const additionalModules = PHYSICS_LAB_MODULES.filter((m) => !m.featured);
+  const leadModule = featuredModules[0] ?? PHYSICS_LAB_MODULES[0];
 
   return (
-    <div className="mx-auto max-w-[1320px] space-y-10 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-      {/* Lab Introduction Header */}
-      <header className="space-y-4 border-b border-[#A5A7C4]/14 pb-7">
-        <p className="font-mono text-xs text-[#50C6E8]">
-          Deterministic Astrophysics Simulation Suite
-        </p>
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-3xl space-y-2.5">
-            <h1 className="font-display text-3xl font-bold tracking-tight text-[#F5F4FF] sm:text-4xl">
-              Physics Lab
+    <div className="mx-auto max-w-[1320px] space-y-14 px-4 py-6 sm:px-6 lg:space-y-16 lg:px-8 lg:py-8">
+      {/* Lab Introduction Hero */}
+      <header className="abyss-border-glow relative isolate overflow-hidden rounded-[32px] bg-[#070A1A] shadow-[0_50px_120px_-50px_rgba(1,3,10,0.95)]">
+        <div
+          aria-hidden="true"
+          className="abyss-grid-lines pointer-events-none absolute inset-0 -z-10 opacity-70"
+        />
+        <div
+          aria-hidden="true"
+          className="abyss-animate-glow pointer-events-none absolute top-1/4 -left-24 -z-10 h-72 w-72 rounded-full bg-[#6D4AFF]/30 blur-[110px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-16 bottom-0 -z-10 h-64 w-64 rounded-full bg-[#50C6E8]/12 blur-[100px]"
+        />
+
+        <div className="relative z-10 px-6 py-12 sm:px-10 sm:py-16 lg:px-14 lg:py-16">
+          <Reveal>
+            <p className="abyss-pill inline-flex items-center gap-2.5 rounded-full px-3.5 py-2 font-mono text-[11px] tracking-[0.18em] text-[#7FD8F0] uppercase">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#50C6E8] opacity-60" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#50C6E8]" />
+              </span>
+              Deterministic Astrophysics Simulation Suite
+            </p>
+          </Reveal>
+
+          <Reveal delay={0.08}>
+            <h1 className="abyss-hero-title mt-7 text-[clamp(2.6rem,6.2vw,4.9rem)] text-[#F5F4FF]">
+              Physics
+              <span className="abyss-gradient-text mt-1 block pb-2">Lab.</span>
             </h1>
-            <p className="text-sm leading-relaxed text-[#A5A7C4] sm:text-base">
+          </Reveal>
+
+          <Reveal delay={0.16}>
+            <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-[#B9BBD4] sm:text-base">
               Experiment directly with the equations that govern planetary orbits, curved
               light paths, spacetime dilation, and stellar evolution. Every trajectory and
               readout is computed deterministically in code with explicit units and clear
               physical assumptions.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="flex shrink-0 flex-col gap-2 font-mono text-xs text-[#A5A7C4] sm:flex-row sm:items-center sm:gap-5 lg:flex-col lg:items-end lg:gap-2">
-            <span className="inline-flex items-center gap-2 whitespace-nowrap">
-              <Orbit className="h-4 w-4 text-[#50C6E8]" aria-hidden="true" />
-              4 Interactive Instruments
+          <Reveal delay={0.24} className="mt-9 flex flex-wrap items-center gap-3.5">
+            <Magnetic>
+              <button
+                type="button"
+                onClick={() => onLaunchSimulation(leadModule.id)}
+                className="abyss-liquid group inline-flex h-12 items-center justify-center gap-2.5 rounded-xl px-6 text-sm font-semibold text-white transition-transform duration-200 hover:-translate-y-0.5"
+              >
+                <Atom className="h-4 w-4" aria-hidden="true" />
+                <span>Launch {leadModule.title}</span>
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </button>
+            </Magnetic>
+
+            <span className="abyss-glass inline-flex h-12 items-center gap-2.5 rounded-xl px-5 text-xs font-medium text-[#E4DDFF]">
+              <Sparkles className="h-4 w-4 text-[#50C6E8]" aria-hidden="true" />
+              <span>Guided Step-by-Step Experiments</span>
             </span>
-            <span className="inline-flex items-center gap-2 whitespace-nowrap">
-              <Atom className="h-4 w-4 text-[#A78BFA]" aria-hidden="true" />
-              Guided Experiments Included
-            </span>
-          </div>
+          </Reveal>
+
+          <Reveal delay={0.3}>
+            <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/[0.07] shadow-[0_20px_50px_-30px_rgba(1,3,10,0.9)] backdrop-blur-md sm:grid-cols-3">
+              <div className="bg-[#080B1C]/72 px-5 py-4">
+                <p className="font-mono text-[11px] tracking-[0.14em] text-[#50C6E8]">01</p>
+                <p className="mt-2 inline-flex items-center gap-2 font-display text-sm font-semibold text-[#F5F4FF]">
+                  <Orbit className="h-4 w-4 text-[#50C6E8]" aria-hidden="true" />
+                  4 Interactive Instruments
+                </p>
+              </div>
+              <div className="bg-[#080B1C]/72 px-5 py-4">
+                <p className="font-mono text-[11px] tracking-[0.14em] text-[#50C6E8]">02</p>
+                <p className="mt-2 inline-flex items-center gap-2 font-display text-sm font-semibold text-[#F5F4FF]">
+                  <Atom className="h-4 w-4 text-[#A78BFA]" aria-hidden="true" />
+                  Guided Experiments Included
+                </p>
+              </div>
+              <div className="bg-[#080B1C]/72 px-5 py-4">
+                <p className="font-mono text-[11px] tracking-[0.14em] text-[#50C6E8]">03</p>
+                <p className="mt-2 font-display text-sm font-semibold text-[#F5F4FF]">
+                  Explicit Units &amp; Physical Assumptions
+                </p>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </header>
 
       {/* Primary Interactive Simulation Modules */}
-      <section aria-labelledby="core-simulations-heading" className="space-y-4">
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <div className="flex items-center gap-2">
-              <Compass className="h-4 w-4 text-[#50C6E8]" aria-hidden="true" />
-              <h2
-                id="core-simulations-heading"
-                className="font-display text-xl font-semibold text-[#F5F4FF]"
-              >
-                Core Interactive Simulations
-              </h2>
-            </div>
-            <p className="mt-1 text-xs text-[#A5A7C4]">
+      <section aria-labelledby="core-simulations-heading" className="space-y-6">
+        <Reveal className="flex flex-wrap items-end justify-between gap-4 border-b border-[#A5A7C4]/12 pb-5">
+          <div className="max-w-2xl">
+            <p className="abyss-eyebrow flex items-center gap-2">
+              <Compass className="h-3.5 w-3.5" aria-hidden="true" />
+              Core Instruments
+            </p>
+            <h2
+              id="core-simulations-heading"
+              className="mt-3 font-display text-[clamp(1.65rem,2.8vw,2.35rem)] leading-[1.08] font-semibold text-[#F5F4FF]"
+            >
+              Core Interactive Simulations
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#A5A7C4] sm:text-[15px]">
               Real-time numerical integrators and optical ray visualizers with adjustable
               variables and step-by-step guided experiments.
             </p>
           </div>
-        </div>
+        </Reveal>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <Stagger className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-6">
           {featuredModules.map((mod) => (
-            <SimulationModuleCard
-              key={mod.id}
-              mod={mod}
-              onLaunch={onLaunchSimulation}
-            />
+            <StaggerItem key={mod.id} className="h-full">
+              <SimulationModuleCard mod={mod} onLaunch={onLaunchSimulation} />
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </section>
 
       {/* Additional Astrophysics Instruments */}
-      <section aria-labelledby="additional-simulations-heading" className="space-y-4">
-        <div className="flex flex-wrap items-end justify-between gap-2 border-t border-[#A5A7C4]/12 pt-6">
-          <div>
-            <div className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-[#E5A952]" aria-hidden="true" />
-              <h2
-                id="additional-simulations-heading"
-                className="font-display text-lg font-semibold text-[#F5F4FF]"
-              >
-                Additional Observatory Calculators
-              </h2>
-            </div>
-            <p className="mt-1 text-xs text-[#A5A7C4]">
+      <section aria-labelledby="additional-simulations-heading" className="space-y-6">
+        <Reveal className="flex flex-wrap items-end justify-between gap-4 border-b border-[#A5A7C4]/12 pb-5">
+          <div className="max-w-2xl">
+            <p className="abyss-eyebrow flex items-center gap-2">
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              Observatory Calculators
+            </p>
+            <h2
+              id="additional-simulations-heading"
+              className="mt-3 font-display text-[clamp(1.5rem,2.5vw,2.1rem)] leading-[1.08] font-semibold text-[#F5F4FF]"
+            >
+              Additional Observatory Calculators
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#A5A7C4]">
               Explore Schwarzschild black hole horizons and main-sequence stellar scaling
               laws linked throughout Cosmic Explorer and Journey Mode.
             </p>
           </div>
-        </div>
+        </Reveal>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <Stagger
+          className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-6"
+          delay={0.05}
+        >
           {additionalModules.map((mod) => (
-            <SimulationModuleCard
-              key={mod.id}
-              mod={mod}
-              onLaunch={onLaunchSimulation}
-            />
+            <StaggerItem key={mod.id} className="h-full">
+              <SimulationModuleCard mod={mod} onLaunch={onLaunchSimulation} />
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </section>
     </div>
   );

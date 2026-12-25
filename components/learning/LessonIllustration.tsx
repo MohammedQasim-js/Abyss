@@ -351,10 +351,18 @@ export default function LessonIllustration({
   };
 
   return (
-    <figure className="overflow-hidden rounded-xl border border-[#A5A7C4]/16 bg-[#070916]">
-      <div className={compact ? 'p-2' : 'p-4'}>{renderDiagram()}</div>
+    <figure className="abyss-card overflow-hidden rounded-[22px]">
+      <div
+        className={
+          compact
+            ? 'bg-[radial-gradient(80%_90%_at_50%_0%,rgba(109,74,255,0.10),transparent_70%)] p-2'
+            : 'bg-[radial-gradient(70%_80%_at_50%_0%,rgba(109,74,255,0.12),transparent_70%)] p-4'
+        }
+      >
+        {renderDiagram()}
+      </div>
       {!compact && (
-        <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-[#A5A7C4]/12 bg-[#0D1023] px-4 py-2.5 text-xs text-[#A5A7C4]">
+        <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-[#A5A7C4]/12 bg-[#0D1023]/60 px-4 py-3 text-xs text-[#A5A7C4]">
           <span>{caption}</span>
           <span className="font-mono text-[11px] text-[#50C6E8]">{basis}</span>
         </figcaption>

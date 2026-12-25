@@ -82,46 +82,57 @@ function QuizWidgetInner({
     <section
       data-testid={`quiz-widget-${quizId}`}
       aria-label={title}
-      className="rounded-xl border border-[#A5A7C4]/18 bg-[#0D1023] p-5 sm:p-6"
+      className="abyss-card relative overflow-hidden rounded-[26px] p-5 sm:p-7"
     >
-      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#A5A7C4]/14 pb-4">
-        <div>
-          <h3 className="font-display text-lg font-semibold text-[#F5F4FF]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 -right-20 h-56 w-56 rounded-full bg-[#6D4AFF]/16 blur-[90px]"
+      />
+      <div className="relative flex flex-wrap items-start justify-between gap-4 border-b border-[#A5A7C4]/12 pb-5">
+        <div className="max-w-xl">
+          <p className="abyss-eyebrow">Knowledge Check</p>
+          <h3 className="mt-2 font-display text-xl font-semibold tracking-tight text-[#F5F4FF]">
             {title}
           </h3>
           {subtitle && (
-            <p className="mt-1 text-xs leading-relaxed text-[#A5A7C4]">
+            <p className="mt-1.5 text-xs leading-relaxed text-[#A5A7C4]">
               {subtitle}
             </p>
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[#A5A7C4] tabular-nums">
-          <span>
+        <div className="flex flex-col items-start gap-2 sm:items-end">
+          <span className="abyss-pill inline-flex items-center rounded-full px-3 py-1.5 font-mono text-[11px] text-[#7FD8F0] tabular-nums">
             {summary.answeredCount} / {summary.totalQuestions} answered
           </span>
-          {existingRecord && (
-            <>
-              <span aria-hidden="true">·</span>
-              <span className="text-[#50C6E8]">
-                Best {existingRecord.bestScore}/{existingRecord.totalQuestions}
-              </span>
-              {existingRecord.attempts && existingRecord.attempts > 0 && (
-                <>
-                  <span aria-hidden="true">·</span>
+          <div className="flex h-1.5 w-32 overflow-hidden rounded-full bg-[#090B1B] shadow-[inset_0_1px_3px_rgba(0,0,0,0.65)] sm:w-40">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-[#6D4AFF] via-[#A78BFA] to-[#50C6E8] shadow-[0_0_12px_rgba(109,74,255,0.65)] transition-all duration-500"
+              style={{
+                width: `${summary.totalQuestions ? (summary.answeredCount / summary.totalQuestions) * 100 : 0}%`,
+              }}
+            />
+          </div>
+          <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-[#A5A7C4] tabular-nums">
+            {existingRecord && (
+              <>
+                <span className="inline-flex items-center rounded-full border border-[#50C6E8]/25 bg-[#50C6E8]/8 px-2.5 py-0.5 text-[#7FD8F0]">
+                  Best {existingRecord.bestScore}/{existingRecord.totalQuestions}
+                </span>
+                {existingRecord.attempts && existingRecord.attempts > 0 && (
                   <span>
                     {existingRecord.attempts}{' '}
                     {existingRecord.attempts === 1 ? 'attempt' : 'attempts'}
                   </span>
-                </>
-              )}
-            </>
-          )}
+                )}
+              </>
+            )}
+          </div>
         </div>
       </div>
 
       {/* Question List */}
-      <div className="mt-5 space-y-6">
+      <div className="relative mt-6 space-y-5">
         {questions.map((question, qIndex) => {
           const picked = selections[question.id];
           const isAnswered = picked !== undefined;
@@ -133,7 +144,7 @@ function QuizWidgetInner({
             <div
               key={question.id}
               data-testid={`quiz-question-${question.id}`}
-              className="space-y-3 border-b border-[#A5A7C4]/10 pb-5 last:border-b-0 last:pb-0"
+              className="abyss-neumo-inset space-y-4 rounded-2xl p-4 sm:p-5"
             >
               <p className="text-sm font-medium leading-relaxed text-[#F5F4FF]">
                 <span className="mr-2 font-mono text-xs text-[#50C6E8] tabular-nums">
@@ -148,18 +159,18 @@ function QuizWidgetInner({
                   const isRight = optIdx === question.correctIndex;
 
                   let buttonClasses =
-                    'border-[#A5A7C4]/20 bg-[#141730] text-[#F5F4FF] hover:border-[#6D4AFF] hover:bg-[#191C3A]';
+                    'abyss-neumo abyss-neumo-hover text-[#E9E7FA] hover:text-[#F5F4FF]';
 
                   if (isAnswered) {
                     if (isRight) {
                       buttonClasses =
-                        'border-[#50C6E8] bg-[#50C6E8]/14 text-[#F5F4FF]';
+                        'border-emerald-400/55 bg-emerald-500/12 text-[#F5F4FF] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_0_28px_-14px_rgba(52,211,153,0.65)]';
                     } else if (isPicked && !isRight) {
                       buttonClasses =
-                        'border-rose-400/75 bg-rose-500/12 text-rose-100';
+                        'border-rose-400/65 bg-rose-500/12 text-rose-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]';
                     } else {
                       buttonClasses =
-                        'border-[#A5A7C4]/10 bg-[#101329]/70 text-[#A5A7C4]/75';
+                        'border-[#A5A7C4]/10 bg-[#0E1124]/70 text-[#A5A7C4]/65';
                     }
                   }
 
@@ -171,18 +182,20 @@ function QuizWidgetInner({
                       aria-pressed={isPicked}
                       onClick={() => handleSelectOption(question.id, optIdx)}
                       className={cn(
-                        'flex min-h-[44px] w-full items-start gap-3 rounded-lg border px-3.5 py-2.5 text-left text-xs leading-relaxed transition-colors disabled:cursor-default',
+                        'flex min-h-[46px] w-full items-start gap-3 rounded-xl border px-3.5 py-3 text-left text-xs leading-relaxed transition-all duration-200 disabled:cursor-default',
                         buttonClasses
                       )}
                     >
                       <span
                         className={cn(
-                          'mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded font-mono text-[11px] font-semibold',
+                          'mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md font-mono text-[11px] font-semibold transition-colors',
                           isAnswered && isRight
-                            ? 'bg-[#50C6E8]/25 text-[#50C6E8]'
+                            ? 'bg-emerald-400/20 text-emerald-200'
                             : isAnswered && isPicked && !isRight
                               ? 'bg-rose-500/25 text-rose-200'
-                              : 'bg-[#090B1B] text-[#A5A7C4]'
+                              : isPicked
+                                ? 'abyss-liquid text-white'
+                                : 'bg-[#090B1B] text-[#A5A7C4] shadow-[inset_0_1px_2px_rgba(0,0,0,0.55)]'
                         )}
                       >
                         {OPTION_LETTERS[optIdx] ?? optIdx + 1}
@@ -191,7 +204,7 @@ function QuizWidgetInner({
                       {isAnswered && isRight && (
                         <CheckCircle2
                           aria-label="Correct answer"
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#50C6E8]"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300"
                         />
                       )}
                       {isAnswered && isPicked && !isRight && (
@@ -211,28 +224,28 @@ function QuizWidgetInner({
                   role="status"
                   data-testid={`quiz-feedback-${question.id}`}
                   className={cn(
-                    'space-y-2 rounded-lg border p-3.5 text-xs leading-relaxed',
+                    'space-y-2 rounded-xl border p-4 text-xs leading-relaxed',
                     evaluation.isCorrect
-                      ? 'border-[#50C6E8]/35 bg-[#50C6E8]/8'
-                      : 'border-[#E5A952]/35 bg-[#E5A952]/8'
+                      ? 'border-emerald-400/35 bg-emerald-500/8 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]'
+                      : 'border-rose-400/35 bg-rose-500/8 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]'
                   )}
                 >
                   <div className="flex items-center gap-2 font-semibold">
                     {evaluation.isCorrect ? (
                       <>
                         <CheckCircle2
-                          className="h-4 w-4 shrink-0 text-[#50C6E8]"
+                          className="h-4 w-4 shrink-0 text-emerald-300"
                           aria-hidden="true"
                         />
-                        <span className="text-[#50C6E8]">Correct</span>
+                        <span className="text-emerald-200">Correct</span>
                       </>
                     ) : (
                       <>
                         <AlertCircle
-                          className="h-4 w-4 shrink-0 text-[#E5A952]"
+                          className="h-4 w-4 shrink-0 text-rose-300"
                           aria-hidden="true"
                         />
-                        <span className="text-[#E5A952]">
+                        <span className="text-rose-200">
                           Not quite — why option{' '}
                           {OPTION_LETTERS[evaluation.selectedIndex]} is incorrect
                         </span>
@@ -245,8 +258,8 @@ function QuizWidgetInner({
                   </p>
 
                   {!evaluation.isCorrect && (
-                    <div className="border-t border-[#A5A7C4]/15 pt-2 text-[#A5A7C4]">
-                      <span className="font-semibold text-[#50C6E8]">
+                    <div className="border-t border-[#A5A7C4]/15 pt-2.5 text-[#A5A7C4]">
+                      <span className="font-semibold text-emerald-300">
                         Correct answer ({OPTION_LETTERS[evaluation.correctIndex]}
                         ):{' '}
                       </span>
@@ -266,22 +279,25 @@ function QuizWidgetInner({
       {summary.isComplete ? (
         <div
           data-testid={`quiz-summary-${quizId}`}
-          className="mt-6 flex flex-col justify-between gap-4 rounded-xl border border-[#6D4AFF]/35 bg-[#141730] p-4 sm:flex-row sm:items-center"
+          className="abyss-border-glow relative mt-6 flex flex-col justify-between gap-4 overflow-hidden rounded-[22px] bg-gradient-to-br from-[#1D2038]/90 via-[#17182B]/85 to-[#101329]/90 p-5 shadow-[0_24px_54px_-28px_rgba(2,4,14,0.95)] sm:flex-row sm:items-center"
         >
-          <div className="flex items-start gap-3">
-            <Trophy
-              className="mt-0.5 h-5 w-5 shrink-0 text-[#E5A952]"
-              aria-hidden="true"
-            />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-16 -right-10 h-40 w-40 rounded-full bg-[#6D4AFF]/22 blur-[70px]"
+          />
+          <div className="relative flex items-start gap-3">
+            <span className="abyss-liquid mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white">
+              <Trophy className="h-4 w-4" aria-hidden="true" />
+            </span>
             <div>
-              <p className="font-mono text-xs text-[#50C6E8]">
+              <p className="font-mono text-[11px] tracking-[0.14em] text-[#7FD8F0] uppercase">
                 Quiz Complete · {summary.masteryLabel}
               </p>
-              <p className="mt-0.5 font-display text-lg font-semibold text-[#F5F4FF] tabular-nums">
+              <p className="mt-1 font-display text-xl font-semibold text-[#F5F4FF] tabular-nums">
                 Final Score: {summary.score} / {summary.totalQuestions} (
                 {summary.percent}%)
               </p>
-              <p className="mt-0.5 text-xs text-[#A5A7C4]">
+              <p className="mt-1 text-xs leading-relaxed text-[#A5A7C4]">
                 {summary.percent === 100
                   ? 'Every concept verified accurately—this result is saved to your progress.'
                   : 'Review the explanations above or retry to sharpen your score.'}
@@ -292,15 +308,15 @@ function QuizWidgetInner({
           <button
             type="button"
             onClick={handleRetry}
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#A5A7C4]/25 bg-[#17182B] px-4 text-xs font-medium text-[#F5F4FF] transition-colors hover:border-[#6D4AFF] hover:bg-[#1E2038] whitespace-nowrap shrink-0"
+            className="abyss-neumo abyss-neumo-hover relative inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-xl px-4 text-xs font-medium whitespace-nowrap text-[#F5F4FF] transition-colors hover:text-white"
           >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+            <RotateCcw className="h-3.5 w-3.5 text-[#A78BFA]" aria-hidden="true" />
             <span>Retry Quiz</span>
           </button>
         </div>
       ) : (
-        <div className="mt-5 flex items-center justify-between border-t border-[#A5A7C4]/12 pt-4 text-xs text-[#A5A7C4]">
-          <span>
+        <div className="relative mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#A5A7C4]/12 pt-4 text-xs text-[#A5A7C4]">
+          <span className="leading-relaxed">
             Select an option on each question to receive instant scientific
             feedback and your final score.
           </span>
@@ -308,7 +324,7 @@ function QuizWidgetInner({
             <button
               type="button"
               onClick={handleRetry}
-              className="inline-flex items-center gap-1.5 text-xs text-[#A5A7C4] transition-colors hover:text-[#F5F4FF] whitespace-nowrap shrink-0"
+              className="abyss-neumo abyss-neumo-hover inline-flex h-8 shrink-0 items-center gap-1.5 rounded-xl px-3 text-xs font-medium text-[#A5A7C4] transition-colors hover:text-[#F5F4FF]"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Reset</span>

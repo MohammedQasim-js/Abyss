@@ -11,7 +11,7 @@ export default function AuthPage() {
   return (
     <React.Suspense
       fallback={
-        <div className="mx-auto max-w-xl px-4 py-12 text-center text-sm text-[#A5A7C4]">
+        <div className="mx-auto max-w-xl px-4 py-12 text-center font-mono text-[11px] tracking-[0.18em] text-[#A5A7C4] uppercase">
           Loading authentication view...
         </div>
       }

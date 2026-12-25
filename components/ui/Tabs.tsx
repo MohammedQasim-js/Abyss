@@ -37,7 +37,7 @@ export function TabsList({ className, label, ...props }: TabsListProps) {
       role="tablist"
       aria-label={label}
       className={cn(
-        'inline-flex flex-wrap items-center gap-1 rounded-lg border border-[#A5A7C4]/15 bg-[#090B1B] p-1',
+        'abyss-neumo-inset inline-flex flex-wrap items-center gap-1 rounded-[14px] p-1',
         className
       )}
       {...props}
@@ -106,10 +106,10 @@ export function TabsTrigger({
       onClick={() => ctx.onValueChange(value)}
       onKeyDown={handleKeyDown}
       className={cn(
-        'rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer',
+        'rounded-[10px] px-3.5 py-1.5 text-xs font-semibold tracking-[0.01em] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer',
         active
-          ? 'bg-[#6D4AFF] text-[#F5F4FF]'
-          : 'text-[#A5A7C4] hover:bg-[#17182B] hover:text-[#F5F4FF]',
+          ? 'abyss-liquid text-[#F5F4FF]'
+          : 'text-[#A5A7C4] hover:bg-[#17182B]/70 hover:text-[#F5F4FF]',
         className
       )}
       {...props}

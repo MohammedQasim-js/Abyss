@@ -160,37 +160,41 @@ export default function CompanionPanel({
       className={cn(
         'flex flex-col',
         mode === 'drawer'
-          ? 'h-full bg-[#101329]'
-          : 'mx-auto min-h-[calc(100vh-8rem)] max-w-4xl rounded-xl border border-[#A5A7C4]/15 bg-[#101329]'
+          ? 'h-full bg-transparent'
+          : 'abyss-card abyss-border-glow mx-auto min-h-[calc(100vh-8rem)] max-w-4xl overflow-hidden rounded-[26px]'
       )}
     >
       {/* Header */}
-      <div className="flex items-start justify-between gap-3 border-b border-[#A5A7C4]/15 px-5 py-4">
-        <div className="min-w-0">
-          <div className="flex items-center gap-2 font-mono text-[11px] text-[#50C6E8]">
-            <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span className="truncate">
-              {isUnconfigured && demoModeEnabled
-                ? 'Local Demo Mode (Not Live Model)'
-                : 'OpenRouter · Meta Muse Ember 1.1'}
-            </span>
+      <div className="flex items-start justify-between gap-3 border-b border-[#A5A7C4]/12 px-5 py-4">
+        <div className="flex min-w-0 items-start gap-3">
+          <span className="abyss-liquid flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white">
+            <Sparkles className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.12em] text-[#50C6E8] uppercase">
+              <span className="truncate">
+                {isUnconfigured && demoModeEnabled
+                  ? 'Local Demo Mode (Not Live Model)'
+                  : 'OpenRouter · Meta Muse Ember 1.1'}
+              </span>
+            </div>
+            <h2 className="mt-1 font-display text-lg font-semibold tracking-tight text-[#F5F4FF]">
+              Abyss AI
+            </h2>
+            <p className="mt-0.5 text-xs leading-relaxed text-[#A5A7C4]">
+              Your astronomy learning companion for concepts, objects, and lab results.
+            </p>
           </div>
-          <h2 className="mt-0.5 font-display text-lg font-semibold text-[#F5F4FF]">
-            Abyss AI
-          </h2>
-          <p className="mt-0.5 text-xs text-[#A5A7C4]">
-            Your astronomy learning companion for concepts, objects, and lab results.
-          </p>
         </div>
 
-        <div className="flex items-center gap-1.5 shrink-0">
+        <div className="flex shrink-0 items-center gap-1.5">
           {messages.length > 0 && (
             <button
               type="button"
               onClick={onClearMessages}
               aria-label="Clear conversation"
               title="Clear conversation"
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#A5A7C4]/20 bg-[#17182B] px-2.5 text-xs text-[#A5A7C4] transition-colors hover:border-[#A5A7C4]/40 hover:text-[#F5F4FF]"
+              className="abyss-neumo abyss-neumo-hover inline-flex h-8 items-center gap-1.5 rounded-xl px-2.5 text-xs text-[#A5A7C4] transition-colors hover:text-[#F5F4FF]"
             >
               <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="hidden sm:inline">Clear</span>
@@ -201,7 +205,7 @@ export default function CompanionPanel({
               type="button"
               onClick={onCloseDrawer}
               aria-label="Close Abyss AI drawer"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#A5A7C4]/20 bg-[#17182B] text-[#A5A7C4] transition-colors hover:border-[#A5A7C4]/40 hover:text-[#F5F4FF]"
+              className="abyss-neumo abyss-neumo-hover inline-flex h-8 w-8 items-center justify-center rounded-xl text-[#A5A7C4] transition-colors hover:text-[#F5F4FF]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -210,7 +214,7 @@ export default function CompanionPanel({
       </div>
 
       {/* Saved Cloud Chat Sessions Bar (Authenticated) or Quiet Sign-In Hint (Guest) */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#A5A7C4]/14 bg-[#0D1023] px-5 py-2 text-[11px]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#A5A7C4]/10 bg-[#090B1B]/45 px-5 py-2.5 text-[11px] backdrop-blur-md">
         {isAuthenticated ? (
           <>
             <div className="flex min-w-0 flex-1 items-center gap-2">
@@ -227,7 +231,7 @@ export default function CompanionPanel({
                     void onSelectChatSession?.(val);
                   }
                 }}
-                className="min-w-0 flex-1 truncate rounded-md border border-[#A5A7C4]/20 bg-[#17182B] px-2 py-1 text-[11px] text-[#F5F4FF] focus:border-[#6D4AFF] focus:outline-none"
+                className="abyss-field min-w-0 flex-1 truncate rounded-lg px-2.5 py-1.5 text-[11px] text-[#F5F4FF]"
               >
                 <option value="">New conversation (auto-saved)</option>
                 {chatSessions.map((session) => (
@@ -244,7 +248,7 @@ export default function CompanionPanel({
                   onClick={onStartNewChatSession}
                   aria-label="Start new conversation"
                   title="New conversation"
-                  className="inline-flex h-6 items-center gap-1 rounded border border-[#A5A7C4]/20 bg-[#17182B] px-2 text-[11px] text-[#F5F4FF] hover:border-[#6D4AFF]"
+                  className="abyss-neumo abyss-neumo-hover inline-flex h-7 items-center gap-1 rounded-lg px-2.5 text-[11px] text-[#F5F4FF]"
                 >
                   <Plus className="h-3 w-3" aria-hidden="true" />
                   <span>New</span>
@@ -256,7 +260,7 @@ export default function CompanionPanel({
                   onClick={() => void onDeleteChatSession(activeChatSessionId)}
                   aria-label="Delete saved conversation"
                   title="Delete saved conversation"
-                  className="inline-flex h-6 w-6 items-center justify-center rounded border border-[#A5A7C4]/20 bg-[#17182B] text-[#A5A7C4] hover:border-rose-400/50 hover:text-rose-300"
+                  className="abyss-neumo abyss-neumo-hover inline-flex h-7 w-7 items-center justify-center rounded-lg text-[#A5A7C4] hover:text-rose-300"
                 >
                   <Trash2 className="h-3 w-3" aria-hidden="true" />
                 </button>
@@ -269,7 +273,7 @@ export default function CompanionPanel({
             <Link
               href="/auth"
               onClick={onCloseDrawer}
-              className="font-medium text-[#50C6E8] hover:text-[#F5F4FF] whitespace-nowrap"
+              className="abyss-pill rounded-full px-2.5 py-1 font-medium whitespace-nowrap text-[#7FD8F0] transition-colors hover:border-[#50C6E8]/45 hover:text-white"
             >
               Sign in to save
             </Link>
@@ -278,7 +282,7 @@ export default function CompanionPanel({
       </div>
 
       {/* Difficulty Level Selector & Active Context Strip */}
-      <div className="space-y-2.5 border-b border-[#A5A7C4]/15 bg-[#141730]/85 px-5 py-3">
+      <div className="space-y-2.5 border-b border-[#A5A7C4]/10 bg-[#090B1B]/35 px-5 py-3">
         {onChangeDifficulty && (
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-[11px] font-medium text-[#A5A7C4]">
@@ -287,7 +291,7 @@ export default function CompanionPanel({
             <div
               role="group"
               aria-label="Select explanation difficulty level"
-              className="inline-flex items-center rounded-lg border border-[#A5A7C4]/18 bg-[#090B1B] p-0.5"
+              className="abyss-neumo-inset inline-flex items-center gap-0.5 rounded-xl p-1"
             >
               {DIFFICULTY_LEVELS.map((level) => (
                 <button
@@ -296,10 +300,10 @@ export default function CompanionPanel({
                   aria-pressed={difficulty === level}
                   onClick={() => onChangeDifficulty(level)}
                   className={cn(
-                    'rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors whitespace-nowrap',
+                    'rounded-lg px-2.5 py-1 text-[11px] font-medium whitespace-nowrap transition-all duration-200',
                     difficulty === level
-                      ? 'bg-[#6D4AFF] text-[#F5F4FF]'
-                      : 'text-[#A5A7C4] hover:text-[#F5F4FF]'
+                      ? 'abyss-liquid text-[#F5F4FF]'
+                      : 'text-[#A5A7C4] hover:bg-[#17182B]/60 hover:text-[#F5F4FF]'
                   )}
                 >
                   {level}
@@ -312,7 +316,7 @@ export default function CompanionPanel({
         {context && (
           <div
             data-testid="abyss-ai-context-strip"
-            className="rounded-lg border border-[#A5A7C4]/14 bg-[#0D1023] px-3 py-2 text-xs"
+            className="abyss-glass-flat rounded-xl px-3.5 py-2.5 text-xs"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-medium text-[#F5F4FF]">
@@ -338,7 +342,7 @@ export default function CompanionPanel({
       {isUnconfigured && (
         <div
           data-testid="abyss-ai-setup-banner"
-          className="border-b border-[#E5A952]/30 bg-[#E5A952]/10 px-5 py-3 text-xs leading-relaxed"
+          className="border-b border-[#E5A952]/25 bg-[#E5A952]/[0.07] px-5 py-3.5 text-xs leading-relaxed"
         >
           <div className="flex items-start gap-2.5">
             <KeyRound
@@ -362,10 +366,10 @@ export default function CompanionPanel({
                     type="button"
                     onClick={() => onToggleDemoMode(!demoModeEnabled)}
                     className={cn(
-                      'inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors',
+                      'abyss-neumo abyss-neumo-hover inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition-colors',
                       demoModeEnabled
-                        ? 'border-[#50C6E8]/50 bg-[#50C6E8]/15 text-[#50C6E8]'
-                        : 'border-[#E5A952]/45 bg-[#17182B] text-[#F5F4FF] hover:border-[#E5A952]'
+                        ? 'border-[#50C6E8]/45 text-[#7FD8F0]'
+                        : 'text-[#F5F4FF] hover:border-[#E5A952]/55'
                     )}
                   >
                     <FlaskConical className="h-3 w-3" aria-hidden="true" />
@@ -385,24 +389,26 @@ export default function CompanionPanel({
       {/* Conversation Transcript */}
       <div className="flex-1 space-y-4 overflow-y-auto px-5 py-5">
         {messages.length === 0 ? (
-          <div className="space-y-4 py-2">
-            <p className="text-sm leading-relaxed text-[#A5A7C4]">
-              Hi, I&apos;m <strong className="text-[#F5F4FF]">Abyss AI</strong>. Ask me about what
-              you&apos;re exploring right now, why a simulation behaves the way it does, or any
-              astronomy concept at your chosen difficulty level.
-            </p>
+          <div className="space-y-4 py-1">
+            <div className="abyss-glass-flat rounded-2xl px-4 py-3.5">
+              <p className="text-sm leading-relaxed text-[#A5A7C4]">
+                Hi, I&apos;m <strong className="text-[#F5F4FF]">Abyss AI</strong>. Ask me about what
+                you&apos;re exploring right now, why a simulation behaves the way it does, or any
+                astronomy concept at your chosen difficulty level.
+              </p>
+            </div>
             <div>
-              <p className="mb-2.5 text-xs font-medium text-[#F5F4FF]">
+              <p className="mb-2.5 text-xs font-medium tracking-[0.02em] text-[#F5F4FF]">
                 Suggested questions
               </p>
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col gap-2.5">
                 {prompts.map((prompt) => (
                   <button
                     key={prompt}
                     type="button"
                     disabled={isLoading}
                     onClick={() => void submitMessage(prompt)}
-                    className="rounded-lg border border-[#A5A7C4]/18 bg-[#17182B] px-3.5 py-2.5 text-left text-xs leading-relaxed text-[#F5F4FF] transition-colors hover:border-[#6D4AFF] hover:bg-[#1C1E38] disabled:opacity-50"
+                    className="abyss-neumo abyss-neumo-hover rounded-2xl px-4 py-3 text-left text-xs leading-relaxed text-[#F5F4FF] transition-all duration-200 disabled:opacity-50"
                   >
                     {prompt}
                   </button>
@@ -422,10 +428,10 @@ export default function CompanionPanel({
             >
               <div
                 className={cn(
-                  'max-w-[90%] rounded-xl px-4 py-3 text-sm leading-relaxed',
+                  'max-w-[90%] rounded-[18px] px-4 py-3 text-sm leading-relaxed',
                   msg.role === 'user'
-                    ? 'bg-[#6D4AFF] text-[#F5F4FF]'
-                    : 'border border-[#A5A7C4]/16 bg-[#17182B] text-[#F5F4FF]'
+                    ? 'abyss-liquid rounded-br-md text-[#F5F4FF]'
+                    : 'abyss-neumo-inset rounded-bl-md text-[#F5F4FF]'
                 )}
               >
                 {msg.role === 'assistant' && msg.isDemo && (
@@ -481,9 +487,9 @@ export default function CompanionPanel({
           <div
             role="status"
             data-testid="abyss-ai-loading"
-            className="flex items-center gap-2.5 rounded-lg border border-[#50C6E8]/20 bg-[#141730] px-3.5 py-2.5 text-xs text-[#50C6E8]"
+            className="abyss-glass inline-flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 text-xs text-[#7FD8F0]"
           >
-            <Loader2 className="h-4 w-4 animate-spin shrink-0" aria-hidden="true" />
+            <Loader2 className="h-4 w-4 shrink-0 animate-spin" aria-hidden="true" />
             <span>Abyss AI is thinking through the astronomy...</span>
           </div>
         )}
@@ -492,7 +498,7 @@ export default function CompanionPanel({
           <div
             role="alert"
             data-testid="abyss-ai-error"
-            className="space-y-2.5 rounded-xl border border-rose-400/35 bg-rose-500/10 p-4 text-xs leading-relaxed text-rose-100"
+            className="space-y-2.5 rounded-2xl border border-rose-400/35 bg-rose-500/10 p-4 text-xs leading-relaxed text-rose-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md"
           >
             <div className="flex items-start gap-2">
               <AlertCircle
@@ -512,7 +518,7 @@ export default function CompanionPanel({
                 <button
                   type="button"
                   onClick={() => void onRetryLastMessage()}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-rose-300/40 bg-[#17182B] px-3 py-1.5 text-xs font-medium text-[#F5F4FF] transition-colors hover:border-[#50C6E8]"
+                  className="abyss-neumo abyss-neumo-hover inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-[#F5F4FF] transition-colors"
                 >
                   <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Retry</span>
@@ -522,7 +528,7 @@ export default function CompanionPanel({
                 <button
                   type="button"
                   onClick={() => void onEnableDemoAndRetry()}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-[#E5A952]/50 bg-[#17182B] px-3 py-1.5 text-xs font-medium text-[#E5A952] transition-colors hover:bg-[#E5A952]/15"
+                  className="abyss-neumo abyss-neumo-hover inline-flex items-center gap-1.5 rounded-lg border-[#E5A952]/40 px-3 py-1.5 text-xs font-medium text-[#F0C377] transition-colors hover:border-[#E5A952]/65"
                 >
                   <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Try Explicit Local Demo Mode</span>
@@ -538,14 +544,14 @@ export default function CompanionPanel({
       {/* Input Composer */}
       <form
         onSubmit={handleSubmit}
-        className="border-t border-[#A5A7C4]/15 bg-[#090B1B]/80 px-5 py-4"
+        className="border-t border-[#A5A7C4]/12 bg-[#090B1B]/55 px-5 py-4 backdrop-blur-md"
       >
         {validationError && (
-          <p role="alert" className="mb-2 text-xs text-[#E5A7C4]">
+          <p role="alert" className="mb-2.5 rounded-lg border border-rose-400/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-200">
             {validationError}
           </p>
         )}
-        <div className="flex items-end gap-2.5">
+        <div className="abyss-neumo-inset flex items-end gap-2 sm:gap-2.5 rounded-2xl p-2">
           <label htmlFor={`companion-input-${mode}`} className="sr-only">
             Ask Abyss AI an astronomy question
           </label>
@@ -560,19 +566,19 @@ export default function CompanionPanel({
             onKeyDown={handleKeyDown}
             maxLength={2000}
             placeholder="Ask Abyss AI..."
-            className="max-h-28 min-h-[42px] flex-1 resize-none rounded-lg border border-[#A5A7C4]/25 bg-[#17182B] px-3.5 py-2.5 text-sm text-[#F5F4FF] placeholder-[#A5A7C4]/70 focus:border-[#6D4AFF] focus:outline-none"
+            className="abyss-field max-h-28 min-h-[44px] flex-1 resize-none rounded-xl px-3.5 py-2.5 text-sm leading-relaxed text-[#F5F4FF] placeholder:text-[#A5A7C4]/60"
           />
           <button
             type="submit"
             disabled={isLoading}
             aria-label="Send message to Abyss AI"
-            className="inline-flex h-[42px] items-center gap-2 rounded-lg bg-[#6D4AFF] px-4 text-xs font-medium text-[#F5F4FF] transition-colors hover:bg-[#5B38EE] disabled:opacity-50 whitespace-nowrap shrink-0"
+            className="abyss-liquid inline-flex h-[44px] shrink-0 items-center gap-2 rounded-xl px-4 text-xs font-semibold text-white transition-transform duration-200 hover:-translate-y-0.5 disabled:pointer-events-none disabled:opacity-50 whitespace-nowrap"
           >
             <Send className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Send</span>
           </button>
         </div>
-        <p className="mt-2 text-[10px] text-[#A5A7C4]/75">
+        <p className="mt-2.5 text-[10px] leading-relaxed text-[#A5A7C4]/80">
           Press Enter to send · Shift+Enter for a new line · Grounded in observatory data &amp; deterministic lab results.
         </p>
       </form>

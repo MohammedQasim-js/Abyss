@@ -64,7 +64,7 @@ export function Modal({
       aria-modal="true"
       aria-labelledby={titleId}
       aria-describedby={description ? descId : undefined}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#090B1B]/80 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#04060F]/78 p-4 backdrop-blur-md"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -73,11 +73,12 @@ export function Modal({
         ref={dialogPanelRef}
         tabIndex={-1}
         className={cn(
-          'flex max-h-[88vh] w-full flex-col overflow-hidden rounded-2xl border border-[#A5A7C4]/22 bg-[#101329] shadow-[0_24px_64px_-16px_rgba(2,4,14,0.88)] focus:outline-none',
+          'abyss-glass-strong flex max-h-[88vh] w-full flex-col overflow-hidden rounded-[26px] focus:outline-none',
+          'animate-in fade-in-0 zoom-in-95 duration-200',
           maxWidthClassName
         )}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[#A5A7C4]/15 px-6 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-[#A5A7C4]/12 px-6 py-5">
           <div className="min-w-0">
             <h2
               id={titleId}
@@ -95,7 +96,7 @@ export function Modal({
             type="button"
             onClick={onClose}
             aria-label={`Close ${title}`}
-            className="rounded-lg border border-[#A5A7C4]/20 bg-[#17182B] p-2 text-[#A5A7C4] transition-colors hover:border-[#A78BFA]/50 hover:text-[#F5F4FF] shrink-0"
+            className="abyss-neumo abyss-neumo-hover rounded-xl p-2 text-[#A5A7C4] hover:text-[#F5F4FF] shrink-0"
           >
             <X className="h-4 w-4" />
           </button>
@@ -104,7 +105,7 @@ export function Modal({
         <div className="flex-1 overflow-y-auto px-6 py-5">{children}</div>
 
         {footer && (
-          <div className="flex flex-wrap items-center justify-end gap-2.5 border-t border-[#A5A7C4]/15 bg-[#090B1B]/60 px-6 py-4">
+          <div className="flex flex-wrap items-center justify-end gap-2.5 border-t border-[#A5A7C4]/12 bg-[#090B1B]/55 px-6 py-4">
             {footer}
           </div>
         )}

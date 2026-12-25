@@ -8,18 +8,17 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const CARD_VARIANTS: Record<CardVariant, string> = {
-  default: 'bg-[#101329] border border-[#A5A7C4]/14',
-  elevated: 'bg-[#17182B] border border-[#A5A7C4]/18 shadow-[0_12px_32px_-12px_rgba(4,6,18,0.72)]',
-  subtle: 'bg-[#090B1B]/70 border border-[#A5A7C4]/12',
-  interactive:
-    'bg-[#101329] border border-[#A5A7C4]/15 transition-colors duration-150 hover:border-[#A78BFA]/45 hover:bg-[#141730]',
+  default: 'abyss-card',
+  elevated: 'abyss-glass-strong shadow-[0_30px_70px_-28px_rgba(2,4,14,0.95)]',
+  subtle: 'abyss-surface',
+  interactive: 'abyss-card abyss-card-hover hover:cursor-pointer',
 };
 
 export const Card = React.forwardRef<HTMLDivElement, CardProps>(
   ({ className, variant = 'default', ...props }, ref) => (
     <div
       ref={ref}
-      className={cn('rounded-xl', CARD_VARIANTS[variant], className)}
+      className={cn('rounded-[22px]', CARD_VARIANTS[variant], className)}
       {...props}
     />
   )

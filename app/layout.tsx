@@ -1,7 +1,4 @@
 import type { Metadata } from 'next';
-import { AuthProvider } from '@/components/providers/AuthProvider';
-import { AbyssProvider } from '@/components/providers/AbyssProvider';
-import AbyssShell from '@/components/layout/AbyssShell';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -35,18 +32,14 @@ export default function RootLayout({
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@400;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@400;500;600;700&display=swap"
         />
       </head>
       <body
         suppressHydrationWarning
-        className="min-h-screen bg-[#090B1B] text-[#F5F4FF] font-sans antialiased selection:bg-[#6D4AFF]/40 selection:text-[#F5F4FF]"
+        className="min-h-screen bg-[#090B1B] font-sans text-[#F5F4FF] antialiased selection:bg-[#6D4AFF]/40 selection:text-[#F5F4FF]"
       >
-        <AuthProvider>
-          <AbyssProvider>
-            <AbyssShell>{children}</AbyssShell>
-          </AbyssProvider>
-        </AuthProvider>
+        {children}
       </body>
     </html>
   );

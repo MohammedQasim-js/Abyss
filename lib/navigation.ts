@@ -20,7 +20,7 @@ export const NAV_ITEMS: NavItemConfig[] = [
     id: 'overview',
     label: 'Overview',
     shortLabel: 'Overview',
-    href: '/',
+    href: '/app',
     sectionSubtitle: 'Digital Observatory Home',
   },
   {
@@ -68,8 +68,8 @@ export const NAV_ITEMS: NavItemConfig[] = [
 ];
 
 export function isNavItemActive(pathname: string, href: string): boolean {
-  if (href === '/') {
-    return pathname === '/';
+  if (href === '/' || href === '/app') {
+    return pathname === href || pathname === `${href}/`;
   }
   return pathname === href || pathname.startsWith(`${href}/`);
 }

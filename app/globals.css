@@ -3,8 +3,8 @@
 
 @theme inline {
   /* Typography */
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sora", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   /* Core ABYSS Palette Tokens */
@@ -21,15 +21,19 @@
   --color-abyss-muted: #A5A7C4;
   --color-abyss-subtle: #6E7196;
 
-  /* Semantic Borders & Radii */
-  --radius-card: 0.75rem;
-  --radius-control: 0.5rem;
-  --radius-modal: 0.875rem;
+  /* Semantic Radii */
+  --radius-card: 1.25rem;
+  --radius-control: 0.875rem;
+  --radius-modal: 1.5rem;
 
-  /* Restrained Observatory Shadows */
-  --shadow-surface: 0 12px 32px -12px rgba(4, 6, 18, 0.72);
-  --shadow-modal: 0 24px 64px -16px rgba(2, 4, 14, 0.88);
+  /* Depth & Light Shadows */
+  --shadow-surface: 0 18px 44px -22px rgba(2, 4, 14, 0.92);
+  --shadow-elevated: 0 30px 70px -28px rgba(2, 4, 14, 0.95), 0 0 60px -30px rgba(109, 74, 255, 0.45);
+  --shadow-modal: 0 40px 100px -24px rgba(1, 3, 10, 0.96), 0 0 80px -40px rgba(109, 74, 255, 0.4);
   --shadow-focus: 0 0 0 2px #090B1B, 0 0 0 4px #6D4AFF;
+  --shadow-liquid: 0 10px 30px -10px rgba(109, 74, 255, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(31, 16, 90, 0.45);
+  --shadow-neumo: 8px 8px 18px rgba(3, 5, 14, 0.62), -5px -5px 14px rgba(60, 66, 118, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-neumo-inset: inset 6px 6px 14px rgba(3, 5, 14, 0.72), inset -4px -4px 10px rgba(52, 58, 104, 0.22);
 }
 
 @layer base {
@@ -37,12 +41,59 @@
     background-color: #090B1B;
     color: #F5F4FF;
     scroll-behavior: smooth;
+    /* Keeps anchored sections clear of the fixed 72px landing header */
+    scroll-padding-top: 88px;
     color-scheme: dark;
   }
 
   body {
+    position: relative;
+    min-height: 100vh;
     background-color: #090B1B;
     color: #F5F4FF;
+    font-family: var(--font-sans);
+    letter-spacing: -0.005em;
+    overflow-x: hidden;
+  }
+
+  /*
+   * Global deep-space atmosphere: restrained star dust + violet / cyan nebula washes.
+   * Pure CSS gradients (no canvas, no images) so it costs almost nothing to paint.
+   * Sits behind all app chrome; full-bleed WebGL canvases simply cover it.
+   */
+  body::before,
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::before {
+    background-image:
+      radial-gradient(1.4px 1.4px at 12% 18%, rgba(245, 244, 255, 0.85), transparent 60%),
+      radial-gradient(1px 1px at 28% 64%, rgba(196, 181, 253, 0.7), transparent 60%),
+      radial-gradient(1.2px 1.2px at 47% 12%, rgba(245, 244, 255, 0.6), transparent 60%),
+      radial-gradient(1px 1px at 68% 42%, rgba(80, 198, 232, 0.75), transparent 60%),
+      radial-gradient(1.5px 1.5px at 84% 22%, rgba(245, 244, 255, 0.8), transparent 60%),
+      radial-gradient(1px 1px at 92% 74%, rgba(196, 181, 253, 0.65), transparent 60%),
+      radial-gradient(1.1px 1.1px at 58% 88%, rgba(245, 244, 255, 0.55), transparent 60%),
+      radial-gradient(1px 1px at 6% 86%, rgba(80, 198, 232, 0.6), transparent 60%),
+      radial-gradient(1.2px 1.2px at 38% 36%, rgba(245, 244, 255, 0.45), transparent 60%),
+      radial-gradient(1px 1px at 76% 62%, rgba(245, 244, 255, 0.5), transparent 60%);
+    background-size: 620px 620px, 540px 540px, 700px 700px, 480px 480px, 660px 660px,
+      580px 580px, 720px 720px, 520px 520px, 600px 600px, 640px 640px;
+    opacity: 0.75;
+    animation: abyss-star-drift 90s linear infinite;
+  }
+
+  body::after {
+    background-image:
+      radial-gradient(60% 46% at 12% -4%, rgba(109, 74, 255, 0.24), transparent 62%),
+      radial-gradient(48% 42% at 92% 8%, rgba(80, 198, 232, 0.13), transparent 64%),
+      radial-gradient(52% 44% at 78% 96%, rgba(167, 139, 250, 0.14), transparent 66%),
+      radial-gradient(46% 40% at 4% 88%, rgba(109, 74, 255, 0.1), transparent 68%);
   }
 
   html[data-theme="midnight-indigo"],
@@ -56,7 +107,11 @@
   h4 {
     font-family: var(--font-display);
     text-wrap: balance;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   /* Accessible default keyboard focus ring across all interactive elements */
@@ -67,6 +122,43 @@
 
   input[type="range"] {
     accent-color: #6D4AFF;
+  }
+
+  ::selection {
+    background: rgba(109, 74, 255, 0.45);
+    color: #F5F4FF;
+  }
+}
+
+@keyframes abyss-star-drift {
+  from {
+    background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+  }
+  to {
+    background-position: 620px 320px, -540px 240px, 700px -280px, -480px -300px, 660px 360px, 580px -260px,
+      -720px 340px, 520px -300px, -600px 300px, 640px -320px;
+  }
+}
+
+@keyframes abyss-liquid-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes abyss-pulse-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.9;
   }
 }
 
@@ -102,38 +194,519 @@ html[data-theme="midnight-indigo"] body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Restrained observatory glass & surface utilities (never over WebGL canvases) */
-.abyss-surface {
-  background-color: #101329;
-  border: 1px solid rgba(165, 167, 196, 0.14);
+@layer components {
+  /* ---------- Glassmorphism surfaces (never place backdrop-filter over WebGL canvases) ---------- */
+  .abyss-surface {
+    background:
+      linear-gradient(160deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0) 46%),
+      rgba(16, 19, 41, 0.82);
+    border: 1px solid rgba(165, 167, 196, 0.12);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 14px 34px -22px rgba(2, 4, 14, 0.85);
+  }
+
+  .abyss-card {
+    background:
+      linear-gradient(155deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0) 38%),
+      linear-gradient(180deg, rgba(29, 32, 56, 0.78), rgba(16, 19, 41, 0.88));
+    border: 1px solid rgba(165, 167, 196, 0.13);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.22),
+      0 20px 44px -26px rgba(2, 4, 14, 0.92);
+    -webkit-backdrop-filter: blur(14px) saturate(130%);
+    backdrop-filter: blur(14px) saturate(130%);
+  }
+
+  .abyss-glass {
+    background:
+      linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.008) 42%, rgba(109, 74, 255, 0.06)),
+      rgba(16, 19, 41, 0.66);
+    border: 1px solid rgba(165, 167, 196, 0.14);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.075),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+      0 18px 44px -24px rgba(2, 4, 14, 0.9);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    backdrop-filter: blur(20px) saturate(140%);
+  }
+
+  .abyss-glass-strong {
+    background:
+      linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.01) 40%, rgba(109, 74, 255, 0.07)),
+      rgba(9, 11, 27, 0.84);
+    border: 1px solid rgba(165, 167, 196, 0.16);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 26px 64px -26px rgba(1, 3, 10, 0.95);
+    -webkit-backdrop-filter: blur(24px) saturate(145%);
+    backdrop-filter: blur(24px) saturate(145%);
+  }
+
+  /* Border-light glass without blur, safe over canvases and large image cards */
+  .abyss-glass-flat {
+    background:
+      linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01) 45%, rgba(109, 74, 255, 0.05)),
+      rgba(16, 19, 41, 0.82);
+    border: 1px solid rgba(165, 167, 196, 0.14);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.07),
+      0 18px 40px -26px rgba(2, 4, 14, 0.9);
+  }
+
+  .abyss-card-hover {
+    transition:
+      transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.3s ease,
+      box-shadow 0.4s ease,
+      background-color 0.3s ease;
+  }
+
+  .abyss-card-hover:hover {
+    transform: translateY(-4px);
+    border-color: rgba(167, 139, 250, 0.42);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.09),
+      0 34px 70px -30px rgba(1, 3, 10, 0.96),
+      0 0 48px -22px rgba(109, 74, 255, 0.55);
+  }
+
+  /* ---------- Neumorphism (soft extruded / inset controls) ---------- */
+  .abyss-neumo {
+    background: linear-gradient(145deg, #151831, #0c0f22);
+    border: 1px solid rgba(165, 167, 196, 0.09);
+    box-shadow: var(--shadow-neumo);
+  }
+
+  .abyss-neumo-inset {
+    background: linear-gradient(145deg, #0a0d1e, #0e1126);
+    border: 1px solid rgba(165, 167, 196, 0.08);
+    box-shadow: var(--shadow-neumo-inset);
+  }
+
+  .abyss-neumo-hover {
+    transition:
+      box-shadow 0.3s ease,
+      border-color 0.3s ease,
+      color 0.3s ease,
+      background 0.3s ease;
+  }
+
+  .abyss-neumo-hover:hover {
+    border-color: rgba(167, 139, 250, 0.38);
+    box-shadow:
+      10px 10px 22px rgba(3, 5, 14, 0.7),
+      -6px -6px 16px rgba(64, 70, 126, 0.26),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .abyss-neumo-hover:active {
+    box-shadow: var(--shadow-neumo-inset);
+    transform: translateY(1px);
+  }
+
+  /* ---------- Liquid accents ---------- */
+  .abyss-liquid {
+    background-image: linear-gradient(120deg, #8666FF 0%, #6D4AFF 42%, #5B3BE6 72%, #6D4AFF 100%);
+    background-size: 180% 180%;
+    box-shadow: var(--shadow-liquid);
+  }
+
+  .abyss-liquid:hover {
+    animation: abyss-liquid-shift 2.4s ease-in-out infinite;
+    box-shadow:
+      0 14px 38px -10px rgba(109, 74, 255, 0.85),
+      0 0 0 1px rgba(167, 139, 250, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  }
+
+  .abyss-liquid-edge {
+    background:
+      linear-gradient(90deg, rgba(109, 74, 255, 0), rgba(109, 74, 255, 0.85) 30%, rgba(80, 198, 232, 0.85) 70%, rgba(80, 198, 232, 0)) top / 100% 1px no-repeat,
+      linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0) 60%);
+  }
+
+  /* Gradient hairline border for hero / feature panels */
+  .abyss-border-glow {
+    position: relative;
+  }
+
+  .abyss-border-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(140deg, rgba(167, 139, 250, 0.55), rgba(80, 198, 232, 0.2) 38%, rgba(165, 167, 196, 0.08) 65%, rgba(109, 74, 255, 0.4));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* ---------- Editorial typography helpers ---------- */
+  .abyss-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #50C6E8;
+  }
+
+  .abyss-gradient-text {
+    background-image: linear-gradient(100deg, #F5F4FF 0%, #D8CCFF 38%, #A78BFA 68%, #7FD8F0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .abyss-hero-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+  }
+
+  /* ---------- Inputs & pills ---------- */
+  .abyss-field {
+    background: linear-gradient(145deg, #0a0d1e, #0e1126);
+    border: 1px solid rgba(165, 167, 196, 0.14);
+    box-shadow: inset 4px 4px 10px rgba(3, 5, 14, 0.65), inset -3px -3px 8px rgba(52, 58, 104, 0.18);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .abyss-field:hover {
+    border-color: rgba(165, 167, 196, 0.28);
+  }
+
+  .abyss-field:focus,
+  .abyss-field:focus-within {
+    border-color: rgba(109, 74, 255, 0.7);
+    box-shadow:
+      inset 4px 4px 10px rgba(3, 5, 14, 0.6),
+      inset -3px -3px 8px rgba(52, 58, 104, 0.18),
+      0 0 0 3px rgba(109, 74, 255, 0.2);
+  }
+
+  .abyss-pill {
+    background: rgba(16, 19, 41, 0.72);
+    border: 1px solid rgba(165, 167, 196, 0.13);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  /* ---------- Ambient light details ---------- */
+  .abyss-glow-primary {
+    box-shadow: 0 0 60px -18px rgba(109, 74, 255, 0.65);
+  }
+
+  .abyss-grid-lines {
+    background-image:
+      linear-gradient(rgba(165, 167, 196, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(165, 167, 196, 0.055) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(70% 70% at 50% 40%, #000 0%, transparent 100%);
+    mask-image: radial-gradient(70% 70% at 50% 40%, #000 0%, transparent 100%);
+  }
+
+  .abyss-noise {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    opacity: 0.035;
+  }
+
+  .abyss-animate-glow {
+    animation: abyss-pulse-glow 6s ease-in-out infinite;
+  }
 }
 
-.abyss-card {
-  background-color: #17182B;
-  border: 1px solid rgba(165, 167, 196, 0.14);
+/* Keep large-blur glass cheap on small / low-powered screens */
+@media (max-width: 640px) {
+  .abyss-glass,
+  .abyss-card,
+  .abyss-glass-strong,
+  .abyss-pill {
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  body::before {
+    animation: none;
+  }
 }
 
-.abyss-glass {
-  background-color: rgba(16, 19, 41, 0.84);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(165, 167, 196, 0.16);
+/* Hover lift is decorative: remove under reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .abyss-card-hover:hover {
+    transform: none;
+  }
+  .landing-card:hover {
+    transform: none;
+  }
+  .abyss-liquid:hover {
+    animation: none;
+  }
+}
+
+html[data-reduced-motion="true"] .abyss-card-hover:hover,
+html[data-reduced-motion="true"] .landing-card:hover {
+  transform: none;
+}
+
+html[data-reduced-motion="true"] .abyss-liquid:hover {
+  animation: none;
 }
 
 /* Subtle custom scrollbars for observatory panels */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #090B1B;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(165, 167, 196, 0.22);
-  border-radius: 3px;
+  background: rgba(165, 167, 196, 0.2);
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(167, 139, 250, 0.45);
+  background: rgba(167, 139, 250, 0.5);
+}
+
+/* ---------------------------------------------------------------------------
+   Public landing page atmosphere (pure CSS layers, no canvas or image cost)
+   --------------------------------------------------------------------------- */
+@keyframes landing-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes landing-twinkle {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes landing-scroll-cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0;
+  }
+  35% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 1;
+  }
+  65% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    opacity: 0;
+  }
+}
+
+@layer components {
+  .landing-stars {
+    background-image:
+      radial-gradient(1.3px 1.3px at 22px 34px, rgba(245, 244, 255, 0.9), transparent 60%),
+      radial-gradient(1px 1px at 140px 90px, rgba(196, 181, 253, 0.75), transparent 60%),
+      radial-gradient(1.6px 1.6px at 250px 40px, rgba(245, 244, 255, 0.8), transparent 60%),
+      radial-gradient(1px 1px at 320px 180px, rgba(127, 216, 240, 0.85), transparent 60%),
+      radial-gradient(1.1px 1.1px at 90px 230px, rgba(245, 244, 255, 0.55), transparent 60%),
+      radial-gradient(1.4px 1.4px at 400px 110px, rgba(245, 244, 255, 0.7), transparent 60%),
+      radial-gradient(1px 1px at 200px 280px, rgba(196, 181, 253, 0.6), transparent 60%),
+      radial-gradient(1px 1px at 460px 260px, rgba(245, 244, 255, 0.5), transparent 60%);
+    background-size: 480px 320px;
+    animation: landing-twinkle 9s ease-in-out infinite;
+  }
+
+  .landing-stars-fine {
+    background-image:
+      radial-gradient(0.9px 0.9px at 40px 60px, rgba(245, 244, 255, 0.6), transparent 60%),
+      radial-gradient(0.8px 0.8px at 180px 20px, rgba(196, 181, 253, 0.5), transparent 60%),
+      radial-gradient(0.9px 0.9px at 300px 140px, rgba(245, 244, 255, 0.45), transparent 60%),
+      radial-gradient(0.8px 0.8px at 110px 200px, rgba(127, 216, 240, 0.55), transparent 60%),
+      radial-gradient(0.9px 0.9px at 420px 90px, rgba(245, 244, 255, 0.4), transparent 60%);
+    background-size: 520px 260px;
+  }
+
+  .landing-orbit-ring {
+    transform-origin: center;
+    animation: landing-orbit-spin 110s linear infinite;
+  }
+
+  .landing-orbit-ring-reverse {
+    transform-origin: center;
+    animation: landing-orbit-spin 160s linear infinite reverse;
+  }
+
+  .landing-scroll-cue {
+    transform-origin: top;
+    animation: landing-scroll-cue 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+
+  .landing-vignette {
+    background:
+      radial-gradient(110% 85% at 70% 45%, transparent 40%, rgba(4, 6, 15, 0.72) 100%),
+      linear-gradient(180deg, rgba(4, 6, 15, 0.55) 0%, transparent 22%, transparent 70%, #04060f 100%);
+  }
+
+  /* Module bento cards on the public landing page */
+  .landing-card {
+    background:
+      radial-gradient(120% 100% at 100% 0%, rgba(80, 198, 232, 0.06), transparent 46%),
+      linear-gradient(165deg, rgba(22, 25, 54, 0.92), rgba(7, 10, 24, 0.95));
+    border: 1px solid rgba(167, 139, 250, 0.11);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.055),
+      0 24px 70px -44px rgba(0, 0, 0, 0.95);
+    transition:
+      transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.4s ease,
+      box-shadow 0.5s ease;
+  }
+
+  .landing-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(167, 139, 250, 0.36);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.085),
+      0 34px 90px -42px rgba(109, 74, 255, 0.5),
+      0 24px 70px -44px rgba(0, 0, 0, 0.95);
+  }
+
+  /* Large cinematic display wordmark */
+  .landing-wordmark {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 0.88;
+    letter-spacing: 0.06em;
+    background-image: linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #f0ecff 34%,
+      #c7b8ff 68%,
+      rgba(127, 216, 240, 0.88) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 46px rgba(109, 74, 255, 0.35));
+  }
+
+  /* Public legal documents (/privacy, /terms) */
+  .legal-prose {
+    color: #c9cbe0;
+    font-size: 0.9375rem;
+    line-height: 1.75;
+  }
+
+  .legal-prose > * + * {
+    margin-top: 1rem;
+  }
+
+  .legal-prose h2 {
+    margin-top: 2.4rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    color: #f5f4ff;
+  }
+
+  .legal-prose h2:first-child {
+    margin-top: 0;
+  }
+
+  .legal-prose h2 + * {
+    margin-top: 0.85rem;
+  }
+
+  .legal-prose ul {
+    margin-top: 0.9rem;
+    padding-left: 1.2rem;
+    list-style: disc;
+  }
+
+  .legal-prose li {
+    margin-top: 0.45rem;
+    padding-left: 0.25rem;
+  }
+
+  .legal-prose li::marker {
+    color: rgba(80, 198, 232, 0.8);
+  }
+
+  .legal-prose strong {
+    font-weight: 600;
+    color: #f5f4ff;
+  }
+
+  .legal-prose a {
+    color: #c4b5fd;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(167, 139, 250, 0.45);
+    transition:
+      color 0.2s ease,
+      text-decoration-color 0.2s ease;
+  }
+
+  .legal-prose a:hover {
+    color: #f5f4ff;
+    text-decoration-color: #50c6e8;
+  }
+
+  .legal-prose .legal-note {
+    border: 1px solid rgba(80, 198, 232, 0.16);
+    background: rgba(80, 198, 232, 0.045);
+    border-radius: 1rem;
+    padding: 0.95rem 1.1rem;
+    font-size: 0.84rem;
+    line-height: 1.65;
+    color: #b9c7dc;
+  }
+}
+
+/* Landing page: tone backdrop layers down for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .landing-stars,
+  .landing-orbit-ring,
+  .landing-orbit-ring-reverse,
+  .landing-scroll-cue {
+    animation: none;
+  }
+}
+
+html[data-reduced-motion="true"] {
+  scroll-behavior: auto;
+}
+
+html[data-reduced-motion="true"] .landing-stars,
+html[data-reduced-motion="true"] .landing-orbit-ring,
+html[data-reduced-motion="true"] .landing-orbit-ring-reverse,
+html[data-reduced-motion="true"] .landing-scroll-cue {
+  animation: none;
 }

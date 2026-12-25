@@ -46,7 +46,7 @@ export function Tooltip({
           id={tooltipId}
           role="tooltip"
           className={cn(
-            'pointer-events-none absolute z-50 rounded-md border border-[#A5A7C4]/22 bg-[#17182B] px-2.5 py-1.5 text-xs font-medium text-[#F5F4FF] shadow-lg whitespace-nowrap',
+            'abyss-glass-strong pointer-events-none absolute z-50 animate-in rounded-lg px-2.5 py-1.5 text-[11px] font-medium whitespace-nowrap text-[#F5F4FF] shadow-xl fade-in-0 zoom-in-95 duration-150',
             POSITION_CLASSES[side]
           )}
         >

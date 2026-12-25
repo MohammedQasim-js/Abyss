@@ -20,6 +20,7 @@ import type {
   PhysicsLabId,
   SceneId,
 } from '@/lib/types';
+import { Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal';
 
 const JOURNEY_IMAGES: Record<CosmicJourney['imageKey'], StaticImageData> = {
   outer_giants: outerGiantsImg,
@@ -78,82 +79,121 @@ export default function JourneyModeView({
   return (
     <section
       aria-label="Guided Cosmic Journeys"
-      className="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-8"
+      className="mx-auto max-w-[1360px] space-y-8 px-4 py-8 sm:px-6 lg:px-8"
     >
-      <div className="border-b border-[#A5A7C4]/15 pb-6">
-        <p className="font-mono text-xs text-[#50C6E8]">
-          Guided Astronomical Expeditions
-        </p>
-        <h1 className="mt-1 font-display text-3xl font-semibold tracking-tight text-[#F5F4FF]">
-          Journey Mode
-        </h1>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#A5A7C4]">
-          Follow structured, narrative expeditions through real cosmic environments.
-          Inspect each milestone in the 3D Explorer, test its physics in the Lab, and verify your intuition.
-        </p>
-      </div>
+      <header className="abyss-border-glow relative isolate overflow-hidden rounded-[32px] bg-[#070A1A] px-6 py-10 shadow-[0_50px_120px_-50px_rgba(1,3,10,0.95)] sm:px-10 sm:py-12 lg:px-12">
+        <div
+          aria-hidden="true"
+          className="abyss-grid-lines pointer-events-none absolute inset-0 -z-10 opacity-70"
+        />
+        <div
+          aria-hidden="true"
+          className="abyss-animate-glow pointer-events-none absolute -top-16 -left-16 -z-10 h-72 w-72 rounded-full bg-[#6D4AFF]/28 blur-[110px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-16 bottom-0 -z-10 h-64 w-64 rounded-full bg-[#50C6E8]/12 blur-[100px]"
+        />
+        <div className="relative z-10">
+          <Reveal>
+            <p className="abyss-pill inline-flex items-center gap-2.5 rounded-full px-3.5 py-2 font-mono text-[11px] tracking-[0.18em] text-[#7FD8F0] uppercase">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#50C6E8] opacity-60" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#50C6E8]" />
+              </span>
+              Guided Astronomical Expeditions
+            </p>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <h1 className="abyss-hero-title mt-6 text-[clamp(2.6rem,6vw,4.75rem)] text-[#F5F4FF]">
+              Journey
+              <span className="abyss-gradient-text mt-1 block pb-2">Mode.</span>
+            </h1>
+          </Reveal>
+          <Reveal delay={0.16}>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#B9BBD4] sm:text-[15px]">
+              Follow structured, narrative expeditions through real cosmic environments.
+              Inspect each milestone in the 3D Explorer, test its physics in the Lab, and verify your intuition.
+            </p>
+          </Reveal>
+        </div>
+      </header>
 
       {/* Expedition Cards Selector */}
-      <div className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-3">
+      <Stagger className="grid grid-cols-1 gap-5 md:grid-cols-3">
         {COSMIC_JOURNEYS.map((journey) => {
           const doneCount = journey.chapters.filter((ch) =>
             completedChapterIds.includes(ch.id)
           ).length;
           const isSelected = journey.id === activeJourney.id;
           return (
-            <button
-              key={journey.id}
-              type="button"
-              onClick={() => handleSelectJourney(journey.id)}
-              className={`group flex flex-col overflow-hidden rounded-xl border text-left transition-colors ${
-                isSelected
-                  ? 'border-[#6D4AFF] bg-[#17182B]'
-                  : 'border-[#A5A7C4]/15 bg-[#101329] hover:border-[#A5A7C4]/35'
-              }`}
-            >
-              <div className="relative aspect-video w-full overflow-hidden bg-[#090B1B]">
-                <Image
-                  src={JOURNEY_IMAGES[journey.imageKey]}
-                  alt={journey.imageAlt}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  referrerPolicy="no-referrer"
-                  className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+            <StaggerItem key={journey.id} className="h-full">
+              <button
+                type="button"
+                onClick={() => handleSelectJourney(journey.id)}
+                className={`group relative flex h-full w-full flex-col overflow-hidden rounded-[26px] border text-left transition-all duration-300 ${
+                  isSelected
+                    ? 'abyss-card border-[#A78BFA]/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.09),0_26px_60px_-28px_rgba(109,74,255,0.7)]'
+                    : 'abyss-card abyss-card-hover'
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-x-0 top-0 z-10 h-0.5 transition-opacity duration-300 ${
+                    isSelected
+                      ? 'bg-gradient-to-r from-[#6D4AFF] via-[#A78BFA] to-[#50C6E8] opacity-100'
+                      : 'opacity-0'
+                  }`}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#090B1B]/90 via-[#090B1B]/20 to-transparent" />
-              </div>
+                <div className="relative aspect-video w-full overflow-hidden bg-[#090B1B]">
+                  <Image
+                    src={JOURNEY_IMAGES[journey.imageKey]}
+                    alt={journey.imageAlt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    referrerPolicy="no-referrer"
+                    className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#101329] via-[#101329]/20 to-transparent" />
+                </div>
 
-              <div className="flex flex-1 flex-col p-5">
-                <div className="flex items-center gap-2 text-xs text-[#A5A7C4]">
-                  <span>{journey.difficulty}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{journey.durationLabel}</span>
+                <div className="flex flex-1 flex-col p-5">
+                  <div className="flex items-center gap-2 font-mono text-[11px] text-[#A5A7C4]">
+                    <span className="text-[#50C6E8]">{journey.difficulty}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{journey.durationLabel}</span>
+                  </div>
+                  <h2 className="mt-2 font-display text-lg font-semibold tracking-[-0.015em] text-[#F5F4FF] transition-colors group-hover:text-[#C4B5FD]">
+                    {journey.title}
+                  </h2>
+                  <p className="mt-1.5 flex-1 text-xs leading-relaxed text-[#A5A7C4]">
+                    {journey.subtitle}
+                  </p>
+                  <div className="mt-4 flex items-center justify-between border-t border-[#A5A7C4]/12 pt-3 text-xs">
+                    <span className="font-mono text-[#50C6E8] tabular-nums">
+                      {doneCount} / {journey.chapters.length} chapters
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 font-medium text-[#F5F4FF]">
+                      {isSelected ? 'Active' : 'Open Expedition'}
+                      <ArrowRight
+                        className="h-3 w-3 text-[#A78BFA] transition-transform duration-300 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </div>
                 </div>
-                <h2 className="mt-1.5 font-display text-lg font-semibold text-[#F5F4FF]">
-                  {journey.title}
-                </h2>
-                <p className="mt-1.5 flex-1 text-xs leading-relaxed text-[#A5A7C4]">
-                  {journey.subtitle}
-                </p>
-                <div className="mt-4 flex items-center justify-between border-t border-[#A5A7C4]/12 pt-3 text-xs">
-                  <span className="font-mono text-[#50C6E8] tabular-nums">
-                    {doneCount} / {journey.chapters.length} chapters
-                  </span>
-                  <span className="font-medium text-[#F5F4FF]">
-                    {isSelected ? 'Active' : 'Open Expedition'}
-                  </span>
-                </div>
-              </div>
-            </button>
+              </button>
+            </StaggerItem>
           );
         })}
-      </div>
+      </Stagger>
 
       {/* Active Chapter Stage */}
-      <div className="mt-8 grid grid-cols-1 gap-7 lg:grid-cols-12">
+      <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Chapter Roadmap Sidebar */}
-        <aside className="rounded-xl border border-[#A5A7C4]/15 bg-[#101329] p-5 lg:col-span-4">
-          <h3 className="font-display text-sm font-semibold text-[#F5F4FF]">
+        <aside className="abyss-card h-fit rounded-[26px] p-5 lg:col-span-4">
+          <p className="abyss-eyebrow">Chapter Roadmap</p>
+          <h3 className="mt-2.5 font-display text-lg font-semibold tracking-[-0.015em] text-[#F5F4FF]">
             {activeJourney.title}
           </h3>
           <p className="mt-1.5 text-xs leading-relaxed text-[#A5A7C4]">
@@ -169,10 +209,10 @@ export default function JourneyModeView({
                   <button
                     type="button"
                     onClick={() => setChapterIndex(idx)}
-                    className={`flex w-full items-start gap-3 rounded-lg border px-3.5 py-3 text-left transition-colors ${
+                    className={`flex w-full items-start gap-3 rounded-2xl border px-3.5 py-3 text-left transition-all duration-200 ${
                       current
-                        ? 'border-[#6D4AFF] bg-[#17182B]'
-                        : 'border-transparent bg-[#090B1B]/50 hover:border-[#A5A7C4]/20'
+                        ? 'border-[#A78BFA]/45 bg-[#6D4AFF]/14 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
+                        : 'border-transparent bg-[#090B1B]/45 hover:border-[#A78BFA]/25 hover:bg-[#17182B]/70'
                     }`}
                   >
                     <span className="mt-0.5 font-mono text-xs text-[#50C6E8] tabular-nums">
@@ -200,39 +240,43 @@ export default function JourneyModeView({
         </aside>
 
         {/* Chapter Narrative, Cross-Module Links & Checkpoint */}
-        <article className="space-y-6 rounded-xl border border-[#A5A7C4]/15 bg-[#101329] p-6 lg:col-span-8">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#A5A7C4]/15 pb-4">
+        <article className="abyss-card relative space-y-6 overflow-hidden rounded-[26px] p-6 lg:col-span-8">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 -right-20 h-56 w-56 rounded-full bg-[#6D4AFF]/14 blur-[90px]"
+          />
+          <div className="relative flex flex-wrap items-center justify-between gap-2 border-b border-[#A5A7C4]/12 pb-5">
             <div>
-              <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#50C6E8]">
+              <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] tracking-[0.12em] text-[#50C6E8] uppercase">
                 <span>Chapter {activeChapter.chapterNumber} of {activeJourney.chapters.length}</span>
                 <span aria-hidden="true">·</span>
                 <span>{activeChapter.coordinateLabel}</span>
               </div>
-              <h2 className="mt-1.5 font-display text-2xl font-semibold text-[#F5F4FF]">
+              <h2 className="mt-3 font-display text-[clamp(1.6rem,2.6vw,2.1rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-[#F5F4FF]">
                 {activeChapter.title}
               </h2>
             </div>
 
             {isChapterComplete && (
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#50C6E8]">
+              <span className="abyss-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-[#50C6E8]">
                 <CheckCircle2 className="h-4 w-4" />
                 Completed
               </span>
             )}
           </div>
 
-          <p className="text-[15px] leading-relaxed text-[#F5F4FF]/90">
+          <p className="relative text-[15px] leading-relaxed text-[#F5F4FF]/90">
             {activeChapter.narrative}
           </p>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="rounded-lg border border-[#A5A7C4]/15 bg-[#17182B] p-4">
+          <div className="relative grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="abyss-neumo-inset rounded-2xl p-4">
               <p className="text-xs font-semibold text-[#A78BFA]">Core Physical Insight</p>
               <p className="mt-1.5 text-xs leading-relaxed text-[#F5F4FF]/90">
                 {activeChapter.keyTakeaway}
               </p>
             </div>
-            <div className="rounded-lg border border-[#A5A7C4]/15 bg-[#17182B] p-4">
+            <div className="abyss-neumo-inset rounded-2xl p-4">
               <p className="text-xs font-semibold text-[#50C6E8]">Measured Context</p>
               <p className="mt-1.5 text-xs leading-relaxed text-[#F5F4FF]/90">
                 {activeChapter.scientificFact}
@@ -244,7 +288,7 @@ export default function JourneyModeView({
           </div>
 
           {/* Direct Action Links to Explorer, Physics Lab & AI Companion */}
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="relative flex flex-wrap items-center gap-2.5">
             {activeChapter.sceneLink && (
               <button
                 type="button"
@@ -254,7 +298,7 @@ export default function JourneyModeView({
                     activeChapter.sceneLink!.objectId
                   )
                 }
-                className="inline-flex items-center gap-2 rounded-lg border border-[#50C6E8]/35 bg-[#50C6E8]/12 px-3.5 py-2 text-xs font-medium text-[#50C6E8] transition-colors hover:bg-[#50C6E8]/20"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#50C6E8]/35 bg-[#50C6E8]/12 px-3.5 py-2 text-xs font-medium text-[#50C6E8] transition-colors hover:border-[#50C6E8]/60 hover:bg-[#50C6E8]/20"
               >
                 <Compass className="h-3.5 w-3.5" />
                 {activeChapter.sceneLink.label}
@@ -269,7 +313,7 @@ export default function JourneyModeView({
                     activeChapter.labLink!.presetId
                   )
                 }
-                className="inline-flex items-center gap-2 rounded-lg border border-[#A78BFA]/35 bg-[#A78BFA]/12 px-3.5 py-2 text-xs font-medium text-[#A78BFA] transition-colors hover:bg-[#A78BFA]/20"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#A78BFA]/35 bg-[#A78BFA]/12 px-3.5 py-2 text-xs font-medium text-[#A78BFA] transition-colors hover:border-[#A78BFA]/60 hover:bg-[#A78BFA]/20"
               >
                 <FlaskConical className="h-3.5 w-3.5" />
                 {activeChapter.labLink.label}
@@ -292,7 +336,7 @@ export default function JourneyModeView({
                   ],
                 })
               }
-              className="inline-flex items-center gap-2 rounded-lg border border-[#A5A7C4]/25 bg-[#17182B] px-3.5 py-2 text-xs font-medium text-[#F5F4FF] transition-colors hover:border-[#6D4AFF]"
+              className="abyss-neumo abyss-neumo-hover inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium text-[#F5F4FF]"
             >
               <MessageSquare className="h-3.5 w-3.5 text-[#A78BFA]" />
               Ask Companion
@@ -300,25 +344,26 @@ export default function JourneyModeView({
           </div>
 
           {/* Interactive Chapter Checkpoint */}
-          <div className="rounded-xl border border-[#A5A7C4]/20 bg-[#090B1B] p-5">
-            <p className="text-xs font-semibold text-[#E5A952]">
+          <div className="abyss-neumo-inset relative rounded-[22px] p-5">
+            <p className="font-mono text-[11px] font-medium tracking-[0.16em] text-[#E5A952] uppercase">
               Chapter Checkpoint
             </p>
-            <p className="mt-1.5 text-sm font-medium text-[#F5F4FF]">
+            <p className="mt-2 text-sm font-medium text-[#F5F4FF]">
               {activeChapter.checkpoint.question}
             </p>
             <div className="mt-3.5 space-y-2">
               {activeChapter.checkpoint.options.map((opt, idx) => {
                 const selected = chosenOption === idx;
                 const rightOption = idx === activeChapter.checkpoint.correctIndex;
-                let borderStyle = 'border-[#A5A7C4]/20 bg-[#17182B] text-[#F5F4FF] hover:border-[#6D4AFF]';
+                let borderStyle = 'abyss-neumo abyss-neumo-hover text-[#F5F4FF]';
                 if (isAnswered) {
                   if (rightOption) {
-                    borderStyle = 'border-[#50C6E8] bg-[#50C6E8]/15 text-[#F5F4FF]';
+                    borderStyle =
+                      'border-[#50C6E8]/60 bg-[#50C6E8]/15 text-[#F5F4FF] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]';
                   } else if (selected && !rightOption) {
                     borderStyle = 'border-rose-400/70 bg-rose-500/15 text-rose-100';
                   } else {
-                    borderStyle = 'border-[#A5A7C4]/10 bg-[#101329] text-[#A5A7C4]';
+                    borderStyle = 'border-[#A5A7C4]/10 bg-[#101329]/70 text-[#A5A7C4]';
                   }
                 }
                 return (
@@ -326,7 +371,7 @@ export default function JourneyModeView({
                     key={opt}
                     type="button"
                     onClick={() => handleChooseOption(idx)}
-                    className={`block w-full rounded-lg border px-4 py-2.5 text-left text-xs leading-relaxed transition-colors ${borderStyle}`}
+                    className={`block w-full rounded-xl border px-4 py-2.5 text-left text-xs leading-relaxed transition-all duration-200 ${borderStyle}`}
                   >
                     {opt}
                   </button>
@@ -335,7 +380,7 @@ export default function JourneyModeView({
             </div>
 
             {isAnswered && (
-              <div className="mt-4 rounded-lg border border-[#A5A7C4]/15 bg-[#101329] p-3.5 text-xs leading-relaxed">
+              <div className="abyss-glass-flat mt-4 rounded-2xl p-3.5 text-xs leading-relaxed">
                 <p
                   className={`font-semibold ${
                     isCorrect ? 'text-[#50C6E8]' : 'text-[#E5A952]'
@@ -353,12 +398,12 @@ export default function JourneyModeView({
           </div>
 
           {/* Chapter Navigation Footer */}
-          <div className="flex items-center justify-between border-t border-[#A5A7C4]/15 pt-4">
+          <div className="relative flex items-center justify-between gap-3 border-t border-[#A5A7C4]/12 pt-5">
             <button
               type="button"
               disabled={chapterIndex === 0}
               onClick={() => setChapterIndex((i) => Math.max(0, i - 1))}
-              className="inline-flex items-center gap-2 rounded-lg border border-[#A5A7C4]/20 bg-[#17182B] px-4 py-2 text-xs font-medium text-[#F5F4FF] transition-colors hover:border-[#6D4AFF] disabled:cursor-not-allowed disabled:opacity-40"
+              className="abyss-neumo abyss-neumo-hover inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-medium text-[#F5F4FF] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Previous Chapter
@@ -372,11 +417,11 @@ export default function JourneyModeView({
                   setChapterIndex((i) => i + 1);
                 }
               }}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#6D4AFF] px-4 py-2 text-xs font-medium text-[#F5F4FF] transition-colors hover:bg-[#5B38EE]"
+              className="abyss-liquid inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold text-[#F5F4FF] transition-transform duration-200 hover:-translate-y-0.5"
             >
               {chapterIndex < activeJourney.chapters.length - 1 ? (
                 <>
-                  Complete & Next Chapter
+                  Complete &amp; Next Chapter
                   <ArrowRight className="h-3.5 w-3.5" />
                 </>
               ) : (

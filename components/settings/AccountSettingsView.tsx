@@ -41,6 +41,7 @@ import {
   TabsList,
   TabsTrigger,
 } from '@/components/ui';
+import { Reveal } from '@/components/motion/Reveal';
 
 export default function AccountSettingsView() {
   const {
@@ -206,41 +207,58 @@ export default function AccountSettingsView() {
   const quizEntries = Object.values(progress.quizRecords);
 
   return (
-    <div className="mx-auto max-w-[1040px] space-y-8 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#A5A7C4]/14 pb-6">
-        <div>
-          <p className="font-mono text-xs text-[#50C6E8]">
-            Account, Profile &amp; Observatory Configuration
-          </p>
-          <h1 className="mt-1 font-display text-3xl font-semibold tracking-tight text-[#F5F4FF]">
-            Settings &amp; Profile
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#A5A7C4]">
-            Manage your ABYSS account, avatar, learning preferences, real learning activity, and
-            cross-device cloud sync.
-          </p>
-        </div>
+    <div className="mx-auto max-w-[1040px] space-y-8 px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
+      <Reveal>
+        <header className="abyss-card abyss-border-glow relative overflow-hidden rounded-[28px] px-6 py-8 sm:px-9 sm:py-10">
+          <div
+            aria-hidden="true"
+            className="abyss-grid-lines pointer-events-none absolute inset-0 opacity-50"
+          />
+          <div
+            aria-hidden="true"
+            className="abyss-animate-glow pointer-events-none absolute -top-24 -left-16 h-64 w-64 rounded-full bg-[#6D4AFF]/22 blur-[100px]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-10 -bottom-20 h-56 w-56 rounded-full bg-[#50C6E8]/12 blur-[90px]"
+          />
 
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge tone={persistenceProvider === 'supabase' ? 'technical' : 'neutral'}>
-            <Cloud className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>
-              {persistenceProvider === 'supabase' ? 'Supabase Cloud Sync' : 'Guest Local Storage'}
-            </span>
-          </Badge>
-          {savedNotice && (
-            <Badge tone="technical" role="status" data-testid="settings-saved-notice">
-              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{savedNotice}</span>
-            </Badge>
-          )}
-        </div>
-      </div>
+          <div className="relative flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <p className="abyss-eyebrow">Account, Profile &amp; Observatory Configuration</p>
+              <h1 className="abyss-hero-title mt-3 text-[clamp(2rem,4.5vw,3rem)] text-[#F5F4FF]">
+                Settings &amp; <span className="abyss-gradient-text">Profile</span>
+              </h1>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A5A7C4] sm:text-[15px]">
+                Manage your ABYSS account, avatar, learning preferences, real learning activity,
+                and cross-device cloud sync.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge tone={persistenceProvider === 'supabase' ? 'technical' : 'neutral'}>
+                <Cloud className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>
+                  {persistenceProvider === 'supabase'
+                    ? 'Supabase Cloud Sync'
+                    : 'Guest Local Storage'}
+                </span>
+              </Badge>
+              {savedNotice && (
+                <Badge tone="technical" role="status" data-testid="settings-saved-notice">
+                  <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{savedNotice}</span>
+                </Badge>
+              )}
+            </div>
+          </div>
+        </header>
+      </Reveal>
 
       {errorNotice && (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-xl border border-rose-400/35 bg-rose-500/10 p-4 text-xs leading-relaxed text-rose-100"
+          className="flex items-start gap-2.5 rounded-2xl border border-rose-400/35 bg-rose-500/10 p-4 text-xs leading-relaxed text-rose-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" aria-hidden="true" />
           <span>{errorNotice}</span>
@@ -249,10 +267,15 @@ export default function AccountSettingsView() {
 
       {user && pendingGuestMigration && (
         <Card
+          variant="elevated"
           data-testid="settings-guest-migration-card"
-          className="border-[#50C6E8]/35 bg-[#121833] p-5"
+          className="abyss-border-glow relative overflow-hidden border-[#50C6E8]/30 p-5 sm:p-6"
         >
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-16 -right-12 h-44 w-44 rounded-full bg-[#50C6E8]/12 blur-[80px]"
+          />
+          <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-1">
               <p className="font-display text-sm font-semibold text-[#F5F4FF]">
                 Local Guest Progress Ready to Import
@@ -265,7 +288,7 @@ export default function AccountSettingsView() {
                 your Supabase account without overwriting existing cloud records.
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <div className="flex shrink-0 flex-wrap items-center gap-2">
               <Button
                 variant="primary"
                 size="sm"
@@ -284,7 +307,10 @@ export default function AccountSettingsView() {
       )}
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList label="Account and settings categories" className="flex-wrap">
+        <TabsList
+          label="Account and settings categories"
+          className="flex-wrap rounded-[16px] p-1.5"
+        >
           <TabsTrigger value="account">Account &amp; Profile</TabsTrigger>
           <TabsTrigger value="preferences">Learning Preferences</TabsTrigger>
           <TabsTrigger value="activity">Learning Activity</TabsTrigger>
@@ -295,29 +321,36 @@ export default function AccountSettingsView() {
         <TabsContent value="account" className="space-y-6">
           {user ? (
             <>
-              <Card className="p-6">
-                <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+              <Card className="abyss-border-glow relative overflow-hidden rounded-[26px] p-6 sm:p-7">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-24 -right-16 h-60 w-60 rounded-full bg-[#6D4AFF]/18 blur-[95px]"
+                />
+                <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-center gap-4">
-                    <div className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#6D4AFF]/45 bg-[#17182B]">
-                      {profile?.avatar_url ? (
-                        <Image
-                          src={profile.avatar_url}
-                          alt={currentDisplayName || 'Observer avatar'}
-                          fill
-                          sizes="64px"
-                          referrerPolicy="no-referrer"
-                          className="object-cover"
-                        />
-                      ) : (
-                        <UserIcon className="h-7 w-7 text-[#A78BFA]" aria-hidden="true" />
-                      )}
+                    <div className="relative h-20 w-20 shrink-0 rounded-full bg-gradient-to-br from-[#6D4AFF] via-[#A78BFA] to-[#50C6E8] p-[2px] shadow-[0_0_32px_-8px_rgba(109,74,255,0.85)]">
+                      <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-[#1D2038] to-[#101329]">
+                        {profile?.avatar_url ? (
+                          <Image
+                            src={profile.avatar_url}
+                            alt={currentDisplayName || 'Observer avatar'}
+                            fill
+                            sizes="80px"
+                            referrerPolicy="no-referrer"
+                            className="object-cover"
+                          />
+                        ) : (
+                          <UserIcon className="h-8 w-8 text-[#C4B5FD]" aria-hidden="true" />
+                        )}
+                      </div>
                     </div>
                     <div className="min-w-0">
-                      <h2 className="truncate font-display text-lg font-semibold text-[#F5F4FF]">
+                      <p className="abyss-eyebrow">Observer Profile</p>
+                      <h2 className="mt-1.5 truncate font-display text-xl font-semibold text-[#F5F4FF]">
                         {currentDisplayName || 'ABYSS Observer'}
                       </h2>
                       <p className="truncate text-xs text-[#A5A7C4]">{user.email}</p>
-                      <p className="mt-1 font-mono text-[11px] text-[#50C6E8]">
+                      <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-full abyss-pill px-2.5 py-0.5 font-mono text-[10px] text-[#7FD8F0]">
                         Authenticated · Synced with Supabase
                       </p>
                     </div>
@@ -361,7 +394,7 @@ export default function AccountSettingsView() {
 
                 <form
                   onSubmit={(e) => void handleSaveProfile(e)}
-                  className="mt-6 flex flex-col gap-3 border-t border-[#A5A7C4]/12 pt-5 sm:flex-row sm:items-end"
+                  className="relative mt-6 flex flex-col gap-3 border-t border-[#A5A7C4]/12 pt-5 sm:flex-row sm:items-end"
                 >
                   <div className="flex-1">
                     <Input
@@ -379,16 +412,28 @@ export default function AccountSettingsView() {
                 </form>
               </Card>
 
-              <Card className="p-6">
-                <h2 className="font-display text-lg font-semibold text-[#F5F4FF]">
-                  Account Security
-                </h2>
-                <p className="mt-1 text-xs text-[#A5A7C4]">
-                  Update the password for your authenticated ABYSS account.
-                </p>
+              <Card className="relative overflow-hidden rounded-[26px] p-6 sm:p-7">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-20 -left-16 h-52 w-52 rounded-full bg-[#50C6E8]/10 blur-[90px]"
+                />
+                <div className="relative">
+                <div className="flex items-start gap-3">
+                  <span className="abyss-neumo flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-[#C4B5FD]">
+                    <KeyRound className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h2 className="font-display text-lg font-semibold tracking-tight text-[#F5F4FF]">
+                      Account Security
+                    </h2>
+                    <p className="mt-1 text-xs leading-relaxed text-[#A5A7C4]">
+                      Update the password for your authenticated ABYSS account.
+                    </p>
+                  </div>
+                </div>
                 <form
                   onSubmit={(e) => void handleUpdatePassword(e)}
-                  className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2"
+                  className="mt-5 grid grid-cols-1 gap-4 border-t border-[#A5A7C4]/12 pt-5 sm:grid-cols-2"
                   noValidate
                 >
                   <Input
@@ -414,14 +459,24 @@ export default function AccountSettingsView() {
                     </Button>
                   </div>
                 </form>
+                </div>
               </Card>
             </>
           ) : (
             <>
-              <Card className="p-6" data-testid="guest-account-card">
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <Card
+                variant="elevated"
+                className="abyss-border-glow relative overflow-hidden rounded-[26px] p-6 sm:p-7"
+                data-testid="guest-account-card"
+              >
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-24 -right-16 h-56 w-56 rounded-full bg-[#6D4AFF]/20 blur-[95px]"
+                />
+                <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="space-y-1.5">
-                    <h2 className="font-display text-lg font-semibold text-[#F5F4FF]">
+                    <p className="abyss-eyebrow">Guest Session</p>
+                    <h2 className="font-display text-xl font-semibold tracking-tight text-[#F5F4FF]">
                       Exploring as Guest
                     </h2>
                     <p className="max-w-xl text-sm leading-relaxed text-[#A5A7C4]">
@@ -447,16 +502,16 @@ export default function AccountSettingsView() {
                 </div>
               </Card>
 
-              <Card className="p-6">
-                <h2 className="font-display text-lg font-semibold text-[#F5F4FF]">
+              <Card variant="subtle" className="relative overflow-hidden rounded-[26px] p-6 sm:p-7">
+                <h2 className="font-display text-lg font-semibold tracking-tight text-[#F5F4FF]">
                   Local Observer Name
                 </h2>
-                <p className="mt-1 text-xs text-[#A5A7C4]">
+                <p className="mt-1 text-xs leading-relaxed text-[#A5A7C4]">
                   Optional greeting name stored locally in this browser until you sign in.
                 </p>
                 <form
                   onSubmit={(e) => void handleSaveProfile(e)}
-                  className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end"
+                  className="mt-4 flex flex-col gap-3 border-t border-[#A5A7C4]/12 pt-5 sm:flex-row sm:items-end"
                 >
                   <div className="flex-1">
                     <Input
@@ -478,19 +533,21 @@ export default function AccountSettingsView() {
 
         {/* TAB 2: LEARNING PREFERENCES */}
         <TabsContent value="preferences" className="space-y-6">
-          <Card className="space-y-6 p-6">
-            <div>
-              <h2 className="font-display text-lg font-semibold text-[#F5F4FF]">
-                Learning &amp; Interface Preferences
-              </h2>
-              <p className="mt-1 text-xs text-[#A5A7C4]">
-                {user
-                  ? 'Changes apply immediately and sync to your Supabase user_preferences record.'
-                  : 'Changes take effect immediately and persist in this browser.'}
-              </p>
-            </div>
+          <Card className="abyss-border-glow relative overflow-hidden rounded-[26px] p-6 sm:p-7">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-24 -left-16 h-56 w-56 rounded-full bg-[#6D4AFF]/16 blur-[95px]"
+            />
+            <h2 className="relative font-display text-lg font-semibold tracking-tight text-[#F5F4FF]">
+              Learning &amp; Interface Preferences
+            </h2>
+            <p className="relative mt-1 text-xs leading-relaxed text-[#A5A7C4]">
+              {user
+                ? 'Changes apply immediately and sync to your Supabase user_preferences record.'
+                : 'Changes take effect immediately and persist in this browser.'}
+            </p>
 
-            <div className="space-y-5 border-t border-[#A5A7C4]/12 pt-5">
+            <div className="relative mt-6 space-y-6 border-t border-[#A5A7C4]/12 pt-6">
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <Select
                   label="Preferred Learning Difficulty"
@@ -545,7 +602,7 @@ export default function AccountSettingsView() {
                 />
               </div>
 
-              <div className="space-y-5 border-t border-[#A5A7C4]/12 pt-5">
+              <div className="space-y-5 rounded-2xl abyss-neumo-inset p-4 sm:p-5">
                 <Switch
                   label="Compact desktop sidebar"
                   description="Collapse the left navigation sidebar to an icon rail with tooltips to maximize viewport width."
@@ -584,47 +641,52 @@ export default function AccountSettingsView() {
 
         {/* TAB 3: LEARNING ACTIVITY (Strictly Real Recorded Progress) */}
         <TabsContent value="activity" className="space-y-6">
-          <Card className="p-6">
-            <div className="flex flex-wrap items-center justify-between gap-3">
+          <Card className="abyss-border-glow relative overflow-hidden rounded-[26px] p-6 sm:p-7">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-24 -right-16 h-56 w-56 rounded-full bg-[#6D4AFF]/16 blur-[95px]"
+            />
+            <div className="relative flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="font-display text-lg font-semibold text-[#F5F4FF]">
+                <p className="abyss-eyebrow">Recorded Activity</p>
+                <h2 className="mt-2 font-display text-lg font-semibold tracking-tight text-[#F5F4FF]">
                   Overall Learning Activity
                 </h2>
-                <p className="mt-1 text-xs text-[#A5A7C4]">
+                <p className="mt-1 text-xs leading-relaxed text-[#A5A7C4]">
                   Calculated strictly from your real completed lessons, guided journeys, quiz
                   submissions, and explored celestial objects.
                 </p>
               </div>
               <Link
                 href="/progress"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#50C6E8] hover:text-[#F5F4FF]"
+                className="abyss-pill inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-[#7FD8F0] transition-colors hover:border-[#50C6E8]/45 hover:text-[#F5F4FF]"
               >
                 <span>Open Full Progress Dashboard</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>
 
-            <div className="mt-5 grid grid-cols-2 gap-4 rounded-xl border border-[#A5A7C4]/12 bg-[#090B1B]/70 p-4 sm:grid-cols-4">
-              <div>
-                <p className="text-xs text-[#A5A7C4]">Overall Mastery</p>
+            <div className="relative mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div className="abyss-neumo-inset rounded-2xl px-4 py-3.5">
+                <p className="text-[11px] text-[#A5A7C4]">Overall Mastery</p>
                 <p className="mt-1 font-mono text-xl font-semibold text-[#F5F4FF] tabular-nums">
                   {masteryPercent}%
                 </p>
               </div>
-              <div>
-                <p className="text-xs text-[#A5A7C4]">Completed Lessons</p>
+              <div className="abyss-neumo-inset rounded-2xl px-4 py-3.5">
+                <p className="text-[11px] text-[#A5A7C4]">Completed Lessons</p>
                 <p className="mt-1 font-mono text-xl font-semibold text-[#F5F4FF] tabular-nums">
                   {progress.completedLessonIds.length} / {ASTRONOMY_LESSONS.length}
                 </p>
               </div>
-              <div>
-                <p className="text-xs text-[#A5A7C4]">Completed Journeys</p>
+              <div className="abyss-neumo-inset rounded-2xl px-4 py-3.5">
+                <p className="text-[11px] text-[#A5A7C4]">Completed Journeys</p>
                 <p className="mt-1 font-mono text-xl font-semibold text-[#F5F4FF] tabular-nums">
                   {progress.completedJourneyIds.length} / {COSMIC_JOURNEYS.length}
                 </p>
               </div>
-              <div>
-                <p className="text-xs text-[#A5A7C4]">Quiz Submissions</p>
+              <div className="abyss-neumo-inset rounded-2xl px-4 py-3.5">
+                <p className="text-[11px] text-[#A5A7C4]">Quiz Submissions</p>
                 <p className="mt-1 font-mono text-xl font-semibold text-[#F5F4FF] tabular-nums">
                   {progress.quizAttempts.length > 0
                     ? progress.quizAttempts.length
@@ -652,7 +714,7 @@ export default function AccountSettingsView() {
                         <li key={id} className="text-xs text-[#F5F4FF]">
                           <Link
                             href={`/learning/${lesson?.id ?? id}`}
-                            className="inline-flex items-center gap-2 rounded-md border border-[#A5A7C4]/14 bg-[#090B1B]/60 px-3 py-1.5 hover:border-[#50C6E8]/50"
+                            className="abyss-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs text-[#F5F4FF] transition-colors hover:border-[#50C6E8]/45 hover:text-[#7FD8F0]"
                           >
                             <CheckCircle2 className="h-3.5 w-3.5 text-[#50C6E8]" />
                             <span>{lesson?.title ?? id}</span>
@@ -682,7 +744,7 @@ export default function AccountSettingsView() {
                         <li key={id} className="text-xs text-[#F5F4FF]">
                           <Link
                             href={`/journeys/${journey?.id ?? id}`}
-                            className="inline-flex items-center gap-2 rounded-md border border-[#A5A7C4]/14 bg-[#090B1B]/60 px-3 py-1.5 hover:border-[#6D4AFF]/60"
+                            className="abyss-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs text-[#F5F4FF] transition-colors hover:border-[#A78BFA]/45 hover:text-[#C4B5FD]"
                           >
                             <CheckCircle2 className="h-3.5 w-3.5 text-[#A78BFA]" />
                             <span>{journey?.title ?? id}</span>
@@ -705,7 +767,7 @@ export default function AccountSettingsView() {
                   No quizzes attempted yet. Submit any lesson or journey quiz to track scores here.
                 </p>
               ) : (
-                <ul className="mt-3 divide-y divide-[#A5A7C4]/12 text-xs">
+                <ul className="mt-3 divide-y divide-[#A5A7C4]/10 rounded-2xl abyss-neumo-inset px-4 text-xs">
                   {(progress.quizAttempts.length > 0
                     ? progress.quizAttempts.slice(0, 8)
                     : quizEntries.map((r) => ({
@@ -734,44 +796,48 @@ export default function AccountSettingsView() {
 
         {/* TAB 4: DATA & SYNC */}
         <TabsContent value="storage" className="space-y-6">
-          <Card className="p-6">
-            <h2 className="font-display text-lg font-semibold text-[#F5F4FF]">
+          <Card className="abyss-border-glow relative overflow-hidden rounded-[26px] p-6 sm:p-7">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-24 -left-16 h-56 w-56 rounded-full bg-[#50C6E8]/10 blur-[95px]"
+            />
+            <h2 className="relative font-display text-lg font-semibold tracking-tight text-[#F5F4FF]">
               {user ? 'Supabase Cloud Sync & Reset' : 'Local Observatory Storage'}
             </h2>
-            <p className="mt-1 text-sm leading-relaxed text-[#A5A7C4]">
+            <p className="relative mt-1.5 text-sm leading-relaxed text-[#A5A7C4]">
               {user
                 ? 'Your learning progress, quiz attempts, journey sessions, bookmarks, preferences, and saved Abyss AI conversations are stored in Supabase PostgreSQL protected by Row Level Security.'
                 : 'Your learning progress, quiz scores, completed journey chapters, bookmarks, and preferences are currently stored in your browser. Sign in to sync progress across devices.'}
             </p>
 
-            <div className="mt-5 grid grid-cols-2 gap-4 rounded-xl border border-[#A5A7C4]/12 bg-[#090B1B]/70 p-4 sm:grid-cols-4">
-              <div>
-                <p className="text-xs text-[#A5A7C4]">Explored</p>
+            <div className="relative mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div className="abyss-neumo-inset rounded-2xl px-4 py-3.5">
+                <p className="text-[11px] text-[#A5A7C4]">Explored</p>
                 <p className="mt-1 font-mono text-lg font-semibold text-[#F5F4FF] tabular-nums">
                   {progress.exploredObjectIds.length}
                 </p>
               </div>
-              <div>
-                <p className="text-xs text-[#A5A7C4]">Chapters</p>
+              <div className="abyss-neumo-inset rounded-2xl px-4 py-3.5">
+                <p className="text-[11px] text-[#A5A7C4]">Chapters</p>
                 <p className="mt-1 font-mono text-lg font-semibold text-[#F5F4FF] tabular-nums">
                   {progress.completedChapterIds.length}
                 </p>
               </div>
-              <div>
-                <p className="text-xs text-[#A5A7C4]">Lessons</p>
+              <div className="abyss-neumo-inset rounded-2xl px-4 py-3.5">
+                <p className="text-[11px] text-[#A5A7C4]">Lessons</p>
                 <p className="mt-1 font-mono text-lg font-semibold text-[#F5F4FF] tabular-nums">
                   {progress.completedLessonIds.length}
                 </p>
               </div>
-              <div>
-                <p className="text-xs text-[#A5A7C4]">Bookmarks</p>
+              <div className="abyss-neumo-inset rounded-2xl px-4 py-3.5">
+                <p className="text-[11px] text-[#A5A7C4]">Bookmarks</p>
                 <p className="mt-1 font-mono text-lg font-semibold text-[#F5F4FF] tabular-nums">
                   {progress.bookmarkedObjectIds.length}
                 </p>
               </div>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[#A5A7C4]/12 pt-5">
+            <div className="relative mt-6 flex flex-wrap items-center gap-3 border-t border-[#A5A7C4]/12 pt-5">
               <Button
                 variant="outline"
                 onClick={() => {

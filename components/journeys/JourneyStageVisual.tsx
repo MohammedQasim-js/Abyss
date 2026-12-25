@@ -98,9 +98,9 @@ export default function JourneyStageVisual({
   const insideHorizon = coneRs <= 1.0;
 
   return (
-    <div className="overflow-hidden rounded-xl border border-[#A5A7C4]/18 bg-[#080A18]">
+    <div className="abyss-glass-flat overflow-hidden rounded-[24px]">
       {/* Scene Top Bar with Representation Basis */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#A5A7C4]/12 bg-[#0D1023] px-4 py-2.5 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#A5A7C4]/12 bg-[#0D1023]/85 px-4 py-3 text-xs">
         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
           <span className="font-mono text-[#50C6E8]">{stage.coordinateLabel}</span>
           <span aria-hidden="true" className="text-[#A5A7C4]/45">
@@ -230,13 +230,13 @@ export default function JourneyStageVisual({
               </div>
 
               <div className="grid grid-cols-2 gap-3">
-                <div className="rounded-lg border border-[#A5A7C4]/14 bg-[#101329] p-3">
+                <div className="abyss-neumo-inset rounded-xl p-3">
                   <p className="text-[11px] text-[#A5A7C4]">Escape Velocity</p>
                   <p className="mt-1 font-mono text-base font-semibold text-[#50C6E8] tabular-nums">
                     {(escapeSpeedFracC * 100).toFixed(1)}% c
                   </p>
                 </div>
-                <div className="rounded-lg border border-[#A5A7C4]/14 bg-[#101329] p-3">
+                <div className="abyss-neumo-inset rounded-xl p-3">
                   <p className="text-[11px] text-[#A5A7C4]">Clock Rate (dτ/dt)</p>
                   <p className="mt-1 font-mono text-base font-semibold text-[#F5F4FF] tabular-nums">
                     {approachRelMetrics.timeDilationFactor.toFixed(3)}×
@@ -409,7 +409,7 @@ export default function JourneyStageVisual({
                 return (
                   <div
                     key={clock.label}
-                    className="flex flex-col items-center rounded-xl border border-[#A5A7C4]/14 bg-[#0D1023] p-4 text-center"
+                    className="abyss-neumo-inset flex flex-col items-center rounded-2xl p-4 text-center"
                   >
                     <svg
                       viewBox="0 0 120 120"
@@ -489,7 +489,7 @@ export default function JourneyStageVisual({
                 </div>
               </div>
 
-              <div className="rounded-lg border border-[#A5A7C4]/14 bg-[#101329] p-3.5 text-xs leading-relaxed">
+              <div className="abyss-neumo-inset rounded-xl p-3.5 text-xs leading-relaxed">
                 <p className="font-mono text-[#50C6E8] tabular-nums">
                   1.00 hr distant = {(dilationMetrics.timeDilationFactor * 60).toFixed(1)} min on probe
                 </p>
@@ -644,7 +644,7 @@ export default function JourneyStageVisual({
             <div
               role="tablist"
               aria-label="Choose observer perspective"
-              className="inline-flex flex-wrap gap-1 rounded-lg bg-[#101329] p-1"
+              className="abyss-neumo-inset inline-flex flex-wrap gap-1 rounded-xl p-1"
             >
               <button
                 type="button"
@@ -659,9 +659,9 @@ export default function JourneyStageVisual({
                   }
                 }}
                 className={cn(
-                  'rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap',
+                  'rounded-lg px-3 py-1.5 text-xs font-medium transition-all whitespace-nowrap',
                   perspective === 'distant'
-                    ? 'bg-[#6D4AFF] text-[#F5F4FF]'
+                    ? 'abyss-liquid text-[#F5F4FF]'
                     : 'text-[#A5A7C4] hover:text-[#F5F4FF]'
                 )}
               >
@@ -680,9 +680,9 @@ export default function JourneyStageVisual({
                   }
                 }}
                 className={cn(
-                  'rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap',
+                  'rounded-lg px-3 py-1.5 text-xs font-medium transition-all whitespace-nowrap',
                   perspective === 'infalling'
-                    ? 'bg-[#6D4AFF] text-[#F5F4FF]'
+                    ? 'abyss-liquid text-[#F5F4FF]'
                     : 'text-[#A5A7C4] hover:text-[#F5F4FF]'
                 )}
               >
@@ -696,9 +696,9 @@ export default function JourneyStageVisual({
                 type="button"
                 onClick={() => setMassPreset('stellar')}
                 className={cn(
-                  'rounded-md border px-2.5 py-1 font-mono text-[11px] transition-colors',
+                  'rounded-lg border px-2.5 py-1 font-mono text-[11px] transition-all',
                   massPreset === 'stellar'
-                    ? 'border-[#50C6E8] bg-[#50C6E8]/15 text-[#50C6E8]'
+                    ? 'border-[#50C6E8]/60 bg-[#50C6E8]/15 text-[#50C6E8]'
                     : 'border-[#A5A7C4]/20 text-[#A5A7C4] hover:text-[#F5F4FF]'
                 )}
               >
@@ -708,9 +708,9 @@ export default function JourneyStageVisual({
                 type="button"
                 onClick={() => setMassPreset('supermassive')}
                 className={cn(
-                  'rounded-md border px-2.5 py-1 font-mono text-[11px] transition-colors',
+                  'rounded-lg border px-2.5 py-1 font-mono text-[11px] transition-all',
                   massPreset === 'supermassive'
-                    ? 'border-[#50C6E8] bg-[#50C6E8]/15 text-[#50C6E8]'
+                    ? 'border-[#50C6E8]/60 bg-[#50C6E8]/15 text-[#50C6E8]'
                     : 'border-[#A5A7C4]/20 text-[#A5A7C4] hover:text-[#F5F4FF]'
                 )}
               >
@@ -720,7 +720,7 @@ export default function JourneyStageVisual({
           </div>
 
           <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
-            <div className="rounded-lg border border-[#A5A7C4]/15 bg-[#101329] p-4">
+            <div className="abyss-neumo-inset rounded-xl p-4">
               <p className="font-mono text-[11px] text-[#50C6E8]">What Is Observed</p>
               <p className="mt-1.5 text-xs leading-relaxed text-[#F5F4FF]">
                 {perspective === 'distant'
@@ -728,7 +728,7 @@ export default function JourneyStageVisual({
                   : 'The probe’s onboard clock ticks completely normally. It crosses r = R_s smoothly in finite proper time with no physical wall or pause at the boundary.'}
               </p>
             </div>
-            <div className="rounded-lg border border-[#A5A7C4]/15 bg-[#101329] p-4">
+            <div className="abyss-neumo-inset rounded-xl p-4">
               <p className="font-mono text-[11px] text-[#A78BFA]">Horizon Scale (R_s)</p>
               <p className="mt-1.5 font-mono text-lg font-semibold text-[#F5F4FF] tabular-nums">
                 {massPreset === 'stellar'
@@ -741,7 +741,7 @@ export default function JourneyStageVisual({
                   : 'Wider than Pluto’s entire Solar System orbit'}
               </p>
             </div>
-            <div className="rounded-lg border border-[#A5A7C4]/15 bg-[#101329] p-4">
+            <div className="abyss-neumo-inset rounded-xl p-4">
               <p className="font-mono text-[11px] text-[#E5A952]">Tidal Gradient at Horizon</p>
               <p className="mt-1.5 font-mono text-lg font-semibold text-[#F5F4FF] tabular-nums">
                 {(stage5Metrics.tidalAcceleration2mMS2 / 2).toExponential(1)} s⁻²
@@ -779,7 +779,7 @@ export default function JourneyStageVisual({
       )}
 
       {/* Honest Representation Disclosure Footer */}
-      <div className="flex items-start gap-2 border-t border-[#A5A7C4]/12 bg-[#0B0E20] px-4 py-2.5 text-[11px] leading-relaxed text-[#A5A7C4]">
+      <div className="flex items-start gap-2 border-t border-[#A5A7C4]/12 bg-[#0B0E20]/85 px-4 py-3 text-[11px] leading-relaxed text-[#A5A7C4]">
         <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#50C6E8]" aria-hidden="true" />
         <span>
           <strong className="font-medium text-[#F5F4FF]/90">

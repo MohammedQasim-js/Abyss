@@ -17,6 +17,7 @@ import {
 import { useAuth } from '@/components/providers/AuthProvider';
 import { sanitizeRedirectPath } from '@/lib/supabase/config';
 import { Button, Card, Input, Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui';
+import { Reveal } from '@/components/motion/Reveal';
 
 type AuthMode = 'signin' | 'signup' | 'reset';
 
@@ -131,35 +132,55 @@ export default function AuthView({ initialMode = 'signin' }: { initialMode?: Aut
 
   if (user) {
     return (
-      <div className="mx-auto max-w-lg px-4 py-12 sm:px-6">
-        <Card className="space-y-5 p-6 sm:p-8">
-          <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#50C6E8]/40 bg-[#50C6E8]/15 text-[#50C6E8]">
-              <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <div>
-              <h1 className="font-display text-xl font-semibold text-[#F5F4FF]">
-                Signed In to ABYSS
-              </h1>
-              <p className="text-xs text-[#A5A7C4]">{user.email}</p>
+      <div className="relative mx-auto max-w-xl px-4 py-12 sm:px-6">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+        >
+          <div className="abyss-animate-glow absolute top-0 left-1/2 h-72 w-[460px] max-w-full -translate-x-1/2 rounded-full bg-[#6D4AFF]/20 blur-[110px]" />
+          <div className="absolute right-0 bottom-6 h-48 w-48 rounded-full bg-[#50C6E8]/10 blur-[90px]" />
+        </div>
+
+        <Card
+          variant="elevated"
+          className="abyss-border-glow relative overflow-hidden rounded-[28px] p-6 sm:p-8"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-20 -right-16 h-56 w-56 rounded-full bg-[#6D4AFF]/20 blur-[90px]"
+          />
+          <div className="relative space-y-5">
+            <div className="flex items-center gap-4">
+              <span className="abyss-liquid flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-white">
+                <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div className="min-w-0">
+                <p className="abyss-eyebrow">Authenticated Session</p>
+                <h1 className="mt-1.5 font-display text-xl font-semibold tracking-tight text-[#F5F4FF]">
+                  Signed In to ABYSS
+                </h1>
+                <p className="mt-0.5 truncate font-mono text-[11px] text-[#50C6E8]">
+                  {user.email}
+                </p>
+              </div>
             </div>
-          </div>
 
-          <p className="text-sm leading-relaxed text-[#A5A7C4]">
-            Your observatory progress, completed lessons, guided journeys, quiz history, and
-            preferences sync securely across devices.
-          </p>
+            <p className="text-sm leading-relaxed text-[#A5A7C4]">
+              Your observatory progress, completed lessons, guided journeys, quiz history, and
+              preferences sync securely across devices.
+            </p>
 
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            <Link href="/settings">
-              <Button variant="primary">
-                <span>Open Account &amp; Settings</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Button>
-            </Link>
-            <Link href="/progress">
-              <Button variant="outline">View My Progress</Button>
-            </Link>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <Link href="/settings">
+                <Button variant="primary">
+                  <span>Open Account &amp; Settings</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Button>
+              </Link>
+              <Link href="/progress">
+                <Button variant="outline">View My Progress</Button>
+              </Link>
+            </div>
           </div>
         </Card>
       </div>
@@ -167,24 +188,40 @@ export default function AuthView({ initialMode = 'signin' }: { initialMode?: Aut
   }
 
   return (
-    <div className="mx-auto max-w-xl px-4 py-8 sm:px-6 lg:py-12">
-      <div className="mb-6 space-y-2 text-center">
-        <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl border border-[#6D4AFF]/45 bg-[#6D4AFF]/15 text-[#A78BFA]">
-          <Orbit className="h-5 w-5" aria-hidden="true" />
-        </div>
-        <h1 className="font-display text-2xl font-bold tracking-tight text-[#F5F4FF] sm:text-3xl">
-          ABYSS Observatory Account
-        </h1>
-        <p className="mx-auto max-w-md text-sm leading-relaxed text-[#A5A7C4]">
-          Sign in to sync completed lessons, guided journeys, quiz scores, bookmarks, and saved
-          Abyss AI conversations across devices.
-        </p>
+    <div className="relative mx-auto max-w-2xl px-4 py-10 sm:px-6 lg:py-16">
+      {/* Ambient observatory entry glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+      >
+        <div className="abyss-grid-lines absolute inset-0 opacity-60" />
+        <div className="abyss-animate-glow absolute top-0 left-1/2 h-80 w-[540px] max-w-full -translate-x-1/2 rounded-full bg-[#6D4AFF]/22 blur-[110px]" />
+        <div className="absolute right-0 bottom-10 h-56 w-56 rounded-full bg-[#50C6E8]/12 blur-[90px]" />
+      </div>
+
+      <div className="mb-8 text-center">
+        <Reveal>
+          <span className="abyss-liquid mx-auto flex h-14 w-14 items-center justify-center rounded-[18px] text-white">
+            <Orbit className="h-6 w-6" aria-hidden="true" />
+          </span>
+        </Reveal>
+        <Reveal delay={0.06}>
+          <p className="abyss-eyebrow mt-5">ABYSS Digital Observatory · Member Access</p>
+          <h1 className="abyss-hero-title mt-3 text-[clamp(2rem,5vw,3.25rem)] text-[#F5F4FF]">
+            ABYSS Observatory{' '}
+            <span className="abyss-gradient-text block pb-1">Account</span>
+          </h1>
+          <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-[#A5A7C4] sm:text-[15px]">
+            Sign in to sync completed lessons, guided journeys, quiz scores, bookmarks, and saved
+            Abyss AI conversations across devices.
+          </p>
+        </Reveal>
       </div>
 
       {!supabaseConfigured && (
         <div
           data-testid="supabase-unconfigured-notice"
-          className="mb-6 rounded-xl border border-[#E5A952]/35 bg-[#E5A952]/10 p-4 text-xs leading-relaxed text-[#F5F4FF]"
+          className="mb-6 rounded-2xl border border-[#E5A952]/30 bg-[#E5A952]/[0.07] p-4 text-xs leading-relaxed text-[#F5F4FF] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md"
         >
           <div className="flex items-start gap-2.5">
             <KeyRound
@@ -213,7 +250,15 @@ export default function AuthView({ initialMode = 'signin' }: { initialMode?: Aut
         </div>
       )}
 
-      <Card className="p-6 sm:p-7">
+      <Card
+        variant="elevated"
+        className="abyss-border-glow relative overflow-hidden rounded-[28px] p-6 sm:p-8"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 -left-20 h-56 w-56 rounded-full bg-[#6D4AFF]/20 blur-[90px]"
+        />
+        <div className="relative">
         <Tabs
           value={mode}
           onValueChange={(next) => {
@@ -238,7 +283,7 @@ export default function AuthView({ initialMode = 'signin' }: { initialMode?: Aut
             <div
               role="alert"
               data-testid="auth-error-alert"
-              className="mt-4 flex items-start gap-2.5 rounded-lg border border-rose-400/35 bg-rose-500/10 p-3.5 text-xs leading-relaxed text-rose-100"
+              className="mt-4 flex items-start gap-2.5 rounded-2xl border border-rose-400/35 bg-rose-500/10 p-3.5 text-xs leading-relaxed text-rose-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md"
             >
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" aria-hidden="true" />
               <span>{errorMessage}</span>
@@ -249,7 +294,7 @@ export default function AuthView({ initialMode = 'signin' }: { initialMode?: Aut
             <div
               role="status"
               data-testid="auth-success-alert"
-              className="mt-4 flex items-start gap-2.5 rounded-lg border border-[#50C6E8]/35 bg-[#50C6E8]/10 p-3.5 text-xs leading-relaxed text-[#F5F4FF]"
+              className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#50C6E8]/35 bg-[#50C6E8]/10 p-3.5 text-xs leading-relaxed text-[#F5F4FF] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md"
             >
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#50C6E8]" aria-hidden="true" />
               <span>{successMessage}</span>
@@ -355,15 +400,16 @@ export default function AuthView({ initialMode = 'signin' }: { initialMode?: Aut
           </TabsContent>
         </Tabs>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-[#A5A7C4]/14 pt-4 text-xs text-[#A5A7C4]">
+        <div className="mt-7 flex flex-wrap items-center justify-between gap-2.5 border-t border-[#A5A7C4]/12 pt-5 text-xs text-[#A5A7C4]">
           <span>No account required to explore ABYSS.</span>
           <Link
-            href="/"
-            className="inline-flex items-center gap-1 font-medium text-[#50C6E8] transition-colors hover:text-[#F5F4FF]"
+            href="/app"
+            className="abyss-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-[#7FD8F0] transition-colors hover:border-[#50C6E8]/45 hover:text-[#F5F4FF]"
           >
             <span>Continue exploring as guest</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
+        </div>
         </div>
       </Card>
     </div>

@@ -17,7 +17,10 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="flex flex-col gap-1.5">
         {label && (
-          <label htmlFor={inputId} className="text-xs font-medium text-[#F5F4FF]">
+          <label
+            htmlFor={inputId}
+            className="text-xs font-medium tracking-[0.01em] text-[#F5F4FF]"
+          >
             {label}
           </label>
         )}
@@ -26,12 +29,10 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           id={inputId}
           aria-invalid={Boolean(error) || undefined}
           className={cn(
-            'h-10 w-full rounded-lg border bg-[#090B1B] px-3.5 text-sm text-[#F5F4FF] placeholder:text-[#A5A7C4]/55 transition-colors',
+            'abyss-field h-11 w-full rounded-xl px-3.5 text-sm text-[#F5F4FF] placeholder:text-[#A5A7C4]/50',
             'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#50C6E8]',
             'disabled:cursor-not-allowed disabled:opacity-45',
-            error
-              ? 'border-rose-400/60 focus:border-rose-400'
-              : 'border-[#A5A7C4]/22 hover:border-[#A5A7C4]/40 focus:border-[#6D4AFF]',
+            error && '!border-rose-400/65',
             className
           )}
           {...props}
@@ -39,7 +40,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         {error ? (
           <p className="text-xs text-rose-300">{error}</p>
         ) : helperText ? (
-          <p className="text-xs text-[#A5A7C4]">{helperText}</p>
+          <p className="text-xs leading-relaxed text-[#A5A7C4]">{helperText}</p>
         ) : null}
       </div>
     );
@@ -65,7 +66,10 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
     return (
       <div className="flex flex-col gap-1.5">
         {label && (
-          <label htmlFor={selectId} className="text-xs font-medium text-[#F5F4FF]">
+          <label
+            htmlFor={selectId}
+            className="text-xs font-medium tracking-[0.01em] text-[#F5F4FF]"
+          >
             {label}
           </label>
         )}
@@ -73,8 +77,8 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
           ref={ref}
           id={selectId}
           className={cn(
-            'h-10 w-full rounded-lg border border-[#A5A7C4]/22 bg-[#090B1B] px-3 text-sm text-[#F5F4FF] transition-colors',
-            'hover:border-[#A5A7C4]/40 focus:border-[#6D4AFF]',
+            'abyss-field h-11 w-full cursor-pointer rounded-xl px-3 text-sm text-[#F5F4FF]',
+            'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#50C6E8]',
             'disabled:cursor-not-allowed disabled:opacity-45',
             className
           )}
@@ -86,7 +90,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
             </option>
           ))}
         </select>
-        {helperText && <p className="text-xs text-[#A5A7C4]">{helperText}</p>}
+        {helperText && <p className="text-xs leading-relaxed text-[#A5A7C4]">{helperText}</p>}
       </div>
     );
   }
@@ -127,17 +131,17 @@ export function Switch({
         disabled={disabled}
         onClick={() => onCheckedChange(!checked)}
         className={cn(
-          'relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-colors duration-150',
+          'relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border transition-all duration-300 ease-out',
           checked
-            ? 'border-[#6D4AFF] bg-[#6D4AFF]'
-            : 'border-[#A5A7C4]/25 bg-[#090B1B]',
+            ? 'abyss-liquid border-[#A78BFA]/45'
+            : 'abyss-neumo-inset border-[#A5A7C4]/16',
           disabled && 'cursor-not-allowed opacity-45'
         )}
       >
         <span
           className={cn(
-            'pointer-events-none inline-block h-4 w-4 rounded-full bg-[#F5F4FF] transition-transform duration-150',
-            checked ? 'translate-x-5' : 'translate-x-1'
+            'pointer-events-none inline-block h-5 w-5 rounded-full bg-gradient-to-b from-[#FFFFFF] to-[#D9D4F5] shadow-[0_2px_6px_rgba(3,5,14,0.55)] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]',
+            checked ? 'translate-x-[22px]' : 'translate-x-[3px]'
           )}
         />
       </button>

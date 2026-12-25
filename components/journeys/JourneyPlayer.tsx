@@ -191,19 +191,23 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
       className="mx-auto max-w-[1360px] space-y-6 px-4 py-6 sm:px-6 lg:px-8"
     >
       {/* Top Player Control Bar */}
-      <div className="space-y-4 rounded-xl border border-[#A5A7C4]/16 bg-[#101329] p-4 sm:p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="abyss-card relative space-y-4 overflow-hidden rounded-[26px] p-4 sm:p-5">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 -right-16 h-56 w-56 rounded-full bg-[#6D4AFF]/14 blur-[90px]"
+        />
+        <div className="relative flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2 text-xs text-[#A5A7C4]">
-              <span className="font-mono text-[#50C6E8]">{journey.difficulty}</span>
+            <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-[#A5A7C4]">
+              <span className="text-[#50C6E8]">{journey.difficulty}</span>
               <span aria-hidden="true">·</span>
               <span>{journey.durationLabel}</span>
               <span aria-hidden="true">·</span>
-              <span className="font-mono tabular-nums">
+              <span className="tabular-nums">
                 {completedStagesInJourney} / {journey.chapters.length} stages completed
               </span>
             </div>
-            <h1 className="mt-1 font-display text-xl font-bold tracking-tight text-[#F5F4FF] sm:text-2xl">
+            <h1 className="abyss-hero-title mt-2 text-[clamp(1.5rem,2.6vw,2rem)] text-[#F5F4FF]">
               {journey.title}
             </h1>
           </div>
@@ -214,7 +218,7 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
               type="button"
               onClick={() => setDesktopOverviewOpen((v) => !v)}
               aria-expanded={desktopOverviewOpen}
-              className="hidden h-9 items-center gap-1.5 rounded-lg border border-[#A5A7C4]/22 bg-[#17182B] px-3 text-xs font-medium text-[#F5F4FF] transition-colors hover:border-[#6D4AFF] whitespace-nowrap shrink-0 lg:inline-flex"
+              className="abyss-neumo abyss-neumo-hover hidden h-9 shrink-0 items-center gap-1.5 rounded-xl px-3 text-xs font-medium whitespace-nowrap text-[#F5F4FF] lg:inline-flex"
             >
               <ListOrdered className="h-3.5 w-3.5 text-[#50C6E8]" aria-hidden="true" />
               <span>{desktopOverviewOpen ? 'Hide Overview' : 'Stage Overview'}</span>
@@ -224,7 +228,7 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
               type="button"
               onClick={() => setMobileOverviewOpen((v) => !v)}
               aria-expanded={mobileOverviewOpen}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#A5A7C4]/22 bg-[#17182B] px-3 text-xs font-medium text-[#F5F4FF] transition-colors hover:border-[#6D4AFF] whitespace-nowrap shrink-0 lg:hidden"
+              className="abyss-neumo abyss-neumo-hover inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl px-3 text-xs font-medium whitespace-nowrap text-[#F5F4FF] lg:hidden"
             >
               <ListOrdered className="h-3.5 w-3.5 text-[#50C6E8]" aria-hidden="true" />
               <span>{mobileOverviewOpen ? 'Hide Overview' : 'Stage Overview'}</span>
@@ -234,10 +238,10 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
               type="button"
               onClick={handleTogglePause}
               className={cn(
-                'inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0',
+                'inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl px-3 text-xs font-medium transition-all whitespace-nowrap',
                 isPaused
-                  ? 'border-[#50C6E8] bg-[#50C6E8]/15 text-[#50C6E8]'
-                  : 'border-[#A5A7C4]/22 bg-[#17182B] text-[#F5F4FF] hover:border-[#6D4AFF]'
+                  ? 'border border-[#50C6E8]/50 bg-[#50C6E8]/15 text-[#50C6E8] shadow-[inset_0_2px_6px_rgba(3,5,14,0.45)]'
+                  : 'abyss-neumo abyss-neumo-hover text-[#F5F4FF]'
               )}
             >
               {isPaused ? (
@@ -256,7 +260,7 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
             <button
               type="button"
               onClick={handleExitJourney}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#A5A7C4]/22 bg-[#090B1B] px-3 text-xs font-medium text-[#A5A7C4] transition-colors hover:border-[#A5A7C4]/45 hover:text-[#F5F4FF] whitespace-nowrap shrink-0"
+              className="abyss-neumo abyss-neumo-hover inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl px-3 text-xs font-medium whitespace-nowrap text-[#A5A7C4] hover:text-[#F5F4FF]"
             >
               <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Exit</span>
@@ -265,8 +269,8 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
         </div>
 
         {/* Continuous Stage Progress Bar */}
-        <div className="space-y-1.5">
-          <div className="flex items-center justify-between text-[11px] font-mono text-[#A5A7C4] tabular-nums">
+        <div className="relative space-y-2">
+          <div className="flex items-center justify-between font-mono text-[11px] text-[#A5A7C4] tabular-nums">
             <span>
               {isQuizStep
                 ? 'Final Step · Journey Quiz'
@@ -274,9 +278,9 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
             </span>
             <span>{journeyProgressPct}% progress</span>
           </div>
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#090B1B]">
+          <div className="h-2 w-full overflow-hidden rounded-full bg-[#090B1B] shadow-[inset_0_2px_4px_rgba(0,0,0,0.65)]">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#6D4AFF] to-[#50C6E8] transition-all duration-300"
+              className="h-full rounded-full bg-gradient-to-r from-[#6D4AFF] via-[#A78BFA] to-[#50C6E8] shadow-[0_0_14px_rgba(109,74,255,0.65)] transition-all duration-500"
               style={{ width: `${Math.max(8, journeyProgressPct)}%` }}
             />
           </div>
@@ -287,7 +291,7 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
           <div
             role="status"
             data-testid="journey-paused-banner"
-            className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#E5A952]/35 bg-[#E5A952]/10 px-4 py-3 text-xs"
+            className="abyss-glass-flat relative flex flex-wrap items-center justify-between gap-3 rounded-2xl border-[#E5A952]/35 bg-[#E5A952]/10 px-4 py-3 text-xs"
           >
             <p className="text-[#F5F4FF]">
               <strong className="text-[#E5A952]">Journey Paused.</strong> Your
@@ -297,14 +301,14 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
               <button
                 type="button"
                 onClick={handleTogglePause}
-                className="rounded-md bg-[#6D4AFF] px-3 py-1.5 text-xs font-medium text-[#F5F4FF] hover:bg-[#5B38EE] whitespace-nowrap"
+                className="abyss-liquid rounded-xl px-3.5 py-2 text-xs font-semibold whitespace-nowrap text-[#F5F4FF]"
               >
                 Resume Journey
               </button>
               <button
                 type="button"
                 onClick={handleExitJourney}
-                className="rounded-md border border-[#A5A7C4]/25 bg-[#101329] px-3 py-1.5 text-xs text-[#A5A7C4] hover:text-[#F5F4FF] whitespace-nowrap"
+                className="abyss-neumo abyss-neumo-hover rounded-xl px-3.5 py-2 text-xs text-[#A5A7C4] whitespace-nowrap hover:text-[#F5F4FF]"
               >
                 Back to Catalogue
               </button>
@@ -319,16 +323,17 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
           <aside
             aria-label="Journey stage overview"
             className={cn(
-              'space-y-4 rounded-xl border border-[#A5A7C4]/15 bg-[#101329] p-5 lg:col-span-4 lg:sticky lg:top-20',
+              'abyss-card space-y-4 rounded-[26px] p-5 lg:col-span-4 lg:sticky lg:top-20',
               mobileOverviewOpen ? 'block' : 'hidden',
               desktopOverviewOpen ? 'lg:block' : 'lg:hidden'
             )}
           >
             <div>
-              <h2 className="font-display text-sm font-semibold text-[#F5F4FF]">
+              <p className="abyss-eyebrow">Expedition Roadmap</p>
+              <h2 className="mt-2.5 font-display text-lg font-semibold tracking-[-0.015em] text-[#F5F4FF]">
                 Stage Overview
               </h2>
-              <p className="mt-1 text-xs leading-relaxed text-[#A5A7C4]">
+              <p className="mt-1.5 text-xs leading-relaxed text-[#A5A7C4]">
                 Jump between any stage or complete them sequentially to unlock the
                 journey quiz.
               </p>
@@ -344,10 +349,10 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
                       type="button"
                       onClick={() => navigateToStep(idx)}
                       className={cn(
-                        'flex w-full items-start gap-3 rounded-lg border px-3.5 py-2.5 text-left transition-colors',
+                        'flex w-full items-start gap-3 rounded-2xl border px-3.5 py-2.5 text-left transition-all duration-200',
                         isCurrent
-                          ? 'border-[#6D4AFF] bg-[#17182B]'
-                          : 'border-transparent bg-[#090B1B]/60 hover:border-[#A5A7C4]/22'
+                          ? 'border-[#A78BFA]/45 bg-[#6D4AFF]/14 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
+                          : 'border-transparent bg-[#090B1B]/45 hover:border-[#A78BFA]/25 hover:bg-[#17182B]/70'
                       )}
                     >
                       <span className="mt-0.5 font-mono text-xs text-[#50C6E8] tabular-nums">
@@ -378,10 +383,10 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
                   type="button"
                   onClick={() => navigateToStep(journey.chapters.length)}
                   className={cn(
-                    'flex w-full items-start gap-3 rounded-lg border px-3.5 py-2.5 text-left transition-colors',
+                    'flex w-full items-start gap-3 rounded-2xl border px-3.5 py-2.5 text-left transition-all duration-200',
                     isQuizStep
-                      ? 'border-[#6D4AFF] bg-[#17182B]'
-                      : 'border-transparent bg-[#090B1B]/60 hover:border-[#A5A7C4]/22'
+                      ? 'border-[#E5A952]/45 bg-[#E5A952]/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
+                      : 'border-transparent bg-[#090B1B]/45 hover:border-[#E5A952]/30 hover:bg-[#17182B]/70'
                   )}
                 >
                   <span className="mt-0.5 font-mono text-xs text-[#E5A952]">QZ</span>
@@ -426,25 +431,25 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
         {/* Active Stage OR End-of-Journey Quiz */}
         <article
           className={cn(
-            'space-y-6 rounded-xl border border-[#A5A7C4]/15 bg-[#101329] p-5 sm:p-6',
+            'abyss-glass-flat space-y-6 rounded-[26px] p-5 sm:p-6',
             desktopOverviewOpen ? 'lg:col-span-8' : 'lg:col-span-12'
           )}
         >
           {activeStage ? (
             <>
               {/* Stage Heading */}
-              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#A5A7C4]/14 pb-4">
+              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#A5A7C4]/12 pb-5">
                 <div>
-                  <p className="font-mono text-xs text-[#50C6E8]">
+                  <p className="abyss-eyebrow">
                     Stage {activeStage.chapterNumber} of {journey.chapters.length}
                   </p>
-                  <h2 className="mt-1 font-display text-2xl font-semibold text-[#F5F4FF]">
+                  <h2 className="mt-3 font-display text-[clamp(1.6rem,2.6vw,2.1rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-[#F5F4FF]">
                     {activeStage.title}
                   </h2>
                 </div>
 
                 {progress.completedChapterIds.includes(activeStage.id) && (
-                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#50C6E8]">
+                  <span className="abyss-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[11px] text-[#50C6E8]">
                     <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                     Stage Completed
                   </span>
@@ -461,25 +466,25 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
               {/* Narrative Introduction & Scientific Explanation */}
               <div className="space-y-5">
                 <div>
-                  <h3 className="font-mono text-xs font-medium text-[#A78BFA]">
+                  <h3 className="font-mono text-[11px] font-medium tracking-[0.18em] text-[#A78BFA] uppercase">
                     Narrative Scene
                   </h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-[#F5F4FF]/92">
+                  <p className="mt-2.5 text-[15px] leading-relaxed text-[#F5F4FF]/92">
                     {activeStage.narrative}
                   </p>
                 </div>
 
                 <div className="border-t border-[#A5A7C4]/12 pt-5">
-                  <h3 className="font-mono text-xs font-medium text-[#50C6E8]">
+                  <h3 className="font-mono text-[11px] font-medium tracking-[0.18em] text-[#50C6E8] uppercase">
                     Scientific Explanation
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#A5A7C4]">
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#A5A7C4]">
                     {activeStage.scientificExplanation}
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div className="rounded-lg border border-[#A5A7C4]/14 bg-[#17182B] p-4">
+                  <div className="abyss-neumo-inset rounded-2xl p-4">
                     <p className="text-xs font-semibold text-[#A78BFA]">
                       Key Takeaway
                     </p>
@@ -487,7 +492,7 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
                       {activeStage.keyTakeaway}
                     </p>
                   </div>
-                  <div className="rounded-lg border border-[#A5A7C4]/14 bg-[#17182B] p-4">
+                  <div className="abyss-neumo-inset rounded-2xl p-4">
                     <p className="text-xs font-semibold text-[#50C6E8]">
                       Observational Context
                     </p>
@@ -502,14 +507,14 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
               </div>
 
               {/* Contextual Actions: Ask Abyss AI + Explorer / Physics Lab */}
-              <div className="flex flex-wrap items-center gap-2.5 border-t border-[#A5A7C4]/12 pt-4">
+              <div className="flex flex-wrap items-center gap-2.5 border-t border-[#A5A7C4]/12 pt-5">
                 <button
                   type="button"
                   onClick={handleAskAbyssAI}
-                  className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#6D4AFF]/50 bg-[#6D4AFF]/15 px-3.5 text-xs font-medium text-[#F5F4FF] transition-colors hover:bg-[#6D4AFF]/25 whitespace-nowrap"
+                  className="abyss-liquid inline-flex h-10 items-center gap-2 rounded-xl px-3.5 text-xs font-semibold whitespace-nowrap text-[#F5F4FF]"
                 >
                   <MessageSquare
-                    className="h-3.5 w-3.5 text-[#A78BFA]"
+                    className="h-3.5 w-3.5 text-[#F5F4FF]"
                     aria-hidden="true"
                   />
                   <span>Ask Abyss AI</span>
@@ -522,7 +527,7 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
                         ? `&preset=${activeStage.labLink.presetId}`
                         : ''
                     }`}
-                    className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#A78BFA]/35 bg-[#17182B] px-3.5 text-xs font-medium text-[#A78BFA] transition-colors hover:border-[#A78BFA] hover:text-[#F5F4FF] whitespace-nowrap"
+                    className="abyss-neumo abyss-neumo-hover inline-flex h-10 items-center gap-2 rounded-xl px-3.5 text-xs font-medium whitespace-nowrap text-[#C4B5FD] hover:text-[#F5F4FF]"
                   >
                     <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{activeStage.labLink.label}</span>
@@ -536,7 +541,7 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
                         activeStage.sceneLink.objectId ?? 'sagittarius-a'
                       )?.slug ?? 'sagittarius-a'
                     }`}
-                    className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#50C6E8]/35 bg-[#17182B] px-3.5 text-xs font-medium text-[#50C6E8] transition-colors hover:border-[#50C6E8] hover:text-[#F5F4FF] whitespace-nowrap"
+                    className="abyss-neumo abyss-neumo-hover inline-flex h-10 items-center gap-2 rounded-xl px-3.5 text-xs font-medium whitespace-nowrap text-[#7FD8F0] hover:text-[#F5F4FF]"
                   >
                     <Compass className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{activeStage.sceneLink.label}</span>
@@ -545,8 +550,8 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
               </div>
 
               {/* Quick Stage Checkpoint with Per-Option Feedback */}
-              <div className="rounded-xl border border-[#A5A7C4]/18 bg-[#090B1B] p-5">
-                <p className="font-mono text-xs font-medium text-[#E5A952]">
+              <div className="abyss-neumo-inset rounded-[22px] p-5">
+                <p className="font-mono text-[11px] font-medium tracking-[0.16em] text-[#E5A952] uppercase">
                   Stage Concept Check
                 </p>
                 <p className="mt-1.5 text-sm font-medium text-[#F5F4FF]">
@@ -570,14 +575,14 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
                           completeChapter(activeStage.id);
                         }}
                         className={cn(
-                          'flex min-h-[44px] w-full items-center justify-between gap-3 rounded-lg border px-4 py-2.5 text-left text-xs leading-relaxed transition-colors',
+                          'flex min-h-[44px] w-full items-center justify-between gap-3 rounded-xl border px-4 py-2.5 text-left text-xs leading-relaxed transition-all duration-200',
                           !isAnswered
-                            ? 'border-[#A5A7C4]/20 bg-[#17182B] text-[#F5F4FF] hover:border-[#6D4AFF]'
+                            ? 'abyss-neumo abyss-neumo-hover text-[#F5F4FF]'
                             : isRight
-                              ? 'border-[#50C6E8] bg-[#50C6E8]/15 text-[#F5F4FF]'
+                              ? 'border-[#50C6E8]/60 bg-[#50C6E8]/15 text-[#F5F4FF] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
                               : isPicked
                                 ? 'border-rose-400/70 bg-rose-500/12 text-rose-100'
-                                : 'border-[#A5A7C4]/10 bg-[#101329] text-[#A5A7C4]'
+                                : 'border-[#A5A7C4]/10 bg-[#101329]/70 text-[#A5A7C4]'
                         )}
                       >
                         <span>{opt}</span>
@@ -593,7 +598,7 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
                 </div>
 
                 {stageCheckpointAnswer !== undefined && (
-                  <div className="mt-3.5 rounded-lg border border-[#A5A7C4]/16 bg-[#101329] p-3.5 text-xs leading-relaxed">
+                  <div className="mt-3.5 rounded-2xl border border-[#A5A7C4]/14 bg-[#101329]/75 p-3.5 text-xs leading-relaxed shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
                     <p
                       className={cn(
                         'font-semibold',
@@ -621,12 +626,12 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
               </div>
 
               {/* Previous & Continue Journey Footer */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#A5A7C4]/14 pt-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#A5A7C4]/12 pt-5">
                 <button
                   type="button"
                   disabled={stepIndex === 0}
                   onClick={() => navigateToStep(Math.max(0, stepIndex - 1))}
-                  className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#A5A7C4]/22 bg-[#17182B] px-4 text-xs font-medium text-[#F5F4FF] transition-colors hover:border-[#6D4AFF] disabled:cursor-not-allowed disabled:opacity-40 whitespace-nowrap"
+                  className="abyss-neumo abyss-neumo-hover inline-flex h-10 items-center gap-2 rounded-xl px-4 text-xs font-medium whitespace-nowrap text-[#F5F4FF] disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Previous Stage</span>
@@ -635,7 +640,7 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
                 <button
                   type="button"
                   onClick={handleContinueJourney}
-                  className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#6D4AFF] px-5 text-xs font-medium text-[#F5F4FF] transition-colors hover:bg-[#5B38EE] whitespace-nowrap"
+                  className="abyss-liquid inline-flex h-10 items-center gap-2 rounded-xl px-5 text-xs font-semibold whitespace-nowrap text-[#F5F4FF] transition-transform duration-200 hover:-translate-y-0.5"
                 >
                   <span>
                     {stepIndex < journey.chapters.length - 1
@@ -649,22 +654,22 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
           ) : (
             /* Final End-of-Journey Quiz & Completion Summary */
             <div className="space-y-6">
-              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#A5A7C4]/14 pb-4">
+              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#A5A7C4]/12 pb-5">
                 <div>
-                  <p className="font-mono text-xs text-[#E5A952]">
+                  <p className="font-mono text-[11px] tracking-[0.16em] text-[#E5A952] uppercase">
                     Expedition Assessment · {journey.title}
                   </p>
-                  <h2 className="mt-1 font-display text-2xl font-semibold text-[#F5F4FF]">
+                  <h2 className="mt-3 font-display text-[clamp(1.6rem,2.6vw,2.1rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-[#F5F4FF]">
                     Journey Knowledge Quiz
                   </h2>
-                  <p className="mt-1.5 text-sm text-[#A5A7C4]">
+                  <p className="mt-2 text-sm text-[#A5A7C4]">
                     Verify your understanding of the core astrophysics explored across
                     all {journey.chapters.length} stages.
                   </p>
                 </div>
 
                 {isJourneyDone && (
-                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#50C6E8]">
+                  <span className="abyss-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[11px] text-[#50C6E8]">
                     <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                     Journey Completed
                   </span>
@@ -688,11 +693,11 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
                 }}
               />
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#A5A7C4]/14 pt-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#A5A7C4]/12 pt-5">
                 <button
                   type="button"
                   onClick={() => navigateToStep(journey.chapters.length - 1)}
-                  className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#A5A7C4]/22 bg-[#17182B] px-4 text-xs font-medium text-[#F5F4FF] transition-colors hover:border-[#6D4AFF] whitespace-nowrap"
+                  className="abyss-neumo abyss-neumo-hover inline-flex h-10 items-center gap-2 rounded-xl px-4 text-xs font-medium whitespace-nowrap text-[#F5F4FF]"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Back to Stage {journey.chapters.length}</span>
@@ -702,14 +707,14 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
                   <button
                     type="button"
                     onClick={handleAskAbyssAI}
-                    className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#A5A7C4]/22 bg-[#17182B] px-4 text-xs font-medium text-[#F5F4FF] hover:border-[#6D4AFF] whitespace-nowrap"
+                    className="abyss-neumo abyss-neumo-hover inline-flex h-10 items-center gap-2 rounded-xl px-4 text-xs font-medium whitespace-nowrap text-[#F5F4FF]"
                   >
                     <MessageSquare className="h-3.5 w-3.5 text-[#A78BFA]" aria-hidden="true" />
                     <span>Ask Abyss AI</span>
                   </button>
                   <Link
                     href="/journeys"
-                    className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#6D4AFF] px-4 text-xs font-medium text-[#F5F4FF] hover:bg-[#5B38EE] whitespace-nowrap"
+                    className="abyss-liquid inline-flex h-10 items-center gap-2 rounded-xl px-4 text-xs font-semibold whitespace-nowrap text-[#F5F4FF]"
                   >
                     <span>Return to Journey Catalogue</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

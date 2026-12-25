@@ -25,6 +25,7 @@ import { COSMIC_JOURNEYS, getJourneyBySlug } from '@/lib/data/journeys';
 import { ASTRONOMY_LESSONS, getLessonBySlug } from '@/lib/data/curriculum';
 import { computeOverallMasteryPercent } from '@/lib/storage';
 import { Card } from '@/components/ui';
+import { Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal';
 
 export default function ProgressPage() {
   const { user } = useAuth();
@@ -94,82 +95,113 @@ export default function ProgressPage() {
   };
 
   return (
-    <div className="mx-auto max-w-[1320px] space-y-8 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+    <div className="mx-auto max-w-[1320px] space-y-7 px-4 py-6 sm:px-6 lg:space-y-8 lg:px-8 lg:py-10">
       {/* Header */}
-      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-[#A5A7C4]/14 pb-6">
-        <div>
-          <p className="font-mono text-xs text-[#50C6E8]">
-            Explore · Understand · Experiment · Learn
-          </p>
-          <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-[#F5F4FF]">
-            My Progress
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#A5A7C4]">
-            Track completed lessons, guided journeys, quiz attempts and scores, recently
-            explored objects, and saved observatory bookmarks.
-          </p>
-        </div>
+      <Reveal>
+        <header className="abyss-card abyss-border-glow relative overflow-hidden rounded-[28px] px-6 py-8 sm:px-9 sm:py-10">
+          <div
+            aria-hidden="true"
+            className="abyss-grid-lines pointer-events-none absolute inset-0 opacity-50"
+          />
+          <div
+            aria-hidden="true"
+            className="abyss-animate-glow pointer-events-none absolute -top-24 -left-16 h-64 w-64 rounded-full bg-[#6D4AFF]/22 blur-[100px]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-12 -bottom-24 h-60 w-60 rounded-full bg-[#50C6E8]/12 blur-[95px]"
+          />
 
-        <div className="flex flex-col items-start gap-1 text-left sm:items-end sm:text-right">
-          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#A5A7C4]">
-            {persistenceProvider === 'supabase' && (
-              <Cloud className="h-3.5 w-3.5 text-[#50C6E8]" aria-hidden="true" />
-            )}
-            <span>
-              Storage:{' '}
-              {persistenceProvider === 'supabase'
-                ? 'Supabase Cloud Sync'
-                : 'Local Browser Persistence'}
-            </span>
-          </span>
-          <Link
-            href="/settings"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#A78BFA] transition-colors hover:text-[#F5F4FF]"
-          >
-            <span>Manage profile &amp; data in Settings</span>
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
-        </div>
-      </header>
+          <div className="relative flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <p className="abyss-eyebrow">Explore · Understand · Experiment · Learn</p>
+              <h1 className="abyss-hero-title mt-3 text-[clamp(2rem,4.5vw,3rem)] text-[#F5F4FF]">
+                My <span className="abyss-gradient-text">Progress</span>
+              </h1>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A5A7C4] sm:text-[15px]">
+                Track completed lessons, guided journeys, quiz attempts and scores, recently
+                explored objects, and saved observatory bookmarks.
+              </p>
+            </div>
+
+            <div className="flex flex-col items-start gap-2.5 text-left sm:items-end sm:text-right">
+              <span className="abyss-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[11px] text-[#C9CBE0]">
+                {persistenceProvider === 'supabase' && (
+                  <Cloud className="h-3.5 w-3.5 text-[#50C6E8]" aria-hidden="true" />
+                )}
+                <span>
+                  Storage:{' '}
+                  {persistenceProvider === 'supabase'
+                    ? 'Supabase Cloud Sync'
+                    : 'Local Browser Persistence'}
+                </span>
+              </span>
+              <Link
+                href="/settings"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#C4B5FD] transition-colors hover:text-[#F5F4FF]"
+              >
+                <span>Manage profile &amp; data in Settings</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </header>
+      </Reveal>
 
       {!user && (
-        <Card
-          variant="elevated"
-          className="flex flex-col items-start justify-between gap-4 border-[#6D4AFF]/30 p-5 sm:flex-row sm:items-center"
-        >
-          <div>
-            <p className="font-display text-base font-semibold text-[#F5F4FF]">
-              Save Your Progress Across Devices
-            </p>
-            <p className="mt-1 text-xs leading-relaxed text-[#A5A7C4]">
-              You&apos;re tracking progress locally as a guest. Sign in or create an account
-              anytime to sync your lessons, journeys, quizzes, and bookmarks to Supabase and
-              preserve your local progress automatically.
-            </p>
-          </div>
-          <Link
-            href="/auth?next=/progress"
-            className="inline-flex h-9 shrink-0 items-center gap-2 rounded-lg bg-[#6D4AFF] px-4 text-xs font-medium text-[#F5F4FF] transition-colors hover:bg-[#5C39F0] whitespace-nowrap"
+        <Reveal>
+          <Card
+            variant="elevated"
+            className="abyss-border-glow relative flex flex-col items-start justify-between gap-4 overflow-hidden border-[#6D4AFF]/30 p-5 sm:flex-row sm:items-center sm:p-6"
           >
-            <LogIn className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Sign In to Sync</span>
-          </Link>
-        </Card>
+            <div
+              aria-hidden="true"
+              className="abyss-animate-glow pointer-events-none absolute -top-20 -right-10 h-52 w-52 rounded-full bg-[#6D4AFF]/22 blur-[90px]"
+            />
+            <div className="relative">
+              <p className="font-display text-base font-semibold text-[#F5F4FF]">
+                Save Your Progress Across Devices
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-[#A5A7C4]">
+                You&apos;re tracking progress locally as a guest. Sign in or create an account
+                anytime to sync your lessons, journeys, quizzes, and bookmarks to Supabase and
+                preserve your local progress automatically.
+              </p>
+            </div>
+            <Link
+              href="/auth?next=/progress"
+              className="abyss-liquid relative inline-flex h-10 shrink-0 items-center gap-2 rounded-xl px-4 text-xs font-semibold text-white transition-transform duration-200 hover:-translate-y-0.5 whitespace-nowrap"
+            >
+              <LogIn className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Sign In to Sync</span>
+            </Link>
+          </Card>
+        </Reveal>
       )}
 
       {/* Mastery Banner & Tracked Counters */}
-      <Card className="p-6">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+      <Reveal delay={0.05}>
+      <Card className="abyss-border-glow relative overflow-hidden rounded-[26px] p-6 sm:p-7">
+        <div
+          aria-hidden="true"
+          className="abyss-animate-glow pointer-events-none absolute -top-24 -left-16 h-64 w-64 rounded-full bg-[#6D4AFF]/18 blur-[100px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-16 -bottom-24 h-56 w-56 rounded-full bg-[#50C6E8]/10 blur-[95px]"
+        />
+        <div className="relative flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-xs text-[#A5A7C4]">Overall Observatory Mastery</p>
+            <p className="abyss-eyebrow">Observatory Mastery</p>
             <p
               data-testid="progress-mastery-pct"
-              className="mt-1 font-mono text-3xl font-bold text-[#F5F4FF] tabular-nums"
+              className="mt-2 font-display text-4xl font-bold tracking-tight text-[#F5F4FF] tabular-nums"
             >
-              {masteryPercent}%
+              {masteryPercent}
+              <span className="ml-0.5 text-lg font-medium text-[#A78BFA]">%</span>
             </p>
           </div>
-          <p className="font-mono text-xs text-[#50C6E8]">
+          <p className="abyss-pill rounded-full px-3.5 py-1.5 font-mono text-[11px] tracking-[0.06em] text-[#7FD8F0]">
             Rank:{' '}
             {masteryPercent >= 80
               ? 'Senior Observer'
@@ -179,16 +211,16 @@ export default function ProgressPage() {
           </p>
         </div>
 
-        <div className="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-[#090B1B]">
+        <div className="relative mt-5 h-2.5 w-full overflow-hidden rounded-full bg-[#090B1B] shadow-[inset_0_2px_4px_rgba(0,0,0,0.65)]">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-[#6D4AFF] to-[#50C6E8] transition-all duration-300"
+            className="h-full rounded-full bg-gradient-to-r from-[#6D4AFF] via-[#A78BFA] to-[#50C6E8] shadow-[0_0_14px_rgba(109,74,255,0.65)] transition-all duration-500"
             style={{ width: `${Math.max(4, masteryPercent)}%` }}
           />
         </div>
 
-        <div className="mt-6 grid grid-cols-2 gap-4 border-t border-[#A5A7C4]/12 pt-5 sm:grid-cols-3 lg:grid-cols-5">
-          <div>
-            <div className="flex items-center gap-1.5 text-xs text-[#A5A7C4]">
+        <div className="relative mt-6 grid grid-cols-2 gap-3 border-t border-[#A5A7C4]/12 pt-5 sm:grid-cols-3 lg:grid-cols-5">
+          <div className="abyss-neumo-inset rounded-2xl px-4 py-3.5">
+            <div className="flex items-center gap-1.5 text-[11px] text-[#A5A7C4]">
               <BookOpen className="h-3.5 w-3.5 text-[#50C6E8]" aria-hidden="true" />
               <span>Lessons Completed</span>
             </div>
@@ -203,8 +235,8 @@ export default function ProgressPage() {
             </p>
           </div>
 
-          <div>
-            <div className="flex items-center gap-1.5 text-xs text-[#A5A7C4]">
+          <div className="abyss-neumo-inset rounded-2xl px-4 py-3.5">
+            <div className="flex items-center gap-1.5 text-[11px] text-[#A5A7C4]">
               <Route className="h-3.5 w-3.5 text-[#A78BFA]" aria-hidden="true" />
               <span>Journeys Completed</span>
             </div>
@@ -219,8 +251,8 @@ export default function ProgressPage() {
             </p>
           </div>
 
-          <div>
-            <div className="flex items-center gap-1.5 text-xs text-[#A5A7C4]">
+          <div className="abyss-neumo-inset rounded-2xl px-4 py-3.5">
+            <div className="flex items-center gap-1.5 text-[11px] text-[#A5A7C4]">
               <Award className="h-3.5 w-3.5 text-[#E5A952]" aria-hidden="true" />
               <span>Quiz Attempts</span>
             </div>
@@ -232,8 +264,8 @@ export default function ProgressPage() {
             </p>
           </div>
 
-          <div>
-            <div className="flex items-center gap-1.5 text-xs text-[#A5A7C4]">
+          <div className="abyss-neumo-inset rounded-2xl px-4 py-3.5">
+            <div className="flex items-center gap-1.5 text-[11px] text-[#A5A7C4]">
               <Orbit className="h-3.5 w-3.5 text-[#50C6E8]" aria-hidden="true" />
               <span>Objects Explored</span>
             </div>
@@ -245,8 +277,8 @@ export default function ProgressPage() {
             </p>
           </div>
 
-          <div>
-            <div className="flex items-center gap-1.5 text-xs text-[#A5A7C4]">
+          <div className="abyss-neumo-inset rounded-2xl px-4 py-3.5">
+            <div className="flex items-center gap-1.5 text-[11px] text-[#A5A7C4]">
               <CheckCircle2 className="h-3.5 w-3.5 text-[#A78BFA]" aria-hidden="true" />
               <span>Journey Stages</span>
             </div>
@@ -259,24 +291,34 @@ export default function ProgressPage() {
           </div>
         </div>
       </Card>
+      </Reveal>
 
       {/* Two-Column Breakdown */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Left: Journeys + Quiz Scores & Attempt Log */}
         <div className="space-y-6 lg:col-span-7">
-          <Card className="p-6">
-            <div className="flex items-center justify-between">
-              <h2 className="font-display text-lg font-semibold text-[#F5F4FF]">
-                Guided Journeys
-              </h2>
+          <Stagger className="space-y-6">
+          <StaggerItem>
+          <Card className="relative overflow-hidden rounded-[26px] p-6 sm:p-7">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-24 -right-16 h-56 w-56 rounded-full bg-[#6D4AFF]/15 blur-[95px]"
+            />
+            <div className="relative flex items-center justify-between gap-3">
+              <div>
+                <p className="abyss-eyebrow">Guided Expeditions</p>
+                <h2 className="mt-2 font-display text-lg font-semibold tracking-tight text-[#F5F4FF]">
+                  Guided Journeys
+                </h2>
+              </div>
               <Link
                 href="/journeys"
-                className="text-xs font-medium text-[#A78BFA] hover:text-[#F5F4FF]"
+                className="abyss-pill inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-[#C4B5FD] transition-colors hover:border-[#A78BFA]/45 hover:text-white"
               >
                 Browse Journeys
               </Link>
             </div>
-            <div className="mt-4 space-y-3.5">
+            <div className="relative mt-4 space-y-3">
               {COSMIC_JOURNEYS.map((journey) => {
                 const done = journey.chapters.filter((ch) =>
                   progress.completedChapterIds.includes(ch.id)
@@ -298,19 +340,19 @@ export default function ProgressPage() {
                   <Link
                     key={journey.id}
                     href={`/journeys/${journey.id}`}
-                    className="block rounded-lg border border-[#A5A7C4]/12 bg-[#090B1B]/60 p-4 transition-colors hover:border-[#6D4AFF]/55"
+                    className="group block rounded-2xl abyss-glass-flat p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#A78BFA]/40"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="text-sm font-medium text-[#F5F4FF]">
+                      <p className="text-sm font-medium text-[#F5F4FF] transition-colors group-hover:text-[#C4B5FD]">
                         {journey.title}
                       </p>
-                      <span className="font-mono text-xs text-[#50C6E8] tabular-nums">
+                      <span className="font-mono text-xs text-[#7FD8F0] tabular-nums">
                         {done} / {journey.chapters.length} stages · {statusLabel}
                       </span>
                     </div>
-                    <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#17182B]">
+                    <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#090B1B] shadow-[inset_0_1px_2px_rgba(0,0,0,0.6)]">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-[#6D4AFF] to-[#50C6E8] transition-all duration-300"
+                        className="h-full rounded-full bg-gradient-to-r from-[#6D4AFF] via-[#A78BFA] to-[#50C6E8] shadow-[0_0_10px_rgba(109,74,255,0.55)] transition-all duration-500"
                         style={{ width: `${pct}%` }}
                       />
                     </div>
@@ -319,28 +361,37 @@ export default function ProgressPage() {
               })}
             </div>
           </Card>
+          </StaggerItem>
 
           {/* Quiz Scores & Attempts */}
-          <Card className="p-6">
-            <div className="flex items-center justify-between">
-              <h2 className="font-display text-lg font-semibold text-[#F5F4FF]">
-                Quiz Scores &amp; Attempts
-              </h2>
+          <StaggerItem>
+          <Card className="relative overflow-hidden rounded-[26px] p-6 sm:p-7">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-24 -left-16 h-56 w-56 rounded-full bg-[#50C6E8]/10 blur-[95px]"
+            />
+            <div className="relative flex items-center justify-between gap-3">
+              <div>
+                <p className="abyss-eyebrow">Knowledge Checks</p>
+                <h2 className="mt-2 font-display text-lg font-semibold tracking-tight text-[#F5F4FF]">
+                  Quiz Scores &amp; Attempts
+                </h2>
+              </div>
               <Link
                 href="/learning"
-                className="text-xs font-medium text-[#A78BFA] hover:text-[#F5F4FF]"
+                className="abyss-pill inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-[#7FD8F0] transition-colors hover:border-[#50C6E8]/45 hover:text-white"
               >
                 Open Learning Hub
               </Link>
             </div>
 
             {quizEntries.length === 0 ? (
-              <p className="mt-4 text-sm text-[#A5A7C4]">
+              <p className="relative mt-4 text-sm leading-relaxed text-[#A5A7C4]">
                 No quizzes submitted yet. Complete a knowledge check inside any Learning
                 Hub lesson or Guided Journey to record your scores here.
               </p>
             ) : (
-              <ul className="mt-4 divide-y divide-[#A5A7C4]/12">
+              <ul className="relative mt-4 divide-y divide-[#A5A7C4]/10 rounded-2xl abyss-neumo-inset px-4">
                 {quizEntries.map((rec) => {
                   const meta = resolveQuizMeta(rec.lessonId, rec.title);
                   const pct = Math.round((rec.bestScore / rec.totalQuestions) * 100);
@@ -377,15 +428,15 @@ export default function ProgressPage() {
             )}
 
             {progress.quizAttempts.length > 0 && (
-              <div className="mt-5 border-t border-[#A5A7C4]/12 pt-4">
-                <p className="font-mono text-xs text-[#A5A7C4]">
+              <div className="relative mt-5 border-t border-[#A5A7C4]/12 pt-4">
+                <p className="font-mono text-[11px] tracking-[0.1em] text-[#A5A7C4] uppercase">
                   Recent Quiz Activity
                 </p>
-                <ul className="mt-2.5 space-y-1.5 text-xs">
+                <ul className="mt-3 space-y-1.5 text-xs">
                   {progress.quizAttempts.slice(0, 5).map((attempt) => (
                     <li
                       key={attempt.id}
-                      className="flex items-center justify-between gap-2 text-[#A5A7C4]"
+                      className="flex items-center justify-between gap-2 rounded-xl abyss-glass-flat px-3 py-2 text-[#A5A7C4]"
                     >
                       <span className="truncate text-[#F5F4FF]/85">
                         {attempt.title}
@@ -399,20 +450,25 @@ export default function ProgressPage() {
               </div>
             )}
           </Card>
+          </StaggerItem>
 
           {/* Completed Lessons Checklist */}
-          <Card className="p-6">
-            <div className="flex items-center justify-between">
-              <h2 className="font-display text-lg font-semibold text-[#F5F4FF]">
-                Completed Lessons
-              </h2>
-              <span className="font-mono text-xs text-[#A5A7C4] tabular-nums">
+          <StaggerItem>
+          <Card className="relative overflow-hidden rounded-[26px] p-6 sm:p-7">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <p className="abyss-eyebrow">Curriculum Milestones</p>
+                <h2 className="mt-2 font-display text-lg font-semibold tracking-tight text-[#F5F4FF]">
+                  Completed Lessons
+                </h2>
+              </div>
+              <span className="abyss-pill rounded-full px-3 py-1.5 font-mono text-[11px] text-[#7FD8F0] tabular-nums">
                 {progress.completedLessonIds.length} / {ASTRONOMY_LESSONS.length}
               </span>
             </div>
 
             {progress.completedLessonIds.length === 0 ? (
-              <p className="mt-4 text-sm text-[#A5A7C4]">
+              <p className="mt-4 text-sm leading-relaxed text-[#A5A7C4]">
                 No lessons marked complete yet. Open any topic in the Learning Hub to
                 begin.
               </p>
@@ -425,7 +481,7 @@ export default function ProgressPage() {
                     <Link
                       key={id}
                       href={`/learning/${lesson.id}`}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#50C6E8]/30 bg-[#17182B] px-3 py-1.5 text-xs font-medium text-[#F5F4FF] transition-colors hover:border-[#50C6E8]"
+                      className="abyss-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-[#F5F4FF] transition-colors hover:border-[#50C6E8]/45 hover:text-[#7FD8F0]"
                     >
                       <CheckCircle2
                         className="h-3.5 w-3.5 text-[#50C6E8]"
@@ -438,48 +494,57 @@ export default function ProgressPage() {
               </div>
             )}
           </Card>
+          </StaggerItem>
+          </Stagger>
         </div>
 
         {/* Right: Recently Viewed Lessons, Recently Explored Objects & Saved Bookmarks */}
-        <div className="space-y-6 lg:col-span-5">
-          <Card className="p-6">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Clock className="h-4 w-4 text-[#50C6E8]" aria-hidden="true" />
-                <h2 className="font-display text-lg font-semibold text-[#F5F4FF]">
+        <Stagger className="space-y-6 lg:col-span-5" delay={0.08}>
+          <StaggerItem>
+          <Card className="abyss-border-glow relative overflow-hidden rounded-[26px] p-6 sm:p-7">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-24 -right-16 h-56 w-56 rounded-full bg-[#50C6E8]/12 blur-[95px]"
+            />
+            <div className="relative flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <span className="abyss-neumo flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-[#7FD8F0]">
+                  <Clock className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <h2 className="font-display text-lg font-semibold tracking-tight text-[#F5F4FF]">
                   Recently Viewed Lessons
                 </h2>
               </div>
               <Link
                 href="/learning"
-                className="text-xs font-medium text-[#A78BFA] hover:text-[#F5F4FF]"
+                className="text-xs font-medium text-[#C4B5FD] transition-colors hover:text-[#F5F4FF]"
               >
                 All Lessons
               </Link>
             </div>
 
             {recentLessons.length === 0 ? (
-              <p className="mt-4 text-sm text-[#A5A7C4]">
+              <p className="relative mt-4 text-sm leading-relaxed text-[#A5A7C4]">
                 Lessons you open in the Learning Hub will appear here for quick review.
               </p>
             ) : (
-              <ul className="mt-4 space-y-2">
+              <ul className="relative mt-4 space-y-2">
                 {recentLessons.slice(0, 5).map((lesson) => (
                   <li key={lesson.id}>
                     <Link
                       href={`/learning/${lesson.id}`}
-                      className="flex items-center justify-between gap-2 rounded-lg border border-[#A5A7C4]/12 bg-[#090B1B]/60 px-3.5 py-2.5 text-xs transition-colors hover:border-[#6D4AFF]/55"
+                      className="group flex items-center justify-between gap-2 rounded-2xl abyss-glass-flat px-3.5 py-3 text-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#A78BFA]/40"
                     >
                       <div className="min-w-0">
-                        <p className="truncate font-medium text-[#F5F4FF]">
+                        <p className="truncate font-medium text-[#F5F4FF] transition-colors group-hover:text-[#C4B5FD]">
                           {lesson.title}
                         </p>
-                        <p className="text-[11px] text-[#A5A7C4]">
+                        <p className="mt-0.5 text-[11px] text-[#A5A7C4]">
                           {lesson.category} · {lesson.difficulty}
                         </p>
                       </div>
                       <ArrowRight
-                        className="h-3.5 w-3.5 shrink-0 text-[#50C6E8]"
+                        className="h-3.5 w-3.5 shrink-0 text-[#50C6E8] transition-transform duration-300 group-hover:translate-x-0.5"
                         aria-hidden="true"
                       />
                     </Link>
@@ -488,27 +553,36 @@ export default function ProgressPage() {
               </ul>
             )}
           </Card>
+          </StaggerItem>
 
-          <Card className="p-6">
-            <div className="flex items-center justify-between">
-              <h2 className="font-display text-lg font-semibold text-[#F5F4FF]">
-                Recently Explored Objects
-              </h2>
+          <StaggerItem>
+          <Card className="relative overflow-hidden rounded-[26px] p-6 sm:p-7">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-24 -right-16 h-56 w-56 rounded-full bg-[#6D4AFF]/15 blur-[95px]"
+            />
+            <div className="relative flex items-center justify-between gap-3">
+              <div>
+                <p className="abyss-eyebrow">Exploration Log</p>
+                <h2 className="mt-2 font-display text-lg font-semibold tracking-tight text-[#F5F4FF]">
+                  Recently Explored Objects
+                </h2>
+              </div>
               <Link
                 href="/explorer"
-                className="text-xs font-medium text-[#A78BFA] hover:text-[#F5F4FF]"
+                className="text-xs font-medium text-[#C4B5FD] transition-colors hover:text-[#F5F4FF]"
               >
                 Explorer
               </Link>
             </div>
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="relative mt-4 flex flex-wrap gap-2">
               {progress.exploredObjectIds.map((id) => {
                 const item = resolveDisplayItem(id);
                 return (
                   <Link
                     key={id}
                     href={item.href}
-                    className="rounded-lg border border-[#A5A7C4]/16 bg-[#17182B] px-3 py-1.5 text-xs font-medium text-[#F5F4FF] transition-colors hover:border-[#50C6E8]/60 hover:text-[#50C6E8]"
+                    className="abyss-pill rounded-full px-3.5 py-1.5 text-xs font-medium text-[#F5F4FF] transition-colors hover:border-[#50C6E8]/45 hover:text-[#7FD8F0]"
                   >
                     {item.name}
                   </Link>
@@ -516,33 +590,42 @@ export default function ProgressPage() {
               })}
             </div>
           </Card>
+          </StaggerItem>
 
-          <Card className="p-6">
-            <div className="flex items-center justify-between">
-              <h2 className="font-display text-lg font-semibold text-[#F5F4FF]">
-                Saved Bookmarks
-              </h2>
-              <span className="font-mono text-xs text-[#A5A7C4] tabular-nums">
+          <StaggerItem>
+          <Card className="abyss-border-glow relative overflow-hidden rounded-[26px] p-6 sm:p-7">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-20 -left-16 h-52 w-52 rounded-full bg-[#E5A952]/10 blur-[90px]"
+            />
+            <div className="relative flex items-center justify-between gap-3">
+              <div>
+                <p className="abyss-eyebrow">Saved Targets</p>
+                <h2 className="mt-2 font-display text-lg font-semibold tracking-tight text-[#F5F4FF]">
+                  Saved Bookmarks
+                </h2>
+              </div>
+              <span className="abyss-pill rounded-full px-3 py-1.5 font-mono text-[11px] text-[#F0C377] tabular-nums">
                 {progress.bookmarkedObjectIds.length} saved
               </span>
             </div>
 
             {progress.bookmarkedObjectIds.length === 0 ? (
-              <p className="mt-4 text-sm text-[#A5A7C4]">
+              <p className="relative mt-4 text-sm leading-relaxed text-[#A5A7C4]">
                 No bookmarked celestial objects yet. Bookmark any target in Cosmic
                 Explorer to revisit it quickly.
               </p>
             ) : (
-              <ul className="mt-4 space-y-2.5">
+              <ul className="relative mt-4 space-y-2.5">
                 {progress.bookmarkedObjectIds.map((id) => {
                   const item = resolveDisplayItem(id);
                   return (
                     <li
                       key={id}
-                      className="flex items-center justify-between gap-3 rounded-lg border border-[#A5A7C4]/12 bg-[#090B1B]/60 px-3.5 py-2.5"
+                      className="flex items-center justify-between gap-3 rounded-2xl abyss-glass-flat px-3.5 py-3"
                     >
                       <Link href={item.href} className="group min-w-0 flex-1">
-                        <p className="flex items-center gap-2 text-sm font-medium text-[#F5F4FF] group-hover:text-[#A78BFA] transition-colors">
+                        <p className="flex items-center gap-2 text-sm font-medium text-[#F5F4FF] transition-colors group-hover:text-[#A78BFA]">
                           <Bookmark
                             className="h-3.5 w-3.5 shrink-0 text-[#E5A952]"
                             fill="currentColor"
@@ -558,7 +641,7 @@ export default function ProgressPage() {
                         type="button"
                         onClick={() => toggleBookmark(id)}
                         aria-label={`Remove ${item.name} from bookmarks`}
-                        className="rounded-md p-1.5 text-[#A5A7C4] transition-colors hover:bg-[#17182B] hover:text-rose-300"
+                        className="abyss-neumo abyss-neumo-hover rounded-lg p-2 text-[#A5A7C4] hover:text-rose-300"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -568,7 +651,8 @@ export default function ProgressPage() {
               </ul>
             )}
           </Card>
-        </div>
+          </StaggerItem>
+        </Stagger>
       </div>
     </div>
   );

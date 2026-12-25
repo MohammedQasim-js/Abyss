@@ -16,22 +16,22 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-[#6D4AFF] text-[#F5F4FF] hover:bg-[#5C39F0] active:bg-[#4F2EE0] border border-transparent shadow-sm',
+    'abyss-liquid text-[#F5F4FF] border border-[#A78BFA]/35 hover:text-white active:translate-y-px',
   secondary:
-    'bg-[#17182B] text-[#F5F4FF] hover:bg-[#1F213B] active:bg-[#252847] border border-[#A5A7C4]/22',
+    'abyss-neumo abyss-neumo-hover text-[#F5F4FF] hover:text-white',
   outline:
-    'bg-transparent text-[#F5F4FF] hover:bg-[#17182B]/70 active:bg-[#17182B] border border-[#A5A7C4]/25 hover:border-[#A78BFA]/55',
+    'bg-[#101329]/55 text-[#F5F4FF] border border-[#A5A7C4]/22 hover:border-[#A78BFA]/55 hover:bg-[#17182B]/85 active:bg-[#17182B]',
   ghost:
     'bg-transparent text-[#A5A7C4] hover:text-[#F5F4FF] hover:bg-[#17182B]/80 active:bg-[#17182B] border border-transparent',
   danger:
-    'bg-rose-500/15 text-rose-200 hover:bg-rose-500/25 active:bg-rose-500/30 border border-rose-400/35',
+    'bg-rose-500/12 text-rose-200 hover:bg-rose-500/22 active:bg-rose-500/28 border border-rose-400/35 hover:border-rose-300/55',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: 'h-8 px-3 text-xs gap-1.5 rounded-lg',
-  md: 'h-10 px-4 text-sm gap-2 rounded-lg',
-  lg: 'h-11 px-5 text-sm gap-2 rounded-lg',
-  icon: 'h-10 w-10 p-0 rounded-lg justify-center',
+  sm: 'h-9 px-3.5 text-xs gap-1.5 rounded-[10px]',
+  md: 'h-10 px-5 text-sm gap-2 rounded-xl',
+  lg: 'h-12 px-6 text-[15px] gap-2 rounded-xl',
+  icon: 'h-10 w-10 p-0 rounded-xl justify-center',
 };
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -57,7 +57,8 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         disabled={isDisabled}
         aria-busy={isLoading || undefined}
         className={cn(
-          'inline-flex items-center justify-center font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer select-none',
+          'relative inline-flex items-center justify-center font-semibold tracking-[-0.01em] whitespace-nowrap shrink-0 cursor-pointer select-none',
+          'transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 ease-out',
           'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#50C6E8]',
           'disabled:opacity-45 disabled:cursor-not-allowed disabled:pointer-events-none',
           VARIANT_CLASSES[variant],
