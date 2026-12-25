@@ -13,6 +13,7 @@ import {
 import crabPulsarImg from '@/src/assets/images/observatory_crab_pulsar_1797083637206.jpg';
 import { ASTRONOMY_LESSONS } from '@/lib/data/curriculum';
 import { Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal';
+import { Button, SegmentedControl } from '@/components/ui';
 import { CELESTIAL_OBJECTS, getObjectById } from '@/lib/data/celestial-catalog';
 import { COSMIC_JOURNEYS } from '@/lib/data/journeys';
 import { computeOverallMasteryPercent } from '@/lib/storage';
@@ -166,13 +167,15 @@ export default function LearningHubView({
                 Explore the 30 Hz pulsar inside Taurus
               </p>
             </div>
-            <button
+            <Button
               type="button"
+              variant="primary"
+              size="sm"
               onClick={() => onOpenScene('crab-pulsar', 'crab-neutron-star')}
-              className="abyss-liquid shrink-0 rounded-xl px-3.5 py-2 text-xs font-semibold whitespace-nowrap text-white transition-transform duration-200 hover:-translate-y-0.5"
+              className="shrink-0 whitespace-nowrap text-xs"
             >
               Open in 3D
-            </button>
+            </Button>
           </div>
         </Reveal>
       </div>
@@ -192,24 +195,16 @@ export default function LearningHubView({
             </div>
 
             {/* Interactive Difficulty Filter Tabs */}
-            <div className="abyss-neumo-inset mt-4 flex flex-wrap gap-1 rounded-[14px] p-1">
-              {(['All', 'Beginner', 'Intermediate', 'Advanced'] as const).map(
-                (level) => (
-                  <button
-                    key={level}
-                    type="button"
-                    onClick={() => setDifficultyFilter(level)}
-                    className={`shrink-0 rounded-[10px] px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-all duration-200 ${
-                      difficultyFilter === level
-                        ? 'abyss-liquid text-[#F5F4FF]'
-                        : 'text-[#A5A7C4] hover:bg-[#17182B]/60 hover:text-[#F5F4FF]'
-                    }`}
-                  >
-                    {level}
-                  </button>
-                )
+            <SegmentedControl
+              label="Filter curriculum modules by difficulty"
+              value={difficultyFilter}
+              onValueChange={(next) => setDifficultyFilter(next)}
+              size="sm"
+              options={(['All', 'Beginner', 'Intermediate', 'Advanced'] as const).map(
+                (level) => ({ value: level, label: level })
               )}
-            </div>
+              className="mt-4 max-w-full"
+            />
 
             <div className="mt-4 space-y-2">
               {filteredLessons.map((lesson) => {
@@ -306,25 +301,29 @@ export default function LearningHubView({
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="text-[#F0C377]">Clear saved progress?</span>
                   <div className="flex items-center gap-2">
-                    <button
+                    <Button
                       type="button"
+                      variant="danger"
+                      size="sm"
                       onClick={() => {
                         onResetProgress();
                         setSubmittedQuizLessons({});
                         setQuizSelections({});
                         setConfirmReset(false);
                       }}
-                      className="rounded-lg border border-rose-400/45 bg-rose-500/18 px-3 py-1.5 text-xs font-medium text-rose-100 transition-colors hover:bg-rose-500/30"
+                      className="h-7 rounded-lg px-3 text-xs"
                     >
                       Confirm
-                    </button>
-                    <button
+                    </Button>
+                    <Button
                       type="button"
+                      variant="secondary"
+                      size="sm"
                       onClick={() => setConfirmReset(false)}
-                      className="abyss-neumo abyss-neumo-hover rounded-lg px-3 py-1.5 text-xs text-[#A5A7C4] transition-colors hover:text-[#F5F4FF]"
+                      className="h-7 rounded-lg px-3 text-xs"
                     >
                       Cancel
-                    </button>
+                    </Button>
                   </div>
                 </div>
               )}

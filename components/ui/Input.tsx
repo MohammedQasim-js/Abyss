@@ -97,6 +97,166 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
 );
 Select.displayName = 'Select';
 
+export interface RangeProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type'> {
+  label?: string;
+  /** Formatted current value shown beside the label. */
+  valueLabel?: React.ReactNode;
+  helperText?: string;
+  /** Optional min/max captions rendered under the rail. */
+  minLabel?: React.ReactNode;
+  maxLabel?: React.ReactNode;
+}
+
+/**
+ * Neumorphic range slider in the shared control language.
+ * Uses the global `input[type=range]` rail/thumb styling with an optional
+ * label row and range captions; native keyboard and touch behavior is kept.
+ */
+export const Range = React.forwardRef<HTMLInputElement, RangeProps>(
+  ({ className, label, valueLabel, helperText, minLabel, maxLabel, id, ...props }, ref) => {
+    const generatedId = React.useId();
+    const rangeId = id ?? generatedId;
+
+    const control = (
+      <input
+        ref={ref}
+        id={rangeId}
+        type="range"
+        className={cn('abyss-range mt-2 w-full', className)}
+        {...props}
+      />
+    );
+
+    if (!label && !valueLabel && !minLabel && !maxLabel && !helperText) {
+      return control;
+    }
+
+    return (
+      <div className="w-full">
+        {(label || valueLabel) && (
+          <div className="flex items-center justify-between gap-3 text-xs">
+            {label && (
+              <label htmlFor={rangeId} className="font-medium text-[#F5F4FF]">
+                {label}
+              </label>
+            )}
+            {valueLabel !== undefined && (
+              <span className="font-mono text-[#50C6E8] tabular-nums">{valueLabel}</span>
+            )}
+          </div>
+        )}
+        {control}
+        {(minLabel || maxLabel) && (
+          <div className="mt-0.5 flex justify-between font-mono text-[10px] text-[#A5A7C4]/75">
+            <span>{minLabel}</span>
+            <span>{maxLabel}</span>
+          </div>
+        )}
+        {helperText && (
+          <p className="mt-1 text-xs leading-relaxed text-[#A5A7C4]">{helperText}</p>
+        )}
+      </div>
+    );
+  }
+);
+Range.displayName = 'Range';
+
+export interface SegmentedOption<T extends string = string> {
+  value: T;
+  label: React.ReactNode;
+  disabled?: boolean;
+}
+
+export interface SegmentedControlProps<T extends string = string> {
+  options: readonly SegmentedOption<T>[];
+  value: T;
+  onValueChange: (value: T) => void;
+  /** Accessible name for the group. */
+  label: string;
+  size?: 'sm' | 'md';
+  className?: string;
+}
+
+/**
+ * Single-select segmented control built on the shared `.abyss-segmented`
+ * primitive. Supports roving arrow-key navigation within the group.
+ */
+export function SegmentedControl<T extends string = string>({
+  options,
+  value,
+  onValueChange,
+  label,
+  size = 'md',
+  className,
+}: SegmentedControlProps<T>) {
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (!['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
+      return;
+    }
+    const buttons = Array.from(
+      event.currentTarget.querySelectorAll<HTMLButtonElement>(
+        'button[role="radio"]:not([disabled])'
+      )
+    );
+    if (buttons.length === 0) return;
+    const currentIndex = buttons.indexOf(document.activeElement as HTMLButtonElement);
+    if (currentIndex === -1) return;
+
+    let nextIndex = currentIndex;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+      nextIndex = (currentIndex + 1) % buttons.length;
+    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+      nextIndex = (currentIndex - 1 + buttons.length) % buttons.length;
+    } else if (event.key === 'Home') {
+      nextIndex = 0;
+    } else if (event.key === 'End') {
+      nextIndex = buttons.length - 1;
+    }
+    event.preventDefault();
+    const next = buttons[nextIndex];
+    next.focus();
+    const option = options.find((opt) => String(opt.value) === next.dataset.value);
+    if (option) onValueChange(option.value);
+  };
+
+  return (
+    <div
+      role="radiogroup"
+      aria-label={label}
+      onKeyDown={handleKeyDown}
+      className={cn(
+        'abyss-segmented max-w-full',
+        size === 'sm' && 'gap-0.5 p-0.5',
+        className
+      )}
+    >
+      {options.map((option) => {
+        const active = option.value === value;
+        return (
+          <button
+            key={option.value}
+            type="button"
+            role="radio"
+            aria-checked={active}
+            data-value={option.value}
+            data-active={active ? 'true' : undefined}
+            tabIndex={active ? 0 : -1}
+            disabled={option.disabled}
+            onClick={() => onValueChange(option.value)}
+            className={cn(
+              'abyss-segmented-item',
+              size === 'sm' && 'px-2.5 py-1 text-[11px]',
+              option.disabled && 'cursor-not-allowed opacity-45'
+            )}
+          >
+            {option.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 export interface SwitchProps {
   checked: boolean;
   onCheckedChange: (next: boolean) => void;
@@ -116,7 +276,7 @@ export function Switch({
   return (
     <div className="flex items-start justify-between gap-4">
       <div className="min-w-0">
-        <label htmlFor={id} className="block text-sm font-medium text-[#F5F4FF] cursor-pointer">
+        <label htmlFor={id} className="block cursor-pointer text-sm font-medium text-[#F5F4FF]">
           {label}
         </label>
         {description && (
@@ -128,22 +288,12 @@ export function Switch({
         type="button"
         role="switch"
         aria-checked={checked}
+        aria-label={label}
         disabled={disabled}
         onClick={() => onCheckedChange(!checked)}
-        className={cn(
-          'relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border transition-all duration-300 ease-out',
-          checked
-            ? 'abyss-liquid border-[#A78BFA]/45'
-            : 'abyss-neumo-inset border-[#A5A7C4]/16',
-          disabled && 'cursor-not-allowed opacity-45'
-        )}
+        className={cn('abyss-toggle shrink-0', disabled && 'cursor-not-allowed')}
       >
-        <span
-          className={cn(
-            'pointer-events-none inline-block h-5 w-5 rounded-full bg-gradient-to-b from-[#FFFFFF] to-[#D9D4F5] shadow-[0_2px_6px_rgba(3,5,14,0.55)] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]',
-            checked ? 'translate-x-[22px]' : 'translate-x-[3px]'
-          )}
-        />
+        <span className="abyss-toggle-thumb" aria-hidden="true" />
       </button>
     </div>
   );

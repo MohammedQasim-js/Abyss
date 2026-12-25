@@ -4,7 +4,6 @@ import * as React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { motion } from 'motion/react';
 import {
   Atom,
   BarChart3,
@@ -31,7 +30,14 @@ import {
 } from '@/lib/navigation';
 import { useAuth } from '@/components/providers/AuthProvider';
 import { useAbyss } from '@/components/providers/AbyssProvider';
-import { Button, Tooltip } from '@/components/ui';
+import {
+  AmbientLiquid,
+  Button,
+  GlassNavigation,
+  GlassPanel,
+  Tooltip,
+} from '@/components/ui';
+import { PageTransition } from '@/components/motion/PageTransition';
 import CompanionPanel from '@/components/companion/CompanionPanel';
 import { cn } from '@/lib/utils';
 
@@ -181,20 +187,24 @@ export default function AbyssShell({ children }: { children: React.ReactNode }) 
 
   return (
     <div className="relative z-10 flex min-h-screen w-full text-[#F5F4FF]">
+      <AmbientLiquid variant="page" className="-z-10 opacity-60" />
+
       {/* Keyboard Skip Link */}
       <a
         href="#main-content"
-        className="fixed top-3 left-3 z-[70] -translate-y-24 rounded-xl abyss-liquid px-4 py-2.5 text-sm font-semibold text-[#F5F4FF] shadow-lg transition-transform duration-200 focus:translate-y-0"
+        className="abyss-liquid fixed top-3 left-3 z-[70] -translate-y-24 rounded-xl px-4 py-2.5 text-sm font-semibold text-[#F5F4FF] shadow-lg transition-transform duration-200 focus:translate-y-0"
       >
         Skip to main content
       </a>
 
       {/* Desktop Collapsible Left Sidebar */}
-      <aside
+      <GlassNavigation
+        as="aside"
+        variant="sidebar"
         aria-label="Primary Observatory Sidebar"
         data-collapsed={collapsed ? 'true' : 'false'}
         className={cn(
-          'sticky top-0 z-30 hidden h-screen shrink-0 flex-col border-r border-[#A5A7C4]/10 bg-[#090B1B]/72 backdrop-blur-2xl transition-[width] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] lg:flex',
+          'sticky top-0 z-30 hidden h-screen shrink-0 flex-col transition-[width] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] lg:flex',
           collapsed ? 'w-[80px]' : 'w-[248px]'
         )}
       >
@@ -236,15 +246,17 @@ export default function AbyssShell({ children }: { children: React.ReactNode }) 
           </Link>
 
           {!collapsed && (
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="icon"
               onClick={toggleSidebar}
               aria-label="Collapse sidebar"
               title="Collapse sidebar"
-              className="abyss-neumo abyss-neumo-hover rounded-[10px] p-1.5 text-[#A5A7C4] hover:text-[#F5F4FF]"
+              className="h-8 w-8 rounded-[10px] text-[#A5A7C4] hover:text-[#F5F4FF]"
             >
-              <PanelLeftClose className="h-4 w-4" />
-            </button>
+              <PanelLeftClose className="h-4 w-4" aria-hidden="true" />
+            </Button>
           )}
         </div>
 
@@ -311,24 +323,28 @@ export default function AbyssShell({ children }: { children: React.ReactNode }) 
             {collapsed ? (
               <div className="space-y-2">
                 <Tooltip content="Ask AI Companion" side="right">
-                  <button
+                  <Button
                     type="button"
+                    variant="primary"
+                    size="icon"
                     onClick={() => openCompanion()}
                     aria-label="Open AI Learning Companion"
-                    className="abyss-liquid flex w-full items-center justify-center rounded-xl p-2.5 text-white"
+                    className="w-full"
                   >
-                    <MessageSquare className="h-4 w-4" />
-                  </button>
+                    <MessageSquare className="h-4 w-4" aria-hidden="true" />
+                  </Button>
                 </Tooltip>
                 <Tooltip content="Expand sidebar" side="right">
-                  <button
+                  <Button
                     type="button"
+                    variant="ghost"
+                    size="icon"
                     onClick={toggleSidebar}
                     aria-label="Expand sidebar"
-                    className="flex w-full items-center justify-center rounded-xl p-2 text-[#A5A7C4] transition-colors hover:bg-[#17182B] hover:text-[#F5F4FF]"
+                    className="w-full text-[#A5A7C4] hover:text-[#F5F4FF]"
                   >
-                    <PanelLeftOpen className="h-4 w-4" />
-                  </button>
+                    <PanelLeftOpen className="h-4 w-4" aria-hidden="true" />
+                  </Button>
                 </Tooltip>
               </div>
             ) : (
@@ -360,23 +376,29 @@ export default function AbyssShell({ children }: { children: React.ReactNode }) 
             )}
           </div>
         </nav>
-      </aside>
+      </GlassNavigation>
 
       {/* Main Column: Top Header + Content + Footer */}
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="relative flex min-w-0 flex-1 flex-col">
         {/* Top Navigation / Header Area */}
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-[#A5A7C4]/10 bg-[#090B1B]/68 px-4 backdrop-blur-xl lg:px-8">
+        <GlassNavigation
+          as="header"
+          variant="bar"
+          className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 px-4 lg:px-8"
+        >
           <div className="flex min-w-0 items-center gap-3">
             {/* Mobile Drawer Trigger */}
-            <button
+            <Button
               type="button"
+              variant="secondary"
+              size="icon"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={mobileMenuOpen}
-              className="abyss-neumo abyss-neumo-hover inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-[#F5F4FF] lg:hidden"
+              className="h-9 w-9 shrink-0 lg:hidden"
             >
-              <Menu className="h-4 w-4" />
-            </button>
+              <Menu className="h-4 w-4" aria-hidden="true" />
+            </Button>
 
             {/* Mobile Brand Mark */}
             <Link
@@ -453,7 +475,7 @@ export default function AbyssShell({ children }: { children: React.ReactNode }) 
               <span className="sm:hidden">AI</span>
             </Button>
           </div>
-        </header>
+        </GlassNavigation>
 
         {/* Dismissible Guest-to-Account Migration Banner */}
         {user && pendingGuestMigration && pathname !== '/settings' && (
@@ -474,13 +496,15 @@ export default function AbyssShell({ children }: { children: React.ReactNode }) 
                   <CloudUpload className="h-3 w-3" aria-hidden="true" />
                   <span>Merge Progress</span>
                 </Button>
-                <button
+                <Button
                   type="button"
+                  variant="ghost"
+                  size="sm"
                   onClick={dismissGuestMigration}
-                  className="rounded-lg px-2 py-1 text-[11px] text-[#A5A7C4] transition-colors hover:text-[#F5F4FF]"
+                  className="h-8 px-2.5 text-[11px] text-[#A5A7C4]"
                 >
                   Dismiss
-                </button>
+                </Button>
               </div>
             </div>
           </div>
@@ -494,18 +518,12 @@ export default function AbyssShell({ children }: { children: React.ReactNode }) 
             !isFullBleedExplorer && 'pb-24 lg:pb-12'
           )}
         >
-          <motion.div
-            key={pathname}
-            initial={settings.reducedMotion ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: settings.reducedMotion ? 0 : 0.34,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-            className="h-full"
+          <PageTransition
+            disabled={settings.reducedMotion}
+            className="min-h-full"
           >
             {children}
-          </motion.div>
+          </PageTransition>
         </main>
 
         {/* Quiet Observatory Footer */}
@@ -532,9 +550,10 @@ export default function AbyssShell({ children }: { children: React.ReactNode }) 
       </div>
 
       {/* Mobile Floating Bottom Navigation Bar */}
-      <nav
+      <GlassNavigation
         aria-label="Mobile Quick Navigation"
-        className="abyss-glass-strong fixed bottom-3 left-1/2 z-40 flex h-16 w-[calc(100%-1.5rem)] max-w-md -translate-x-1/2 items-center justify-around rounded-2xl px-1.5 lg:hidden"
+        variant="floating"
+        className="fixed bottom-3 left-1/2 z-40 flex h-16 w-[calc(100%-1.5rem)] max-w-md -translate-x-1/2 items-center justify-around px-1.5 lg:hidden"
       >
         {MOBILE_BOTTOM_IDS.map((id) => {
           const item = NAV_ITEMS.find((n) => n.id === id)!;
@@ -560,16 +579,18 @@ export default function AbyssShell({ children }: { children: React.ReactNode }) 
             </Link>
           );
         })}
-        <button
+        <Button
           type="button"
+          variant="ghost"
+          size="icon"
           onClick={() => setMobileMenuOpen(true)}
           aria-label="More navigation sections"
-          className="flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl border border-transparent px-2 py-2 text-[10px] font-semibold tracking-[0.02em] text-[#A5A7C4] transition-colors hover:text-[#F5F4FF]"
+          className="h-auto min-w-0 flex-1 flex-col gap-1 rounded-xl px-2 py-2 text-[10px] font-semibold tracking-[0.02em] text-[#A5A7C4]"
         >
           <Menu className="h-[18px] w-[18px]" aria-hidden="true" />
           <span>More</span>
-        </button>
-      </nav>
+        </Button>
+      </GlassNavigation>
 
       {/* Responsive Mobile Navigation Drawer */}
       {mobileMenuOpen && (
@@ -587,7 +608,11 @@ export default function AbyssShell({ children }: { children: React.ReactNode }) 
             onClick={() => setMobileMenuOpen(false)}
             aria-hidden="true"
           />
-          <div className="abyss-glass-strong relative z-10 flex h-full w-[300px] max-w-[84vw] animate-in flex-col rounded-r-[28px] border-r border-[#A5A7C4]/14 shadow-2xl slide-in-from-left duration-300">
+          <GlassPanel
+            variant="elevated"
+            className="relative z-10 flex h-full w-[300px] max-w-[84vw] animate-in flex-col rounded-none rounded-r-[28px] border-y-0 border-l-0 shadow-2xl slide-in-from-left duration-300"
+          >
+            <AmbientLiquid variant="panel" className="-z-10 opacity-50" />
             <div className="flex h-16 items-center justify-between border-b border-[#A5A7C4]/12 px-5">
               <span className="flex items-center gap-2.5 font-display text-sm font-bold tracking-[0.24em] text-[#F5F4FF]">
                 <span className="abyss-liquid flex h-8 w-8 items-center justify-center rounded-[10px] text-white">
@@ -595,14 +620,16 @@ export default function AbyssShell({ children }: { children: React.ReactNode }) 
                 </span>
                 ABYSS
               </span>
-              <button
+              <Button
                 type="button"
+                variant="ghost"
+                size="icon"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="Close navigation menu"
-                className="abyss-neumo abyss-neumo-hover rounded-xl p-2 text-[#A5A7C4] hover:text-[#F5F4FF]"
+                className="h-9 w-9 text-[#A5A7C4] hover:text-[#F5F4FF]"
               >
-                <X className="h-4 w-4" />
-              </button>
+                <X className="h-4 w-4" aria-hidden="true" />
+              </Button>
             </div>
 
             <nav aria-label="All Sections" className="flex-1 overflow-y-auto px-3 py-4">
@@ -678,7 +705,7 @@ export default function AbyssShell({ children }: { children: React.ReactNode }) 
                 Open AI Companion
               </Button>
             </div>
-          </div>
+          </GlassPanel>
         </div>
       )}
 
@@ -688,12 +715,15 @@ export default function AbyssShell({ children }: { children: React.ReactNode }) 
           role="dialog"
           aria-modal="true"
           aria-label="ABYSS AI Learning Companion Drawer"
-          className="fixed inset-0 z-50 flex justify-end bg-[#04060F]/72 backdrop-blur-sm"
+          className="abyss-modal-overlay fixed inset-0 z-50 flex justify-end"
           onClick={(e) => {
             if (e.target === e.currentTarget) closeCompanion();
           }}
         >
-          <div className="abyss-glass-strong h-full w-full max-w-md animate-in overflow-hidden border-l border-[#A5A7C4]/14 shadow-[-30px_0_80px_-30px_rgba(1,3,10,0.95)] slide-in-from-right duration-300">
+          <GlassPanel
+            variant="elevated"
+            className="h-full w-full max-w-md overflow-hidden rounded-none rounded-l-[28px] border-y-0 border-r-0"
+          >
             <CompanionPanel
               mode="drawer"
               context={companionContext}
@@ -719,7 +749,7 @@ export default function AbyssShell({ children }: { children: React.ReactNode }) 
               onStartNewChatSession={startNewChatSession}
               onDeleteChatSession={deleteChatSession}
             />
-          </div>
+          </GlassPanel>
         </div>
       )}
     </div>

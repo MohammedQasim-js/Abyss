@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import LandingHeader from '@/components/landing/LandingHeader';
 import LandingFooter from '@/components/landing/LandingFooter';
+import { AmbientLiquid, GlassPanel } from '@/components/ui';
+import { PageTransition } from '@/components/motion/PageTransition';
 
 interface LegalPageShellProps {
   eyebrow: string;
@@ -26,6 +28,7 @@ export default function LegalPageShell({
 }: LegalPageShellProps) {
   return (
     <div className="relative z-10 min-h-screen overflow-x-clip bg-[#04060f] text-[#F5F4FF]">
+      <AmbientLiquid variant="page" className="-z-10 opacity-50" />
       <a
         href="#legal-content"
         className="sr-only rounded-full bg-[#6D4AFF] px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100]"
@@ -49,7 +52,7 @@ export default function LegalPageShell({
           className="landing-stars pointer-events-none absolute inset-0 opacity-[0.16]"
         />
 
-        <div className="relative mx-auto max-w-[960px] px-5 pt-12 pb-24 sm:px-8 sm:pt-16 sm:pb-28">
+        <PageTransition className="relative mx-auto max-w-[960px] px-5 pt-12 pb-24 sm:px-8 sm:pt-16 sm:pb-28">
           <Link
             href="/"
             className="group inline-flex items-center gap-2 text-[13px] font-medium text-[#A5A7C4] transition-colors duration-200 hover:text-[#F5F4FF]"
@@ -74,10 +77,13 @@ export default function LegalPageShell({
             </p>
           </header>
 
-          <article className="legal-prose abyss-glass relative mt-10 rounded-[28px] p-6 sm:p-9 lg:p-11">
+          <GlassPanel
+            variant="default"
+            className="legal-prose mt-10 rounded-[28px] p-6 sm:p-9 lg:p-11"
+          >
             {children}
-          </article>
-        </div>
+          </GlassPanel>
+        </PageTransition>
       </main>
 
       <LandingFooter />

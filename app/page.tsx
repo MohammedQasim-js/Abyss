@@ -8,6 +8,8 @@ import ModulesSection from '@/components/landing/ModulesSection';
 import BlackHoleSection from '@/components/landing/BlackHoleSection';
 import CompanionSection from '@/components/landing/CompanionSection';
 import InvitationSection from '@/components/landing/InvitationSection';
+import { AmbientLiquid, LiquidDivider } from '@/components/ui';
+import { PageTransition } from '@/components/motion/PageTransition';
 
 export const metadata: Metadata = {
   title: 'ABYSS — Learn the depths of the Universe',
@@ -37,6 +39,7 @@ export const metadata: Metadata = {
 export default function LandingPage() {
   return (
     <div className="relative z-10 min-h-screen overflow-x-clip bg-[#04060f] text-[#F5F4FF]">
+      <AmbientLiquid variant="page" className="-z-10 opacity-50" />
       <a
         href="#main-content"
         className="sr-only rounded-full bg-[#6D4AFF] px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100]"
@@ -46,15 +49,23 @@ export default function LandingPage() {
 
       <LandingHeader />
 
-      <main id="main-content">
-        <HeroSection />
-        <ScaleSection />
-        <ProblemSection />
-        <ModulesSection />
-        <BlackHoleSection />
-        <CompanionSection />
-        <InvitationSection />
-      </main>
+      <PageTransition className="relative">
+        <main id="main-content">
+          <HeroSection />
+          <LiquidDivider className="mx-auto max-w-[1280px] opacity-70" />
+          <ScaleSection />
+          <LiquidDivider className="mx-auto max-w-[1280px] opacity-70" />
+          <ProblemSection />
+          <LiquidDivider className="mx-auto max-w-[1280px] opacity-70" />
+          <ModulesSection />
+          <LiquidDivider className="mx-auto max-w-[1280px] opacity-70" />
+          <BlackHoleSection />
+          <LiquidDivider className="mx-auto max-w-[1280px] opacity-70" />
+          <CompanionSection />
+          <LiquidDivider className="mx-auto max-w-[1280px] opacity-70" />
+          <InvitationSection />
+        </main>
+      </PageTransition>
 
       <LandingFooter landing />
     </div>

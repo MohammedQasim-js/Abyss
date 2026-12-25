@@ -91,6 +91,7 @@ import {
 } from '@/lib/physics/lab-modules';
 import type { CompanionContextPayload, PhysicsLabId } from '@/lib/types';
 import { cn } from '@/lib/utils';
+import { Range, FloatingToolbar } from '@/components/ui';
 
 interface PhysicsLabViewProps {
   activeLabId: PhysicsLabId;
@@ -549,7 +550,7 @@ export default function PhysicsLabView({
         <div
           role="tablist"
           aria-label="Physics Simulation Modules"
-          className="abyss-neumo-inset relative inline-flex max-w-full flex-wrap items-center gap-1 rounded-[16px] p-1.5"
+          className="abyss-segmented relative max-w-full flex-wrap"
         >
           {PHYSICS_LAB_MODULES.map((mod) => {
             const active = activeLabId === mod.id;
@@ -560,12 +561,7 @@ export default function PhysicsLabView({
                 aria-selected={active}
                 type="button"
                 onClick={() => onChangeLab(mod.id)}
-                className={cn(
-                  'shrink-0 rounded-[11px] px-3.5 py-2 text-xs font-semibold tracking-[0.01em] whitespace-nowrap transition-all duration-200',
-                  active
-                    ? 'abyss-liquid text-[#F5F4FF]'
-                    : 'text-[#A5A7C4] hover:bg-[#17182B]/70 hover:text-[#F5F4FF]'
-                )}
+                className="abyss-segmented-item shrink-0 px-3.5 py-2 text-xs"
               >
                 {mod.title}
               </button>
@@ -628,9 +624,8 @@ export default function PhysicsLabView({
                       {orbitalParams.centralMassSolar.toFixed(2)} M☉
                     </span>
                   </div>
-                  <input
+                  <Range
                     id="orbit-central-mass"
-                    type="range"
                     min={ORBITAL_DYNAMICS_LIMITS.centralMassSolar.min}
                     max={ORBITAL_DYNAMICS_LIMITS.centralMassSolar.max}
                     step={ORBITAL_DYNAMICS_LIMITS.centralMassSolar.step}
@@ -661,9 +656,8 @@ export default function PhysicsLabView({
                       {orbitalParams.initialVelocityKmS.toFixed(2)} km/s
                     </span>
                   </div>
-                  <input
+                  <Range
                     id="orbit-init-velocity"
-                    type="range"
                     min={ORBITAL_DYNAMICS_LIMITS.initialVelocityKmS.min}
                     max={ORBITAL_DYNAMICS_LIMITS.initialVelocityKmS.max}
                     step={ORBITAL_DYNAMICS_LIMITS.initialVelocityKmS.step}
@@ -693,9 +687,8 @@ export default function PhysicsLabView({
                       {orbitalParams.initialDistanceAu.toFixed(2)} AU
                     </span>
                   </div>
-                  <input
+                  <Range
                     id="orbit-init-distance"
-                    type="range"
                     min={ORBITAL_DYNAMICS_LIMITS.initialDistanceAu.min}
                     max={ORBITAL_DYNAMICS_LIMITS.initialDistanceAu.max}
                     step={ORBITAL_DYNAMICS_LIMITS.initialDistanceAu.step}
@@ -721,9 +714,8 @@ export default function PhysicsLabView({
                       {orbitalParams.simulationSpeed.toFixed(2)}×
                     </span>
                   </div>
-                  <input
+                  <Range
                     id="orbit-sim-speed"
-                    type="range"
                     min={ORBITAL_DYNAMICS_LIMITS.simulationSpeed.min}
                     max={ORBITAL_DYNAMICS_LIMITS.simulationSpeed.max}
                     step={ORBITAL_DYNAMICS_LIMITS.simulationSpeed.step}
@@ -741,7 +733,10 @@ export default function PhysicsLabView({
 
               {/* Playback & Overlay Controls */}
               <div className="space-y-2.5 border-t border-[#A5A7C4]/14 pt-4">
-                <div className="flex flex-wrap items-center gap-2">
+                <FloatingToolbar
+                  label="Orbital simulation playback"
+                  className="flex-wrap gap-2 p-1.5"
+                >
                   <button
                     type="button"
                     onClick={() => setOrbitalPlaying((p) => !p)}
@@ -769,7 +764,7 @@ export default function PhysicsLabView({
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Reset</span>
                   </button>
-                </div>
+                </FloatingToolbar>
 
                 <div className="flex flex-wrap items-center gap-2">
                   <button
@@ -848,9 +843,8 @@ export default function PhysicsLabView({
                       {lensingParams.lensMass10e12Solar.toFixed(1)} × 10¹² M☉
                     </span>
                   </div>
-                  <input
+                  <Range
                     id="lens-mass-slider"
-                    type="range"
                     min={LENSING_LIMITS.lensMass10e12Solar.min}
                     max={LENSING_LIMITS.lensMass10e12Solar.max}
                     step={LENSING_LIMITS.lensMass10e12Solar.step}
@@ -880,9 +874,8 @@ export default function PhysicsLabView({
                       {lensingParams.sourceOffsetArcsec.toFixed(2)}&quot;
                     </span>
                   </div>
-                  <input
+                  <Range
                     id="lens-offset-slider"
-                    type="range"
                     min={LENSING_LIMITS.sourceOffsetArcsec.min}
                     max={LENSING_LIMITS.sourceOffsetArcsec.max}
                     step={LENSING_LIMITS.sourceOffsetArcsec.step}
@@ -914,9 +907,8 @@ export default function PhysicsLabView({
                       {lensingParams.lensingStrengthScale.toFixed(1)}×
                     </span>
                   </div>
-                  <input
+                  <Range
                     id="lens-strength-slider"
-                    type="range"
                     min={LENSING_LIMITS.lensingStrengthScale.min}
                     max={LENSING_LIMITS.lensingStrengthScale.max}
                     step={LENSING_LIMITS.lensingStrengthScale.step}
@@ -942,9 +934,8 @@ export default function PhysicsLabView({
                       {lensingParams.rayCount} rays
                     </span>
                   </div>
-                  <input
+                  <Range
                     id="lens-rays-slider"
-                    type="range"
                     min={LENSING_LIMITS.rayCount.min}
                     max={LENSING_LIMITS.rayCount.max}
                     step={LENSING_LIMITS.rayCount.step}
@@ -1075,9 +1066,8 @@ export default function PhysicsLabView({
                       {formatScientific(relativityParams.massSolar)} M☉
                     </span>
                   </div>
-                  <input
+                  <Range
                     id="bh-mass"
-                    type="range"
                     min={0.5}
                     max={10.0}
                     step={0.05}
@@ -1100,9 +1090,8 @@ export default function PhysicsLabView({
                       {relativityParams.observerDistanceRs.toFixed(2)} R_s
                     </span>
                   </div>
-                  <input
+                  <Range
                     id="bh-distance"
-                    type="range"
                     min={1.02}
                     max={12.0}
                     step={0.02}
@@ -1169,9 +1158,8 @@ export default function PhysicsLabView({
                       {stellarParams.massSolar.toFixed(2)} M☉
                     </span>
                   </div>
-                  <input
+                  <Range
                     id="star-mass"
-                    type="range"
                     min={0.08}
                     max={25.0}
                     step={0.02}
@@ -1196,9 +1184,8 @@ export default function PhysicsLabView({
                       {stellarParams.planetDistanceAu.toFixed(3)} AU
                     </span>
                   </div>
-                  <input
+                  <Range
                     id="planet-dist"
-                    type="range"
                     min={0.01}
                     max={25.0}
                     step={0.01}
@@ -1223,9 +1210,8 @@ export default function PhysicsLabView({
                       {stellarParams.bondAlbedo.toFixed(2)}
                     </span>
                   </div>
-                  <input
+                  <Range
                     id="planet-albedo"
-                    type="range"
                     min={0.0}
                     max={0.8}
                     step={0.02}

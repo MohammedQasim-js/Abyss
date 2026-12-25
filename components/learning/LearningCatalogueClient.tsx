@@ -15,6 +15,7 @@ import {
 import LessonIllustration from '@/components/learning/LessonIllustration';
 import NasaApodCard from '@/components/nasa/NasaApodCard';
 import { useAbyss } from '@/components/providers/AbyssProvider';
+import { SegmentedControl } from '@/components/ui';
 import {
   Reveal,
   Stagger,
@@ -183,28 +184,16 @@ export default function LearningCatalogueClient({
           </div>
 
           {/* Difficulty Filter Segmented Tabs */}
-          <div
-            role="group"
-            aria-label="Filter by difficulty level"
-            className="abyss-neumo-inset inline-flex flex-wrap items-center gap-1 rounded-[14px] p-1"
-          >
-            {DIFFICULTY_OPTIONS.map((level) => (
-              <button
-                key={level}
-                type="button"
-                aria-pressed={selectedDifficulty === level}
-                onClick={() => setSelectedDifficulty(level)}
-                className={cn(
-                  'shrink-0 rounded-[10px] px-3.5 py-1.5 text-xs font-medium whitespace-nowrap transition-all duration-200',
-                  selectedDifficulty === level
-                    ? 'abyss-liquid text-[#F5F4FF]'
-                    : 'text-[#A5A7C4] hover:bg-[#17182B]/60 hover:text-[#F5F4FF]'
-                )}
-              >
-                {level}
-              </button>
-            ))}
-          </div>
+          <SegmentedControl
+            label="Filter by difficulty level"
+            value={selectedDifficulty}
+            onValueChange={(next) => setSelectedDifficulty(next)}
+            options={DIFFICULTY_OPTIONS.map((level) => ({
+              value: level,
+              label: level,
+            }))}
+            className="max-w-full"
+          />
         </div>
 
         {/* Topic Categories Bar */}

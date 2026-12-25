@@ -1,5 +1,8 @@
+'use client';
+
 import * as React from 'react';
 import { cn } from '@/lib/utils';
+import { GlassCard, GlassPanel } from './Glass';
 
 export type CardVariant = 'default' | 'elevated' | 'subtle' | 'interactive';
 
@@ -7,21 +10,44 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?: CardVariant;
 }
 
-const CARD_VARIANTS: Record<CardVariant, string> = {
-  default: 'abyss-card',
-  elevated: 'abyss-glass-strong shadow-[0_30px_70px_-28px_rgba(2,4,14,0.95)]',
-  subtle: 'abyss-surface',
-  interactive: 'abyss-card abyss-card-hover hover:cursor-pointer',
-};
-
+/**
+ * Backwards-compatible Card export. Delegates to the canonical glass
+ * primitives so existing screens and new GlassCard consumers share one surface.
+ */
 export const Card = React.forwardRef<HTMLDivElement, CardProps>(
-  ({ className, variant = 'default', ...props }, ref) => (
-    <div
-      ref={ref}
-      className={cn('rounded-[22px]', CARD_VARIANTS[variant], className)}
-      {...props}
-    />
-  )
+  ({ className, variant = 'default', ...props }, ref) => {
+    const rounded = 'rounded-[var(--abyss-radius-2xl)]';
+
+    if (variant === 'elevated') {
+      return (
+        <GlassPanel
+          ref={ref}
+          variant="elevated"
+          className={cn(rounded, className)}
+          {...props}
+        />
+      );
+    }
+
+    if (variant === 'subtle') {
+      return (
+        <GlassCard ref={ref} variant="subtle" className={cn(rounded, className)} {...props} />
+      );
+    }
+
+    if (variant === 'interactive') {
+      return (
+        <GlassCard
+          ref={ref}
+          interactive
+          className={cn(rounded, 'abyss-card-hover cursor-pointer', className)}
+          {...props}
+        />
+      );
+    }
+
+    return <GlassCard ref={ref} className={cn(rounded, className)} {...props} />;
+  }
 );
 Card.displayName = 'Card';
 

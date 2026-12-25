@@ -7,6 +7,12 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Menu, Orbit, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useLandingReducedMotion } from '@/components/landing/landing-motion';
+import {
+  AmbientLiquid,
+  Button,
+  GlassNavigation,
+  GlassPanel,
+} from '@/components/ui';
 
 const NAV_LINKS = [
   { label: 'Explore', href: '/explorer' },
@@ -103,13 +109,15 @@ export default function LandingHeader() {
               </Link>
             )}
 
-            <nav
+            <GlassNavigation
+              as="nav"
+              variant="pill"
               aria-label="Primary"
-              className="hidden items-center gap-0.5 rounded-full border border-white/[0.08] bg-white/[0.035] p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md lg:flex"
+              className="hidden items-center gap-0.5 p-1.5 lg:inline-flex"
             >
               {NAV_LINKS.map((item) => {
                 const className =
-                  'rounded-full px-4 py-2 text-[13px] font-medium text-[#C9CBE0] transition-colors duration-200 hover:bg-white/[0.07] hover:text-white';
+                  'rounded-full px-4 py-2 text-[13px] font-medium text-[#C9CBE0] transition-colors duration-200 hover:bg-white/[0.07] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#50C6E8]';
                 if ('hash' in item) {
                   return isLanding ? (
                     <a key={item.label} href={item.hash} className={className}>
@@ -127,7 +135,7 @@ export default function LandingHeader() {
                   </Link>
                 );
               })}
-            </nav>
+            </GlassNavigation>
 
             <div className="flex shrink-0 items-center gap-2.5">
               <Link
@@ -141,16 +149,18 @@ export default function LandingHeader() {
                 />
               </Link>
 
-              <button
+              <Button
                 type="button"
+                variant="outline"
+                size="icon"
                 onClick={() => setMenuOpen(true)}
                 aria-label="Open navigation menu"
                 aria-expanded={menuOpen}
                 aria-controls="landing-mobile-menu"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-white/[0.05] text-[#F5F4FF] backdrop-blur-md transition-colors hover:border-[#A78BFA]/45 hover:bg-white/[0.09] lg:hidden"
+                className="h-10 w-10 rounded-full border-white/12 bg-white/[0.05] text-[#F5F4FF] backdrop-blur-md hover:border-[#A78BFA]/45 hover:bg-white/[0.09] lg:hidden"
               >
                 <Menu className="h-[18px] w-[18px]" aria-hidden="true" />
-              </button>
+              </Button>
             </div>
           </div>
         </div>
@@ -173,28 +183,28 @@ export default function LandingHeader() {
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 landing-stars opacity-40"
             />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-24 -right-16 h-72 w-72 rounded-full bg-[#6D4AFF]/25 blur-[100px]"
-            />
+            <AmbientLiquid variant="panel" className="opacity-70" />
 
             <div className="relative flex h-[72px] shrink-0 items-center justify-between px-5 sm:px-8">
               <span className="flex items-center gap-3 text-[#F5F4FF]">{brand}</span>
-              <button
+              <Button
                 type="button"
+                variant="outline"
+                size="icon"
                 onClick={() => setMenuOpen(false)}
                 aria-label="Close navigation menu"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-white/[0.06] text-[#F5F4FF] transition-colors hover:border-[#A78BFA]/45"
+                className="h-10 w-10 rounded-full border-white/12 bg-white/[0.06] text-[#F5F4FF] hover:border-[#A78BFA]/45"
               >
                 <X className="h-[18px] w-[18px]" aria-hidden="true" />
-              </button>
+              </Button>
             </div>
 
-            <nav
-              aria-label="Mobile primary"
-              className="relative flex flex-1 flex-col justify-center gap-1 px-5 sm:px-8"
+            <GlassPanel
+              variant="subtle"
+              className="relative flex-1 overflow-y-auto px-5 py-4 sm:px-8"
             >
-              {NAV_LINKS.map((item, index) => {
+              <nav aria-label="Mobile primary" className="flex h-full flex-col justify-center gap-1">
+                {NAV_LINKS.map((item, index) => {
                 const className =
                   'group flex items-baseline justify-between gap-4 border-b border-white/[0.07] py-5 font-display text-[clamp(1.9rem,7vw,2.75rem)] font-semibold tracking-[-0.03em] text-[#F5F4FF] transition-colors hover:text-[#C4B5FD]';
                 const content = (
@@ -226,18 +236,19 @@ export default function LandingHeader() {
                     </Link>
                   );
                 }
-                return (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    onClick={() => setMenuOpen(false)}
-                    className={className}
-                  >
-                    {content}
-                  </Link>
-                );
-              })}
-            </nav>
+                  return (
+                    <Link
+                      key={item.label}
+                      href={item.href}
+                      onClick={() => setMenuOpen(false)}
+                      className={className}
+                    >
+                      {content}
+                    </Link>
+                  );
+                })}
+                </nav>
+            </GlassPanel>
 
             <div className="relative shrink-0 space-y-3 px-5 pt-6 pb-10 sm:px-8">
               <Link

@@ -4,7 +4,13 @@ import * as React from 'react';
 import { Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
+export type ButtonVariant =
+  | 'primary'
+  | 'secondary'
+  | 'outline'
+  | 'ghost'
+  | 'danger'
+  | 'destructive';
 export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -12,19 +18,17 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   size?: ButtonSize;
   isLoading?: boolean;
   loadingLabel?: string;
+  /** Floating action button: pill-shaped, elevated accent control. */
+  fab?: boolean;
 }
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  primary:
-    'abyss-liquid text-[#F5F4FF] border border-[#A78BFA]/35 hover:text-white active:translate-y-px',
-  secondary:
-    'abyss-neumo abyss-neumo-hover text-[#F5F4FF] hover:text-white',
-  outline:
-    'bg-[#101329]/55 text-[#F5F4FF] border border-[#A5A7C4]/22 hover:border-[#A78BFA]/55 hover:bg-[#17182B]/85 active:bg-[#17182B]',
-  ghost:
-    'bg-transparent text-[#A5A7C4] hover:text-[#F5F4FF] hover:bg-[#17182B]/80 active:bg-[#17182B] border border-transparent',
-  danger:
-    'bg-rose-500/12 text-rose-200 hover:bg-rose-500/22 active:bg-rose-500/28 border border-rose-400/35 hover:border-rose-300/55',
+  primary: 'abyss-btn-primary',
+  secondary: 'abyss-btn-secondary',
+  outline: 'abyss-btn-outline',
+  ghost: 'abyss-btn-ghost',
+  danger: 'abyss-btn-danger',
+  destructive: 'abyss-btn-danger',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -42,6 +46,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       size = 'md',
       isLoading = false,
       loadingLabel,
+      fab = false,
       disabled,
       type = 'button',
       children,
@@ -56,20 +61,18 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         type={type}
         disabled={isDisabled}
         aria-busy={isLoading || undefined}
+        data-variant={variant}
         className={cn(
-          'relative inline-flex items-center justify-center font-semibold tracking-[-0.01em] whitespace-nowrap shrink-0 cursor-pointer select-none',
-          'transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 ease-out',
-          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#50C6E8]',
-          'disabled:opacity-45 disabled:cursor-not-allowed disabled:pointer-events-none',
+          'abyss-btn shrink-0',
           VARIANT_CLASSES[variant],
-          SIZE_CLASSES[size],
+          fab ? 'abyss-fab abyss-btn-primary h-12 w-12 rounded-full p-0 text-base' : SIZE_CLASSES[size],
           className
         )}
         {...props}
       >
         {isLoading ? (
           <>
-            <Loader2 className="h-4 w-4 animate-spin shrink-0" aria-hidden="true" />
+            <Loader2 className="h-4 w-4 shrink-0 animate-spin" aria-hidden="true" />
             {loadingLabel ? <span>{loadingLabel}</span> : children}
           </>
         ) : (
@@ -79,5 +82,4 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     );
   }
 );
-
 Button.displayName = 'Button';

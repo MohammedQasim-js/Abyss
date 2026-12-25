@@ -36,10 +36,7 @@ export function TabsList({ className, label, ...props }: TabsListProps) {
     <div
       role="tablist"
       aria-label={label}
-      className={cn(
-        'abyss-neumo-inset inline-flex flex-wrap items-center gap-1 rounded-[14px] p-1',
-        className
-      )}
+      className={cn('abyss-segmented max-w-full', className)}
       {...props}
     />
   );
@@ -106,10 +103,7 @@ export function TabsTrigger({
       onClick={() => ctx.onValueChange(value)}
       onKeyDown={handleKeyDown}
       className={cn(
-        'rounded-[10px] px-3.5 py-1.5 text-xs font-semibold tracking-[0.01em] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer',
-        active
-          ? 'abyss-liquid text-[#F5F4FF]'
-          : 'text-[#A5A7C4] hover:bg-[#17182B]/70 hover:text-[#F5F4FF]',
+        'abyss-segmented-item px-3.5 py-1.5 text-xs',
         className
       )}
       {...props}
@@ -134,7 +128,7 @@ export function TabsContent({ value, className, children, ...props }: TabsConten
       id={`${ctx.baseId}-panel-${value}`}
       role="tabpanel"
       aria-labelledby={`${ctx.baseId}-tab-${value}`}
-      className={cn('mt-4', className)}
+      className={cn('mt-4 duration-200 animate-in fade-in-0', className)}
       {...props}
     >
       {children}

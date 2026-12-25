@@ -7,6 +7,7 @@ import { JOURNEY_COVER_IMAGES } from '@/lib/data/media-assets';
 import { computeRelativityMetrics } from '@/lib/physics/relativity';
 import type { CosmicJourney, JourneyChapter } from '@/lib/types';
 import { cn } from '@/lib/utils';
+import { Range } from '@/components/ui';
 
 interface JourneyStageVisualProps {
   journey: CosmicJourney;
@@ -213,9 +214,8 @@ export default function JourneyStageVisual({
                     {approachRs.toFixed(1)} R_s
                   </span>
                 </div>
-                <input
+                <Range
                   id="stage1-approach-slider"
-                  type="range"
                   min={3.2}
                   max={100}
                   step={0.4}
@@ -344,9 +344,8 @@ export default function JourneyStageVisual({
                     {impactParamRs.toFixed(2)} R_s
                   </span>
                 </div>
-                <input
+                <Range
                   id="stage2-impact-slider"
-                  type="range"
                   min={1.8}
                   max={7.5}
                   step={0.1}
@@ -473,9 +472,8 @@ export default function JourneyStageVisual({
                     {dilationRs.toFixed(2)} R_s
                   </span>
                 </div>
-                <input
+                <Range
                   id="stage3-dilation-slider"
-                  type="range"
                   min={1.05}
                   max={20}
                   step={0.05}
@@ -597,9 +595,8 @@ export default function JourneyStageVisual({
                     {coneRs.toFixed(2)} R_s
                   </span>
                 </div>
-                <input
+                <Range
                   id="stage4-cone-slider"
-                  type="range"
                   min={0.65}
                   max={4.0}
                   step={0.05}
