@@ -6,31 +6,26 @@ import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowRight,
+  ArrowUpRight,
+  CircleDot,
   Clock,
+  Cloud,
   Compass,
+  Disc3,
+  Globe,
+  Layers,
+  Loader2,
+  Moon,
   Orbit,
   RotateCcw,
   Search,
   Sparkles,
+  Sun,
+  Telescope,
   X,
+  type LucideIcon,
 } from 'lucide-react';
 import { useAbyss } from '@/components/providers/AbyssProvider';
-
-const Celestial3DViewer = dynamic(
-  () => import('@/components/explorer/Celestial3DViewer'),
-  {
-    ssr: false,
-    loading: () => (
-      <div
-        role="status"
-        aria-label="Loading 3D celestial scene"
-        className="abyss-glass-flat flex h-[340px] w-full items-center justify-center rounded-[24px] border-white/10 bg-[#060714] p-6 font-mono text-xs tracking-[0.08em] text-[#A5A7C4] sm:h-[430px] lg:h-[470px]"
-      >
-        Initializing 3D Observatory Scene...
-      </div>
-    ),
-  }
-);
 import {
   EXPLORER_CATEGORIES,
   EXPLORER_OBJECTS,
@@ -48,12 +43,89 @@ import { Button, Card, Input } from '@/components/ui';
 import { Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal';
 import { cn } from '@/lib/utils';
 
+const Celestial3DViewer = dynamic(
+  () => import('@/components/explorer/Celestial3DViewer'),
+  {
+    ssr: false,
+    loading: () => (
+      <div
+        role="status"
+        aria-label="Loading 3D celestial scene"
+        className="flex h-[320px] w-full items-center justify-center bg-[#050713] p-6 font-mono text-[11px] tracking-[0.1em] text-[#A5A7C4] sm:h-[400px] lg:h-[460px]"
+      >
+        <span className="inline-flex items-center gap-2">
+          <Loader2 className="h-4 w-4 animate-spin text-[#50C6E8]" aria-hidden="true" />
+          Initializing 3D Observatory Stage...
+        </span>
+      </div>
+    ),
+  }
+);
+
+const CATEGORY_ICONS: Record<ExplorerCategory, LucideIcon> = {
+  Stars: Sun,
+  Planets: Globe,
+  Moons: Moon,
+  Nebulae: Cloud,
+  Galaxies: Disc3,
+  'Black Holes': CircleDot,
+  Exoplanets: Telescope,
+};
+
+interface ExplorerCollectionDef {
+  id: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  slugs: readonly string[];
+}
+
+/**
+ * Thematic collections assembled from real dossier slugs. Any slug missing
+ * from the current catalog is dropped before rendering.
+ */
+const COLLECTION_DEFS: readonly ExplorerCollectionDef[] = [
+  {
+    id: 'relativistic-depths',
+    eyebrow: 'Extreme Gravity',
+    title: 'Relativistic Depths',
+    description:
+      'Event horizons, relativistic jets, and the collapsed remnants of massive stars.',
+    slugs: ['sagittarius-a', 'm87-star', 'crab-nebula'],
+  },
+  {
+    id: 'ocean-worlds',
+    eyebrow: 'Water & Ice',
+    title: 'Ocean Worlds',
+    description:
+      'Subsurface seas beneath icy shells and worlds inside distant habitable zones.',
+    slugs: ['enceladus', 'europa', 'earth', 'trappist-1e'],
+  },
+  {
+    id: 'star-nurseries',
+    eyebrow: 'Stellar Lifecycle',
+    title: 'Star Nurseries & Remnants',
+    description:
+      'From the Sun’s photosphere to the nebulae where stars are born and die.',
+    slugs: ['sun', 'orion-nebula', 'crab-nebula'],
+  },
+  {
+    id: 'planetary-tour',
+    eyebrow: 'Solar Neighborhood',
+    title: 'Planetary Grand Tour',
+    description:
+      'Rocky worlds, gas giants, rings, and the architecture of planetary systems.',
+    slugs: ['solar-system', 'jupiter', 'saturn', 'mars'],
+  },
+];
+
 function CelestialObjectCard({ object }: { object: ExplorerObject }) {
+  const [primaryFact] = object.keyFacts;
   return (
     <Link
       href={`/explorer/${object.slug}`}
       data-testid={`explorer-card-${object.slug}`}
-      className="abyss-card abyss-card-hover group flex h-full flex-col overflow-hidden rounded-[24px]"
+      className="abyss-card abyss-card-hover group relative flex h-full flex-col overflow-hidden rounded-[26px]"
     >
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#090B1B]">
         <Image
@@ -62,33 +134,58 @@ function CelestialObjectCard({ object }: { object: ExplorerObject }) {
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
           referrerPolicy="no-referrer"
-          className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
+          className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#101329] via-[#101329]/20 to-transparent" />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_0%,rgba(109,74,255,0.12),transparent_65%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-      </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0D1E] via-[#0A0D1E]/15 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_0%,rgba(109,74,255,0.16),transparent_65%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
-      <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
-        <div>
-          <p className="font-mono text-[11px] tracking-[0.06em] text-[#7FD8F0]">
+        <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-2 p-4">
+          <span className="rounded-full border border-white/12 bg-[#070A1A]/65 px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] text-[#7FD8F0] uppercase">
             {object.category}
-            <span aria-hidden="true" className="mx-1.5 text-[#A5A7C4]/45">
-              ·
-            </span>
-            <span className="text-[#A5A7C4]">{object.catalogDesignation}</span>
-          </p>
-          <h3 className="mt-1.5 font-display text-lg font-semibold tracking-[-0.015em] text-[#F5F4FF] transition-colors group-hover:text-[#C4B5FD]">
-            {object.name}
-          </h3>
-          <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#A5A7C4]">
-            {object.shortDescription}
-          </p>
+          </span>
+          <span className="rounded-full border border-white/12 bg-[#070A1A]/65 px-2.5 py-1 font-mono text-[10px] text-[#C9CBE0]">
+            {object.catalogDesignation}
+          </span>
         </div>
 
-        <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-3.5 text-xs">
-          <span className="truncate pr-3 text-[#A5A7C4]/85">{object.region}</span>
+        <div className="absolute inset-x-4 bottom-3 flex items-end justify-between gap-3">
+          <p className="translate-y-1 font-mono text-[10px] tracking-[0.06em] text-[#D5D6E8]/85 transition-transform duration-500 group-hover:translate-y-0">
+            {object.classification}
+          </p>
+          {primaryFact && (
+            <span className="hidden rounded-xl border border-white/12 bg-[#070A1A]/72 px-2.5 py-1.5 text-right font-mono text-[10px] text-[#F5F4FF] shadow-[inset_0_1px_0_rgba(255,255,255,0.07)] sm:block">
+              <span className="block text-[9px] tracking-[0.06em] text-[#A5A7C4]">
+                {primaryFact.label}
+              </span>
+              {primaryFact.value}
+            </span>
+          )}
+        </div>
+      </div>
+
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <div className="flex items-start justify-between gap-3">
+          <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-[#F5F4FF] transition-colors group-hover:text-[#C4B5FD]">
+            {object.name}
+          </h3>
+          <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-[#090B1B]/50 text-[#A78BFA] transition-all duration-300 group-hover:border-[#50C6E8]/45 group-hover:bg-[#50C6E8]/10 group-hover:text-[#7FD8F0]">
+            <ArrowUpRight
+              className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          </span>
+        </div>
+
+        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#A5A7C4]">
+          {object.shortDescription}
+        </p>
+
+        <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/10 pt-4 text-xs">
+          <span className="truncate text-[11px] text-[#A5A7C4]/85">
+            {object.region}
+          </span>
           <span className="inline-flex shrink-0 items-center gap-1.5 font-medium text-[#F5F4FF] transition-colors group-hover:text-[#7FD8F0]">
-            <span>Explore</span>
+            <span>Inspect</span>
             <ArrowRight
               className="h-3.5 w-3.5 text-[#A78BFA] transition-transform duration-300 group-hover:translate-x-0.5"
               aria-hidden="true"
@@ -105,9 +202,10 @@ export default function ExplorerLandingView({
 }: {
   objects?: readonly ExplorerObject[];
 }) {
-  const { progress } = useAbyss();
+  const { progress, settings } = useAbyss();
   const [searchQuery, setSearchQuery] = React.useState('');
   const [activeCategory, setActiveCategory] = React.useState<ExplorerCategory | 'All'>('All');
+  const [activeCollectionId, setActiveCollectionId] = React.useState<string | null>(null);
   const [showcaseSlug, setShowcaseSlug] = React.useState<string>(
     HERO_SHOWCASE_PRESETS[0].slug
   );
@@ -115,14 +213,31 @@ export default function ExplorerLandingView({
 
   const categoryCounts = React.useMemo(() => getCategoryCounts(objects), [objects]);
 
-  const filteredObjects = React.useMemo(
+  const collections = React.useMemo(
     () =>
-      filterExplorerObjects(objects, {
-        query: searchQuery,
-        category: activeCategory,
-      }),
-    [objects, searchQuery, activeCategory]
+      COLLECTION_DEFS.map((def) => {
+        const resolved = def.slugs
+          .map((slug) => objects.find((obj) => obj.slug === slug))
+          .filter((obj): obj is ExplorerObject => Boolean(obj));
+        return { ...def, objects: resolved };
+      }).filter((collection) => collection.objects.length > 0),
+    [objects]
   );
+
+  const activeCollection = React.useMemo(
+    () => collections.find((collection) => collection.id === activeCollectionId) ?? null,
+    [collections, activeCollectionId]
+  );
+
+  const filteredObjects = React.useMemo(() => {
+    const base = filterExplorerObjects(objects, {
+      query: searchQuery,
+      category: activeCategory,
+    });
+    if (!activeCollection) return base;
+    const allowed = new Set(activeCollection.objects.map((obj) => obj.slug));
+    return base.filter((obj) => allowed.has(obj.slug));
+  }, [objects, searchQuery, activeCategory, activeCollection]);
 
   const liveSuggestions = React.useMemo(() => {
     const trimmed = searchQuery.trim().toLowerCase();
@@ -133,9 +248,30 @@ export default function ExplorerLandingView({
   }, [objects, searchQuery]);
 
   const featuredObjects = React.useMemo(
-    () => objects.filter((obj) => obj.featured).slice(0, 6),
+    () => objects.filter((obj) => obj.featured),
     [objects]
   );
+
+  const spotlightObject = React.useMemo(() => {
+    const priority = ['sagittarius-a', 'andromeda-galaxy', 'orion-nebula', 'saturn'];
+    for (const slug of priority) {
+      const match = featuredObjects.find((obj) => obj.slug === slug);
+      if (match) return match;
+    }
+    return featuredObjects[0];
+  }, [featuredObjects]);
+
+  const secondaryFeatured = React.useMemo(() => {
+    const preferredOrder = ['saturn', 'earth', 'orion-nebula', 'trappist-1e', 'jupiter', 'sun'];
+    const remaining = featuredObjects.filter((obj) => obj.slug !== spotlightObject?.slug);
+    const ordered = [
+      ...preferredOrder
+        .map((slug) => remaining.find((obj) => obj.slug === slug))
+        .filter((obj): obj is ExplorerObject => Boolean(obj)),
+      ...remaining.filter((obj) => !preferredOrder.includes(obj.slug)),
+    ];
+    return ordered.slice(0, 4);
+  }, [featuredObjects, spotlightObject?.slug]);
 
   const recentlyExploredObjects = React.useMemo(() => {
     const resolved: ExplorerObject[] = [];
@@ -156,248 +292,425 @@ export default function ExplorerLandingView({
     HERO_SHOWCASE_PRESETS.find((item) => item.slug === showcaseSlug) ??
     HERO_SHOWCASE_PRESETS[0];
 
-  const isFiltered = searchQuery.trim().length > 0 || activeCategory !== 'All';
+  const activeShowcaseObject = React.useMemo(
+    () =>
+      objects.find((obj) => obj.slug === activeShowcase.slug) ??
+      getExplorerObjectBySlug(activeShowcase.slug) ??
+      EXPLORER_OBJECTS[0],
+    [objects, activeShowcase.slug]
+  );
+
+  const showcaseImage = activeShowcaseObject
+    ? EXPLORER_OBJECT_IMAGES[activeShowcaseObject.imageKey]
+    : null;
+
+  const isFiltered =
+    searchQuery.trim().length > 0 ||
+    activeCategory !== 'All' ||
+    Boolean(activeCollection);
+
+  const scrollToCatalog = () => {
+    window.requestAnimationFrame(() => {
+      document.getElementById('catalog-results-heading')?.scrollIntoView({
+        behavior: settings.reducedMotion ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    });
+  };
+
+  const handleSearchChange = (value: string) => {
+    setSearchQuery(value);
+    setActiveCollectionId(null);
+  };
+
+  const handleCategorySelect = (category: ExplorerCategory | 'All') => {
+    setActiveCategory(category);
+    setActiveCollectionId(null);
+  };
 
   const handleSuggestionClick = (suggestion: string) => {
+    setActiveCollectionId(null);
     const matchingCategory = EXPLORER_CATEGORIES.find(
       (cat) => cat.toLowerCase() === suggestion.toLowerCase()
     );
     if (matchingCategory) {
       setActiveCategory(matchingCategory);
       setSearchQuery('');
+      scrollToCatalog();
       return;
     }
     if (suggestion.toLowerCase() === 'ocean moons') {
       setActiveCategory('Moons');
       setSearchQuery('');
+      scrollToCatalog();
       return;
     }
     setActiveCategory('All');
     setSearchQuery(suggestion);
+    scrollToCatalog();
+  };
+
+  const handleCollectionSelect = (collectionId: string) => {
+    setSearchQuery('');
+    setActiveCategory('All');
+    setActiveCollectionId(collectionId);
+    scrollToCatalog();
   };
 
   const handleResetFilters = () => {
     setSearchQuery('');
     setActiveCategory('All');
+    setActiveCollectionId(null);
   };
 
   return (
-    <div className="mx-auto max-w-[1320px] space-y-12 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+    <div className="mx-auto max-w-[1320px] space-y-12 px-4 py-6 sm:px-6 lg:space-y-16 lg:px-8 lg:py-8">
       {/* Immersive 3D Cosmic Explorer Hero */}
-      <section aria-labelledby="cosmic-explorer-title" className="space-y-5">
-        <Reveal className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <p className="abyss-eyebrow">
-              Interactive 3D Observatory Catalog
-            </p>
-            <h1
-              id="cosmic-explorer-title"
-              className="abyss-hero-title mt-3 text-[clamp(2.2rem,4.6vw,3.4rem)] text-[#F5F4FF]"
+      <section
+        aria-labelledby="cosmic-explorer-title"
+        className="abyss-border-glow relative overflow-hidden rounded-[32px] bg-[#050713] shadow-[0_46px_120px_-52px_rgba(1,3,10,0.97)]"
+      >
+        {showcaseImage && (
+          <Image
+            src={showcaseImage}
+            alt=""
+            aria-hidden="true"
+            fill
+            priority
+            sizes="(max-width: 1320px) 100vw, 1320px"
+            referrerPolicy="no-referrer"
+            className="scale-105 object-cover object-right opacity-35"
+          />
+        )}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#050713] via-[#050713]/88 to-[#050713]/35"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-[#050713] via-transparent to-[#050713]/35"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[radial-gradient(60%_75%_at_10%_40%,rgba(109,74,255,0.2),transparent_66%)]"
+        />
+
+        {/* Observatory coordinate hairlines */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1200 640"
+          preserveAspectRatio="xMidYMid slice"
+          className="pointer-events-none absolute inset-0 h-full w-full opacity-35"
+        >
+          <circle
+            cx="950"
+            cy="310"
+            r="220"
+            fill="none"
+            stroke="#A5A7C4"
+            strokeOpacity="0.28"
+            strokeWidth="0.75"
+            strokeDasharray="3 8"
+          />
+          <circle
+            cx="950"
+            cy="310"
+            r="350"
+            fill="none"
+            stroke="#50C6E8"
+            strokeOpacity="0.2"
+            strokeWidth="0.75"
+          />
+          <line
+            x1="0"
+            y1="560"
+            x2="1200"
+            y2="560"
+            stroke="#A5A7C4"
+            strokeOpacity="0.08"
+            strokeWidth="0.75"
+          />
+        </svg>
+
+        <div
+          aria-hidden="true"
+          className="abyss-animate-glow pointer-events-none absolute -left-24 top-1/4 h-80 w-80 rounded-full bg-[#6D4AFF]/25 blur-[120px]"
+        />
+
+        <div className="relative grid grid-cols-1 gap-8 p-5 sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-8 lg:p-10">
+          <div className="min-w-0 lg:col-span-5">
+            <Reveal>
+              <p className="abyss-pill inline-flex items-center gap-2.5 rounded-full px-3.5 py-2 font-mono text-[11px] tracking-[0.16em] text-[#7FD8F0] uppercase">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#50C6E8] opacity-60" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#50C6E8]" />
+                </span>
+                Interactive 3D Observatory Catalog
+              </p>
+            </Reveal>
+
+            <Reveal delay={0.06}>
+              <h1
+                id="cosmic-explorer-title"
+                className="abyss-hero-title mt-5 text-[clamp(2.7rem,5.4vw,4.6rem)] text-[#F5F4FF]"
+              >
+                <span className="abyss-gradient-text">Cosmic</span>{' '}
+                <span className="block pb-2">Explorer</span>
+              </h1>
+            </Reveal>
+
+            <Reveal delay={0.12}>
+              <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#C9CBE0] sm:text-[15px]">
+                Inspect procedural 3D astronomical stages, search curated dossiers
+                across seven cosmic categories, and follow the data into physics
+                simulations and guided journeys.
+              </p>
+            </Reveal>
+
+            <Reveal delay={0.18} className="mt-7 flex flex-wrap items-center gap-3">
+              <Link
+                href={`/explorer/${activeShowcase.slug}`}
+                className="abyss-liquid group inline-flex h-12 shrink-0 items-center gap-2.5 rounded-xl px-5 text-sm font-semibold text-white transition-transform duration-200 hover:-translate-y-0.5 whitespace-nowrap"
+              >
+                <span>Open {activeShowcase.label} Dossier</span>
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+              <Link
+                href="/app"
+                className="abyss-glass inline-flex h-12 shrink-0 items-center gap-2 rounded-xl px-5 text-sm font-medium text-[#F5F4FF] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#A78BFA]/50 whitespace-nowrap"
+              >
+                <Compass className="h-4 w-4 text-[#50C6E8]" aria-hidden="true" />
+                <span>Observatory Home</span>
+              </Link>
+            </Reveal>
+
+            <Reveal
+              delay={0.24}
+              className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-5 text-[11px] text-[#A5A7C4]"
             >
-              <span className="abyss-gradient-text">Cosmic Explorer</span>
-            </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A5A7C4] sm:text-[15px]">
-              Inspect procedural 3D astronomical visualizations, search curated celestial
-              dossiers across seven cosmic categories, and jump directly into physics
-              simulations or guided journeys.
-            </p>
+              <span>
+                <strong className="font-mono text-[13px] font-semibold text-[#F5F4FF] tabular-nums">
+                  {objects.length}
+                </strong>{' '}
+                dossier entries
+              </span>
+              <span>
+                <strong className="font-mono text-[13px] font-semibold text-[#F5F4FF] tabular-nums">
+                  {EXPLORER_CATEGORIES.length}
+                </strong>{' '}
+                cosmic categories
+              </span>
+              <span>
+                <strong className="font-mono text-[13px] font-semibold text-[#F5F4FF] tabular-nums">
+                  {HERO_SHOWCASE_PRESETS.length}
+                </strong>{' '}
+                live 3D showcase stages
+              </span>
+            </Reveal>
           </div>
 
-          <Link
-            href={`/explorer/${activeShowcase.slug}`}
-            className="abyss-liquid group inline-flex h-11 shrink-0 items-center gap-2 self-start rounded-xl px-5 text-sm font-semibold text-white transition-transform duration-200 hover:-translate-y-0.5 whitespace-nowrap lg:self-auto"
-          >
-            <span>Open {activeShowcase.label} Dossier</span>
-            <ArrowRight
-              className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
-          </Link>
+          {/*
+            Interactive 3D stage — intentionally outside Reveal/Stagger wrappers
+            so fallback fullscreen positioning is never constrained by a
+            transformed ancestor.
+          */}
+          <div className="min-w-0 lg:col-span-7">
+            <div className="abyss-border-glow overflow-hidden rounded-[26px] border border-white/10 bg-[#04060F] shadow-[0_36px_90px_-42px_rgba(1,3,10,0.98),0_0_70px_-34px_rgba(109,74,255,0.55)]">
+              <Celestial3DViewer
+                preset={activeShowcase.preset}
+                title={activeShowcase.label}
+                subtitle={activeShowcase.subtitle}
+                illustrativeLabel={activeShowcase.illustrativeLabel}
+                heightClassName="h-[320px] sm:h-[400px] lg:h-[460px]"
+              />
+            </div>
+
+            {/* Hero 3D Stage Target Switcher */}
+            <div className="abyss-glass-flat mt-3 flex flex-wrap items-center justify-between gap-3 rounded-[20px] px-4 py-3">
+              <div className="flex shrink-0 items-center gap-2 text-xs text-[#C9CBE0]">
+                <Orbit className="h-4 w-4 text-[#50C6E8]" aria-hidden="true" />
+                <span>Preview in 3D stage:</span>
+              </div>
+
+              <div
+                role="tablist"
+                aria-label="3D showcase presets"
+                className="abyss-neumo-inset flex max-w-full items-center gap-1 overflow-x-auto rounded-[14px] p-1"
+              >
+                {HERO_SHOWCASE_PRESETS.map((item) => {
+                  const active = item.slug === activeShowcase.slug;
+                  return (
+                    <button
+                      key={item.slug}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setShowcaseSlug(item.slug)}
+                      className={cn(
+                        'shrink-0 rounded-[10px] px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-all duration-200',
+                        active
+                          ? 'abyss-liquid text-[#F5F4FF]'
+                          : 'text-[#A5A7C4] hover:bg-[#17182B]/70 hover:text-[#F5F4FF]'
+                      )}
+                    >
+                      {item.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Discovery Console: Search, Suggestions & Category Navigation */}
+      <section
+        aria-label="Search and filter celestial objects"
+        className="relative z-20 space-y-4"
+      >
+        <Reveal className="relative z-30">
+          <div className="abyss-glass-strong rounded-[26px] p-3 sm:p-4">
+            <div className="relative">
+              <Search
+                className="pointer-events-none absolute top-1/2 left-4 z-10 h-4 w-4 -translate-y-1/2 text-[#7FD8F0]"
+                aria-hidden="true"
+              />
+              <Input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => handleSearchChange(e.target.value)}
+                onFocus={() => setSearchFocused(true)}
+                onBlur={() => setTimeout(() => setSearchFocused(false), 160)}
+                placeholder="Search stars, planets, moons, nebulae, galaxies, black holes, or exoplanets..."
+                aria-label="Search celestial objects"
+                className="h-13 rounded-[18px] border-white/10 bg-[#070A1A]/70 pr-12 pl-11 text-sm shadow-[inset_4px_4px_10px_rgba(3,5,14,0.65),inset_-3px_-3px_8px_rgba(52,58,104,0.16)] sm:h-14"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => handleSearchChange('')}
+                  aria-label="Clear search"
+                  className="abyss-neumo abyss-neumo-hover absolute top-1/2 right-3 z-10 -translate-y-1/2 rounded-lg p-1.5 text-[#A5A7C4] hover:text-[#F5F4FF]"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              )}
+
+              {searchFocused && searchQuery.trim().length > 0 && liveSuggestions.length > 0 && (
+                <div
+                  role="listbox"
+                  aria-label="Matching celestial objects"
+                  className="abyss-glass-strong absolute inset-x-0 top-full z-40 mt-2 overflow-hidden rounded-[20px] shadow-[0_30px_70px_-28px_rgba(2,4,14,0.95)]"
+                >
+                  {liveSuggestions.map((item) => (
+                    <Link
+                      key={item.slug}
+                      href={`/explorer/${item.slug}`}
+                      className="group flex items-center justify-between gap-3 border-b border-white/8 px-4 py-3 text-xs transition-colors last:border-b-0 hover:bg-[#17182B]/70"
+                    >
+                      <div className="min-w-0">
+                        <p className="truncate font-medium text-[#F5F4FF] transition-colors group-hover:text-[#C4B5FD]">
+                          {item.name}
+                        </p>
+                        <p className="mt-0.5 truncate text-[#A5A7C4]">
+                          {item.classification} · {item.catalogDesignation}
+                        </p>
+                      </div>
+                      <span className="shrink-0 font-mono text-[11px] text-[#7FD8F0]">
+                        {item.category}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="mt-3 flex flex-wrap items-center gap-2 px-1 text-xs">
+              <span className="font-mono text-[10px] tracking-[0.12em] text-[#A5A7C4] uppercase">
+                Suggestions:
+              </span>
+              {QUICK_SEARCH_SUGGESTIONS.map((term) => (
+                <button
+                  key={term}
+                  type="button"
+                  onClick={() => handleSuggestionClick(term)}
+                  className="abyss-pill rounded-full px-3 py-1.5 text-xs text-[#C9CBE0] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#50C6E8]/50 hover:text-[#F5F4FF]"
+                >
+                  {term}
+                </button>
+              ))}
+            </div>
+          </div>
         </Reveal>
 
-        <div className="abyss-border-glow overflow-hidden rounded-[26px]">
-          <Celestial3DViewer
-            preset={activeShowcase.preset}
-            title={activeShowcase.label}
-            subtitle={activeShowcase.subtitle}
-            illustrativeLabel={activeShowcase.illustrativeLabel}
-            heightClassName="h-[340px] sm:h-[430px] lg:h-[470px]"
-          />
-        </div>
-
-        {/* Hero 3D Stage Target Switcher */}
-        <div className="abyss-glass-flat flex flex-wrap items-center justify-between gap-3 rounded-[20px] px-4 py-3">
-          <div className="flex items-center gap-2 text-xs text-[#C9CBE0]">
-            <Orbit className="h-4 w-4 text-[#50C6E8]" aria-hidden="true" />
-            <span>Preview in 3D stage:</span>
-          </div>
-
+        <Reveal delay={0.05}>
           <div
             role="tablist"
-            aria-label="3D showcase presets"
-            className="abyss-neumo-inset flex flex-wrap items-center gap-1 rounded-[14px] p-1"
+            aria-label="Filter celestial objects by category"
+            className="abyss-glass-flat flex items-center gap-1.5 overflow-x-auto rounded-[24px] p-2.5"
           >
-            {HERO_SHOWCASE_PRESETS.map((item) => {
-              const active = item.slug === activeShowcase.slug;
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeCategory === 'All'}
+              onClick={() => handleCategorySelect('All')}
+              className={cn(
+                'inline-flex shrink-0 items-center gap-1.5 rounded-[14px] px-3.5 py-2.5 text-xs font-medium whitespace-nowrap transition-all duration-200',
+                activeCategory === 'All'
+                  ? 'abyss-liquid text-[#F5F4FF]'
+                  : 'text-[#A5A7C4] hover:bg-[#17182B]/70 hover:text-[#F5F4FF]'
+              )}
+            >
+              <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>All Categories</span>
+              <span className="font-mono text-[11px] opacity-80">
+                {objects.length}
+              </span>
+            </button>
+
+            {EXPLORER_CATEGORIES.map((category) => {
+              const Icon = CATEGORY_ICONS[category];
+              const active = activeCategory === category;
               return (
                 <button
-                  key={item.slug}
+                  key={category}
                   type="button"
                   role="tab"
                   aria-selected={active}
-                  onClick={() => setShowcaseSlug(item.slug)}
+                  onClick={() => handleCategorySelect(category)}
                   className={cn(
-                    'rounded-[10px] px-3 py-1.5 text-xs font-medium transition-all duration-200 whitespace-nowrap shrink-0',
+                    'inline-flex shrink-0 items-center gap-1.5 rounded-[14px] px-3.5 py-2.5 text-xs font-medium whitespace-nowrap transition-all duration-200',
                     active
                       ? 'abyss-liquid text-[#F5F4FF]'
                       : 'text-[#A5A7C4] hover:bg-[#17182B]/70 hover:text-[#F5F4FF]'
                   )}
                 >
-                  {item.label}
+                  <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{category}</span>
+                  <span className="font-mono text-[11px] opacity-80">
+                    {categoryCounts[category]}
+                  </span>
                 </button>
               );
             })}
           </div>
-        </div>
-      </section>
-
-      {/* Search Bar, Live Suggestions & 7 Category Filters */}
-      <section aria-label="Search and filter celestial objects" className="space-y-5">
-        <Reveal className="relative">
-          <div className="relative">
-            <Search
-              className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#7FD8F0]"
-              aria-hidden="true"
-            />
-            <Input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              onFocus={() => setSearchFocused(true)}
-              onBlur={() => setTimeout(() => setSearchFocused(false), 160)}
-              placeholder="Search stars, planets, moons, nebulae, galaxies, black holes, or exoplanets..."
-              aria-label="Search celestial objects"
-              className="h-13 rounded-xl pl-11 pr-11 text-sm sm:h-14"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery('')}
-                aria-label="Clear search"
-                className="abyss-neumo abyss-neumo-hover absolute top-1/2 right-3 -translate-y-1/2 rounded-lg p-1.5 text-[#A5A7C4] hover:text-[#F5F4FF]"
-              >
-                <X className="h-4 w-4" aria-hidden="true" />
-              </button>
-            )}
-          </div>
-
-          {searchFocused && searchQuery.trim().length > 0 && liveSuggestions.length > 0 && (
-            <div
-              role="listbox"
-              aria-label="Matching celestial objects"
-              className="abyss-glass-strong absolute right-0 left-0 z-20 mt-2 overflow-hidden rounded-[20px] shadow-[0_30px_70px_-28px_rgba(2,4,14,0.95)]"
-            >
-              {liveSuggestions.map((item) => (
-                <Link
-                  key={item.slug}
-                  href={`/explorer/${item.slug}`}
-                  className="group flex items-center justify-between gap-3 border-b border-white/8 px-4 py-3 text-xs transition-colors last:border-b-0 hover:bg-[#17182B]/70"
-                >
-                  <div>
-                    <p className="font-medium text-[#F5F4FF] transition-colors group-hover:text-[#C4B5FD]">
-                      {item.name}
-                    </p>
-                    <p className="mt-0.5 text-[#A5A7C4]">
-                      {item.classification} · {item.catalogDesignation}
-                    </p>
-                  </div>
-                  <span className="font-mono text-[11px] text-[#7FD8F0]">
-                    {item.category}
-                  </span>
-                </Link>
-              ))}
-            </div>
-          )}
         </Reveal>
-
-        {/* Clickable Search Suggestions */}
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="font-mono text-[11px] tracking-[0.08em] text-[#A5A7C4] uppercase">
-            Suggestions:
-          </span>
-          {QUICK_SEARCH_SUGGESTIONS.map((term) => (
-            <button
-              key={term}
-              type="button"
-              onClick={() => handleSuggestionClick(term)}
-              className="abyss-pill rounded-full px-3 py-1.5 text-xs text-[#C9CBE0] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#50C6E8]/50 hover:text-[#F5F4FF]"
-            >
-              {term}
-            </button>
-          ))}
-        </div>
-
-        {/* Category Filter Bar */}
-        <div
-          role="tablist"
-          aria-label="Filter celestial objects by category"
-          className="abyss-neumo-inset flex flex-wrap items-center gap-1.5 rounded-[18px] p-1.5"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeCategory === 'All'}
-            onClick={() => setActiveCategory('All')}
-            className={cn(
-              'inline-flex items-center gap-1.5 rounded-[12px] px-3.5 py-2 text-xs font-medium transition-all duration-200 whitespace-nowrap shrink-0',
-              activeCategory === 'All'
-                ? 'abyss-liquid text-[#F5F4FF]'
-                : 'text-[#A5A7C4] hover:bg-[#17182B]/70 hover:text-[#F5F4FF]'
-            )}
-          >
-            <span>All Categories</span>
-            <span className="font-mono text-[11px] opacity-80">
-              {objects.length}
-            </span>
-          </button>
-
-          {EXPLORER_CATEGORIES.map((category) => {
-            const active = activeCategory === category;
-            return (
-              <button
-                key={category}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setActiveCategory(category)}
-                className={cn(
-                  'inline-flex items-center gap-1.5 rounded-[12px] px-3.5 py-2 text-xs font-medium transition-all duration-200 whitespace-nowrap shrink-0',
-                  active
-                    ? 'abyss-liquid text-[#F5F4FF]'
-                    : 'text-[#A5A7C4] hover:bg-[#17182B]/70 hover:text-[#F5F4FF]'
-                )}
-              >
-                <span>{category}</span>
-                <span className="font-mono text-[11px] opacity-80">
-                  {categoryCounts[category]}
-                </span>
-              </button>
-            );
-          })}
-        </div>
       </section>
 
       {/* Recently Explored Objects */}
       {!isFiltered && recentlyExploredObjects.length > 0 && (
         <section aria-labelledby="recently-explored-heading" className="space-y-5">
-          <Reveal className="flex flex-wrap items-end justify-between gap-2 border-b border-white/10 pb-4">
+          <Reveal className="flex flex-wrap items-end justify-between gap-3 border-b border-white/10 pb-4">
             <div>
               <p className="abyss-eyebrow">Personal Log</p>
               <div className="mt-2.5 flex items-center gap-2">
                 <Clock className="h-4 w-4 text-[#50C6E8]" aria-hidden="true" />
                 <h2
                   id="recently-explored-heading"
-                  className="font-display text-xl font-semibold tracking-[-0.02em] text-[#F5F4FF]"
+                  className="font-display text-[clamp(1.45rem,2.3vw,1.85rem)] font-semibold tracking-[-0.02em] text-[#F5F4FF]"
                 >
                   Recently Explored
                 </h2>
@@ -411,46 +724,143 @@ export default function ExplorerLandingView({
             </Link>
           </Reveal>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div
+            className={cn(
+              'abyss-glass-flat grid grid-cols-1 gap-px overflow-hidden rounded-[24px] bg-[#A5A7C4]/10',
+              recentlyExploredObjects.length > 2
+                ? 'sm:grid-cols-2 lg:grid-cols-4'
+                : recentlyExploredObjects.length === 2
+                  ? 'sm:grid-cols-2'
+                  : ''
+            )}
+          >
             {recentlyExploredObjects.map((obj) => (
               <Link
                 key={obj.slug}
                 href={`/explorer/${obj.slug}`}
-                className="abyss-card abyss-card-hover group flex items-center gap-3.5 rounded-[20px] p-3"
+                className="group flex items-center gap-3.5 bg-[#090B1B]/75 p-4 transition-colors hover:bg-[#17182B]/85"
               >
-                <div className="relative h-14 w-16 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-[#090B1B]">
+                <div className="relative h-14 w-16 shrink-0 overflow-hidden rounded-[14px] border border-white/10 bg-[#090B1B]">
                   <Image
                     src={EXPLORER_OBJECT_IMAGES[obj.imageKey]}
                     alt={obj.imageAlt}
                     fill
                     sizes="64px"
                     referrerPolicy="no-referrer"
-                    className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.08]"
+                    className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110"
                   />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="font-mono text-[10px] tracking-[0.06em] text-[#7FD8F0]">
+                  <p className="truncate font-mono text-[10px] tracking-[0.08em] text-[#7FD8F0] uppercase">
                     {obj.category}
                   </p>
-                  <p className="truncate font-display text-sm font-semibold text-[#F5F4FF] transition-colors group-hover:text-[#C4B5FD]">
+                  <p className="mt-0.5 truncate font-display text-sm font-semibold text-[#F5F4FF] transition-colors group-hover:text-[#C4B5FD]">
                     {obj.name}
                   </p>
-                  <p className="truncate text-[11px] text-[#A5A7C4]">
+                  <p className="mt-0.5 truncate text-[11px] text-[#A5A7C4]">
                     {obj.catalogDesignation}
                   </p>
                 </div>
-                <ArrowRight
-                  className="h-3.5 w-3.5 shrink-0 text-[#A5A7C4] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-[#50C6E8]"
-                  aria-hidden="true"
-                />
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-[#070A1A]/60 text-[#A5A7C4] transition-colors group-hover:border-[#50C6E8]/40 group-hover:text-[#7FD8F0]">
+                  <ArrowRight
+                    className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </span>
               </Link>
             ))}
           </div>
         </section>
       )}
 
-      {/* Featured Celestial Objects Spotlight */}
-      {!isFiltered && (
+      {/* Object Collections */}
+      {!isFiltered && collections.length > 0 && (
+        <section aria-labelledby="collections-heading" className="space-y-5">
+          <Reveal className="flex flex-wrap items-end justify-between gap-3 border-b border-white/10 pb-4">
+            <div>
+              <p className="abyss-eyebrow">Object Collections</p>
+              <div className="mt-2.5 flex items-center gap-2">
+                <Sparkles className="h-4 w-4 text-[#A78BFA]" aria-hidden="true" />
+                <h2
+                  id="collections-heading"
+                  className="font-display text-[clamp(1.45rem,2.3vw,1.85rem)] font-semibold tracking-[-0.02em] text-[#F5F4FF]"
+                >
+                  Curated Paths Through the Catalog
+                </h2>
+              </div>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#A5A7C4]">
+                Thematic sets drawn from real dossiers — open one to filter the
+                catalog to that collection.
+              </p>
+            </div>
+            <span className="abyss-pill rounded-full px-3.5 py-1.5 font-mono text-[11px] text-[#C9CBE0]">
+              {collections.length} collections
+            </span>
+          </Reveal>
+
+          <Stagger className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+            {collections.map((collection) => {
+              const lead = collection.objects[0];
+              return (
+                <StaggerItem key={collection.id} className="h-full">
+                  <button
+                    type="button"
+                    onClick={() => handleCollectionSelect(collection.id)}
+                    data-testid={`explorer-collection-${collection.id}`}
+                    className="abyss-card abyss-card-hover group relative isolate flex h-full min-h-[224px] w-full flex-col justify-between overflow-hidden rounded-[24px] p-5 text-left"
+                  >
+                    <Image
+                      src={EXPLORER_OBJECT_IMAGES[lead.imageKey]}
+                      alt=""
+                      aria-hidden="true"
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      referrerPolicy="no-referrer"
+                      className="object-cover opacity-45 transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-[#060815] via-[#060815]/76 to-[#060815]/25"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -right-12 -bottom-12 h-40 w-40 rounded-full bg-[#6D4AFF]/25 blur-[60px] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                    />
+
+                    <div className="relative flex items-center justify-between gap-2">
+                      <span className="rounded-full border border-white/12 bg-[#070A1A]/65 px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] text-[#7FD8F0] uppercase">
+                        {collection.eyebrow}
+                      </span>
+                      <span className="font-mono text-[10px] text-[#C9CBE0]">
+                        {collection.objects.length} objects
+                      </span>
+                    </div>
+
+                    <div className="relative mt-10">
+                      <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-[#F5F4FF]">
+                        {collection.title}
+                      </h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#C9CBE0]">
+                        {collection.description}
+                      </p>
+                      <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-[#F5F4FF] transition-colors group-hover:text-[#7FD8F0]">
+                        <span>Open collection</span>
+                        <ArrowRight
+                          className="h-3.5 w-3.5 text-[#A78BFA] transition-transform duration-300 group-hover:translate-x-0.5"
+                          aria-hidden="true"
+                        />
+                      </span>
+                    </div>
+                  </button>
+                </StaggerItem>
+              );
+            })}
+          </Stagger>
+        </section>
+      )}
+
+      {/* Featured Discoveries */}
+      {!isFiltered && spotlightObject && (
         <section aria-labelledby="featured-objects-heading" className="space-y-5">
           <Reveal className="flex flex-wrap items-end justify-between gap-3 border-b border-white/10 pb-4">
             <div>
@@ -459,14 +869,14 @@ export default function ExplorerLandingView({
                 <Sparkles className="h-4 w-4 text-[#E5A952]" aria-hidden="true" />
                 <h2
                   id="featured-objects-heading"
-                  className="font-display text-[clamp(1.5rem,2.4vw,1.9rem)] font-semibold tracking-[-0.02em] text-[#F5F4FF]"
+                  className="font-display text-[clamp(1.45rem,2.3vw,1.85rem)] font-semibold tracking-[-0.02em] text-[#F5F4FF]"
                 >
-                  Featured Celestial Objects
+                  Featured Discoveries
                 </h2>
               </div>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#A5A7C4]">
-                Flagship observatory targets spanning stellar physics, planetary systems,
-                nebulae, galaxies, and event horizons.
+                Flagship observatory targets spanning stellar physics, planetary
+                systems, nebulae, galaxies, and event horizons.
               </p>
             </div>
             <span className="abyss-pill rounded-full px-3.5 py-1.5 font-mono text-[11px] text-[#C9CBE0]">
@@ -474,13 +884,109 @@ export default function ExplorerLandingView({
             </span>
           </Reveal>
 
-          <Stagger className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6 xl:grid-cols-3">
-            {featuredObjects.map((object) => (
-              <StaggerItem key={object.slug} className="h-full">
-                <CelestialObjectCard object={object} />
-              </StaggerItem>
-            ))}
-          </Stagger>
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
+            <Reveal className="lg:col-span-7">
+              <Link
+                href={`/explorer/${spotlightObject.slug}`}
+                data-testid={`explorer-card-${spotlightObject.slug}`}
+                className="abyss-card abyss-card-hover group relative isolate flex h-full min-h-[420px] flex-col justify-end overflow-hidden rounded-[28px] p-6 sm:min-h-[480px] sm:p-8"
+              >
+                <Image
+                  src={EXPLORER_OBJECT_IMAGES[spotlightObject.imageKey]}
+                  alt={spotlightObject.imageAlt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  referrerPolicy="no-referrer"
+                  className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#050713] via-[#050713]/48 to-[#050713]/10"
+                />
+
+                <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-3 p-5 sm:p-6">
+                  <span className="rounded-full border border-white/12 bg-[#070A1A]/65 px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-[#7FD8F0] uppercase">
+                    {spotlightObject.category}
+                  </span>
+                  <span className="rounded-full border border-white/12 bg-[#070A1A]/65 px-3 py-1 font-mono text-[10px] text-[#C9CBE0]">
+                    {spotlightObject.catalogDesignation}
+                  </span>
+                </div>
+
+                <div className="relative max-w-xl">
+                  <p className="font-mono text-[10px] tracking-[0.16em] text-[#E5A952] uppercase">
+                    Featured discovery · {spotlightObject.region}
+                  </p>
+                  <h3 className="mt-2.5 font-display text-[clamp(2rem,4vw,3.4rem)] leading-[1.02] font-semibold tracking-[-0.03em] text-[#F5F4FF]">
+                    {spotlightObject.name}
+                  </h3>
+                  <p className="mt-2 text-sm font-medium text-[#C4B5FD]">
+                    {spotlightObject.classification}
+                  </p>
+                  <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-[#D5D6E8]">
+                    {spotlightObject.shortDescription}
+                  </p>
+                  <div className="mt-5 flex flex-wrap items-center gap-2.5">
+                    <span className="abyss-liquid inline-flex h-10 items-center gap-2 rounded-xl px-4 text-xs font-semibold text-white">
+                      <span>Explore dossier</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
+                    {spotlightObject.keyFacts[0] && (
+                      <span className="rounded-full border border-white/12 bg-[#070A1A]/62 px-3 py-1.5 font-mono text-[10px] text-[#C9CBE0]">
+                        {spotlightObject.keyFacts[0].label}:{' '}
+                        {spotlightObject.keyFacts[0].value}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </Link>
+            </Reveal>
+
+            {secondaryFeatured.length > 0 && (
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-5">
+                {secondaryFeatured.map((object, index) => (
+                  <Reveal key={object.slug} delay={0.06 + index * 0.04} className="h-full">
+                    <Link
+                      href={`/explorer/${object.slug}`}
+                      data-testid={`explorer-card-${object.slug}`}
+                      className="abyss-card abyss-card-hover group relative isolate flex h-full min-h-[220px] flex-col justify-end overflow-hidden rounded-[24px] p-5"
+                    >
+                      <Image
+                        src={EXPLORER_OBJECT_IMAGES[object.imageKey]}
+                        alt={object.imageAlt}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        referrerPolicy="no-referrer"
+                        className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-[#050713] via-[#050713]/62 to-[#050713]/12"
+                      />
+                      <div className="relative">
+                        <p className="truncate font-mono text-[10px] tracking-[0.1em] text-[#7FD8F0] uppercase">
+                          {object.category} · {object.catalogDesignation}
+                        </p>
+                        <h3 className="mt-1 font-display text-xl font-semibold tracking-[-0.02em] text-[#F5F4FF] transition-colors group-hover:text-[#C4B5FD]">
+                          {object.name}
+                        </h3>
+                        <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-[#C9CBE0]">
+                          {object.shortDescription}
+                        </p>
+                        <span className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-medium text-[#F5F4FF] transition-colors group-hover:text-[#7FD8F0]">
+                          <span>Inspect</span>
+                          <ArrowRight
+                            className="h-3.5 w-3.5 text-[#A78BFA] transition-transform duration-300 group-hover:translate-x-0.5"
+                            aria-hidden="true"
+                          />
+                        </span>
+                      </div>
+                    </Link>
+                  </Reveal>
+                ))}
+              </div>
+            )}
+          </div>
         </section>
       )}
 
@@ -488,22 +994,28 @@ export default function ExplorerLandingView({
       <section aria-labelledby="catalog-results-heading" className="space-y-5">
         <Reveal className="flex flex-wrap items-end justify-between gap-3 border-b border-white/10 pb-4">
           <div>
-            <p className="abyss-eyebrow">Deep-Sky Catalog</p>
+            <p className="abyss-eyebrow">
+              {activeCollection ? 'Object Collection' : 'Deep-Sky Catalog'}
+            </p>
             <div className="mt-2.5 flex items-center gap-2">
               <Compass className="h-4 w-4 text-[#50C6E8]" aria-hidden="true" />
               <h2
                 id="catalog-results-heading"
-                className="font-display text-[clamp(1.5rem,2.4vw,1.9rem)] font-semibold tracking-[-0.02em] text-[#F5F4FF]"
+                className="scroll-mt-28 font-display text-[clamp(1.45rem,2.3vw,1.85rem)] font-semibold tracking-[-0.02em] text-[#F5F4FF]"
               >
-                {activeCategory === 'All'
-                  ? 'All Celestial Objects'
-                  : `${activeCategory} Catalog`}
+                {activeCollection
+                  ? activeCollection.title
+                  : activeCategory === 'All'
+                    ? 'All Celestial Objects'
+                    : `${activeCategory} Catalog`}
               </h2>
             </div>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#A5A7C4]">
               {isFiltered
-                ? `Showing ${filteredObjects.length} matching ${filteredObjects.length === 1 ? 'object' : 'objects'}${searchQuery.trim() ? ` for "${searchQuery.trim()}"` : ''}.`
-                : 'Select any celestial object to inspect its interactive 3D model, key scientific facts, discoveries, and related simulations.'}
+                ? activeCollection
+                  ? `${activeCollection.description} Showing ${filteredObjects.length} ${filteredObjects.length === 1 ? 'object' : 'objects'}.`
+                  : `Showing ${filteredObjects.length} matching ${filteredObjects.length === 1 ? 'object' : 'objects'}${searchQuery.trim() ? ` for "${searchQuery.trim()}"` : ''}.`
+                : 'Select any celestial object to inspect its interactive 3D stage, key scientific facts, discoveries, and related simulations.'}
             </p>
           </div>
 

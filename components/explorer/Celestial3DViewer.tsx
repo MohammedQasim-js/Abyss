@@ -5,17 +5,32 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {
+  Box,
+  Loader2,
   Maximize2,
   Minimize2,
   Pause,
   Play,
   RotateCcw,
+  ScanEye,
 } from 'lucide-react';
 import type { ExplorerModelPreset } from '@/lib/data/explorer-objects';
 import { buildExplorerObjectRig, type ObjectViewerRig } from '@/lib/three/object-viewers';
 import { cn } from '@/lib/utils';
 
 type CameraViewPreset = 'overview' | 'equatorial' | 'polar';
+
+const CAMERA_VIEW_ORDER: readonly CameraViewPreset[] = [
+  'overview',
+  'equatorial',
+  'polar',
+];
+
+const CAMERA_VIEW_LABELS: Record<CameraViewPreset, string> = {
+  overview: 'Overview',
+  equatorial: 'Equatorial',
+  polar: 'Polar',
+};
 
 export interface Celestial3DViewerProps {
   preset: ExplorerModelPreset;
@@ -42,6 +57,15 @@ function detectSoftwareWebGL(gl: WebGLRenderingContext | WebGL2RenderingContext)
   }
 }
 
+const HUD_PANEL_CLASS =
+  'rounded-xl border border-white/12 bg-[#070A1A]/78 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.92),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md';
+
+const HUD_BUTTON_CLASS =
+  'inline-flex h-7 items-center gap-1 rounded-lg px-2 text-[11px] font-medium text-[#F5F4FF] transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]/70 whitespace-nowrap shrink-0';
+
+const CAMERA_BUTTON_CLASS =
+  'rounded-lg px-2.5 py-1 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]/70 whitespace-nowrap shrink-0';
+
 export default function Celestial3DViewer({
   preset,
   title,
@@ -56,6 +80,7 @@ export default function Celestial3DViewer({
   const canvasHostRef = React.useRef<HTMLDivElement | null>(null);
 
   const [isPlaying, setIsPlaying] = React.useState(true);
+  const [isReady, setIsReady] = React.useState(false);
   const [viewSelection, setViewSelection] = React.useState<{
     preset: ExplorerModelPreset;
     view: CameraViewPreset;
@@ -104,6 +129,11 @@ export default function Celestial3DViewer({
   const handleResetCamera = React.useCallback(() => {
     applyCameraPreset('overview');
   }, [applyCameraPreset]);
+
+  const handleCycleCameraView = React.useCallback(() => {
+    const nextIndex = (CAMERA_VIEW_ORDER.indexOf(activeView) + 1) % CAMERA_VIEW_ORDER.length;
+    applyCameraPreset(CAMERA_VIEW_ORDER[nextIndex]);
+  }, [activeView, applyCameraPreset]);
 
   const handleToggleFullscreen = React.useCallback(async () => {
     const el = wrapperRef.current;
@@ -162,6 +192,11 @@ export default function Celestial3DViewer({
 
     let renderer: THREE.WebGLRenderer;
     let isSoftwareGl = false;
+    let disposed = false;
+
+    queueMicrotask(() => {
+      if (!disposed) setIsReady(false);
+    });
 
     try {
       const probeCanvas = document.createElement('canvas');
@@ -259,7 +294,6 @@ export default function Celestial3DViewer({
 
     let rafId = 0;
     let idleTimer: ReturnType<typeof setTimeout> | null = null;
-    let disposed = false;
 
     const glCtx = renderer.getContext();
     const isWebGL2 =
@@ -331,6 +365,9 @@ export default function Celestial3DViewer({
     };
 
     renderer.render(scene, camera);
+    queueMicrotask(() => {
+      if (!disposed) setIsReady(true);
+    });
     afterDraw(tick);
 
     return () => {
@@ -358,84 +395,133 @@ export default function Celestial3DViewer({
       data-preset={preset}
       data-fullscreen={isFullscreen ? 'true' : 'false'}
       className={cn(
-        'relative overflow-hidden border border-[#A5A7C4]/18 bg-[#070916]',
+        'relative isolate overflow-hidden border border-[#A5A7C4]/18 bg-[#070916] shadow-[0_30px_80px_-42px_rgba(1,3,10,0.97),0_0_64px_-36px_rgba(109,74,255,0.5)]',
         fallbackFullscreen
           ? 'fixed inset-0 z-50 h-screen w-screen rounded-none border-0'
           : cn('rounded-2xl', heightClassName),
         className
       )}
     >
+      {/* Live Three.js canvas */}
       <div
         ref={canvasHostRef}
         aria-label={`Interactive 3D model of ${title}`}
-        className="h-full w-full cursor-grab active:cursor-grabbing"
+        className="h-full w-full cursor-grab touch-none select-none active:cursor-grabbing"
       />
 
+      {/* Cinematic atmospheric framing over the canvas */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(120%_92%_at_50%_46%,transparent_50%,rgba(3,5,14,0.58)_100%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-24 bg-gradient-to-b from-[#04060F]/60 via-[#04060F]/18 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-32 bg-gradient-to-t from-[#04060F]/72 via-[#04060F]/25 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-2 z-10 rounded-[18px] ring-1 ring-white/5"
+      />
+
+      {/* Instrument viewport corner brackets */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-3 z-10 hidden sm:block">
+        <span className="absolute top-0 left-0 h-4 w-4 rounded-tl-[4px] border-t border-l border-[#50C6E8]/45" />
+        <span className="absolute top-0 right-0 h-4 w-4 rounded-tr-[4px] border-t border-r border-[#50C6E8]/45" />
+        <span className="absolute bottom-0 left-0 h-4 w-4 rounded-bl-[4px] border-b border-l border-[#A78BFA]/45" />
+        <span className="absolute right-0 bottom-0 h-4 w-4 rounded-br-[4px] border-r border-b border-[#A78BFA]/45" />
+      </div>
+
+      {/* WebGL fallback */}
       {webglError && (
         <div
           role="alert"
-          className="absolute inset-0 flex items-center justify-center bg-[#090B1B] p-6 text-center"
+          className="absolute inset-0 z-30 flex items-center justify-center bg-[#090B1B]/96 p-6 text-center"
         >
-          <p className="max-w-md text-sm text-[#A5A7C4]">{webglError}</p>
+          <div className="flex max-w-md flex-col items-center gap-3">
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#E5A952]/25 bg-[#E5A952]/10 text-[#E5A952]">
+              <Box className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <p className="font-display text-sm font-semibold tracking-[-0.01em] text-[#F5F4FF]">
+              3D observatory stage unavailable
+            </p>
+            <p className="text-sm leading-relaxed text-[#A5A7C4]">{webglError}</p>
+          </div>
         </div>
       )}
 
+      {/* Stage initializing indicator */}
+      {!isReady && !webglError && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center gap-3 bg-[#04060F]/78 p-6 backdrop-blur-[2px]"
+        >
+          <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl border border-white/12 bg-[#070A1A]/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 animate-ping rounded-2xl bg-[#6D4AFF]/20"
+            />
+            <Loader2 className="h-5 w-5 animate-spin text-[#50C6E8]" aria-hidden="true" />
+          </span>
+          <p className="font-mono text-[11px] tracking-[0.14em] text-[#C9CBE0] uppercase">
+            Initializing 3D Stage
+          </p>
+          <span
+            aria-hidden="true"
+            className="block h-1 w-36 overflow-hidden rounded-full bg-[#090B1B]"
+          >
+            <span className="block h-full w-1/2 animate-pulse rounded-full bg-gradient-to-r from-[#6D4AFF] via-[#A78BFA] to-[#50C6E8]" />
+          </span>
+        </div>
+      )}
+
+      {/* Top HUD: title overlay + primary controls */}
       <div
         className={cn(
-          'pointer-events-none absolute top-3 right-3 left-3 flex flex-wrap items-start gap-2 sm:top-4 sm:right-4 sm:left-4',
+          'pointer-events-none absolute top-3 right-3 left-3 z-20 flex flex-wrap items-start gap-2 sm:top-4 sm:right-4 sm:left-4',
           hideTitleOverlay ? 'justify-end' : 'justify-between'
         )}
       >
         {!hideTitleOverlay && (
-          <div className="pointer-events-auto rounded-lg border border-[#A5A7C4]/16 bg-[#090B1B]/88 px-3 py-2">
-            <p className="font-display text-sm font-semibold text-[#F5F4FF] leading-tight">
+          <div className={cn('pointer-events-auto min-w-0 max-w-[70%] px-3 py-2 sm:max-w-[55%]', HUD_PANEL_CLASS)}>
+            <p className="font-mono text-[9px] tracking-[0.14em] text-[#7FD8F0] uppercase">
+              3D Observatory Stage
+            </p>
+            <p className="mt-0.5 truncate font-display text-sm leading-tight font-semibold text-[#F5F4FF]">
               {title}
             </p>
             {subtitle && (
-              <p className="mt-0.5 font-mono text-[11px] text-[#50C6E8]">{subtitle}</p>
+              <p className="mt-0.5 truncate font-mono text-[10px] text-[#50C6E8]">{subtitle}</p>
             )}
           </div>
         )}
 
-        <div className="pointer-events-auto flex flex-wrap items-center gap-1.5">
+        <div className="pointer-events-auto ml-auto flex flex-wrap items-center justify-end gap-1.5">
           {!compactControls && (
-            <div
-              role="group"
-              aria-label="Camera angle presets"
-              className="hidden items-center gap-1 rounded-lg border border-[#A5A7C4]/16 bg-[#090B1B]/88 p-1 sm:flex"
+            <button
+              type="button"
+              onClick={handleCycleCameraView}
+              aria-label={`Camera angle: ${CAMERA_VIEW_LABELS[activeView]}. Switch camera view`}
+              title={`Camera: ${CAMERA_VIEW_LABELS[activeView]} (tap to switch)`}
+              className={cn('inline-flex h-9 items-center gap-1.5 px-2.5 text-[11px] font-medium text-[#F5F4FF] transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]/70 sm:hidden', HUD_PANEL_CLASS)}
             >
-              {(
-                [
-                  { id: 'overview', label: 'Overview' },
-                  { id: 'equatorial', label: 'Equatorial' },
-                  { id: 'polar', label: 'Polar' },
-                ] as const
-              ).map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-pressed={activeView === item.id}
-                  onClick={() => applyCameraPreset(item.id)}
-                  className={cn(
-                    'rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors whitespace-nowrap shrink-0',
-                    activeView === item.id
-                      ? 'bg-[#6D4AFF] text-[#F5F4FF]'
-                      : 'text-[#A5A7C4] hover:bg-[#17182B] hover:text-[#F5F4FF]'
-                  )}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
+              <ScanEye className="h-4 w-4 text-[#50C6E8]" aria-hidden="true" />
+              <span>{CAMERA_VIEW_LABELS[activeView]}</span>
+            </button>
           )}
 
-          <div className="flex items-center gap-1 rounded-lg border border-[#A5A7C4]/16 bg-[#090B1B]/88 p-1">
+          <div className={cn('flex items-center gap-1 p-1', HUD_PANEL_CLASS)}>
             <button
               type="button"
               onClick={() => setIsPlaying((p) => !p)}
               aria-label={isPlaying ? 'Pause 3D motion' : 'Play 3D motion'}
               title={isPlaying ? 'Pause motion' : 'Play motion'}
-              className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-[11px] font-medium text-[#F5F4FF] transition-colors hover:bg-[#17182B]"
+              aria-pressed={isPlaying}
+              className={HUD_BUTTON_CLASS}
             >
               {isPlaying ? (
                 <Pause className="h-3.5 w-3.5 text-[#50C6E8]" aria-hidden="true" />
@@ -445,44 +531,90 @@ export default function Celestial3DViewer({
               <span className="hidden md:inline">{isPlaying ? 'Pause' : 'Play'}</span>
             </button>
 
+            <span aria-hidden="true" className="h-4 w-px bg-white/10" />
+
             <button
               type="button"
               onClick={handleResetCamera}
               aria-label="Reset camera"
-              title="Reset camera"
-              className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-[11px] font-medium text-[#F5F4FF] transition-colors hover:bg-[#17182B] whitespace-nowrap shrink-0"
+              title="Reset camera to overview"
+              className={HUD_BUTTON_CLASS}
             >
               <RotateCcw className="h-3.5 w-3.5 text-[#A78BFA]" aria-hidden="true" />
-              <span className="hidden sm:inline">Reset Camera</span>
+              <span className="hidden md:inline">Reset</span>
             </button>
+
+            <span aria-hidden="true" className="h-4 w-px bg-white/10" />
 
             <button
               type="button"
               onClick={handleToggleFullscreen}
               aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
-              title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
-              className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-[11px] font-medium text-[#F5F4FF] transition-colors hover:bg-[#17182B] whitespace-nowrap shrink-0"
+              title={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
+              className={HUD_BUTTON_CLASS}
             >
               {isFullscreen ? (
-                <Minimize2 className="h-3.5 w-3.5 text-[#A5A7C4]" aria-hidden="true" />
+                <Minimize2 className="h-3.5 w-3.5 text-[#7FD8F0]" aria-hidden="true" />
               ) : (
-                <Maximize2 className="h-3.5 w-3.5 text-[#A5A7C4]" aria-hidden="true" />
+                <Maximize2 className="h-3.5 w-3.5 text-[#7FD8F0]" aria-hidden="true" />
               )}
-              <span className="hidden md:inline">
-                {isFullscreen ? 'Exit' : 'Fullscreen'}
-              </span>
+              <span className="hidden md:inline">{isFullscreen ? 'Exit' : 'Fullscreen'}</span>
             </button>
           </div>
         </div>
       </div>
 
-      <div className="pointer-events-none absolute right-3 bottom-3 left-3 flex flex-wrap items-center justify-between gap-2 sm:right-4 sm:bottom-4 sm:left-4">
-        <span className="rounded-md border border-[#E5A952]/30 bg-[#090B1B]/88 px-2.5 py-1 text-[11px] text-[#E5A952]">
-          {illustrativeLabel}
-        </span>
-        <span className="hidden rounded-md border border-[#A5A7C4]/14 bg-[#090B1B]/88 px-2.5 py-1 text-[11px] text-[#A5A7C4] sm:inline">
-          Drag to orbit · Scroll to zoom · Right-drag to pan
-        </span>
+      {/* Bottom HUD: camera presets + cue/illustrative labels */}
+      <div className="pointer-events-none absolute inset-x-3 bottom-3 z-20 flex flex-col gap-2 sm:inset-x-4 sm:bottom-4">
+        {!compactControls && (
+          <div
+            role="group"
+            aria-label="Camera angle presets"
+            className={cn(
+              'pointer-events-auto hidden w-fit items-center gap-0.5 p-1 sm:flex',
+              HUD_PANEL_CLASS
+            )}
+          >
+            {CAMERA_VIEW_ORDER.map((view) => (
+              <button
+                key={view}
+                type="button"
+                aria-pressed={activeView === view}
+                onClick={() => applyCameraPreset(view)}
+                title={`Switch to ${CAMERA_VIEW_LABELS[view].toLowerCase()} camera view`}
+                className={cn(
+                  CAMERA_BUTTON_CLASS,
+                  activeView === view
+                    ? 'bg-[#6D4AFF] text-[#F5F4FF] shadow-[0_0_18px_-4px_rgba(109,74,255,0.85)]'
+                    : 'text-[#A5A7C4] hover:bg-white/10 hover:text-[#F5F4FF]'
+                )}
+              >
+                {CAMERA_VIEW_LABELS[view]}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5A952]/30 bg-[#070A1A]/80 px-2.5 py-1 text-[10px] text-[#E5A952] shadow-[0_12px_28px_-18px_rgba(0,0,0,0.9)] backdrop-blur-md">
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full bg-[#E5A952] shadow-[0_0_8px_rgba(229,169,82,0.8)]"
+            />
+            {illustrativeLabel}
+          </span>
+          <span className="hidden items-center gap-1.5 rounded-lg border border-white/10 bg-[#070A1A]/72 px-2.5 py-1 font-mono text-[10px] text-[#A5A7C4] shadow-[0_12px_28px_-18px_rgba(0,0,0,0.9)] backdrop-blur-md sm:inline-flex">
+            <span className="text-[#7FD8F0]">Drag</span> orbit
+            <span aria-hidden="true" className="text-white/20">
+              ·
+            </span>
+            <span className="text-[#7FD8F0]">Scroll</span> zoom
+            <span aria-hidden="true" className="text-white/20">
+              ·
+            </span>
+            <span className="text-[#7FD8F0]">Right-drag</span> pan
+          </span>
+        </div>
       </div>
     </div>
   );

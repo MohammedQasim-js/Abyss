@@ -1340,6 +1340,14 @@ html[data-theme="midnight-indigo"] body {
   }
 }
 
+/* Keep the viewer's CSS fullscreen fallback above shell chrome: the filled
+   page-enter animation otherwise promotes the transition wrapper to its own
+   stacking context below the sidebar/header. */
+[data-page-transition]:has([data-testid='celestial-3d-viewer'][data-fullscreen='true']) {
+  animation: none;
+  opacity: 1;
+}
+
 @keyframes abyss-aurora-shift {
   0% {
     background-position: 0% 50%;
