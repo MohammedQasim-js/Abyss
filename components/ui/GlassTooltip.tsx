@@ -10,6 +10,8 @@ export interface GlassTooltipProps {
   content: string;
   side?: GlassTooltipSide;
   disabled?: boolean;
+  /** Optional extra classes for the tooltip bubble (e.g. multiline width). */
+  className?: string;
   children: React.ReactNode;
 }
 
@@ -28,18 +30,34 @@ export function GlassTooltip({
   content,
   side = 'right',
   disabled = false,
+  className,
   children,
 }: GlassTooltipProps) {
   const [open, setOpen] = React.useState(false);
   const tooltipId = React.useId();
+  const containerRef = React.useRef<HTMLSpanElement>(null);
+  const touchStartRef = React.useRef<{ x: number; y: number; at: number } | null>(null);
+  const lastTouchToggleAtRef = React.useRef(0);
 
   React.useEffect(() => {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setOpen(false);
     };
+    const onPointerDown = (event: PointerEvent) => {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(event.target as Node)
+      ) {
+        setOpen(false);
+      }
+    };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onPointerDown);
+    };
   }, [open]);
 
   if (disabled) {
@@ -48,10 +66,44 @@ export function GlassTooltip({
 
   return (
     <span
+      ref={containerRef}
       className="relative inline-flex"
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
-      onFocus={() => setOpen(true)}
+      onPointerDown={(event) => {
+        if (event.pointerType === 'touch' || event.pointerType === 'pen') {
+          touchStartRef.current = {
+            x: event.clientX,
+            y: event.clientY,
+            at: Date.now(),
+          };
+        } else {
+          touchStartRef.current = null;
+        }
+      }}
+      onPointerUp={(event) => {
+        const start = touchStartRef.current;
+        if (!start) return;
+        touchStartRef.current = null;
+        if (event.pointerType !== 'touch' && event.pointerType !== 'pen') return;
+        // Touch/pen do not hover: a clean tap toggles the tooltip.
+        if (Math.hypot(event.clientX - start.x, event.clientY - start.y) < 12) {
+          lastTouchToggleAtRef.current = Date.now();
+          setOpen((prev) => !prev);
+        }
+      }}
+      onPointerCancel={() => {
+        touchStartRef.current = null;
+      }}
+      onFocus={() => {
+        // Taps are handled on pointerup; keyboard focus still opens it.
+        const recentTouchToggle = Date.now() - lastTouchToggleAtRef.current < 600;
+        const activeTouchStart =
+          !!touchStartRef.current && Date.now() - touchStartRef.current.at < 600;
+        if (!recentTouchToggle && !activeTouchStart) {
+          setOpen(true);
+        }
+      }}
       onBlur={() => setOpen(false)}
     >
       <span aria-describedby={open ? tooltipId : undefined} className="inline-flex">
@@ -63,7 +115,8 @@ export function GlassTooltip({
           role="tooltip"
           className={cn(
             'abyss-glass-tooltip pointer-events-none absolute z-50 animate-in rounded-lg px-2.5 py-1.5 text-[11px] font-medium whitespace-nowrap text-[#F5F4FF] fade-in-0 zoom-in-95 duration-150',
-            POSITION_CLASSES[side]
+            POSITION_CLASSES[side],
+            className
           )}
         >
           {content}

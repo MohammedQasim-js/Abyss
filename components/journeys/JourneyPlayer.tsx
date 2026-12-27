@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import {
   ArrowLeft,
   ArrowRight,
+  BookOpen,
   CheckCircle2,
   Compass,
   FlaskConical,
@@ -14,10 +15,12 @@ import {
   MessageSquare,
   Pause,
   Play,
+  Route,
 } from 'lucide-react';
 import JourneyStageVisual from '@/components/journeys/JourneyStageVisual';
 import QuizWidget from '@/components/learning/QuizWidget';
 import { useAbyss } from '@/components/providers/AbyssProvider';
+import { useAbyssMotionPreference } from '@/components/motion/Reveal';
 import { getExplorerObjectBySlug } from '@/lib/data/explorer-objects';
 import type { CosmicJourney } from '@/lib/types';
 import { cn } from '@/lib/utils';
@@ -39,6 +42,7 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
   } = useAbyss();
 
   const savedResume = progress.journeyStates[journey.id];
+  const reducedMotion = useAbyssMotionPreference();
   const initialStageIdx =
     savedResume &&
     savedResume.currentStageIndex >= 0 &&
@@ -49,11 +53,28 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
   // Step index: 0..chapters.length-1 are stages; chapters.length is the Final Journey Quiz
   const [stepIndex, setStepIndex] = React.useState<number>(initialStageIdx);
   const [isPaused, setIsPaused] = React.useState<boolean>(false);
-  const [desktopOverviewOpen, setDesktopOverviewOpen] = React.useState<boolean>(true);
+  const [desktopOverviewOpen, setDesktopOverviewOpen] = React.useState<boolean>(false);
   const [mobileOverviewOpen, setMobileOverviewOpen] = React.useState<boolean>(false);
   const [checkpointSelections, setCheckpointSelections] = React.useState<
     Record<string, number>
   >({});
+  const timelineRef = React.useRef<HTMLOListElement>(null);
+  const timelineButtonRefs = React.useRef<Array<HTMLButtonElement | null>>([]);
+
+  // Keep the active stage visible in the mobile horizontal timeline without
+  // touching vertical page scroll.
+  React.useEffect(() => {
+    const list = timelineRef.current;
+    const activeButton = timelineButtonRefs.current[stepIndex];
+    if (!list || !activeButton) return;
+    if (list.scrollWidth <= list.clientWidth + 1) return;
+    const targetLeft =
+      activeButton.offsetLeft - (list.clientWidth - activeButton.offsetWidth) / 2;
+    list.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: reducedMotion ? 'auto' : 'smooth',
+    });
+  }, [stepIndex, reducedMotion]);
 
   // Sync saved resume index once hydrated if user hasn't manually stepped yet
   const hasSteppedRef = React.useRef(false);
@@ -80,6 +101,7 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
   );
   const journeyQuizKey = `journey:${journey.id}`;
   const isJourneyDone = progress.completedJourneyIds.includes(journey.id);
+  const quizRecord = progress.quizRecords[journeyQuizKey];
 
   const navigateToStep = (nextIdx: number) => {
     hasSteppedRef.current = true;
@@ -89,7 +111,7 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
     const stageIdxToSave = Math.min(nextIdx, journey.chapters.length - 1);
     saveJourneyStage(journey.id, stageIdxToSave, false);
     if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
     }
   };
 
@@ -181,6 +203,22 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
   const stageCheckpointAnswer = activeStage
     ? checkpointSelections[activeStage.id]
     : undefined;
+  const activeStageCompleted = activeStage
+    ? progress.completedChapterIds.includes(activeStage.id)
+    : false;
+  const nextStage =
+    stepIndex < journey.chapters.length - 1 ? journey.chapters[stepIndex + 1] : null;
+  const overviewVisible = desktopOverviewOpen || mobileOverviewOpen;
+  const overviewClassName = cn(
+    'abyss-card min-w-0 space-y-4 rounded-[26px] p-5 lg:sticky lg:top-36 lg:col-span-4',
+    desktopOverviewOpen && mobileOverviewOpen
+      ? 'block'
+      : desktopOverviewOpen
+        ? 'hidden lg:block'
+        : mobileOverviewOpen
+          ? 'block lg:hidden'
+          : 'hidden'
+  );
 
   return (
     <section
@@ -188,26 +226,42 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
       data-journey-id={journey.id}
       data-stage-index={stepIndex}
       aria-label={`${journey.title} Journey Player`}
-      className="mx-auto max-w-[1360px] space-y-6 px-4 py-6 sm:px-6 lg:px-8"
+      className="relative isolate mx-auto max-w-[1360px] min-w-0 space-y-5 px-4 py-6 pb-28 sm:px-6 lg:space-y-6 lg:px-8 lg:py-8 lg:pb-10"
     >
-      {/* Top Player Control Bar */}
-      <div className="abyss-card relative space-y-4 overflow-hidden rounded-[26px] p-4 sm:p-5">
+      {/* Player Header: Title, Actions & Progress */}
+      <header className="abyss-card relative overflow-hidden rounded-[30px] p-5 sm:p-6 lg:p-7">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -right-16 h-56 w-56 rounded-full bg-[#6D4AFF]/14 blur-[90px]"
+          className="pointer-events-none absolute -top-28 -right-16 h-64 w-64 rounded-full bg-[#6D4AFF]/16 blur-[100px]"
         />
-        <div className="relative flex flex-wrap items-center justify-between gap-3">
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-[#A5A7C4]">
-              <span className="text-[#50C6E8]">{journey.difficulty}</span>
-              <span aria-hidden="true">·</span>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 -left-16 h-56 w-56 rounded-full bg-[#50C6E8]/10 blur-[90px]"
+        />
+
+        <div className="relative flex flex-wrap items-start justify-between gap-4">
+          <div className="min-w-0 max-w-3xl">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] text-[#A5A7C4]">
+              <span className="inline-flex items-center gap-1.5 text-[#7FD8F0]">
+                <Route className="h-3.5 w-3.5" aria-hidden="true" />
+                Journey Mode
+              </span>
+              <span aria-hidden="true" className="text-[#A5A7C4]/45">
+                ·
+              </span>
+              <span className="text-[#E5A952]">{journey.difficulty}</span>
+              <span aria-hidden="true" className="text-[#A5A7C4]/45">
+                ·
+              </span>
               <span>{journey.durationLabel}</span>
-              <span aria-hidden="true">·</span>
+              <span aria-hidden="true" className="text-[#A5A7C4]/45">
+                ·
+              </span>
               <span className="tabular-nums">
                 {completedStagesInJourney} / {journey.chapters.length} stages completed
               </span>
             </div>
-            <h1 className="abyss-hero-title mt-2 text-[clamp(1.5rem,2.6vw,2rem)] text-[#F5F4FF]">
+            <h1 className="abyss-hero-title mt-3 text-[clamp(1.6rem,3vw,2.35rem)] text-[#F5F4FF]">
               {journey.title}
             </h1>
           </div>
@@ -269,16 +323,23 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
         </div>
 
         {/* Continuous Stage Progress Bar */}
-        <div className="relative space-y-2">
-          <div className="flex items-center justify-between font-mono text-[11px] text-[#A5A7C4] tabular-nums">
-            <span>
+        <div className="relative mt-5 space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-mono text-[11px] text-[#A5A7C4] tabular-nums">
+            <span className="text-[#C9CBE0]">
               {isQuizStep
                 ? 'Final Step · Journey Quiz'
                 : `Stage ${activeStage?.chapterNumber ?? 1} of ${journey.chapters.length}: ${activeStage?.title ?? ''}`}
             </span>
-            <span>{journeyProgressPct}% progress</span>
+            <span className="text-[#7FD8F0]">{journeyProgressPct}% progress</span>
           </div>
-          <div className="h-2 w-full overflow-hidden rounded-full bg-[#090B1B] shadow-[inset_0_2px_4px_rgba(0,0,0,0.65)]">
+          <div
+            role="progressbar"
+            aria-label="Journey completion"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={journeyProgressPct}
+            className="h-2 w-full overflow-hidden rounded-full bg-[#090B1B] shadow-[inset_0_2px_4px_rgba(0,0,0,0.65)]"
+          >
             <div
               className="h-full rounded-full bg-gradient-to-r from-[#6D4AFF] via-[#A78BFA] to-[#50C6E8] shadow-[0_0_14px_rgba(109,74,255,0.65)] transition-all duration-500"
               style={{ width: `${Math.max(8, journeyProgressPct)}%` }}
@@ -291,7 +352,7 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
           <div
             role="status"
             data-testid="journey-paused-banner"
-            className="abyss-glass-flat relative flex flex-wrap items-center justify-between gap-3 rounded-2xl border-[#E5A952]/35 bg-[#E5A952]/10 px-4 py-3 text-xs"
+            className="abyss-glass-flat relative mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border-[#E5A952]/35 bg-[#E5A952]/10 px-4 py-3 text-xs"
           >
             <p className="text-[#F5F4FF]">
               <strong className="text-[#E5A952]">Journey Paused.</strong> Your
@@ -315,19 +376,115 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
             </div>
           </div>
         )}
-      </div>
+      </header>
+
+      {/* Sticky Stage Timeline */}
+      <nav
+        aria-label="Journey stage timeline"
+        className="abyss-glass-strong relative rounded-2xl p-2 md:sticky md:top-16 md:z-10"
+      >
+        <ol
+          ref={timelineRef}
+          className="relative flex items-stretch gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:thin]"
+        >
+          {journey.chapters.map((ch, idx) => {
+            const isCurrent = stepIndex === idx;
+            const isCompleted = progress.completedChapterIds.includes(ch.id);
+            return (
+              <li
+                key={ch.id}
+                className="flex w-[168px] shrink-0 sm:w-auto sm:min-w-0 sm:flex-1"
+              >
+                <button
+                  type="button"
+                  ref={(node) => {
+                    timelineButtonRefs.current[idx] = node;
+                  }}
+                  onClick={() => navigateToStep(idx)}
+                  aria-current={isCurrent ? 'step' : undefined}
+                  data-testid={`journey-timeline-stage-${idx}`}
+                  title={ch.title}
+                  className={cn(
+                    'group/tl flex min-h-[46px] w-full min-w-0 items-center gap-2.5 rounded-xl border px-2.5 py-1.5 text-left transition-all duration-200',
+                    isCurrent
+                      ? 'border-[#A78BFA]/50 bg-[#6D4AFF]/18 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_10px_26px_-18px_rgba(109,74,255,0.85)]'
+                      : isCompleted
+                        ? 'border-[#50C6E8]/25 bg-[#50C6E8]/[0.06] hover:border-[#50C6E8]/45'
+                        : 'border-transparent bg-[#090B1B]/45 hover:border-[#A78BFA]/25 hover:bg-[#17182B]/70'
+                  )}
+                >
+                  <span
+                    className={cn(
+                      'flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-mono text-[11px] font-semibold tabular-nums transition-colors',
+                      isCurrent
+                        ? 'bg-[#6D4AFF]/35 text-[#F5F4FF]'
+                        : isCompleted
+                          ? 'bg-[#50C6E8]/15 text-[#50C6E8]'
+                          : 'bg-[#0D1023] text-[#A5A7C4]'
+                    )}
+                  >
+                    {isCompleted && !isCurrent ? (
+                      <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    ) : (
+                      String(ch.chapterNumber).padStart(2, '0')
+                    )}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span
+                      className={cn(
+                        'block truncate text-[11px] font-medium',
+                        isCurrent ? 'text-[#F5F4FF]' : 'text-[#C9CBE0]'
+                      )}
+                    >
+                      {ch.title}
+                    </span>
+                    <span className="mt-0.5 block truncate font-mono text-[9.5px] text-[#A5A7C4]/80">
+                      {isCompleted ? 'Completed' : isCurrent ? 'In progress' : 'Stage'}
+                    </span>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+          <li className="flex w-[168px] shrink-0 sm:w-auto sm:min-w-0 sm:flex-1">
+            <button
+              type="button"
+              ref={(node) => {
+                timelineButtonRefs.current[journey.chapters.length] = node;
+              }}
+              onClick={() => navigateToStep(journey.chapters.length)}
+              aria-current={isQuizStep ? 'step' : undefined}
+              data-testid="journey-timeline-quiz"
+              title="Journey Knowledge Quiz"
+              className={cn(
+                'flex min-h-[46px] w-full min-w-0 items-center gap-2.5 rounded-xl border px-2.5 py-1.5 text-left transition-all duration-200',
+                isQuizStep
+                  ? 'border-[#E5A952]/45 bg-[#E5A952]/12 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
+                  : 'border-transparent bg-[#090B1B]/45 hover:border-[#E5A952]/30 hover:bg-[#17182B]/70'
+              )}
+            >
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#E5A952]/12 font-mono text-[10px] font-semibold text-[#E5A952]">
+                QZ
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[11px] font-medium text-[#C9CBE0]">
+                  Journey Quiz
+                </span>
+                <span className="mt-0.5 block truncate font-mono text-[9.5px] text-[#A5A7C4]/80 tabular-nums">
+                  {quizRecord
+                    ? `Best ${quizRecord.bestScore}/${quizRecord.totalQuestions}`
+                    : `${journey.quiz.length} questions`}
+                </span>
+              </span>
+            </button>
+          </li>
+        </ol>
+      </nav>
 
       {/* Main Layout: Optional Stage Overview + Active Stage Content */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-        {(desktopOverviewOpen || mobileOverviewOpen) && (
-          <aside
-            aria-label="Journey stage overview"
-            className={cn(
-              'abyss-card space-y-4 rounded-[26px] p-5 lg:col-span-4 lg:sticky lg:top-20',
-              mobileOverviewOpen ? 'block' : 'hidden',
-              desktopOverviewOpen ? 'lg:block' : 'lg:hidden'
-            )}
-          >
+        {overviewVisible && (
+          <aside aria-label="Journey stage overview" className={overviewClassName}>
             <div>
               <p className="abyss-eyebrow">Expedition Roadmap</p>
               <h2 className="mt-2.5 font-display text-lg font-semibold tracking-[-0.015em] text-[#F5F4FF]">
@@ -348,6 +505,7 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
                     <button
                       type="button"
                       onClick={() => navigateToStep(idx)}
+                      aria-current={isCurrent ? 'step' : undefined}
                       className={cn(
                         'flex w-full items-start gap-3 rounded-2xl border px-3.5 py-2.5 text-left transition-all duration-200',
                         isCurrent
@@ -382,6 +540,7 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
                 <button
                   type="button"
                   onClick={() => navigateToStep(journey.chapters.length)}
+                  aria-current={isQuizStep ? 'step' : undefined}
                   className={cn(
                     'flex w-full items-start gap-3 rounded-2xl border px-3.5 py-2.5 text-left transition-all duration-200',
                     isQuizStep
@@ -398,10 +557,9 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
                       {journey.quiz.length} questions · Instant feedback
                     </p>
                   </div>
-                  {progress.quizRecords[journeyQuizKey] && (
+                  {quizRecord && (
                     <span className="font-mono text-[11px] text-[#50C6E8] tabular-nums">
-                      {progress.quizRecords[journeyQuizKey].bestScore}/
-                      {progress.quizRecords[journeyQuizKey].totalQuestions}
+                      {quizRecord.bestScore}/{quizRecord.totalQuestions}
                     </span>
                   )}
                 </button>
@@ -431,24 +589,20 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
         {/* Active Stage OR End-of-Journey Quiz */}
         <article
           className={cn(
-            'abyss-glass-flat space-y-6 rounded-[26px] p-5 sm:p-6',
+            'abyss-glass-flat min-w-0 space-y-6 rounded-[30px] p-4 sm:p-6 lg:p-7',
             desktopOverviewOpen ? 'lg:col-span-8' : 'lg:col-span-12'
           )}
         >
           {activeStage ? (
             <>
-              {/* Stage Heading */}
-              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#A5A7C4]/12 pb-5">
-                <div>
-                  <p className="abyss-eyebrow">
-                    Stage {activeStage.chapterNumber} of {journey.chapters.length}
-                  </p>
-                  <h2 className="mt-3 font-display text-[clamp(1.6rem,2.6vw,2.1rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-[#F5F4FF]">
-                    {activeStage.title}
-                  </h2>
-                </div>
+              {/* Stage Heading (the cinematic scene carries the visible title) */}
+              <div className="flex flex-wrap items-center justify-between gap-3 px-1 sm:px-0">
+                <h2 className="abyss-eyebrow !text-[10px]">
+                  Stage {activeStage.chapterNumber} of {journey.chapters.length}
+                  <span className="sr-only">: {activeStage.title}</span>
+                </h2>
 
-                {progress.completedChapterIds.includes(activeStage.id) && (
+                {activeStageCompleted && (
                   <span className="abyss-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[11px] text-[#50C6E8]">
                     <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                     Stage Completed
@@ -464,45 +618,53 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
               />
 
               {/* Narrative Introduction & Scientific Explanation */}
-              <div className="space-y-5">
-                <div>
-                  <h3 className="font-mono text-[11px] font-medium tracking-[0.18em] text-[#A78BFA] uppercase">
-                    Narrative Scene
-                  </h3>
-                  <p className="mt-2.5 text-[15px] leading-relaxed text-[#F5F4FF]/92">
-                    {activeStage.narrative}
-                  </p>
+              <div className="grid grid-cols-1 gap-5 pt-1 lg:grid-cols-12">
+                <div className="relative min-w-0 lg:col-span-7">
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-1.5 left-0 h-[calc(100%-0.75rem)] w-px bg-gradient-to-b from-[#A78BFA]/60 via-[#A78BFA]/15 to-transparent"
+                  />
+                  <div className="pl-4 sm:pl-5">
+                    <h3 className="font-mono text-[11px] font-medium tracking-[0.18em] text-[#A78BFA] uppercase">
+                      Narrative Scene
+                    </h3>
+                    <p className="mt-3 text-[15px] leading-[1.8] text-[#F5F4FF]/92 sm:text-base">
+                      {activeStage.narrative}
+                    </p>
+                  </div>
                 </div>
 
-                <div className="border-t border-[#A5A7C4]/12 pt-5">
+                <div className="abyss-neumo-inset min-w-0 rounded-[22px] p-4 sm:p-5 lg:col-span-5">
                   <h3 className="font-mono text-[11px] font-medium tracking-[0.18em] text-[#50C6E8] uppercase">
                     Scientific Explanation
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#A5A7C4]">
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#C9CBE0]">
                     {activeStage.scientificExplanation}
                   </p>
                 </div>
+              </div>
 
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div className="abyss-neumo-inset rounded-2xl p-4">
-                    <p className="text-xs font-semibold text-[#A78BFA]">
-                      Key Takeaway
-                    </p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#F5F4FF]/90">
-                      {activeStage.keyTakeaway}
-                    </p>
-                  </div>
-                  <div className="abyss-neumo-inset rounded-2xl p-4">
-                    <p className="text-xs font-semibold text-[#50C6E8]">
-                      Observational Context
-                    </p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#F5F4FF]/90">
-                      {activeStage.scientificFact}
-                    </p>
-                    <p className="mt-2 text-[11px] text-[#A5A7C4]">
-                      Source: {activeStage.sourceCitation}
-                    </p>
-                  </div>
+              {/* Key Takeaway & Observational Context */}
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="abyss-neumo-inset min-w-0 rounded-2xl p-4">
+                  <p className="flex items-center gap-1.5 text-xs font-semibold text-[#A78BFA]">
+                    <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                    Key Takeaway
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#F5F4FF]/90">
+                    {activeStage.keyTakeaway}
+                  </p>
+                </div>
+                <div className="abyss-neumo-inset min-w-0 rounded-2xl p-4">
+                  <p className="text-xs font-semibold text-[#50C6E8]">
+                    Observational Context
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#F5F4FF]/90">
+                    {activeStage.scientificFact}
+                  </p>
+                  <p className="mt-2 text-[11px] text-[#A5A7C4]">
+                    Source: {activeStage.sourceCitation}
+                  </p>
                 </div>
               </div>
 
@@ -551,9 +713,14 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
 
               {/* Quick Stage Checkpoint with Per-Option Feedback */}
               <div className="abyss-neumo-inset rounded-[22px] p-5">
-                <p className="font-mono text-[11px] font-medium tracking-[0.16em] text-[#E5A952] uppercase">
-                  Stage Concept Check
-                </p>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="font-mono text-[11px] font-medium tracking-[0.16em] text-[#E5A952] uppercase">
+                    Stage Concept Check
+                  </p>
+                  <span className="font-mono text-[10px] text-[#A5A7C4]">
+                    Selecting an answer records this stage
+                  </span>
+                </div>
                 <p className="mt-1.5 text-sm font-medium text-[#F5F4FF]">
                   {activeStage.checkpoint.question}
                 </p>
@@ -637,18 +804,25 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
                   <span>Previous Stage</span>
                 </button>
 
-                <button
-                  type="button"
-                  onClick={handleContinueJourney}
-                  className="abyss-liquid inline-flex h-10 items-center gap-2 rounded-xl px-5 text-xs font-semibold whitespace-nowrap text-[#F5F4FF] transition-transform duration-200 hover:-translate-y-0.5"
-                >
-                  <span>
-                    {stepIndex < journey.chapters.length - 1
-                      ? 'Continue Journey'
-                      : 'Complete & Take Journey Quiz'}
+                <div className="flex min-w-0 flex-wrap items-center justify-end gap-3">
+                  <span className="hidden font-mono text-[10px] text-[#A5A7C4] sm:inline">
+                    {nextStage
+                      ? `Next: Stage ${nextStage.chapterNumber} · ${nextStage.title}`
+                      : `Next: ${journey.quiz.length}-question journey quiz`}
                   </span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </button>
+                  <button
+                    type="button"
+                    onClick={handleContinueJourney}
+                    className="abyss-liquid inline-flex h-10 items-center gap-2 rounded-xl px-5 text-xs font-semibold whitespace-nowrap text-[#F5F4FF] transition-transform duration-200 hover:-translate-y-0.5"
+                  >
+                    <span>
+                      {stepIndex < journey.chapters.length - 1
+                        ? 'Continue Journey'
+                        : 'Complete & Take Journey Quiz'}
+                    </span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                </div>
               </div>
             </>
           ) : (
@@ -674,6 +848,36 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
                     Journey Completed
                   </span>
                 )}
+              </div>
+
+              {/* Completion Summary Strip (real progress data) */}
+              <div className="abyss-neumo-inset grid grid-cols-1 gap-4 rounded-2xl p-4 sm:grid-cols-3">
+                <div>
+                  <p className="font-mono text-[10px] tracking-[0.14em] text-[#A5A7C4] uppercase">
+                    Stages logged
+                  </p>
+                  <p className="mt-1 font-mono text-lg font-semibold text-[#F5F4FF] tabular-nums">
+                    {completedStagesInJourney} / {journey.chapters.length}
+                  </p>
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] tracking-[0.14em] text-[#A5A7C4] uppercase">
+                    Quiz questions
+                  </p>
+                  <p className="mt-1 font-mono text-lg font-semibold text-[#F5F4FF] tabular-nums">
+                    {journey.quiz.length}
+                  </p>
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] tracking-[0.14em] text-[#A5A7C4] uppercase">
+                    Best recorded score
+                  </p>
+                  <p className="mt-1 font-mono text-lg font-semibold text-[#50C6E8] tabular-nums">
+                    {quizRecord
+                      ? `${quizRecord.bestScore} / ${quizRecord.totalQuestions}`
+                      : 'Not attempted yet'}
+                  </p>
+                </div>
               </div>
 
               <QuizWidget

@@ -1,13 +1,87 @@
 'use client';
 
 import * as React from 'react';
-import Image from 'next/image';
-import { Eye, Info } from 'lucide-react';
+import dynamic from 'next/dynamic';
+import Image, { type StaticImageData } from 'next/image';
+import { Eye, ImageOff, Info, Loader2, SlidersHorizontal } from 'lucide-react';
 import { JOURNEY_COVER_IMAGES } from '@/lib/data/media-assets';
 import { computeRelativityMetrics } from '@/lib/physics/relativity';
 import type { CosmicJourney, JourneyChapter } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { Range } from '@/components/ui';
+
+const BlackHoleScene = dynamic(() => import('@/components/journeys/JourneyBlackHoleScene'), {
+  ssr: false,
+  loading: () => (
+    <div
+      role="status"
+      aria-label="Loading cinematic black hole scene"
+      className="absolute inset-0 overflow-hidden bg-[#060814]"
+    >
+      <Image
+        src={JOURNEY_COVER_IMAGES.event_horizon}
+        alt=""
+        fill
+        sizes="100vw"
+        referrerPolicy="no-referrer"
+        className="object-cover opacity-50"
+      />
+      <div aria-hidden="true" className="absolute inset-0 bg-[#050711]/55" />
+      <div
+        aria-hidden="true"
+        className="abyss-grid-lines absolute inset-0 opacity-30"
+      />
+      <div className="absolute inset-0 flex flex-col items-center justify-center gap-2.5">
+        <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#50C6E8]/25 bg-[#0B0E20]/70 text-[#50C6E8] backdrop-blur-md">
+          <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
+        </span>
+        <span className="font-mono text-[10px] tracking-[0.18em] text-[#A5A7C4] uppercase">
+          Resolving event-horizon scene…
+        </span>
+      </div>
+    </div>
+  ),
+});
+
+class SceneErrorBoundary extends React.Component<
+  { children: React.ReactNode; fallbackSrc: string | StaticImageData; fallbackAlt: string },
+  { hasError: boolean }
+> {
+  state = { hasError: false };
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="absolute inset-0 overflow-hidden bg-[#050711]">
+          <Image
+            src={this.props.fallbackSrc}
+            alt={this.props.fallbackAlt}
+            fill
+            sizes="(max-width: 1024px) 100vw, 900px"
+            referrerPolicy="no-referrer"
+            className="object-cover opacity-75"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-[#060814] via-[#070A1A]/35 to-[#070A1A]/10"
+          />
+          <p
+            role="status"
+            className="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-[#E5A952]/35 bg-[#070A1A]/75 px-3 py-1.5 font-mono text-[10px] text-[#E5A952] backdrop-blur-md"
+          >
+            <ImageOff className="h-3 w-3" aria-hidden="true" />
+            Cinematic scene unavailable · showing observatory cover
+          </p>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 
 interface JourneyStageVisualProps {
   journey: CosmicJourney;
@@ -18,6 +92,8 @@ interface JourneyStageVisualProps {
 /**
  * Interactive deterministic visualizers for "Into the Abyss" stages, plus
  * responsible artistic/scientific representation disclosures on every stage.
+ * The five black-hole stages share one continuously morphing, lazily loaded
+ * cinematic scene; the deterministic diagrams below it are unchanged.
  */
 export default function JourneyStageVisual({
   journey,
@@ -98,22 +174,156 @@ export default function JourneyStageVisual({
   const coneTiltDeg = Math.min(68, Math.max(4, 45 * (1 / Math.max(coneRs, 0.55))));
   const insideHorizon = coneRs <= 1.0;
 
+  const stageIndex = Math.max(
+    0,
+    journey.chapters.findIndex((ch) => ch.id === stage.id)
+  );
+  const coverImage = JOURNEY_COVER_IMAGES[journey.imageKey];
+  const hasInteractiveVisual = Boolean(
+    stage.interactiveType && stage.interactiveType !== 'none'
+  );
+  const isBlackHoleStage = Boolean(
+    stage.interactiveType && stage.interactiveType.startsWith('bh-')
+  );
+
   return (
-    <div className="abyss-glass-flat overflow-hidden rounded-[24px]">
-      {/* Scene Top Bar with Representation Basis */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#A5A7C4]/12 bg-[#0D1023]/85 px-4 py-3 text-xs">
-        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-          <span className="font-mono text-[#50C6E8]">{stage.coordinateLabel}</span>
-          <span aria-hidden="true" className="text-[#A5A7C4]/45">
-            ·
-          </span>
-          <span className="text-[#A5A7C4]">{stage.distanceFromEarth}</span>
+    <div className="abyss-glass-flat overflow-hidden rounded-[28px]">
+      {/* Cinematic Scene Hero (continuous black-hole backdrop / cover fallback) */}
+      <div className="relative h-[320px] w-full overflow-hidden bg-[#050711] sm:h-[400px] lg:h-[480px]">
+        {isBlackHoleStage ? (
+          <SceneErrorBoundary fallbackSrc={coverImage} fallbackAlt={journey.imageAlt}>
+            <BlackHoleScene
+              stageIndex={stageIndex}
+              stageCount={journey.chapters.length}
+              isPaused={isPaused}
+              fallbackImageSrc={coverImage}
+              fallbackImageAlt={journey.imageAlt}
+            />
+          </SceneErrorBoundary>
+        ) : (
+          <>
+            <Image
+              src={coverImage}
+              alt={journey.imageAlt}
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 900px"
+              referrerPolicy="no-referrer"
+              className="object-cover"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-[#060814] via-[#070A1A]/40 to-[#070A1A]/10"
+            />
+            <div
+              aria-hidden="true"
+              className="abyss-grid-lines absolute inset-0 opacity-25"
+            />
+          </>
+        )}
+
+        {/* HUD Corner Brackets */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-3 sm:inset-4"
+        >
+          <span className="absolute top-0 left-0 h-4 w-4 border-t border-l border-white/20" />
+          <span className="absolute top-0 right-0 h-4 w-4 border-t border-r border-white/20" />
+          <span className="absolute bottom-0 left-0 h-4 w-4 border-b border-l border-white/20" />
+          <span className="absolute right-0 bottom-0 h-4 w-4 border-r border-b border-white/20" />
         </div>
-        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#E5A952]">
-          <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-          {stage.representationBasis}
-        </span>
+
+        {/* Scene HUD Overlay */}
+        <div className="pointer-events-none absolute inset-0 flex flex-col justify-between p-4 sm:p-6">
+          <div className="relative flex flex-wrap items-start justify-between gap-2">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-[#070A1A]/65 px-3 py-1.5 font-mono text-[10px] tracking-[0.14em] text-[#7FD8F0] uppercase backdrop-blur-md">
+              <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+                {(!isPaused || !isBlackHoleStage) && (
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#50C6E8] opacity-60" />
+                )}
+                <span
+                  className={cn(
+                    'relative inline-flex h-1.5 w-1.5 rounded-full',
+                    isPaused ? 'bg-[#E5A952]' : 'bg-[#50C6E8]'
+                  )}
+                />
+              </span>
+              {isBlackHoleStage
+                ? isPaused
+                  ? 'Scene frozen'
+                  : 'Live cinematic scene'
+                : 'Observatory cover'}
+              <span className="text-[#A5A7C4]" aria-hidden="true">
+                ·
+              </span>
+              <span className="tabular-nums">
+                {String(stage.chapterNumber).padStart(2, '0')} /{' '}
+                {String(journey.chapters.length).padStart(2, '0')}
+              </span>
+            </span>
+
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5A952]/25 bg-[#070A1A]/65 px-3 py-1.5 font-mono text-[10px] text-[#E5A952] backdrop-blur-md">
+              <Eye className="h-3 w-3" aria-hidden="true" />
+              {stage.representationBasis}
+            </span>
+          </div>
+
+          <div className="relative flex items-end justify-between gap-4">
+            <div className="max-w-2xl">
+              <p className="font-mono text-[10px] tracking-[0.18em] text-[#50C6E8] uppercase sm:text-[11px]">
+                Stage {stage.chapterNumber} · {stage.coordinateLabel}
+              </p>
+              <p className="mt-1.5 font-display text-[clamp(1.65rem,3.4vw,2.6rem)] leading-[1.04] font-bold tracking-[-0.025em] text-[#F5F4FF] [text-shadow:0_2px_24px_rgba(4,6,15,0.9)]">
+                {stage.title}
+              </p>
+              <p className="mt-2 inline-flex items-center gap-2 font-mono text-[11px] text-[#C9CBE0] [text-shadow:0_1px_12px_rgba(4,6,15,0.9)]">
+                {stage.distanceFromEarth}
+              </p>
+            </div>
+
+            <div
+              aria-hidden="true"
+              className="hidden shrink-0 flex-col items-end gap-1.5 sm:flex"
+            >
+              <span className="font-mono text-[9px] tracking-[0.18em] text-[#A5A7C4] uppercase">
+                Scene Sequence
+              </span>
+              <span className="flex items-center gap-1">
+                {Array.from({ length: journey.chapters.length }, (_, idx) => (
+                  <span
+                    key={idx}
+                    className={cn(
+                      'h-1 rounded-full transition-all duration-500',
+                      idx === stageIndex
+                        ? 'w-6 bg-[#50C6E8] shadow-[0_0_10px_rgba(80,198,232,0.75)]'
+                        : idx < stageIndex
+                          ? 'w-3 bg-[#A78BFA]/70'
+                          : 'w-3 bg-white/15'
+                    )}
+                  />
+                ))}
+              </span>
+              <span className="font-mono text-[9px] tabular-nums text-[#A5A7C4]/80">
+                {String(stageIndex + 1).padStart(2, '0')} /{' '}
+                {String(journey.chapters.length).padStart(2, '0')}
+              </span>
+            </div>
+          </div>
+        </div>
       </div>
+
+      {/* Interactive Deterministic Diagram Header */}
+      {hasInteractiveVisual && (
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#A5A7C4]/12 bg-[#0D1023]/75 px-4 py-2.5 sm:px-6">
+          <p className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-[#A78BFA] uppercase">
+            <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+            Interactive Demonstration · Deterministic Model
+          </p>
+          <span className="font-mono text-[10px] text-[#A5A7C4]/85">
+            Adjust the control · readouts update live
+          </span>
+        </div>
+      )}
 
       {/* Interactive Stage Visual Canvas / Scene */}
       {stage.interactiveType === 'bh-approach' && (
@@ -124,7 +334,7 @@ export default function JourneyStageVisual({
                 viewBox="0 0 460 220"
                 role="img"
                 aria-label="Interactive approach schematic showing spacecraft distance from a supermassive black hole"
-                className="h-56 w-full rounded-lg border border-[#A5A7C4]/12 bg-[#060814]"
+                className="h-auto w-full rounded-xl border border-[#A5A7C4]/12 bg-[#060814]"
               >
                 <defs>
                   <radialGradient id="bhApproachHalo" cx="50%" cy="50%" r="50%">
@@ -262,7 +472,7 @@ export default function JourneyStageVisual({
                 viewBox="0 0 460 220"
                 role="img"
                 aria-label="Interactive light-bending visualizer around a black hole photon sphere"
-                className="h-56 w-full rounded-lg border border-[#A5A7C4]/12 bg-[#060814]"
+                className="h-auto w-full rounded-xl border border-[#A5A7C4]/12 bg-[#060814]"
               >
                 {/* Critical capture & photon sphere rings */}
                 <circle
@@ -512,7 +722,7 @@ export default function JourneyStageVisual({
                 viewBox="0 0 460 220"
                 role="img"
                 aria-label="Spacetime light-cone diagram illustrating why no future path escapes inside the event horizon"
-                className="h-56 w-full rounded-lg border border-[#A5A7C4]/12 bg-[#060814]"
+                className="h-auto w-full rounded-xl border border-[#A5A7C4]/12 bg-[#060814]"
               >
                 {/* Interior horizon shaded region */}
                 <rect x="20" y="16" width="150" height="170" fill="rgba(251,113,133,0.08)" />
@@ -753,30 +963,8 @@ export default function JourneyStageVisual({
         </div>
       )}
 
-      {(!stage.interactiveType || stage.interactiveType === 'none') && (
-        <div className="relative h-56 w-full sm:h-64">
-          <Image
-            src={JOURNEY_COVER_IMAGES[journey.imageKey]}
-            alt={journey.imageAlt}
-            fill
-            sizes="(max-width: 1024px) 100vw, 880px"
-            referrerPolicy="no-referrer"
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#080A18] via-[#080A18]/35 to-transparent" />
-          <div className="absolute right-5 bottom-4 left-5">
-            <p className="font-mono text-xs text-[#50C6E8]">
-              Stage {stage.chapterNumber} of {journey.chapters.length}
-            </p>
-            <p className="mt-0.5 font-display text-lg font-semibold text-[#F5F4FF]">
-              {stage.title}
-            </p>
-          </div>
-        </div>
-      )}
-
       {/* Honest Representation Disclosure Footer */}
-      <div className="flex items-start gap-2 border-t border-[#A5A7C4]/12 bg-[#0B0E20]/85 px-4 py-3 text-[11px] leading-relaxed text-[#A5A7C4]">
+      <div className="flex items-start gap-2 border-t border-[#A5A7C4]/12 bg-[#0B0E20]/85 px-4 py-3 text-[11px] leading-relaxed text-[#A5A7C4] sm:px-6">
         <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#50C6E8]" aria-hidden="true" />
         <span>
           <strong className="font-medium text-[#F5F4FF]/90">
