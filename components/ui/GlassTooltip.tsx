@@ -64,6 +64,15 @@ export function GlassTooltip({
     return <>{children}</>;
   }
 
+  const existingDescribedBy = React.isValidElement<{ 'aria-describedby'?: string }>(children)
+    ? children.props['aria-describedby']
+    : undefined;
+  const describedBy =
+    [existingDescribedBy, open ? tooltipId : undefined].filter(Boolean).join(' ') || undefined;
+  const trigger = React.isValidElement<{ 'aria-describedby'?: string }>(children)
+    ? React.cloneElement(children, { 'aria-describedby': describedBy })
+    : children;
+
   return (
     <span
       ref={containerRef}
@@ -106,9 +115,7 @@ export function GlassTooltip({
       }}
       onBlur={() => setOpen(false)}
     >
-      <span aria-describedby={open ? tooltipId : undefined} className="inline-flex">
-        {children}
-      </span>
+      <span className="inline-flex">{trigger}</span>
       {open && (
         <span
           id={tooltipId}

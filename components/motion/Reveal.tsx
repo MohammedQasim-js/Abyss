@@ -15,14 +15,26 @@ import { cn } from '@/lib/utils';
 
 const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
+const noopSubscribe = () => () => {};
+
+/** False on the server and during hydration, true after the client mounts. */
+function useHydrated(): boolean {
+  return React.useSyncExternalStore(noopSubscribe, () => true, () => false);
+}
+
 /**
  * Single source of truth for motion decisions: OS-level prefers-reduced-motion
  * OR the in-app "Reduce motion" accessibility setting.
+ *
+ * Gated behind `useHydrated` so the first client render matches the server
+ * markup (Motion's `useReducedMotion` reads the media query synchronously on
+ * the client, which would otherwise cause a hydration attribute mismatch).
  */
 export function useAbyssMotionPreference(): boolean {
   const osReduced = useReducedMotion();
   const { settings } = useAbyss();
-  return Boolean(osReduced || settings.reducedMotion);
+  const hydrated = useHydrated();
+  return hydrated && Boolean(osReduced || settings.reducedMotion);
 }
 
 export interface RevealProps

@@ -74,9 +74,9 @@ export function TabsTrigger({
     if (currentIndex === -1) return;
 
     let targetIndex: number | null = null;
-    if (event.key === 'ArrowRight') {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
       targetIndex = (currentIndex + 1) % tabs.length;
-    } else if (event.key === 'ArrowLeft') {
+    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
       targetIndex = (currentIndex - 1 + tabs.length) % tabs.length;
     } else if (event.key === 'Home') {
       targetIndex = 0;

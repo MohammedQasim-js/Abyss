@@ -255,4 +255,10 @@ test('NASA Image Library parser distinguishes observed photography from artist c
   assert.ok(res);
   assert.equal(res.sourceMode, 'curated-archive');
   assert.equal(res.nasaEyes.url, 'https://eyes.nasa.gov/apps/solar-system/');
+
+  // Prototype-chain keys must not be treated as valid target identifiers.
+  assert.equal(await fetchNasaMediaForTarget({ slug: '__proto__' }), null);
+  assert.equal(await fetchNasaMediaForTarget({ slug: 'constructor' }), null);
+  assert.equal(await fetchNasaMediaForTarget({ lessonId: '__proto__' }), null);
+  assert.equal(await fetchNasaMediaForTarget({ lessonId: 'toString' }), null);
 });

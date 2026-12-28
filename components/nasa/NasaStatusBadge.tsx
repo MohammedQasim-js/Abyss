@@ -84,7 +84,7 @@ export function VisualBasisBadge({
 export function resolveFallbackStaticImage(
   localAssetKey?: string | null
 ): StaticImageData {
-  if (localAssetKey && localAssetKey in EXPLORER_OBJECT_IMAGES) {
+  if (localAssetKey && Object.hasOwn(EXPLORER_OBJECT_IMAGES, localAssetKey)) {
     return EXPLORER_OBJECT_IMAGES[
       localAssetKey as keyof typeof EXPLORER_OBJECT_IMAGES
     ];
@@ -124,6 +124,8 @@ export function NasaSafeImage({
     <img
       src={src}
       alt={alt}
+      width={640}
+      height={400}
       loading="lazy"
       referrerPolicy="no-referrer"
       onError={() => setFailedSrc(src)}

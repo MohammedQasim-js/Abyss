@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import Link from 'next/link';
 import { Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -83,3 +84,47 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   }
 );
 Button.displayName = 'Button';
+
+export interface ButtonLinkProps
+  extends Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> {
+  href: string;
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  /** Floating action button: pill-shaped, elevated accent control. */
+  fab?: boolean;
+}
+
+/**
+ * Navigation-styled button. Renders a single anchor (never a button nested
+ * inside a link) so keyboard and screen-reader semantics stay valid.
+ */
+export const ButtonLink = React.forwardRef<HTMLAnchorElement, ButtonLinkProps>(
+  (
+    {
+      className,
+      variant = 'primary',
+      size = 'md',
+      fab = false,
+      href,
+      children,
+      ...props
+    },
+    ref
+  ) => (
+    <Link
+      ref={ref}
+      href={href}
+      data-variant={variant}
+      className={cn(
+        'abyss-btn shrink-0',
+        VARIANT_CLASSES[variant],
+        fab ? 'abyss-fab abyss-btn-primary h-12 w-12 rounded-full p-0 text-base' : SIZE_CLASSES[size],
+        className
+      )}
+      {...props}
+    >
+      {children}
+    </Link>
+  )
+);
+ButtonLink.displayName = 'ButtonLink';

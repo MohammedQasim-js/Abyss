@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import {
   AlertCircle,
   ArrowRight,
@@ -16,26 +16,27 @@ import {
 } from 'lucide-react';
 import { useAuth } from '@/components/providers/AuthProvider';
 import { sanitizeRedirectPath } from '@/lib/supabase/config';
-import { Button, Card, Input, Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui';
+import { Button, ButtonLink, Card, Input, Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui';
 import { Reveal } from '@/components/motion/Reveal';
 
 type AuthMode = 'signin' | 'signup' | 'reset';
 
-export default function AuthView({ initialMode = 'signin' }: { initialMode?: AuthMode }) {
+export default function AuthView({
+  initialMode = 'signin',
+  initialNext = null,
+  initialError = null,
+}: {
+  initialMode?: AuthMode;
+  initialNext?: string | null;
+  initialError?: string | null;
+}) {
   const router = useRouter();
-  const searchParams = useSearchParams();
   const { user, supabaseConfigured, signIn, signUp, requestPasswordReset } = useAuth();
 
-  const nextPath = sanitizeRedirectPath(searchParams.get('next'), '/settings');
-  const queryError = searchParams.get('error');
+  const nextPath = sanitizeRedirectPath(initialNext, '/settings');
+  const queryError = initialError;
 
-  const [mode, setMode] = React.useState<AuthMode>(() => {
-    const paramMode = searchParams.get('mode');
-    if (paramMode === 'signup' || paramMode === 'reset' || paramMode === 'signin') {
-      return paramMode;
-    }
-    return initialMode;
-  });
+  const [mode, setMode] = React.useState<AuthMode>(initialMode);
 
   const [email, setEmail] = React.useState('');
   const [password, setPassword] = React.useState('');
@@ -171,15 +172,13 @@ export default function AuthView({ initialMode = 'signin' }: { initialMode?: Aut
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <Link href="/settings">
-                <Button variant="primary">
-                  <span>Open Account &amp; Settings</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Button>
-              </Link>
-              <Link href="/progress">
-                <Button variant="outline">View My Progress</Button>
-              </Link>
+              <ButtonLink href="/settings" variant="primary">
+                <span>Open Account &amp; Settings</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </ButtonLink>
+              <ButtonLink href="/progress" variant="outline">
+                View My Progress
+              </ButtonLink>
             </div>
           </div>
         </Card>

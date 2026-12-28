@@ -115,10 +115,15 @@ export default function NasaMediaGallerySection({
       )}
 
       {loading && !data ? (
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-          <div className="abyss-neumo-inset h-60 animate-pulse rounded-[24px]" />
-          <div className="abyss-neumo-inset h-60 animate-pulse rounded-[24px]" />
-          <div className="abyss-neumo-inset h-60 animate-pulse rounded-[24px]" />
+        <div
+          role="status"
+          aria-live="polite"
+          aria-label="Loading NASA archive imagery"
+          className="grid grid-cols-1 gap-5 md:grid-cols-3"
+        >
+          <div className="abyss-neumo-inset h-60 animate-pulse rounded-[24px]" aria-hidden="true" />
+          <div className="abyss-neumo-inset h-60 animate-pulse rounded-[24px]" aria-hidden="true" />
+          <div className="abyss-neumo-inset h-60 animate-pulse rounded-[24px]" aria-hidden="true" />
         </div>
       ) : !data || data.items.length === 0 ? (
         <Card className="rounded-[24px] p-5 text-xs leading-relaxed text-[#A5A7C4]">

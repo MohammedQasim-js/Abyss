@@ -10,9 +10,14 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
 }
 
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ className, label, helperText, error, id, ...props }, ref) => {
+  ({ className, label, helperText, error, id, 'aria-describedby': ariaDescribedBy, ...props }, ref) => {
     const generatedId = React.useId();
     const inputId = id ?? generatedId;
+    const messageId = `${inputId}-message`;
+    const message = error || helperText;
+    const describedBy = [ariaDescribedBy, message ? messageId : undefined]
+      .filter(Boolean)
+      .join(' ') || undefined;
 
     return (
       <div className="flex flex-col gap-1.5">
@@ -28,8 +33,10 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           ref={ref}
           id={inputId}
           aria-invalid={Boolean(error) || undefined}
+          aria-errormessage={error ? messageId : undefined}
+          aria-describedby={describedBy}
           className={cn(
-            'abyss-field h-11 w-full rounded-xl px-3.5 text-sm text-[#F5F4FF] placeholder:text-[#A5A7C4]/50',
+            'abyss-field h-11 w-full rounded-xl px-3.5 text-sm text-[#F5F4FF] placeholder:text-[#A5A7C4]/75',
             'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#50C6E8]',
             'disabled:cursor-not-allowed disabled:opacity-45',
             error && '!border-rose-400/65',
@@ -38,9 +45,9 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           {...props}
         />
         {error ? (
-          <p className="text-xs text-rose-300">{error}</p>
+          <p id={messageId} className="text-xs text-rose-300">{error}</p>
         ) : helperText ? (
-          <p className="text-xs leading-relaxed text-[#A5A7C4]">{helperText}</p>
+          <p id={messageId} className="text-xs leading-relaxed text-[#A5A7C4]">{helperText}</p>
         ) : null}
       </div>
     );
@@ -60,9 +67,13 @@ export interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElemen
 }
 
 export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
-  ({ className, label, helperText, options, id, ...props }, ref) => {
+  ({ className, label, helperText, options, id, 'aria-describedby': ariaDescribedBy, ...props }, ref) => {
     const generatedId = React.useId();
     const selectId = id ?? generatedId;
+    const helperId = `${selectId}-helper`;
+    const describedBy = [ariaDescribedBy, helperText ? helperId : undefined]
+      .filter(Boolean)
+      .join(' ') || undefined;
     return (
       <div className="flex flex-col gap-1.5">
         {label && (
@@ -76,6 +87,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
         <select
           ref={ref}
           id={selectId}
+          aria-describedby={describedBy}
           className={cn(
             'abyss-field h-11 w-full cursor-pointer rounded-xl px-3 text-sm text-[#F5F4FF]',
             'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#50C6E8]',
@@ -90,7 +102,11 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
             </option>
           ))}
         </select>
-        {helperText && <p className="text-xs leading-relaxed text-[#A5A7C4]">{helperText}</p>}
+        {helperText && (
+          <p id={helperId} className="text-xs leading-relaxed text-[#A5A7C4]">
+            {helperText}
+          </p>
+        )}
       </div>
     );
   }
@@ -113,15 +129,39 @@ export interface RangeProps extends Omit<React.InputHTMLAttributes<HTMLInputElem
  * label row and range captions; native keyboard and touch behavior is kept.
  */
 export const Range = React.forwardRef<HTMLInputElement, RangeProps>(
-  ({ className, label, valueLabel, helperText, minLabel, maxLabel, id, ...props }, ref) => {
+  (
+    {
+      className,
+      label,
+      valueLabel,
+      helperText,
+      minLabel,
+      maxLabel,
+      id,
+      'aria-describedby': ariaDescribedBy,
+      'aria-valuetext': ariaValueText,
+      ...props
+    },
+    ref
+  ) => {
     const generatedId = React.useId();
     const rangeId = id ?? generatedId;
+    const helperId = `${rangeId}-helper`;
+    const describedBy = [ariaDescribedBy, helperText ? helperId : undefined]
+      .filter(Boolean)
+      .join(' ') || undefined;
+    const derivedValueText =
+      typeof valueLabel === 'string' || typeof valueLabel === 'number'
+        ? String(valueLabel)
+        : undefined;
 
     const control = (
       <input
         ref={ref}
         id={rangeId}
         type="range"
+        aria-describedby={describedBy}
+        aria-valuetext={ariaValueText ?? derivedValueText}
         className={cn('abyss-range mt-2 w-full', className)}
         {...props}
       />
@@ -153,7 +193,9 @@ export const Range = React.forwardRef<HTMLInputElement, RangeProps>(
           </div>
         )}
         {helperText && (
-          <p className="mt-1 text-xs leading-relaxed text-[#A5A7C4]">{helperText}</p>
+          <p id={helperId} className="mt-1 text-xs leading-relaxed text-[#A5A7C4]">
+            {helperText}
+          </p>
         )}
       </div>
     );

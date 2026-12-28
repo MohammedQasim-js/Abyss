@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { validateAvatarUploadMeta } from '@/lib/supabase/config';
+import { MAX_AVATAR_BYTES, validateAvatarUploadMeta } from '@/lib/supabase/config';
 import {
   formatSupabaseDbError,
   requireAuthenticatedUser,
@@ -15,6 +15,15 @@ export async function POST(req: NextRequest) {
   const auth = await requireAuthenticatedUser();
   if (!auth.ok) return auth.response;
 
+  // Reject clearly oversized multipart bodies before parsing/buffering them.
+  const declaredLength = Number(req.headers.get('content-length') ?? '0');
+  if (Number.isFinite(declaredLength) && declaredLength > MAX_AVATAR_BYTES + 256 * 1024) {
+    return NextResponse.json(
+      { error: 'Avatar image must be 2 MB or smaller.' },
+      { status: 413 }
+    );
+  }
+
   let formData: FormData;
   try {
     formData = await req.formData();
@@ -25,6 +34,14 @@ export async function POST(req: NextRequest) {
   const file = formData.get('avatar');
   if (!(file instanceof File)) {
     return NextResponse.json({ error: 'Select an image file to upload.' }, { status: 400 });
+  }
+
+  // Reject oversized files before buffering the whole image into server memory.
+  if (file.size > MAX_AVATAR_BYTES) {
+    return NextResponse.json(
+      { error: 'Avatar image must be 2 MB or smaller.' },
+      { status: 400 }
+    );
   }
 
   const arrayBuffer = await file.arrayBuffer();

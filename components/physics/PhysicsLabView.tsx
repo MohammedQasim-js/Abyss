@@ -892,7 +892,7 @@ export default function PhysicsLabView({
 
         <div className="relative flex flex-wrap items-center justify-between gap-3 border-t border-[#A5A7C4]/12 pt-4">
           <div
-            role="tablist"
+            role="group"
             aria-label="Physics Simulation Modules"
             className="abyss-segmented relative max-w-full flex-wrap"
           >
@@ -901,8 +901,7 @@ export default function PhysicsLabView({
               return (
                 <button
                   key={mod.id}
-                  role="tab"
-                  aria-selected={active}
+                  aria-pressed={active}
                   type="button"
                   title={mod.subtitle}
                   onClick={() => onChangeLab(mod.id)}

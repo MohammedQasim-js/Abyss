@@ -382,6 +382,7 @@ export default function Celestial3DViewer({
       envTarget.dispose();
       pmrem.dispose();
       renderer.dispose();
+      renderer.forceContextLoss();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
       }

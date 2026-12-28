@@ -1,11 +1,10 @@
 'use client';
 
 import * as React from 'react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { AlertCircle, CheckCircle2, KeyRound } from 'lucide-react';
 import { useAuth } from '@/components/providers/AuthProvider';
-import { Button, Card, Input } from '@/components/ui';
+import { Button, ButtonLink, Card, Input } from '@/components/ui';
 
 export default function ResetPasswordPage() {
   const router = useRouter();
@@ -88,9 +87,9 @@ export default function ResetPasswordPage() {
               Open the password recovery link sent to your email address to verify your recovery
               session before choosing a new password.
             </p>
-            <Link href="/auth?mode=reset" className="inline-flex">
-              <Button variant="outline">Request a New Reset Link</Button>
-            </Link>
+            <ButtonLink href="/auth?mode=reset" variant="outline">
+              Request a New Reset Link
+            </ButtonLink>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4" noValidate>

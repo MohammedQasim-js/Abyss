@@ -81,9 +81,9 @@ export default function LandingFooter({ landing = false }: LandingFooterProps) {
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
             <div>
-              <h2 className="font-mono text-[10px] tracking-[0.24em] text-[#50C6E8]/85 uppercase">
+              <p className="font-mono text-[10px] tracking-[0.24em] text-[#50C6E8]/85 uppercase">
                 Modules
-              </h2>
+              </p>
               <ul className="mt-5 space-y-3">
                 {MODULE_LINKS.map((link) => (
                   <li key={link.href}>
@@ -99,9 +99,9 @@ export default function LandingFooter({ landing = false }: LandingFooterProps) {
             </div>
 
             <div>
-              <h2 className="font-mono text-[10px] tracking-[0.24em] text-[#50C6E8]/85 uppercase">
+              <p className="font-mono text-[10px] tracking-[0.24em] text-[#50C6E8]/85 uppercase">
                 Observatory
-              </h2>
+              </p>
               <ul className="mt-5 space-y-3">
                 {OBSERVATORY_LINKS.map((link) => (
                   <li key={`${link.label}-${link.href}`}>
@@ -134,9 +134,9 @@ export default function LandingFooter({ landing = false }: LandingFooterProps) {
             </div>
 
             <div>
-              <h2 className="font-mono text-[10px] tracking-[0.24em] text-[#50C6E8]/85 uppercase">
+              <p className="font-mono text-[10px] tracking-[0.24em] text-[#50C6E8]/85 uppercase">
                 Legal
-              </h2>
+              </p>
               <ul className="mt-5 space-y-3">
                 {LEGAL_LINKS.map((link) => (
                   <li key={link.href}>

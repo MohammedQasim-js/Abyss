@@ -15,7 +15,9 @@ export default function LessonIllustration({
   basis,
   compact = false,
 }: LessonIllustrationProps) {
-  const svgHeight = compact ? 'h-32' : 'h-56 sm:h-64';
+  const svgHeight = compact
+    ? 'h-32 w-full'
+    : 'h-64 w-full min-w-[560px] sm:h-72 lg:min-w-0';
 
   const renderDiagram = () => {
     switch (illustrationKey) {
@@ -25,7 +27,7 @@ export default function LessonIllustration({
             viewBox="0 0 480 220"
             role="img"
             aria-label="Inverse-square gravitational force diagram showing F dropping to one-quarter at double distance"
-            className={`${svgHeight} w-full`}
+            className={svgHeight}
           >
             {/* Coordinate grid */}
             <line x1="48" y1="180" x2="444" y2="180" stroke="rgba(165,167,196,0.28)" />
@@ -69,7 +71,7 @@ export default function LessonIllustration({
             viewBox="0 0 480 220"
             role="img"
             aria-label="Elliptical orbit schematic with central star at one focus and periapsis and apoapsis labeled"
-            className={`${svgHeight} w-full`}
+            className={svgHeight}
           >
             <defs>
               <radialGradient id="orbLessonStar" cx="50%" cy="50%" r="50%">
@@ -116,7 +118,7 @@ export default function LessonIllustration({
             viewBox="0 0 480 220"
             role="img"
             aria-label="Schematic Hertzsprung-Russell diagram showing the main sequence from hot blue O stars to cool red M dwarfs"
-            className={`${svgHeight} w-full`}
+            className={svgHeight}
           >
             <line x1="56" y1="180" x2="438" y2="180" stroke="rgba(165,167,196,0.28)" />
             <line x1="56" y1="22" x2="56" y2="180" stroke="rgba(165,167,196,0.28)" />
@@ -170,7 +172,7 @@ export default function LessonIllustration({
             viewBox="0 0 480 220"
             role="img"
             aria-label="Flat observed galaxy rotation curve compared with declining curve expected from luminous matter alone"
-            className={`${svgHeight} w-full`}
+            className={svgHeight}
           >
             <line x1="54" y1="180" x2="440" y2="180" stroke="rgba(165,167,196,0.28)" />
             <line x1="54" y1="24" x2="54" y2="180" stroke="rgba(165,167,196,0.28)" />
@@ -210,7 +212,7 @@ export default function LessonIllustration({
             viewBox="0 0 480 220"
             role="img"
             aria-label="Exoplanet transit light curve showing periodic brightness dip as a planet crosses its host star"
-            className={`${svgHeight} w-full`}
+            className={svgHeight}
           >
             {/* Star & silhouette */}
             <circle cx="240" cy="54" r="28" fill="#E5A952" fillOpacity="0.88" />
@@ -245,7 +247,7 @@ export default function LessonIllustration({
             viewBox="0 0 480 220"
             role="img"
             aria-label="Gravitational lensing optical bench showing background light rays bending around a foreground galaxy"
-            className={`${svgHeight} w-full`}
+            className={svgHeight}
           >
             <defs>
               <radialGradient id="lensLessonWell" cx="50%" cy="50%" r="50%">
@@ -280,7 +282,7 @@ export default function LessonIllustration({
             viewBox="0 0 480 220"
             role="img"
             aria-label="Radial anatomy of a Schwarzschild black hole showing Event Horizon, Photon Sphere, Shadow, and ISCO"
-            className={`${svgHeight} w-full`}
+            className={svgHeight}
           >
             {/* ISCO 3.0 R_s */}
             <circle cx="170" cy="110" r="88" fill="none" stroke="#50C6E8" strokeOpacity="0.55" strokeDasharray="5 4" />
@@ -317,7 +319,7 @@ export default function LessonIllustration({
             viewBox="0 0 480 220"
             role="img"
             aria-label="Gravitational time dilation curve showing clock rate d-tau over dt dropping toward zero at the event horizon"
-            className={`${svgHeight} w-full`}
+            className={svgHeight}
           >
             <line x1="56" y1="180" x2="438" y2="180" stroke="rgba(165,167,196,0.28)" />
             <line x1="56" y1="24" x2="56" y2="180" stroke="rgba(165,167,196,0.28)" />
@@ -351,20 +353,25 @@ export default function LessonIllustration({
   };
 
   return (
-    <figure className="abyss-card overflow-hidden rounded-[22px]">
+    <figure className="abyss-card abyss-border-glow overflow-hidden rounded-[24px]">
       <div
         className={
           compact
             ? 'bg-[radial-gradient(80%_90%_at_50%_0%,rgba(109,74,255,0.10),transparent_70%)] p-2'
-            : 'bg-[radial-gradient(70%_80%_at_50%_0%,rgba(109,74,255,0.12),transparent_70%)] p-4'
+            : 'overflow-x-auto overscroll-x-contain bg-[radial-gradient(70%_80%_at_50%_0%,rgba(109,74,255,0.12),transparent_70%)] p-4'
         }
       >
         {renderDiagram()}
       </div>
       {!compact && (
-        <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-[#A5A7C4]/12 bg-[#0D1023]/60 px-4 py-3 text-xs text-[#A5A7C4]">
-          <span>{caption}</span>
-          <span className="font-mono text-[11px] text-[#50C6E8]">{basis}</span>
+        <figcaption className="flex flex-col gap-2 border-t border-[#A5A7C4]/12 bg-[#0D1023]/60 px-4 py-3.5 text-sm leading-relaxed text-[#A5A7C4] sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-4 sm:gap-y-1.5">
+          <span className="min-w-0 sm:flex-1">{caption}</span>
+          <span className="shrink-0 font-mono text-xs text-[#7FD8F0]">
+            {basis}
+          </span>
+          <span className="w-full font-mono text-[10px] tracking-[0.08em] text-[#8F91AE] uppercase lg:hidden">
+            Swipe diagram to pan
+          </span>
         </figcaption>
       )}
     </figure>

@@ -17,20 +17,66 @@ export async function GET() {
   });
 }
 
-export async function POST(req: NextRequest) {
-  let rawBody: unknown;
+const MAX_CHAT_REQUEST_BYTES = 128 * 1024;
+
+/**
+ * Bounded JSON reader: caps the raw body size before buffering or parsing so
+ * anonymous callers cannot force unbounded memory use through the chat API.
+ */
+async function readBoundedJsonBody(
+  req: NextRequest
+): Promise<
+  | { ok: true; value: unknown }
+  | { ok: false; status: number; error: string }
+> {
+  const declaredLength = Number(req.headers.get('content-length') ?? '0');
+  if (Number.isFinite(declaredLength) && declaredLength > MAX_CHAT_REQUEST_BYTES) {
+    return { ok: false, status: 413, error: 'Request payload is too large.' };
+  }
+  if (!req.body) {
+    return { ok: false, status: 400, error: 'Invalid JSON request body.' };
+  }
+
+  const reader = req.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let totalBytes = 0;
+
   try {
-    rawBody = await req.json();
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      totalBytes += value.byteLength;
+      if (totalBytes > MAX_CHAT_REQUEST_BYTES) {
+        await reader.cancel().catch(() => {});
+        return { ok: false, status: 413, error: 'Request payload is too large.' };
+      }
+      chunks.push(value);
+    }
   } catch {
+    return { ok: false, status: 400, error: 'Invalid JSON request body.' };
+  }
+
+  try {
+    const text = Buffer.concat(chunks.map((chunk) => Buffer.from(chunk))).toString('utf8');
+    return { ok: true, value: JSON.parse(text) as unknown };
+  } catch {
+    return { ok: false, status: 400, error: 'Invalid JSON request body.' };
+  }
+}
+
+export async function POST(req: NextRequest) {
+  const parsedBody = await readBoundedJsonBody(req);
+  if (!parsedBody.ok) {
     return NextResponse.json(
       {
         code: 'INVALID_REQUEST',
-        error: 'Invalid JSON request body.',
+        error: parsedBody.error,
         retryable: false,
       },
-      { status: 400 }
+      { status: parsedBody.status }
     );
   }
+  const rawBody = parsedBody.value;
 
   const validated = validateChatRequest(rawBody);
   if (!validated.ok) {

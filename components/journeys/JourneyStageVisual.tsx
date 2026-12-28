@@ -127,22 +127,26 @@ export default function JourneyStageVisual({
     [dilationRs]
   );
 
-  // Smooth ticking clock effect for Stage 3 (respects journey pause state)
+  // Smooth ticking clock effect for Stage 3 (respects pause + reduced motion).
+  // Runs at ~10 Hz instead of re-rendering React on every animation frame.
   React.useEffect(() => {
     if (stage.interactiveType !== 'bh-time-dilation' || isPaused) return;
-    let lastTs = performance.now();
-    let rafId = 0;
+    const prefersReducedMotion =
+      document.documentElement.dataset.reducedMotion === 'true' ||
+      (typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (prefersReducedMotion) return;
 
-    const tick = (now: number) => {
-      const dt = Math.min(0.1, (now - lastTs) / 1000);
+    let lastTs = performance.now();
+    const intervalId = window.setInterval(() => {
+      const now = performance.now();
+      const dt = Math.min(0.25, (now - lastTs) / 1000);
       lastTs = now;
       setDistantSeconds((s) => (s + dt) % 60);
       setProbeSeconds((s) => (s + dt * dilationMetrics.timeDilationFactor) % 60);
-      rafId = requestAnimationFrame(tick);
-    };
+    }, 100);
 
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    return () => window.clearInterval(intervalId);
   }, [stage.interactiveType, isPaused, dilationMetrics.timeDilationFactor]);
 
   const stage5Metrics = React.useMemo(
@@ -849,22 +853,14 @@ export default function JourneyStageVisual({
         <div className="p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div
-              role="tablist"
+              role="group"
               aria-label="Choose observer perspective"
               className="abyss-neumo-inset inline-flex flex-wrap gap-1 rounded-xl p-1"
             >
               <button
                 type="button"
-                role="tab"
-                aria-selected={perspective === 'distant'}
-                tabIndex={perspective === 'distant' ? 0 : -1}
+                aria-pressed={perspective === 'distant'}
                 onClick={() => setPerspective('distant')}
-                onKeyDown={(e) => {
-                  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-                    e.preventDefault();
-                    setPerspective('infalling');
-                  }
-                }}
                 className={cn(
                   'rounded-lg px-3 py-1.5 text-xs font-medium transition-all whitespace-nowrap',
                   perspective === 'distant'
@@ -876,16 +872,8 @@ export default function JourneyStageVisual({
               </button>
               <button
                 type="button"
-                role="tab"
-                aria-selected={perspective === 'infalling'}
-                tabIndex={perspective === 'infalling' ? 0 : -1}
+                aria-pressed={perspective === 'infalling'}
                 onClick={() => setPerspective('infalling')}
-                onKeyDown={(e) => {
-                  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-                    e.preventDefault();
-                    setPerspective('distant');
-                  }
-                }}
                 className={cn(
                   'rounded-lg px-3 py-1.5 text-xs font-medium transition-all whitespace-nowrap',
                   perspective === 'infalling'
@@ -897,10 +885,15 @@ export default function JourneyStageVisual({
               </button>
             </div>
 
-            <div className="inline-flex items-center gap-1.5 text-xs">
+            <div
+              role="group"
+              aria-label="Mass scale selector"
+              className="inline-flex items-center gap-1.5 text-xs"
+            >
               <span className="text-[#A5A7C4]">Mass scale:</span>
               <button
                 type="button"
+                aria-pressed={massPreset === 'stellar'}
                 onClick={() => setMassPreset('stellar')}
                 className={cn(
                   'rounded-lg border px-2.5 py-1 font-mono text-[11px] transition-all',
@@ -913,6 +906,7 @@ export default function JourneyStageVisual({
               </button>
               <button
                 type="button"
+                aria-pressed={massPreset === 'supermassive'}
                 onClick={() => setMassPreset('supermassive')}
                 className={cn(
                   'rounded-lg border px-2.5 py-1 font-mono text-[11px] transition-all',

@@ -82,7 +82,7 @@ function QuizWidgetInner({
     <section
       data-testid={`quiz-widget-${quizId}`}
       aria-label={title}
-      className="abyss-card relative overflow-hidden rounded-[26px] p-5 sm:p-7"
+      className="abyss-card abyss-border-glow relative overflow-hidden rounded-[26px] p-5 sm:p-7"
     >
       <div
         aria-hidden="true"
@@ -91,11 +91,11 @@ function QuizWidgetInner({
       <div className="relative flex flex-wrap items-start justify-between gap-4 border-b border-[#A5A7C4]/12 pb-5">
         <div className="max-w-xl">
           <p className="abyss-eyebrow">Knowledge Check</p>
-          <h3 className="mt-2 font-display text-xl font-semibold tracking-tight text-[#F5F4FF]">
+          <h3 className="mt-2 font-display text-2xl font-semibold tracking-tight text-[#F5F4FF]">
             {title}
           </h3>
           {subtitle && (
-            <p className="mt-1.5 text-xs leading-relaxed text-[#A5A7C4]">
+            <p className="mt-2 text-sm leading-relaxed text-[#A5A7C4]">
               {subtitle}
             </p>
           )}
@@ -146,7 +146,7 @@ function QuizWidgetInner({
               data-testid={`quiz-question-${question.id}`}
               className="abyss-neumo-inset space-y-4 rounded-2xl p-4 sm:p-5"
             >
-              <p className="text-sm font-medium leading-relaxed text-[#F5F4FF]">
+              <p className="text-[15px] font-medium leading-relaxed text-[#F5F4FF]">
                 <span className="mr-2 font-mono text-xs text-[#50C6E8] tabular-nums">
                   {String(qIndex + 1).padStart(2, '0')}.
                 </span>
@@ -182,7 +182,7 @@ function QuizWidgetInner({
                       aria-pressed={isPicked}
                       onClick={() => handleSelectOption(question.id, optIdx)}
                       className={cn(
-                        'flex min-h-[46px] w-full items-start gap-3 rounded-xl border px-3.5 py-3 text-left text-xs leading-relaxed transition-all duration-200 disabled:cursor-default',
+                        'flex min-h-[48px] w-full items-start gap-3 rounded-xl border px-3.5 py-3 text-left text-sm leading-relaxed transition-all duration-200 disabled:cursor-default',
                         buttonClasses
                       )}
                     >
@@ -224,7 +224,7 @@ function QuizWidgetInner({
                   role="status"
                   data-testid={`quiz-feedback-${question.id}`}
                   className={cn(
-                    'space-y-2 rounded-xl border p-4 text-xs leading-relaxed',
+                    'space-y-2 rounded-xl border p-4 text-sm leading-relaxed',
                     evaluation.isCorrect
                       ? 'border-emerald-400/35 bg-emerald-500/8 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]'
                       : 'border-rose-400/35 bg-rose-500/8 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]'
@@ -297,7 +297,7 @@ function QuizWidgetInner({
                 Final Score: {summary.score} / {summary.totalQuestions} (
                 {summary.percent}%)
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-[#A5A7C4]">
+              <p className="mt-1 text-sm leading-relaxed text-[#A5A7C4]">
                 {summary.percent === 100
                   ? 'Every concept verified accurately—this result is saved to your progress.'
                   : 'Review the explanations above or retry to sharpen your score.'}
@@ -308,14 +308,14 @@ function QuizWidgetInner({
           <button
             type="button"
             onClick={handleRetry}
-            className="abyss-neumo abyss-neumo-hover relative inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-xl px-4 text-xs font-medium whitespace-nowrap text-[#F5F4FF] transition-colors hover:text-white"
+            className="abyss-neumo abyss-neumo-hover relative inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl px-4 text-sm font-medium whitespace-nowrap text-[#F5F4FF] transition-colors hover:text-white"
           >
             <RotateCcw className="h-3.5 w-3.5 text-[#A78BFA]" aria-hidden="true" />
             <span>Retry Quiz</span>
           </button>
         </div>
       ) : (
-        <div className="relative mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#A5A7C4]/12 pt-4 text-xs text-[#A5A7C4]">
+        <div className="relative mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#A5A7C4]/12 pt-4 text-sm text-[#A5A7C4]">
           <span className="leading-relaxed">
             Select an option on each question to receive instant scientific
             feedback and your final score.

@@ -427,15 +427,19 @@ export async function fetchNasaMediaForTarget(options: {
   let nasaEyes: NasaEyesDestination;
 
   if (options.slug) {
-    const cleanSlug = options.slug.trim().toLowerCase();
-    config = OBJECT_NASA_MEDIA_TARGETS[cleanSlug];
+    const cleanSlug = options.slug.trim().toLowerCase().slice(0, 80);
+    config = Object.hasOwn(OBJECT_NASA_MEDIA_TARGETS, cleanSlug)
+      ? OBJECT_NASA_MEDIA_TARGETS[cleanSlug]
+      : undefined;
     if (!config) return null;
     targetType = 'object';
     targetKey = cleanSlug;
     nasaEyes = getNasaEyesForObjectSlug(cleanSlug);
   } else if (options.lessonId) {
-    const cleanLessonId = options.lessonId.trim().toLowerCase();
-    const lessonCfg = LESSON_NASA_MEDIA_TARGETS[cleanLessonId];
+    const cleanLessonId = options.lessonId.trim().toLowerCase().slice(0, 80);
+    const lessonCfg = Object.hasOwn(LESSON_NASA_MEDIA_TARGETS, cleanLessonId)
+      ? LESSON_NASA_MEDIA_TARGETS[cleanLessonId]
+      : undefined;
     if (!lessonCfg) return null;
     targetType = 'lesson';
     targetKey = cleanLessonId;

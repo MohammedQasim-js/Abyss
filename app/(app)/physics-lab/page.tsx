@@ -1,67 +1,15 @@
-'use client';
+import PhysicsLabPageClient from '@/components/physics/PhysicsLabPageClient';
 
-import * as React from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
-import PhysicsLabLanding from '@/components/physics/PhysicsLabLanding';
-import PhysicsLabView from '@/components/physics/PhysicsLabView';
-import { useAbyss } from '@/components/providers/AbyssProvider';
-import type { PhysicsLabId } from '@/lib/types';
+export default async function PhysicsLabPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ lab?: string | string[]; preset?: string | string[] }>;
+}) {
+  // Read the query on the server so the first HTML response already contains
+  // the active lab (and its <h1>) instead of a client-only Suspense fallback.
+  const params = await searchParams;
+  const lab = Array.isArray(params.lab) ? params.lab[0] : (params.lab ?? null);
+  const preset = Array.isArray(params.preset) ? params.preset[0] : (params.preset ?? null);
 
-const VALID_LABS: readonly PhysicsLabId[] = [
-  'orbital',
-  'lensing',
-  'relativity',
-  'stellar',
-];
-
-function PhysicsLabPageContent() {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const { incrementSimulations, openCompanion, setPageContext } = useAbyss();
-
-  const paramLab = searchParams.get('lab') as PhysicsLabId | null;
-  const paramPreset = searchParams.get('preset');
-
-  const activeLabId: PhysicsLabId | null =
-    paramLab && VALID_LABS.includes(paramLab) ? paramLab : null;
-
-  const handleLaunchSimulation = (labId: PhysicsLabId) => {
-    incrementSimulations();
-    router.push(`/physics-lab?lab=${labId}`);
-  };
-
-  const handleBackToLanding = () => {
-    router.push('/physics-lab');
-  };
-
-  if (!activeLabId) {
-    return <PhysicsLabLanding onLaunchSimulation={handleLaunchSimulation} />;
-  }
-
-  return (
-    <PhysicsLabView
-      key={`${activeLabId}-${paramPreset ?? 'default'}`}
-      activeLabId={activeLabId}
-      initialPresetId={paramPreset}
-      onBackToLanding={handleBackToLanding}
-      onChangeLab={handleLaunchSimulation}
-      onSimulationInteract={incrementSimulations}
-      onAskCompanion={(ctx) => openCompanion(ctx)}
-      onSyncContext={setPageContext}
-    />
-  );
-}
-
-export default function PhysicsLabPage() {
-  return (
-    <React.Suspense
-      fallback={
-        <div className="mx-auto max-w-[1320px] px-4 py-12 text-sm text-[#A5A7C4] sm:px-6 lg:px-8">
-          Loading Physics Lab...
-        </div>
-      }
-    >
-      <PhysicsLabPageContent />
-    </React.Suspense>
-  );
+  return <PhysicsLabPageClient initialLab={lab} initialPreset={preset} />;
 }

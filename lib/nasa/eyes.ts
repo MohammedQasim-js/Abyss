@@ -85,11 +85,13 @@ const CATEGORY_TO_EYES: Record<LessonTopicCategory, NasaEyesDestination> = {
 };
 
 export function getNasaEyesForObjectSlug(slug: string): NasaEyesDestination {
-  return SLUG_TO_EYES[slug] ?? EYES_PORTAL;
+  return Object.hasOwn(SLUG_TO_EYES, slug) ? SLUG_TO_EYES[slug] : EYES_PORTAL;
 }
 
 export function getNasaEyesForLessonCategory(
   category: LessonTopicCategory
 ): NasaEyesDestination {
-  return CATEGORY_TO_EYES[category] ?? EYES_PORTAL;
+  return Object.hasOwn(CATEGORY_TO_EYES, category)
+    ? CATEGORY_TO_EYES[category]
+    : EYES_PORTAL;
 }

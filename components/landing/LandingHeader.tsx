@@ -13,6 +13,7 @@ import {
   GlassNavigation,
   GlassPanel,
 } from '@/components/ui';
+import { useDialogFocus } from '@/components/ui/useDialogFocus';
 
 const NAV_LINKS = [
   { label: 'Explore', href: '/explorer' },
@@ -27,11 +28,14 @@ export default function LandingHeader() {
   const isLanding = pathname === '/';
   const [scrolled, setScrolled] = React.useState(false);
   const [menuPathname, setMenuPathname] = React.useState<string | null>(null);
+  const menuRef = React.useRef<HTMLDivElement | null>(null);
   const menuOpen = menuPathname === pathname;
   const setMenuOpen = React.useCallback(
     (open: boolean) => setMenuPathname(open ? pathname : null),
     [pathname]
   );
+
+  useDialogFocus(menuOpen, menuRef, React.useCallback(() => setMenuOpen(false), [setMenuOpen]));
 
   React.useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 28);
@@ -39,20 +43,6 @@ export default function LandingHeader() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-
-  React.useEffect(() => {
-    if (!menuOpen) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMenuOpen(false);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [menuOpen, setMenuOpen]);
 
   const brand = (
     <>
@@ -169,15 +159,17 @@ export default function LandingHeader() {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
+            ref={menuRef}
             id="landing-mobile-menu"
             role="dialog"
             aria-modal="true"
             aria-label="Site navigation"
+            tabIndex={-1}
             initial={reduced ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={reduced ? undefined : { opacity: 0 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-[60] flex flex-col bg-[#04060F]/94 backdrop-blur-2xl lg:hidden"
+            className="fixed inset-0 z-[60] flex flex-col bg-[#04060F]/94 outline-none backdrop-blur-2xl lg:hidden"
           >
             <div
               aria-hidden="true"

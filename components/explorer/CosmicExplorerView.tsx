@@ -433,7 +433,7 @@ export default function CosmicExplorerView({
             {/* Row 1: Scene Environment Selector + Playback/Camera Controls */}
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div
-                role="tablist"
+                role="group"
                 aria-label="3D Celestial Environments"
                 className="abyss-neumo-inset flex flex-wrap items-center gap-1 rounded-[14px] p-1"
               >
@@ -442,9 +442,8 @@ export default function CosmicExplorerView({
                   return (
                     <button
                       key={env.id}
-                      role="tab"
-                      aria-selected={active}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => onChangeScene(env.id, env.defaultFocusId)}
                       className={`rounded-[10px] px-3 py-1.5 text-xs font-medium transition-all duration-200 whitespace-nowrap shrink-0 ${
                         active

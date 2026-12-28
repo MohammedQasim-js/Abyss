@@ -38,6 +38,7 @@ import {
   Tooltip,
 } from '@/components/ui';
 import { PageTransition } from '@/components/motion/PageTransition';
+import { useDialogFocus } from '@/components/ui/useDialogFocus';
 import CompanionPanel from '@/components/companion/CompanionPanel';
 import { cn } from '@/lib/utils';
 
@@ -100,6 +101,8 @@ export default function AbyssShell({ children }: { children: React.ReactNode }) 
 
   const [mobileMenuPathname, setMobileMenuPathname] = React.useState<string | null>(null);
   const mobileMenuOpen = mobileMenuPathname === pathname;
+  const mobileDrawerRef = React.useRef<HTMLDivElement | null>(null);
+  const companionDrawerRef = React.useRef<HTMLDivElement | null>(null);
 
   const setMobileMenuOpen = React.useCallback(
     (open: boolean) => {
@@ -107,6 +110,10 @@ export default function AbyssShell({ children }: { children: React.ReactNode }) 
     },
     [pathname]
   );
+  const closeMobileMenu = React.useCallback(() => setMobileMenuPathname(null), []);
+
+  useDialogFocus(mobileMenuOpen, mobileDrawerRef, closeMobileMenu);
+  useDialogFocus(companionOpen, companionDrawerRef, closeCompanion);
 
   const activeNav = getActiveNavItem(pathname);
   const isAuthRoute = pathname.startsWith('/auth');
@@ -168,18 +175,6 @@ export default function AbyssShell({ children }: { children: React.ReactNode }) 
       openCompanion();
     }
   }, [openCompanion, pathname]);
-
-  React.useEffect(() => {
-    if (!mobileMenuOpen && !companionOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        if (mobileMenuOpen) setMobileMenuPathname(null);
-        if (companionOpen) closeCompanion();
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [mobileMenuOpen, companionOpen, closeCompanion]);
 
   const toggleSidebar = () => {
     updateSettings({ sidebarCollapsed: !collapsed });
@@ -595,10 +590,12 @@ export default function AbyssShell({ children }: { children: React.ReactNode }) 
       {/* Responsive Mobile Navigation Drawer */}
       {mobileMenuOpen && (
         <div
+          ref={mobileDrawerRef}
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation Drawer"
-          className="fixed inset-0 z-50 flex lg:hidden"
+          tabIndex={-1}
+          className="fixed inset-0 z-50 flex outline-none lg:hidden"
           onClick={(e) => {
             if (e.target === e.currentTarget) setMobileMenuOpen(false);
           }}
@@ -712,10 +709,12 @@ export default function AbyssShell({ children }: { children: React.ReactNode }) 
       {/* Persistent Slide-Over AI Learning Companion Drawer */}
       {companionOpen && (
         <div
+          ref={companionDrawerRef}
           role="dialog"
           aria-modal="true"
           aria-label="ABYSS AI Learning Companion Drawer"
-          className="abyss-modal-overlay fixed inset-0 z-50 flex justify-end"
+          tabIndex={-1}
+          className="abyss-modal-overlay fixed inset-0 z-50 flex justify-end outline-none"
           onClick={(e) => {
             if (e.target === e.currentTarget) closeCompanion();
           }}

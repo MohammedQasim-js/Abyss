@@ -272,6 +272,7 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
               type="button"
               onClick={() => setDesktopOverviewOpen((v) => !v)}
               aria-expanded={desktopOverviewOpen}
+              aria-controls="journey-stage-overview"
               className="abyss-neumo abyss-neumo-hover hidden h-9 shrink-0 items-center gap-1.5 rounded-xl px-3 text-xs font-medium whitespace-nowrap text-[#F5F4FF] lg:inline-flex"
             >
               <ListOrdered className="h-3.5 w-3.5 text-[#50C6E8]" aria-hidden="true" />
@@ -282,6 +283,7 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
               type="button"
               onClick={() => setMobileOverviewOpen((v) => !v)}
               aria-expanded={mobileOverviewOpen}
+              aria-controls="journey-stage-overview"
               className="abyss-neumo abyss-neumo-hover inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl px-3 text-xs font-medium whitespace-nowrap text-[#F5F4FF] lg:hidden"
             >
               <ListOrdered className="h-3.5 w-3.5 text-[#50C6E8]" aria-hidden="true" />
@@ -484,7 +486,11 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
       {/* Main Layout: Optional Stage Overview + Active Stage Content */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         {overviewVisible && (
-          <aside aria-label="Journey stage overview" className={overviewClassName}>
+          <aside
+            id="journey-stage-overview"
+            aria-label="Journey stage overview"
+            className={overviewClassName}
+          >
             <div>
               <p className="abyss-eyebrow">Expedition Roadmap</p>
               <h2 className="mt-2.5 font-display text-lg font-semibold tracking-[-0.015em] text-[#F5F4FF]">

@@ -683,7 +683,16 @@ html[data-theme="midnight-indigo"] body {
       border-color var(--abyss-duration-base) var(--abyss-ease-standard),
       box-shadow var(--abyss-duration-slow) var(--abyss-ease-standard),
       background-color var(--abyss-duration-base) var(--abyss-ease-standard);
-    will-change: transform;
+    /* Promote only while hovered/focused instead of keeping a permanent layer. */
+    will-change: auto;
+  }
+
+  @media (hover: hover) {
+    .abyss-card-hover:hover,
+    .abyss-glass-card-interactive:hover,
+    .abyss-glass-card-interactive:focus-visible {
+      will-change: transform;
+    }
   }
 
   .abyss-card-hover:hover,
@@ -1841,4 +1850,209 @@ html[data-reduced-motion="true"] .landing-scroll-cue {
 
 .abyss-stage-shell[data-stage-fullscreen='true'] .abyss-stage-annotation {
   margin-top: auto;
+}
+
+/* ==========================================================================
+   Abyss AI companion & learning typography
+   ========================================================================== */
+@keyframes abyss-message-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.abyss-message-enter {
+  animation: abyss-message-enter 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes abyss-typing-bounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  40% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+
+.abyss-typing-dot {
+  display: inline-block;
+  animation: abyss-typing-bounce 1.1s ease-in-out infinite;
+}
+
+.abyss-typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.abyss-typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* Markdown rendered inside Abyss AI assistant messages */
+.abyss-chat-content {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: rgba(245, 244, 255, 0.94);
+  overflow-wrap: anywhere;
+}
+
+.abyss-chat-content > :first-child {
+  margin-top: 0;
+}
+
+.abyss-chat-content > :last-child {
+  margin-bottom: 0;
+}
+
+.abyss-chat-content p {
+  margin: 0.55rem 0;
+}
+
+.abyss-chat-content strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.abyss-chat-content em {
+  color: #e4ddff;
+}
+
+.abyss-chat-content ul,
+.abyss-chat-content ol {
+  margin: 0.55rem 0;
+  padding-left: 1.15rem;
+}
+
+.abyss-chat-content ul {
+  list-style: disc;
+}
+
+.abyss-chat-content ol {
+  list-style: decimal;
+}
+
+.abyss-chat-content li {
+  margin: 0.2rem 0;
+  padding-left: 0.15rem;
+}
+
+.abyss-chat-content li::marker {
+  color: #a78bfa;
+}
+
+.abyss-chat-content h1,
+.abyss-chat-content h2,
+.abyss-chat-content h3,
+.abyss-chat-content h4 {
+  margin: 0.9rem 0 0.4rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: #f5f4ff;
+}
+
+.abyss-chat-content h1 {
+  font-size: 1.05rem;
+}
+
+.abyss-chat-content h2 {
+  font-size: 1rem;
+}
+
+.abyss-chat-content h3,
+.abyss-chat-content h4 {
+  font-size: 0.9375rem;
+}
+
+.abyss-chat-content code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  padding: 0.12em 0.38em;
+  border-radius: 0.4rem;
+  border: 1px solid rgba(165, 167, 196, 0.14);
+  background: rgba(7, 10, 26, 0.72);
+  color: #7fd8f0;
+}
+
+.abyss-chat-content pre {
+  margin: 0.7rem 0;
+  overflow-x: auto;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(165, 167, 196, 0.12);
+  background: #050711;
+  padding: 0.8rem 0.95rem;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+.abyss-chat-content pre code {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: #e4e2fb;
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+
+.abyss-chat-content blockquote {
+  margin: 0.7rem 0;
+  border-left: 2px solid rgba(167, 139, 250, 0.55);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: #c5c7df;
+  font-style: italic;
+}
+
+.abyss-chat-content hr {
+  margin: 0.9rem 0;
+  border: 0;
+  border-top: 1px solid rgba(165, 167, 196, 0.14);
+}
+
+.abyss-chat-content table {
+  width: 100%;
+  margin: 0.7rem 0;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.abyss-chat-content th,
+.abyss-chat-content td {
+  border: 1px solid rgba(165, 167, 196, 0.14);
+  padding: 0.4rem 0.55rem;
+  text-align: left;
+}
+
+.abyss-chat-content th {
+  background: rgba(109, 74, 255, 0.12);
+  color: #f5f4ff;
+  font-weight: 600;
+}
+
+.abyss-chat-content a {
+  color: #50c6e8;
+  text-decoration: underline;
+  text-decoration-color: rgba(80, 198, 232, 0.45);
+  text-underline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .abyss-message-enter,
+  .abyss-typing-dot,
+  .abyss-ring-pulse {
+    animation: none;
+  }
+}
+
+html[data-reduced-motion="true"] .abyss-message-enter,
+html[data-reduced-motion="true"] .abyss-typing-dot,
+html[data-reduced-motion="true"] .abyss-ring-pulse {
+  animation: none;
 }

@@ -321,6 +321,7 @@ export default function ExplorerLandingView({
   const handleSearchChange = (value: string) => {
     setSearchQuery(value);
     setActiveCollectionId(null);
+    if (value.trim().length > 0) setSearchFocused(true);
   };
 
   const handleCategorySelect = (category: ExplorerCategory | 'All') => {
@@ -536,7 +537,7 @@ export default function ExplorerLandingView({
               </div>
 
               <div
-                role="tablist"
+                role="group"
                 aria-label="3D showcase presets"
                 className="abyss-neumo-inset flex max-w-full items-center gap-1 overflow-x-auto rounded-[14px] p-1"
               >
@@ -546,8 +547,7 @@ export default function ExplorerLandingView({
                     <button
                       key={item.slug}
                       type="button"
-                      role="tab"
-                      aria-selected={active}
+                      aria-pressed={active}
                       onClick={() => setShowcaseSlug(item.slug)}
                       className={cn(
                         'shrink-0 rounded-[10px] px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-all duration-200',
@@ -573,7 +573,15 @@ export default function ExplorerLandingView({
       >
         <Reveal className="relative z-30">
           <div className="abyss-glass-strong rounded-[26px] p-3 sm:p-4">
-            <div className="relative">
+            <div
+              className="relative"
+              onBlur={(e) => {
+                const next = e.relatedTarget as Node | null;
+                if (!next || !e.currentTarget.contains(next)) {
+                  setSearchFocused(false);
+                }
+              }}
+            >
               <Search
                 className="pointer-events-none absolute top-1/2 left-4 z-10 h-4 w-4 -translate-y-1/2 text-[#7FD8F0]"
                 aria-hidden="true"
@@ -583,7 +591,12 @@ export default function ExplorerLandingView({
                 value={searchQuery}
                 onChange={(e) => handleSearchChange(e.target.value)}
                 onFocus={() => setSearchFocused(true)}
-                onBlur={() => setTimeout(() => setSearchFocused(false), 160)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Escape') {
+                    e.preventDefault();
+                    setSearchFocused(false);
+                  }
+                }}
                 placeholder="Search stars, planets, moons, nebulae, galaxies, black holes, or exoplanets..."
                 aria-label="Search celestial objects"
                 className="h-13 rounded-[18px] border-white/10 bg-[#070A1A]/70 pr-12 pl-11 text-sm shadow-[inset_4px_4px_10px_rgba(3,5,14,0.65),inset_-3px_-3px_8px_rgba(52,58,104,0.16)] sm:h-14"
@@ -601,7 +614,7 @@ export default function ExplorerLandingView({
 
               {searchFocused && searchQuery.trim().length > 0 && liveSuggestions.length > 0 && (
                 <div
-                  role="listbox"
+                  role="group"
                   aria-label="Matching celestial objects"
                   className="abyss-glass-strong absolute inset-x-0 top-full z-40 mt-2 overflow-hidden rounded-[20px] shadow-[0_30px_70px_-28px_rgba(2,4,14,0.95)]"
                 >
@@ -648,14 +661,13 @@ export default function ExplorerLandingView({
 
         <Reveal delay={0.05}>
           <div
-            role="tablist"
+            role="group"
             aria-label="Filter celestial objects by category"
             className="abyss-glass-flat flex items-center gap-1.5 overflow-x-auto rounded-[24px] p-2.5"
           >
             <button
               type="button"
-              role="tab"
-              aria-selected={activeCategory === 'All'}
+              aria-pressed={activeCategory === 'All'}
               onClick={() => handleCategorySelect('All')}
               className={cn(
                 'inline-flex shrink-0 items-center gap-1.5 rounded-[14px] px-3.5 py-2.5 text-xs font-medium whitespace-nowrap transition-all duration-200',
@@ -678,8 +690,7 @@ export default function ExplorerLandingView({
                 <button
                   key={category}
                   type="button"
-                  role="tab"
-                  aria-selected={active}
+                  aria-pressed={active}
                   onClick={() => handleCategorySelect(category)}
                   className={cn(
                     'inline-flex shrink-0 items-center gap-1.5 rounded-[14px] px-3.5 py-2.5 text-xs font-medium whitespace-nowrap transition-all duration-200',

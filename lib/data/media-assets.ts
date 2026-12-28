@@ -14,7 +14,7 @@ import jupiterBandsImg from '@/src/assets/images/celestial_jupiter_bands_1797088
 import icyMoonImg from '@/src/assets/images/celestial_icy_moon_1797088577752.jpg';
 import type { FeaturedImageKey } from '@/lib/data/featured-catalog';
 import type { ExplorerImageKey } from '@/lib/data/explorer-objects';
-import type { CosmicJourney } from '@/lib/types';
+import type { CosmicJourney, LessonTopicCategory } from '@/lib/types';
 
 export const HERO_NEBULA_IMAGE: StaticImageData = heroNebulaImg;
 
@@ -49,4 +49,16 @@ export const JOURNEY_COVER_IMAGES: Record<CosmicJourney['imageKey'], StaticImage
   outer_giants: outerGiantsImg,
   event_horizon: eventHorizonImg,
   exoplanet_worlds: exoplanetWorldsImg,
+};
+
+/** Editorial cover imagery for each curriculum topic category. */
+export const LESSON_CATEGORY_IMAGES: Record<LessonTopicCategory, StaticImageData> = {
+  Gravity: outerGiantsImg,
+  'Orbital Mechanics': earthOrbitalImg,
+  'Stars & Stellar Evolution': crabPulsarImg,
+  Galaxies: andromedaImg,
+  Exoplanets: exoplanetWorldsImg,
+  'Gravitational Lensing': m87JetImg,
+  'Black Holes': eventHorizonImg,
+  'Space-Time & Relativity': heroNebulaImg,
 };
