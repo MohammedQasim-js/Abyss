@@ -64,13 +64,13 @@ test('buildChatHistory bounds history and removes the duplicate failed user turn
 test('parseChatResponsePayload maps success, empty replies, and error statuses safely', () => {
   const success = parseChatResponsePayload(200, {
     reply: '  A clear answer.  ',
-    model: 'z-ai/glm-5.3:free',
+    model: 'google/gemma-4-31b-it:free',
     isDemo: false,
   });
   assert.equal(success.ok, true);
   if (success.ok) {
     assert.equal(success.reply, 'A clear answer.');
-    assert.equal(success.model, 'z-ai/glm-5.3:free');
+    assert.equal(success.model, 'google/gemma-4-31b-it:free');
     assert.equal(success.isDemo, false);
   }
 
@@ -167,7 +167,7 @@ test('requestChatCompletion posts the chat payload and parses successful respons
     return new Response(
       JSON.stringify({
         reply: 'Because of a giant impact.',
-        model: 'z-ai/glm-5.3:free',
+        model: 'google/gemma-4-31b-it:free',
         isDemo: false,
       }),
       { status: 200, headers: { 'Content-Type': 'application/json' } }
@@ -183,7 +183,7 @@ test('requestChatCompletion posts the chat payload and parses successful respons
   assert.equal(result.ok, true);
   if (result.ok) {
     assert.equal(result.reply, 'Because of a giant impact.');
-    assert.equal(result.model, 'z-ai/glm-5.3:free');
+    assert.equal(result.model, 'google/gemma-4-31b-it:free');
     assert.equal(result.isDemo, false);
   }
   assert.equal(calls.length, 1);
@@ -370,7 +370,7 @@ test('persistChatTurn creates a session, appends both messages, and reuses exist
       assistant: {
         content: 'A giant impact.',
         contextTitle: 'Earth',
-        model: 'z-ai/glm-5.3:free',
+        model: 'nvidia/nemotron-3.5-lightning:free',
         isDemo: false,
       },
     },
@@ -397,7 +397,7 @@ test('persistChatTurn creates a session, appends both messages, and reuses exist
   assert.equal(appendBody.messages[0].content, 'Why does Earth have a Moon?');
   assert.equal(appendBody.messages[1].role, 'assistant');
   assert.equal(appendBody.messages[1].content, 'A giant impact.');
-  assert.equal(appendBody.messages[1].model, 'z-ai/glm-5.3:free');
+  assert.equal(appendBody.messages[1].model, 'nvidia/nemotron-3.5-lightning:free');
 
   const reuseCalls: string[] = [];
   const reuseFetch = (async (url: string | URL | Request) => {

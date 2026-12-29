@@ -7,7 +7,12 @@ import {
 } from '@/lib/validation/core';
 
 export const OPENROUTER_API_ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions';
-export const OPENROUTER_MODEL = 'z-ai/glm-5.3:free';
+export const OPENROUTER_MODELS = [
+  'google/gemma-4-31b-it:free',
+  'nvidia/nemotron-3.5-lightning:free',
+  'z-ai/glm-5.3:free',
+] as const;
+export const OPENROUTER_PRIMARY_MODEL = OPENROUTER_MODELS[0];
 
 export const MAX_USER_MESSAGE_CHARS = 2000;
 export const MAX_HISTORY_MESSAGES = 8;
@@ -15,7 +20,8 @@ export const MAX_HISTORY_ITEM_CHARS = 1500;
 export const MAX_RATE_LIMIT_RETRIES = 2;
 export const INITIAL_BACKOFF_MS = 600;
 export const MAX_RETRY_AFTER_MS = 3000;
-export const UPSTREAM_TIMEOUT_MS = 25000;
+// Native OpenRouter fallback can spend time on a failing primary before answering.
+export const UPSTREAM_TIMEOUT_MS = 45000;
 
 export const DEFAULT_ABYSS_SUGGESTED_PROMPTS: readonly string[] = [
   'Explain what I am looking at.',
@@ -42,7 +48,7 @@ export interface OpenRouterChatMessage {
 }
 
 export interface OpenRouterRequestBody {
-  model: string;
+  models: string[];
   messages: OpenRouterChatMessage[];
   stream: false;
 }
@@ -68,7 +74,7 @@ export interface AbyssAiErrorResult {
 export interface AbyssAiSuccessResult {
   ok: true;
   reply: string;
-  model: string;
+  model?: string;
   provider: 'openrouter' | 'local-demo';
   isDemo: boolean;
 }
@@ -268,8 +274,7 @@ export function buildApplicationContextMessage(
 }
 
 export function buildOpenRouterRequestBody(
-  request: ValidatedChatRequest,
-  model: string = OPENROUTER_MODEL
+  request: ValidatedChatRequest
 ): OpenRouterRequestBody {
   const messages: OpenRouterChatMessage[] = [
     { role: 'system', content: ABYSS_AI_SYSTEM_PROMPT },
@@ -285,7 +290,7 @@ export function buildOpenRouterRequestBody(
   ];
 
   return {
-    model,
+    models: [...OPENROUTER_MODELS],
     messages,
     stream: false,
   };
@@ -305,10 +310,7 @@ export function isApiKeyConfigured(rawKey: string | undefined): boolean {
   return true;
 }
 
-export function mapOpenRouterHttpError(
-  status: number,
-  model: string = OPENROUTER_MODEL
-): AbyssAiErrorResult {
+export function mapOpenRouterHttpError(status: number): AbyssAiErrorResult {
   if (status === 400) {
     return {
       ok: false,
@@ -358,7 +360,8 @@ export function mapOpenRouterHttpError(
       ok: false,
       status: 404,
       code: 'MODEL_UNAVAILABLE',
-      error: `The configured ${model} model is currently unavailable on OpenRouter. Please try again later.`,
+      error:
+        'The configured free AI models are currently unavailable on OpenRouter. Please try again later.',
       retryable: true,
     };
   }
@@ -369,7 +372,7 @@ export function mapOpenRouterHttpError(
       status: 429,
       code: 'RATE_LIMITED',
       error:
-        'Abyss AI is temporarily rate-limited by OpenRouter’s free tier. Wait a few seconds and click Retry.',
+        'Abyss AI is temporarily rate-limited across its configured free models. Wait a few seconds and click Retry.',
       retryable: true,
     };
   }
@@ -393,6 +396,16 @@ export function mapOpenRouterHttpError(
       'Abyss AI received an unexpected response from OpenRouter. Please try again.',
     retryable: true,
   };
+}
+
+export function extractOpenRouterModel(payload: unknown): string | undefined {
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+    return undefined;
+  }
+  const model = (payload as { model?: unknown }).model;
+  if (typeof model !== 'string') return undefined;
+  const trimmed = model.trim();
+  return trimmed ? trimmed.slice(0, 120) : undefined;
 }
 
 export function extractAssistantReply(payload: unknown): string | null {
@@ -464,7 +477,6 @@ export async function callOpenRouterChat(
     sleepImpl?: (ms: number) => Promise<void>;
     maxRetries?: number;
     initialBackoffMs?: number;
-    model?: string;
     timeoutMs?: number;
   }
 ): Promise<AbyssAiResult> {
@@ -476,13 +488,12 @@ export async function callOpenRouterChat(
     Math.max(0, options?.maxRetries ?? MAX_RATE_LIMIT_RETRIES)
   );
   const initialBackoff = options?.initialBackoffMs ?? INITIAL_BACKOFF_MS;
-  const model = options?.model?.trim() || OPENROUTER_MODEL;
   const timeoutMs =
     typeof options?.timeoutMs === 'number' && options.timeoutMs > 0
       ? options.timeoutMs
       : UPSTREAM_TIMEOUT_MS;
 
-  const body = buildOpenRouterRequestBody(request, model);
+  const body = buildOpenRouterRequestBody(request);
 
   for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
     const controller = new AbortController();
@@ -523,7 +534,7 @@ export async function callOpenRouterChat(
     if (!response.ok) {
       clearTimeout(timeoutId);
       await discardResponseBody(response);
-      return mapOpenRouterHttpError(response.status, model);
+      return mapOpenRouterHttpError(response.status);
     }
 
     let parsed: unknown;
@@ -559,13 +570,13 @@ export async function callOpenRouterChat(
     return {
       ok: true,
       reply,
-      model,
+      model: extractOpenRouterModel(parsed),
       provider: 'openrouter',
       isDemo: false,
     };
   }
 
-  return mapOpenRouterHttpError(429, model);
+  return mapOpenRouterHttpError(429);
 }
 
 /**
@@ -693,7 +704,7 @@ export function generateExplicitDemoReply(
 
   return {
     ok: true,
-    reply: `${levelIntro}\n\nYou are currently in **${context?.title ?? 'ABYSS Observatory'}** (${difficulty} level). ${context?.summary ?? 'You can explore 3D celestial bodies, run deterministic physics simulations, follow guided journeys, and study curated astronomy lessons.'}\n\nTo get deeper, live conversational responses tailored to any open-ended astronomy question, configure \`OPENROUTER_API_KEY\` on the server for **${OPENROUTER_MODEL}** via OpenRouter.\n\n**What would you like to explore next?** Try asking about a specific celestial object, a Physics Lab simulation, or click *"Test my understanding."*`,
+    reply: `${levelIntro}\n\nYou are currently in **${context?.title ?? 'ABYSS Observatory'}** (${difficulty} level). ${context?.summary ?? 'You can explore 3D celestial bodies, run deterministic physics simulations, follow guided journeys, and study curated astronomy lessons.'}\n\nTo get deeper, live conversational responses tailored to any open-ended astronomy question, configure \`OPENROUTER_API_KEY\` on the server for **${OPENROUTER_PRIMARY_MODEL}** (with automatic free-model fallback) via OpenRouter.\n\n**What would you like to explore next?** Try asking about a specific celestial object, a Physics Lab simulation, or click *"Test my understanding."*`,
     model: 'local-demo',
     provider: 'local-demo',
     isDemo: true,

@@ -5,17 +5,38 @@ import {
   MAX_HISTORY_MESSAGES,
   MAX_RETRY_AFTER_MS,
   OPENROUTER_API_ENDPOINT,
-  OPENROUTER_MODEL,
+  OPENROUTER_MODELS,
+  OPENROUTER_PRIMARY_MODEL,
   buildApplicationContextMessage,
   buildOpenRouterRequestBody,
   callOpenRouterChat,
   extractAssistantReply,
+  extractOpenRouterModel,
   generateExplicitDemoReply,
   isApiKeyConfigured,
   mapOpenRouterHttpError,
   validateChatRequest,
 } from './abyss-ai';
-import { getOpenRouterModel } from './openrouter-config';
+
+test('configuration uses the required free-model priority order without retired aliases', () => {
+  assert.deepEqual([...OPENROUTER_MODELS], [
+    'google/gemma-4-31b-it:free',
+    'nvidia/nemotron-3.5-lightning:free',
+    'z-ai/glm-5.3:free',
+  ]);
+  assert.equal(OPENROUTER_PRIMARY_MODEL, 'google/gemma-4-31b-it:free');
+  assert.ok(OPENROUTER_MODELS.every((model) => model.endsWith(':free')));
+  for (const retired of [
+    'meta/muse-ember-1.1:free',
+    'z-ai/glm-5.3',
+    'prime-intellect/intellect-4:free',
+  ]) {
+    assert.equal(
+      OPENROUTER_MODELS.some((model) => model === retired),
+      false
+    );
+  }
+});
 
 test('validateChatRequest rejects empty or oversized messages and bounds history safely', () => {
   const empty = validateChatRequest({ message: '   ' });
@@ -46,7 +67,7 @@ test('validateChatRequest rejects empty or oversized messages and bounds history
   }
 });
 
-test('OpenRouter request payload uses exact documented format and separates system, context, and history without PII', () => {
+test('OpenRouter request uses native models fallback and preserves system, context, and history without PII', () => {
   const validated = validateChatRequest({
     message: 'Why is the Einstein ring larger here?',
     history: [{ role: 'user', content: 'Hi' }, { role: 'assistant', content: 'Hello!' }],
@@ -70,10 +91,10 @@ test('OpenRouter request payload uses exact documented format and separates syst
   if (!validated.ok) return;
 
   const body = buildOpenRouterRequestBody(validated.data);
-  assert.equal(body.model, OPENROUTER_MODEL);
-  assert.equal(body.model, 'z-ai/glm-5.3:free');
+  assert.deepEqual(body.models, [...OPENROUTER_MODELS]);
+  assert.equal('model' in body, false);
   assert.equal(body.stream, false);
-  assert.deepEqual(Object.keys(body).sort(), ['messages', 'model', 'stream']);
+  assert.deepEqual(Object.keys(body).sort(), ['messages', 'models', 'stream']);
 
   assert.equal(body.messages[0].role, 'system');
   assert.equal(body.messages[0].content, ABYSS_AI_SYSTEM_PROMPT);
@@ -94,51 +115,33 @@ test('isApiKeyConfigured rejects empty and placeholder keys', () => {
   assert.equal(isApiKeyConfigured('sk-or-v1-real-key-sample'), true);
 });
 
-test('getOpenRouterModel uses the server override and falls back to the GLM 5.3 default', () => {
-  assert.equal(getOpenRouterModel(undefined), OPENROUTER_MODEL);
-  assert.equal(getOpenRouterModel(undefined), 'z-ai/glm-5.3:free');
-  assert.equal(getOpenRouterModel(''), OPENROUTER_MODEL);
-  assert.equal(getOpenRouterModel('  z-ai/glm-5.3:free  '), 'z-ai/glm-5.3:free');
-  assert.equal(getOpenRouterModel('your_model_here'), OPENROUTER_MODEL);
-  assert.equal(getOpenRouterModel('custom/provider-model:free'), 'custom/provider-model:free');
-
-  const previous = process.env.OPENROUTER_MODEL;
-  try {
-    process.env.OPENROUTER_MODEL = 'z-ai/glm-5.3:free';
-    assert.equal(getOpenRouterModel(), 'z-ai/glm-5.3:free');
-    delete process.env.OPENROUTER_MODEL;
-    assert.equal(getOpenRouterModel(), OPENROUTER_MODEL);
-  } finally {
-    if (previous === undefined) delete process.env.OPENROUTER_MODEL;
-    else process.env.OPENROUTER_MODEL = previous;
-  }
-});
-
 test('mapOpenRouterHttpError handles 400, 401, 402, 403, 404, 429, and 502 cleanly without leaking secrets', () => {
   assert.equal(mapOpenRouterHttpError(400).code, 'INVALID_REQUEST');
   assert.equal(mapOpenRouterHttpError(400).retryable, false);
   assert.equal(mapOpenRouterHttpError(401).code, 'INVALID_API_KEY');
   assert.equal(mapOpenRouterHttpError(402).code, 'ACCESS_BLOCKED');
   assert.equal(mapOpenRouterHttpError(403).code, 'ACCESS_BLOCKED');
-  const unavailable = mapOpenRouterHttpError(404, 'z-ai/glm-5.3:free');
+  const unavailable = mapOpenRouterHttpError(404);
   assert.equal(unavailable.code, 'MODEL_UNAVAILABLE');
-  if (!unavailable.ok) assert.ok(unavailable.error.includes('z-ai/glm-5.3:free'));
+  if (!unavailable.ok) assert.ok(unavailable.error.includes('free AI models'));
   assert.equal(mapOpenRouterHttpError(429).code, 'RATE_LIMITED');
   assert.equal(mapOpenRouterHttpError(429).retryable, true);
   assert.equal(mapOpenRouterHttpError(502).code, 'UPSTREAM_FAILURE');
   assert.equal(mapOpenRouterHttpError(502).retryable, true);
 });
 
-test('callOpenRouterChat sends only the supported chat-completions fields for the configured model', async () => {
+test('callOpenRouterChat sends the models array once and captures the primary model from metadata', async () => {
   const validated = validateChatRequest({ message: 'What is a neutron star?' });
   assert.equal(validated.ok, true);
   if (!validated.ok) return;
 
-  const captured: { body?: Record<string, unknown> } = {};
+  const captured: { body?: Record<string, unknown>; auth?: string } = {};
   const mockFetch = (async (_url: string | URL | Request, init?: RequestInit) => {
     captured.body = JSON.parse(String(init?.body)) as Record<string, unknown>;
+    captured.auth = (init?.headers as Record<string, string>)?.Authorization;
     return new Response(
       JSON.stringify({
+        model: 'google/gemma-4-31b-it:free',
         choices: [{ message: { role: 'assistant', content: 'A compact remnant of a massive star.' } }],
       }),
       { status: 200, headers: { 'Content-Type': 'application/json' } }
@@ -147,15 +150,90 @@ test('callOpenRouterChat sends only the supported chat-completions fields for th
 
   const result = await callOpenRouterChat(validated.data, 'test-secret-key', {
     fetchImpl: mockFetch,
-    model: 'z-ai/glm-5.3:free',
   });
 
   assert.equal(result.ok, true);
-  if (result.ok) assert.equal(result.model, 'z-ai/glm-5.3:free');
+  if (result.ok) assert.equal(result.model, 'google/gemma-4-31b-it:free');
+  assert.equal(captured.auth, 'Bearer test-secret-key');
   assert.ok(captured.body);
-  assert.equal(captured.body.model, 'z-ai/glm-5.3:free');
+  assert.deepEqual(captured.body.models, [...OPENROUTER_MODELS]);
+  assert.equal('model' in captured.body, false);
   assert.equal(captured.body.stream, false);
-  assert.deepEqual(Object.keys(captured.body).sort(), ['messages', 'model', 'stream']);
+  assert.deepEqual(Object.keys(captured.body).sort(), ['messages', 'models', 'stream']);
+});
+
+test('callOpenRouterChat reports the fallback model returned by OpenRouter without manual model calls', async () => {
+  const validated = validateChatRequest({ message: 'Why do stars twinkle?' });
+  assert.equal(validated.ok, true);
+  if (!validated.ok) return;
+
+  let calls = 0;
+  const mockFetch = (async () => {
+    calls += 1;
+    return new Response(
+      JSON.stringify({
+        model: 'nvidia/nemotron-3.5-lightning:free',
+        choices: [{ message: { role: 'assistant', content: 'Atmospheric turbulence bends light.' } }],
+      }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } }
+    );
+  }) as typeof fetch;
+
+  const result = await callOpenRouterChat(validated.data, 'test-secret-key', {
+    fetchImpl: mockFetch,
+  });
+  assert.equal(calls, 1);
+  assert.equal(result.ok, true);
+  if (result.ok) {
+    assert.equal(result.model, 'nvidia/nemotron-3.5-lightning:free');
+    assert.notEqual(result.model, OPENROUTER_PRIMARY_MODEL);
+  }
+});
+
+test('callOpenRouterChat returns a controlled error after OpenRouter exhausts the fallback list', async () => {
+  const validated = validateChatRequest({ message: 'How old is the universe?' });
+  assert.equal(validated.ok, true);
+  if (!validated.ok) return;
+
+  let calls = 0;
+  let sentModels: unknown;
+  const mockFetch = (async (_url: string | URL | Request, init?: RequestInit) => {
+    calls += 1;
+    sentModels = (JSON.parse(String(init?.body)) as Record<string, unknown>).models;
+    return new Response(
+      JSON.stringify({
+        error: {
+          message: 'provider-secret all models failed',
+          code: 429,
+        },
+      }),
+      { status: 429 }
+    );
+  }) as typeof fetch;
+
+  const result = await callOpenRouterChat(validated.data, 'test-secret-key', {
+    fetchImpl: mockFetch,
+    maxRetries: 0,
+  });
+
+  assert.equal(calls, 1);
+  assert.deepEqual(sentModels, [...OPENROUTER_MODELS]);
+  assert.equal(result.ok, false);
+  if (!result.ok) {
+    assert.equal(result.status, 429);
+    assert.equal(result.code, 'RATE_LIMITED');
+    assert.equal(result.retryable, true);
+    assert.equal(result.error.includes('provider-secret'), false);
+    assert.equal(result.error.includes('all models failed'), false);
+  }
+});
+
+test('extractOpenRouterModel ignores missing or malformed metadata', () => {
+  assert.equal(extractOpenRouterModel(null), undefined);
+  assert.equal(extractOpenRouterModel({}), undefined);
+  assert.equal(extractOpenRouterModel({ model: 42 }), undefined);
+  assert.equal(extractOpenRouterModel({ model: '   ' }), undefined);
+  assert.equal(extractOpenRouterModel({ model: ' z-ai/glm-5.3:free ' }), 'z-ai/glm-5.3:free');
 });
 
 test('callOpenRouterChat classifies stalled response-body timeouts as NETWORK_ERROR', async () => {
@@ -212,6 +290,7 @@ test('callOpenRouterChat retries 429 with bounded exponential backoff and succee
     }
     return new Response(
       JSON.stringify({
+        model: 'z-ai/glm-5.3:free',
         choices: [{ message: { role: 'assistant', content: 'Planets move faster near perihelion.' } }],
       }),
       { status: 200, headers: { 'Content-Type': 'application/json' } }
@@ -235,7 +314,7 @@ test('callOpenRouterChat retries 429 with bounded exponential backoff and succee
   if (result.ok) {
     assert.equal(result.reply, 'Planets move faster near perihelion.');
     assert.equal(result.isDemo, false);
-    assert.equal(result.model, OPENROUTER_MODEL);
+    assert.equal(result.model, 'z-ai/glm-5.3:free');
   }
 });
 

@@ -17,7 +17,7 @@ ABYSS is an interactive astronomy learning platform combining 3D celestial explo
 - **Learning Hub (`/learning`, `/learning/[slug]`)**: Structured curriculum modules with difficulty filtering, reading/completion tracking, and scored multiple-choice quizzes with immediate feedback.
 - **Progress & Account (`/progress`, `/settings`, `/auth`, `/auth/reset-password`)**: Guest learning continues locally in `localStorage` without forced registration. Signed-in users sync profiles, preferences, avatars, completed lessons/journeys, quiz history, and AI chat sessions via Supabase with Row Level Security (RLS), and can safely merge prior local guest activity on sign-in.
 - **NASA Scientific Data Integrations (`/api/nasa/apod`, `/api/nasa/exoplanets`, `/api/nasa/media`)**: Integrates NASA Astronomy Picture of the Day (APOD), Caltech/IPAC NASA Exoplanet Archive TAP (`pscomppars`), NASA Image & Video Library, and NASA Eyes companion destinations (`science.nasa.gov/eyes/`, `eyes.nasa.gov`) with response validation, deduplication, server-side caching, retrieval timestamps, observed vs. artistic badges, and curated fallbacks.
-- **AI Astronomy Companion (`POST /api/ai/chat`)**: Context-aware educational tutor powered server-side via OpenRouter (`z-ai/glm-5.3:free`, configurable via `OPENROUTER_MODEL`) with strict scientific disclaimers (does not fabricate calculations) and an explicit offline/demo mode when no API key is configured.
+- **AI Astronomy Companion (`POST /api/ai/chat`)**: Context-aware educational tutor powered server-side via OpenRouter with native automatic fallback across free models (`google/gemma-4-31b-it:free`, `nvidia/nemotron-3.5-lightning:free`, `z-ai/glm-5.3:free`), strict scientific disclaimers (does not fabricate calculations), and an explicit offline/demo mode when no API key is configured.
 
 ---
 
@@ -58,7 +58,6 @@ Configure these in `.env` (for local development) or in your hosting platform's 
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Client & Server; set before build | For auth/cloud sync | Public anonymous / publishable key enforced by Supabase RLS. Leave unset for guest-only mode. |
 | `SUPABASE_SERVICE_ROLE_KEY` | Server runtime only | Conditional | Only needed if server-side admin helpers in `lib/supabase/admin.ts` are used; current application routes do not require it. **Never expose to browser code.** |
 | `OPENROUTER_API_KEY` | Server runtime only | For live AI Companion | Secret key used by `app/api/ai/chat/route.ts` for OpenRouter requests. Without it, the companion offers explicit Demo Mode. |
-| `OPENROUTER_MODEL` | Server runtime only | Optional | OpenRouter model slug for live Abyss AI responses (defaults to `z-ai/glm-5.3:free`). |
 | `NASA_API_KEY` | Server runtime only | Optional | Server-only key from [api.nasa.gov](https://api.nasa.gov/) for higher APOD rate limits (defaults server-side to `DEMO_KEY`). Never prefix with `NEXT_PUBLIC_`. |
 
 Build-time catalog fetches from Supabase are skipped because all application routes render dynamically per request for the CSP nonce; production `next build` does not require network access to Supabase.
@@ -92,10 +91,10 @@ See [supabase/README.md](./supabase/README.md) for additional schema details.
 ## OpenRouter Setup
 
 1. Create an API key at [OpenRouter](https://openrouter.ai/).
-2. Set `OPENROUTER_API_KEY=<your-key>` in `.env`.
-3. Set `OPENROUTER_MODEL=z-ai/glm-5.3:free` in `.env` (optional; defaults to `z-ai/glm-5.3:free`). `app/api/ai/chat/route.ts` keeps the key strictly server-side.
-4. Verify configuration via `GET /api/ai/chat` (returns `{ configured: true | false, model, demoAvailable }`). When unconfigured or offline, users can explicitly activate **Demo Mode** inside the Companion drawer.
-5. Live chat requests are non-streaming, validate and cap request bodies, time out upstream calls, retry only bounded HTTP 429 responses with backoff, and map provider failures without exposing secrets. Assistant markdown supports headings, emphasis, lists, GFM tables, inline/block code, and safe `http(s)` links; raw HTML is skipped and markdown images are not auto-loaded.
+2. Set `OPENROUTER_API_KEY=<your-key>` in `.env`. `app/api/ai/chat/route.ts` keeps the key strictly server-side.
+3. No single-model variable is needed. Requests send OpenRouter's native `models` priority list, all on `:free` variants: `google/gemma-4-31b-it:free`, `nvidia/nemotron-3.5-lightning:free`, then `z-ai/glm-5.3:free`. OpenRouter handles sequential fallback inside one request, and the response's `model` metadata identifies which model answered.
+4. Verify configuration via `GET /api/ai/chat` (returns `{ configured: true | false, model, demoAvailable }`, where `model` is the primary priority entry). When unconfigured or offline, users can explicitly activate **Demo Mode** inside the Companion drawer.
+5. Live chat requests are non-streaming, validate and cap request bodies, time out upstream calls, retry only bounded HTTP 429 responses with backoff, and map provider failures without exposing secrets. Model fallback cannot recover invalid API keys, malformed requests, or exhausted account-wide quotas. Assistant markdown supports headings, emphasis, lists, GFM tables, inline/block code, and safe `http(s)` links; raw HTML is skipped and markdown images are not auto-loaded.
 
 ---
 
@@ -143,7 +142,7 @@ npm run clean
 
 ### Self-hosted Node / Container (Standalone)
 
-1. **Provision Environment**: Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` before the build if accounts are needed, plus server runtime secrets (`OPENROUTER_API_KEY`, optional `OPENROUTER_MODEL`, optional `NASA_API_KEY`) in the host's environment/secret manager. `SUPABASE_SERVICE_ROLE_KEY` is optional and unused by current routes. Never put server secrets in `NEXT_PUBLIC_*`.
+1. **Provision Environment**: Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` before the build if accounts are needed, plus server runtime secrets (`OPENROUTER_API_KEY`, optional `NASA_API_KEY`) in the host's environment/secret manager. `SUPABASE_SERVICE_ROLE_KEY` is optional and unused by current routes. Never put server secrets in `NEXT_PUBLIC_*`.
 2. **Apply Database Migrations and Auth URLs**: Run migrations `000001` through `000004` on the target Supabase project and configure the `/auth/callback` and `/auth/reset-password` redirect URLs as described above.
 3. **Build**:
    ```bash

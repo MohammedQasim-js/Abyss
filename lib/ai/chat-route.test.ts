@@ -2,7 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { NextRequest } from 'next/server';
 import { GET, POST } from '../../app/api/ai/chat/route';
-import { OPENROUTER_API_ENDPOINT } from './abyss-ai';
+import {
+  OPENROUTER_API_ENDPOINT,
+  OPENROUTER_MODELS,
+  OPENROUTER_PRIMARY_MODEL,
+} from './abyss-ai';
 
 interface EnvSnapshot {
   OPENROUTER_API_KEY: string | undefined;
@@ -38,7 +42,7 @@ async function readJson(response: Response): Promise<Record<string, unknown>> {
   return (await response.json()) as Record<string, unknown>;
 }
 
-test('GET /api/ai/chat reports configuration and resolved model without exposing secrets', async () => {
+test('GET /api/ai/chat reports configuration and primary model without exposing secrets', async () => {
   const snapshot = snapshotEnv();
   try {
     delete process.env.OPENROUTER_API_KEY;
@@ -48,16 +52,15 @@ test('GET /api/ai/chat reports configuration and resolved model without exposing
     assert.deepEqual(await readJson(response), {
       configured: false,
       provider: 'openrouter',
-      model: 'custom/provider-model:free',
+      model: OPENROUTER_PRIMARY_MODEL,
       demoAvailable: true,
     });
 
     process.env.OPENROUTER_API_KEY = 'server-secret-key';
-    delete process.env.OPENROUTER_MODEL;
     const configuredResponse = await GET();
     const configured = await readJson(configuredResponse);
     assert.equal(configured.configured, true);
-    assert.equal(configured.model, 'z-ai/glm-5.3:free');
+    assert.equal(configured.model, 'google/gemma-4-31b-it:free');
     assert.equal(configured.demoAvailable, false);
     assert.equal(JSON.stringify(configured).includes('server-secret-key'), false);
   } finally {
@@ -83,7 +86,7 @@ test('POST /api/ai/chat maps missing API key and explicit demo mode', async () =
     assert.equal(missingBody.code, 'MISSING_API_KEY');
     assert.equal(missingBody.retryable, false);
     assert.equal(missingBody.demoAvailable, true);
-    assert.ok(String(missingBody.setupHint).includes('z-ai/glm-5.3:free'));
+    assert.ok(String(missingBody.setupHint).includes(OPENROUTER_PRIMARY_MODEL));
 
     const demo = await POST(
       makeRequest(JSON.stringify({ message: 'Explain Saturn.', demoMode: true }))
@@ -139,7 +142,7 @@ test('POST /api/ai/chat proxies a live model reply and preserves history/context
   const snapshot = snapshotEnv();
   try {
     process.env.OPENROUTER_API_KEY = 'server-secret-key';
-    process.env.OPENROUTER_MODEL = 'z-ai/glm-5.3:free';
+    process.env.OPENROUTER_MODEL = 'obsolete/single-model:free';
 
     const captured: Array<{ url: string; auth: string; body: Record<string, unknown> }> = [];
     globalThis.fetch = (async (url: string | URL | Request, init?: RequestInit) => {
@@ -151,6 +154,7 @@ test('POST /api/ai/chat proxies a live model reply and preserves history/context
       });
       return new Response(
         JSON.stringify({
+          model: 'nvidia/nemotron-3.5-lightning:free',
           choices: [
             {
               message: {
@@ -187,7 +191,7 @@ test('POST /api/ai/chat proxies a live model reply and preserves history/context
     assert.equal(response.status, 200);
     const body = await readJson(response);
     assert.equal(body.reply, 'Saturn is a gas giant with prominent rings.');
-    assert.equal(body.model, 'z-ai/glm-5.3:free');
+    assert.equal(body.model, 'nvidia/nemotron-3.5-lightning:free');
     assert.equal(body.provider, 'openrouter');
     assert.equal(body.isDemo, false);
     assert.equal(body.mode, 'live');
@@ -196,7 +200,8 @@ test('POST /api/ai/chat proxies a live model reply and preserves history/context
     assert.equal(captured.length, 1);
     assert.equal(captured[0].url, OPENROUTER_API_ENDPOINT);
     assert.equal(captured[0].auth, 'Bearer server-secret-key');
-    assert.equal(captured[0].body.model, 'z-ai/glm-5.3:free');
+    assert.deepEqual(captured[0].body.models, [...OPENROUTER_MODELS]);
+    assert.equal('model' in captured[0].body, false);
     assert.equal(captured[0].body.stream, false);
     const messages = captured[0].body.messages as Array<{ role: string; content: string }>;
     assert.equal(messages[0].role, 'system');
@@ -210,7 +215,7 @@ test('POST /api/ai/chat proxies a live model reply and preserves history/context
   }
 });
 
-test('POST /api/ai/chat maps provider 401, 404, 429, 5xx, and malformed responses without leaking details', async () => {
+test('POST /api/ai/chat maps provider 400, 401, 402, 403, 404, 429, 5xx, and malformed responses without leaking details', async () => {
   const snapshot = snapshotEnv();
   try {
     process.env.OPENROUTER_API_KEY = 'server-secret-key';
@@ -224,6 +229,17 @@ test('POST /api/ai/chat maps provider 401, 404, 429, 5xx, and malformed response
       expectedCalls: number;
     }> = [
       {
+        name: '400 malformed request',
+        response: () =>
+          new Response(JSON.stringify({ error: 'upstream-secret-detail' }), {
+            status: 400,
+          }),
+        expectedStatus: 400,
+        expectedCode: 'INVALID_REQUEST',
+        expectedRetryable: false,
+        expectedCalls: 1,
+      },
+      {
         name: '401 invalid key',
         response: () =>
           new Response(JSON.stringify({ error: 'upstream-secret-detail' }), {
@@ -231,6 +247,28 @@ test('POST /api/ai/chat maps provider 401, 404, 429, 5xx, and malformed response
           }),
         expectedStatus: 401,
         expectedCode: 'INVALID_API_KEY',
+        expectedRetryable: false,
+        expectedCalls: 1,
+      },
+      {
+        name: '402 insufficient credits',
+        response: () =>
+          new Response(JSON.stringify({ error: 'upstream-secret-detail' }), {
+            status: 402,
+          }),
+        expectedStatus: 402,
+        expectedCode: 'ACCESS_BLOCKED',
+        expectedRetryable: false,
+        expectedCalls: 1,
+      },
+      {
+        name: '403 access restriction',
+        response: () =>
+          new Response(JSON.stringify({ error: 'upstream-secret-detail' }), {
+            status: 403,
+          }),
+        expectedStatus: 403,
+        expectedCode: 'ACCESS_BLOCKED',
         expectedRetryable: false,
         expectedCalls: 1,
       },
@@ -259,6 +297,15 @@ test('POST /api/ai/chat maps provider 401, 404, 429, 5xx, and malformed response
         name: '500 upstream failure',
         response: () =>
           new Response(JSON.stringify({ error: 'raw provider stack' }), { status: 500 }),
+        expectedStatus: 502,
+        expectedCode: 'UPSTREAM_FAILURE',
+        expectedRetryable: true,
+        expectedCalls: 1,
+      },
+      {
+        name: '502 bad gateway failure',
+        response: () =>
+          new Response(JSON.stringify({ error: 'raw provider stack' }), { status: 502 }),
         expectedStatus: 502,
         expectedCode: 'UPSTREAM_FAILURE',
         expectedRetryable: true,

@@ -24,7 +24,7 @@ import type {
 } from '@/components/providers/AbyssProvider';
 import {
   DEFAULT_ABYSS_SUGGESTED_PROMPTS,
-  OPENROUTER_MODEL,
+  OPENROUTER_PRIMARY_MODEL,
 } from '@/lib/ai/abyss-ai';
 import type {
   CompanionContextPayload,
@@ -233,7 +233,7 @@ export default function CompanionPanel({
               <span className="truncate">
                 {isUnconfigured && demoModeEnabled
                   ? 'Local Demo Mode (Not Live Model)'
-                  : `OpenRouter · ${serviceStatus?.model ?? OPENROUTER_MODEL}`}
+                  : `OpenRouter · ${serviceStatus?.model ?? OPENROUTER_PRIMARY_MODEL}`}
               </span>
             </div>
             <h2 className="mt-1 font-display text-xl font-semibold tracking-tight text-[#F5F4FF]">
@@ -422,7 +422,7 @@ export default function CompanionPanel({
                 Set <code className="font-mono text-[#E5A952]">OPENROUTER_API_KEY</code> in your
                 server environment to connect{' '}
                 <code className="font-mono text-[#50C6E8]">
-                  {serviceStatus?.model ?? OPENROUTER_MODEL}
+                  {serviceStatus?.model ?? OPENROUTER_PRIMARY_MODEL}
                 </code>{' '}
                 via{' '}
                 <code className="font-mono text-[#A5A7C4]">POST /api/ai/chat</code>.
@@ -568,6 +568,12 @@ export default function CompanionPanel({
                         ? 'Abyss AI (Local Demo)'
                         : 'Abyss AI'}
                   </span>
+                  {!isUser && !msg.isDemo && msg.model && (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <span className="max-w-[210px] truncate">{msg.model}</span>
+                    </>
+                  )}
                   {msg.contextTitle && (
                     <>
                       <span aria-hidden="true">·</span>

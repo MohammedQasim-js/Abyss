@@ -29,7 +29,7 @@ import {
 } from '@/lib/settings';
 import {
   DEFAULT_ABYSS_SUGGESTED_PROMPTS,
-  OPENROUTER_MODEL,
+  OPENROUTER_PRIMARY_MODEL,
 } from '@/lib/ai/abyss-ai';
 import {
   buildChatHistory,
@@ -192,7 +192,7 @@ export function AbyssProvider({ children }: { children: React.ReactNode }) {
   const [companionError, setCompanionError] = React.useState<CompanionErrorState | null>(null);
   const [companionStatus, setCompanionStatus] = React.useState<CompanionServiceStatus>({
     configured: null,
-    model: OPENROUTER_MODEL,
+    model: OPENROUTER_PRIMARY_MODEL,
     demoAvailable: false,
   });
   const [companionDemoMode, setCompanionDemoModeState] = React.useState(false);
@@ -302,7 +302,7 @@ export function AbyssProvider({ children }: { children: React.ReactNode }) {
           if (!active || !data) return;
           setCompanionStatus({
             configured: Boolean(data.configured),
-            model: data.model ?? OPENROUTER_MODEL,
+            model: data.model ?? OPENROUTER_PRIMARY_MODEL,
             demoAvailable: Boolean(data.demoAvailable),
           });
         }
