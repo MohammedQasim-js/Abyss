@@ -1,23 +1,5 @@
 import type {NextConfig} from 'next';
 
-const isDev = process.env.NODE_ENV !== 'production';
-
-// Next.js injects inline bootstrap/hydration scripts and style attributes; the
-// app also loads Google Fonts, Supabase auth, and NASA-hosted imagery. Keep the
-// policy production-tight without breaking those required origins.
-const contentSecurityPolicy = [
-  "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com data:",
-  "img-src 'self' data: blob: https:",
-  "connect-src 'self' https://*.supabase.co wss://*.supabase.co" + (isDev ? ' ws: http://localhost:*' : ''),
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  "frame-ancestors 'none'",
-].join('; ');
-
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   eslint: {
@@ -31,12 +13,6 @@ const nextConfig: NextConfig = {
     // Next.js 16 requires non-default quality values to be declared here.
     qualities: [75, 78, 80, 82],
     remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'picsum.photos',
-        port: '',
-        pathname: '/**', // This allows any path under the hostname
-      },
       {
         protocol: 'https',
         hostname: '**.supabase.co',
@@ -63,7 +39,7 @@ const nextConfig: NextConfig = {
       {
         source: '/(.*)',
         headers: [
-          { key: 'Content-Security-Policy', value: contentSecurityPolicy },
+          // Content-Security-Policy is emitted per-request with a nonce by middleware.ts.
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'X-Frame-Options', value: 'DENY' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },

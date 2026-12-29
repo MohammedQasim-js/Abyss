@@ -64,6 +64,11 @@ const LEGACY_SEED_SLUGS = new Set([
 const EXTENDED_SLUGS = new Set(EXTENDED_DOSSIER_OBJECTS.map((o) => o.slug));
 
 function createPublicCatalogClient(): SupabaseClient | null {
+  // The root layout forces dynamic rendering for per-request CSP nonces, so
+  // build-time catalog probes are discarded. Skip remote calls during build so
+  // cold builds do not depend on Supabase latency or availability.
+  if (process.env.NEXT_PHASE === 'phase-production-build') return null;
+
   const config = getSupabasePublicConfig();
   if (!config) return null;
 

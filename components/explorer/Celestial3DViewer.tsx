@@ -15,6 +15,8 @@ import {
   ScanEye,
 } from 'lucide-react';
 import type { ExplorerModelPreset } from '@/lib/data/explorer-objects';
+import { useAbyssMotionPreference } from '@/components/motion/Reveal';
+import { observeRenderActivity } from '@/lib/browser/render-activity';
 import { buildExplorerObjectRig, type ObjectViewerRig } from '@/lib/three/object-viewers';
 import { cn } from '@/lib/utils';
 
@@ -90,11 +92,19 @@ export default function Celestial3DViewer({
   const [isFullscreen, setIsFullscreen] = React.useState(false);
   const [fallbackFullscreen, setFallbackFullscreen] = React.useState(false);
   const [webglError, setWebglError] = React.useState<string | null>(null);
+  const reducedMotion = useAbyssMotionPreference();
+  const reducedMotionRef = React.useRef(reducedMotion);
+  const wakeFrameRef = React.useRef<() => void>(() => {});
 
   const isPlayingRef = React.useRef(isPlaying);
   React.useEffect(() => {
     isPlayingRef.current = isPlaying;
+    wakeFrameRef.current();
   }, [isPlaying]);
+  React.useEffect(() => {
+    reducedMotionRef.current = reducedMotion;
+    wakeFrameRef.current();
+  }, [reducedMotion]);
 
   const cameraGoalRef = React.useRef<{
     pos: THREE.Vector3;
@@ -122,6 +132,7 @@ export default function Celestial3DViewer({
       cameraGoalRef.current.pos.copy(nextPos);
       cameraGoalRef.current.target.copy(rig.defaultTarget);
       cameraGoalRef.current.active = true;
+      wakeFrameRef.current();
     },
     [preset]
   );
@@ -193,6 +204,12 @@ export default function Celestial3DViewer({
     let renderer: THREE.WebGLRenderer;
     let isSoftwareGl = false;
     let disposed = false;
+    let renderActive = false;
+    let framePending = false;
+    let rafId = 0;
+    let idleTimer: ReturnType<typeof setTimeout> | null = null;
+    let pendingSync: WebGLSync | null = null;
+    let programmaticUpdate = false;
 
     queueMicrotask(() => {
       if (!disposed) setIsReady(false);
@@ -266,7 +283,11 @@ export default function Celestial3DViewer({
     const onControlsStart = () => {
       cameraGoalRef.current.active = false;
     };
+    const onControlsChange = () => {
+      if (!programmaticUpdate) scheduleFrame();
+    };
     controls.addEventListener('start', onControlsStart);
+    controls.addEventListener('change', onControlsChange);
 
     const maxAniso = renderer.capabilities.getMaxAnisotropy();
     const rig = buildExplorerObjectRig(preset, maxAniso);
@@ -289,30 +310,52 @@ export default function Celestial3DViewer({
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
+      scheduleFrame();
     });
     resizeObserver.observe(container);
-
-    let rafId = 0;
-    let idleTimer: ReturnType<typeof setTimeout> | null = null;
 
     const glCtx = renderer.getContext();
     const isWebGL2 =
       typeof WebGL2RenderingContext !== 'undefined' && glCtx instanceof WebGL2RenderingContext;
 
-    const afterDraw = (next: () => void) => {
-      if (disposed) return;
+    function clearPendingFrame() {
+      framePending = false;
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+      if (idleTimer !== null) {
+        clearTimeout(idleTimer);
+        idleTimer = null;
+      }
+      if (pendingSync) {
+        if (isWebGL2) (glCtx as WebGL2RenderingContext).deleteSync(pendingSync);
+        pendingSync = null;
+      }
+    }
+
+    function scheduleAfterDraw(next: () => void) {
+      if (disposed || !renderActive) {
+        framePending = false;
+        return;
+      }
       if (!isSoftwareGl) {
-        rafId = requestAnimationFrame(next);
+        rafId = requestAnimationFrame(() => {
+          rafId = 0;
+          next();
+        });
         return;
       }
       if (isWebGL2) {
         const gl2 = glCtx as WebGL2RenderingContext;
         const sync = gl2.fenceSync(gl2.SYNC_GPU_COMMANDS_COMPLETE, 0);
+        pendingSync = sync;
         if (sync) {
           gl2.flush();
           const poll = () => {
-            if (disposed) {
+            idleTimer = null;
+            if (disposed || !renderActive) {
               gl2.deleteSync(sync);
+              if (pendingSync === sync) pendingSync = null;
+              framePending = false;
               return;
             }
             const status = gl2.clientWaitSync(sync, 0, 0);
@@ -320,8 +363,17 @@ export default function Celestial3DViewer({
               idleTimer = setTimeout(poll, 14);
             } else {
               gl2.deleteSync(sync);
+              if (pendingSync === sync) pendingSync = null;
               idleTimer = setTimeout(() => {
-                if (!disposed) rafId = requestAnimationFrame(next);
+                idleTimer = null;
+                if (disposed || !renderActive) {
+                  framePending = false;
+                  return;
+                }
+                rafId = requestAnimationFrame(() => {
+                  rafId = 0;
+                  next();
+                });
               }, 85);
             }
           };
@@ -330,52 +382,93 @@ export default function Celestial3DViewer({
         }
       }
       idleTimer = setTimeout(() => {
-        if (!disposed) rafId = requestAnimationFrame(next);
+        idleTimer = null;
+        if (disposed || !renderActive) {
+          framePending = false;
+          return;
+        }
+        rafId = requestAnimationFrame(() => {
+          rafId = 0;
+          next();
+        });
       }, 95);
-    };
+    }
+
+    function scheduleFrame() {
+      if (disposed || !renderActive || framePending) return;
+      framePending = true;
+      scheduleAfterDraw(tick);
+    }
 
     const startTimeMs = performance.now();
     let lastTimeMs = startTimeMs;
 
-    const tick = () => {
-      if (disposed) return;
+    function tick() {
+      framePending = false;
+      if (disposed || !renderActive) return;
       const nowMs = performance.now();
       const dt = Math.min(Math.max((nowMs - lastTimeMs) / 1000, 0), 0.05);
       lastTimeMs = nowMs;
       const elapsed = (nowMs - startTimeMs) / 1000;
 
       if (cameraGoalRef.current.active) {
-        const alpha = 1 - Math.exp(-dt * 7.5);
-        camera.position.lerp(cameraGoalRef.current.pos, alpha);
-        controls.target.lerp(cameraGoalRef.current.target, alpha);
-        if (
-          camera.position.distanceTo(cameraGoalRef.current.pos) < 0.06 &&
-          controls.target.distanceTo(cameraGoalRef.current.target) < 0.04
-        ) {
+        if (reducedMotionRef.current) {
           camera.position.copy(cameraGoalRef.current.pos);
           controls.target.copy(cameraGoalRef.current.target);
           cameraGoalRef.current.active = false;
+        } else {
+          const alpha = 1 - Math.exp(-dt * 7.5);
+          camera.position.lerp(cameraGoalRef.current.pos, alpha);
+          controls.target.lerp(cameraGoalRef.current.target, alpha);
+          if (
+            camera.position.distanceTo(cameraGoalRef.current.pos) < 0.06 &&
+            controls.target.distanceTo(cameraGoalRef.current.target) < 0.04
+          ) {
+            camera.position.copy(cameraGoalRef.current.pos);
+            controls.target.copy(cameraGoalRef.current.target);
+            cameraGoalRef.current.active = false;
+          }
         }
       }
 
-      rig.update(dt, elapsed, isPlayingRef.current);
-      controls.update();
+      const autoMotion = isPlayingRef.current && !reducedMotionRef.current;
+      rig.update(dt, elapsed, autoMotion);
+      programmaticUpdate = true;
+      const controlsChanged = controls.update();
+      programmaticUpdate = false;
       renderer.render(scene, camera);
-      afterDraw(tick);
-    };
+
+      if (autoMotion || cameraGoalRef.current.active || controlsChanged) {
+        framePending = true;
+        scheduleAfterDraw(tick);
+      }
+    }
+
+    wakeFrameRef.current = scheduleFrame;
+    const stopObserving = observeRenderActivity(container, (active) => {
+      renderActive = active;
+      if (!active) {
+        clearPendingFrame();
+        return;
+      }
+      lastTimeMs = performance.now();
+      scheduleFrame();
+    });
 
     renderer.render(scene, camera);
     queueMicrotask(() => {
       if (!disposed) setIsReady(true);
     });
-    afterDraw(tick);
 
     return () => {
       disposed = true;
-      cancelAnimationFrame(rafId);
-      if (idleTimer !== null) clearTimeout(idleTimer);
+      renderActive = false;
+      clearPendingFrame();
+      stopObserving();
+      wakeFrameRef.current = () => {};
       resizeObserver.disconnect();
       controls.removeEventListener('start', onControlsStart);
+      controls.removeEventListener('change', onControlsChange);
       controls.dispose();
       rig.dispose();
       rigRef.current = null;
@@ -519,17 +612,32 @@ export default function Celestial3DViewer({
             <button
               type="button"
               onClick={() => setIsPlaying((p) => !p)}
-              aria-label={isPlaying ? 'Pause 3D motion' : 'Play 3D motion'}
-              title={isPlaying ? 'Pause motion' : 'Play motion'}
-              aria-pressed={isPlaying}
-              className={HUD_BUTTON_CLASS}
+              disabled={reducedMotion}
+              aria-label={
+                reducedMotion
+                  ? 'Auto-motion reduced by motion preference'
+                  : isPlaying
+                    ? 'Pause 3D motion'
+                    : 'Play 3D motion'
+              }
+              title={
+                reducedMotion
+                  ? 'Auto-motion reduced. Drag to rotate manually.'
+                  : isPlaying
+                    ? 'Pause motion'
+                    : 'Play motion'
+              }
+              aria-pressed={isPlaying && !reducedMotion}
+              className={cn(HUD_BUTTON_CLASS, reducedMotion && 'cursor-not-allowed opacity-55')}
             >
-              {isPlaying ? (
+              {isPlaying && !reducedMotion ? (
                 <Pause className="h-3.5 w-3.5 text-[#50C6E8]" aria-hidden="true" />
               ) : (
                 <Play className="h-3.5 w-3.5 text-[#50C6E8]" aria-hidden="true" />
               )}
-              <span className="hidden md:inline">{isPlaying ? 'Pause' : 'Play'}</span>
+              <span className="hidden md:inline">
+                {reducedMotion ? 'Reduced' : isPlaying ? 'Pause' : 'Play'}
+              </span>
             </button>
 
             <span aria-hidden="true" className="h-4 w-px bg-white/10" />

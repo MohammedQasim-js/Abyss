@@ -6,6 +6,10 @@ import {
   setCacheEntry,
   type NasaDataSourceMode,
 } from '@/lib/nasa/cache';
+import {
+  APOD_IMAGE_HOST_SUFFIXES,
+  APOD_VIDEO_HOST_SUFFIXES,
+} from '@/lib/security/media-hosts';
 
 export const NASA_APOD_ENDPOINT = 'https://api.nasa.gov/planetary/apod';
 export const NASA_APOD_CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
@@ -88,12 +92,16 @@ export function validateApodPayload(raw: unknown): NasaApodRecord | null {
     return null;
   }
 
-  const safeUrl = sanitizeSafeHttpUrl(item.url);
-  const safeHdUrl = sanitizeSafeHttpUrl(item.hdurl);
-  const safeThumbUrl = sanitizeSafeHttpUrl(item.thumbnail_url);
+  // Only allow external media from NASA and recognized video/thumbnail hosts.
+  // Any other host is rejected so upstream APOD content cannot point the
+  // browser at arbitrary origins outside the application's CSP.
+  const safeImageUrl = sanitizeSafeHttpUrl(item.url, APOD_IMAGE_HOST_SUFFIXES);
+  const safeHdUrl = sanitizeSafeHttpUrl(item.hdurl, APOD_IMAGE_HOST_SUFFIXES);
+  const safeThumbUrl = sanitizeSafeHttpUrl(item.thumbnail_url, APOD_IMAGE_HOST_SUFFIXES);
+  const safeVideoUrl = sanitizeSafeHttpUrl(item.url, APOD_VIDEO_HOST_SUFFIXES);
 
-  const imageUrl = mediaType === 'image' ? safeUrl : safeThumbUrl;
-  const externalMediaUrl = mediaType === 'video' ? safeUrl : null;
+  const imageUrl = mediaType === 'image' ? safeImageUrl : safeThumbUrl;
+  const externalMediaUrl = mediaType === 'video' ? safeVideoUrl : null;
   if (!imageUrl && !externalMediaUrl) {
     return null;
   }

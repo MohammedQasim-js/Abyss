@@ -67,6 +67,9 @@ export function sanitizeSafeHttpUrl(
   if (parsed.protocol !== 'https:') {
     return null;
   }
+  if (parsed.username || parsed.password || parsed.port) {
+    return null;
+  }
 
   if (allowedSuffixes && allowedSuffixes.length > 0) {
     const host = parsed.hostname.toLowerCase();

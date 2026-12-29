@@ -87,11 +87,40 @@ export function sanitizeSafeImageUrl(raw: string | null | undefined): string | n
   }
 }
 
+/**
+ * Accepts only the authenticated user's own Supabase Storage avatar URL.
+ * Prevents profile updates from attaching arbitrary external tracking URLs or
+ * pointing at another user's storage folder.
+ */
+export function sanitizeOwnedAvatarUrl(
+  raw: string | null | undefined,
+  userId: string,
+  supabaseUrl: string
+): string | null {
+  const safe = sanitizeSafeImageUrl(raw);
+  if (!safe || !userId || !supabaseUrl) return null;
+  try {
+    const parsed = new URL(safe);
+    const base = new URL(supabaseUrl);
+    if (parsed.origin !== base.origin) return null;
+    const prefix = `/storage/v1/object/public/avatars/${encodeURIComponent(userId)}/`;
+    if (!parsed.pathname.startsWith(prefix)) return null;
+    const filename = parsed.pathname.slice(prefix.length);
+    if (!/^avatar\.(?:png|jpg|jpeg|webp)$/.test(filename)) return null;
+    return parsed.toString();
+  } catch {
+    return null;
+  }
+}
+
 export const MAX_DISPLAY_NAME_LENGTH = 60;
 
 export function validateDisplayName(raw: unknown): { ok: true; value: string } | { ok: false; error: string } {
   if (typeof raw !== 'string') {
     return { ok: false, error: 'Display name must be text.' };
+  }
+  if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(raw)) {
+    return { ok: false, error: 'Display name contains unsupported characters.' };
   }
   const trimmed = raw.replace(/\s+/g, ' ').trim();
   if (trimmed.length > MAX_DISPLAY_NAME_LENGTH) {
@@ -104,6 +133,7 @@ export function validateDisplayName(raw: unknown): { ok: true; value: string } |
 }
 
 export const ALLOWED_AVATAR_MIME_TYPES = ['image/png', 'image/jpeg', 'image/webp'] as const;
+export const AVATAR_FILE_INPUT_ACCEPT = ALLOWED_AVATAR_MIME_TYPES.join(',');
 export type AllowedAvatarMime = (typeof ALLOWED_AVATAR_MIME_TYPES)[number];
 export const MAX_AVATAR_BYTES = 2 * 1024 * 1024; // 2 MiB
 

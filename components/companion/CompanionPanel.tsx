@@ -2,7 +2,6 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import Markdown from 'react-markdown';
 import {
   AlertCircle,
   Compass,
@@ -23,7 +22,10 @@ import type {
   CompanionServiceStatus,
   SavedChatSessionSummary,
 } from '@/components/providers/AbyssProvider';
-import { DEFAULT_ABYSS_SUGGESTED_PROMPTS } from '@/lib/ai/abyss-ai';
+import {
+  DEFAULT_ABYSS_SUGGESTED_PROMPTS,
+  OPENROUTER_MODEL,
+} from '@/lib/ai/abyss-ai';
 import type {
   CompanionContextPayload,
   CompanionMessage,
@@ -32,6 +34,11 @@ import type {
 import { cn } from '@/lib/utils';
 import { Button, SegmentedControl } from '@/components/ui';
 import { useAbyssMotionPreference } from '@/components/motion/Reveal';
+import AbyssMarkdown from '@/components/companion/AbyssMarkdown';
+import {
+  AssistantGlyph,
+  CompanionLoadingIndicator,
+} from '@/components/companion/CompanionLoadingIndicator';
 
 interface CompanionPanelProps {
   mode: 'full' | 'drawer';
@@ -80,20 +87,6 @@ function formatMessageTime(timestamp?: string): string {
   const date = new Date(timestamp);
   if (Number.isNaN(date.getTime())) return '';
   return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-}
-
-function AssistantGlyph({ className }: { className?: string }) {
-  return (
-    <span
-      className={cn(
-        'flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#6D4AFF] via-[#8B5CF6] to-[#50C6E8] text-white shadow-[0_0_22px_-8px_rgba(109,74,255,0.95)]',
-        className
-      )}
-      aria-hidden="true"
-    >
-      <Sparkles className="h-3.5 w-3.5" />
-    </span>
-  );
 }
 
 export default function CompanionPanel({
@@ -240,7 +233,7 @@ export default function CompanionPanel({
               <span className="truncate">
                 {isUnconfigured && demoModeEnabled
                   ? 'Local Demo Mode (Not Live Model)'
-                  : 'OpenRouter · Meta Muse Ember 1.1'}
+                  : `OpenRouter · ${serviceStatus?.model ?? OPENROUTER_MODEL}`}
               </span>
             </div>
             <h2 className="mt-1 font-display text-xl font-semibold tracking-tight text-[#F5F4FF]">
@@ -428,7 +421,10 @@ export default function CompanionPanel({
               <p className="text-[#A5A7C4]">
                 Set <code className="font-mono text-[#E5A952]">OPENROUTER_API_KEY</code> in your
                 server environment to connect{' '}
-                <code className="font-mono text-[#50C6E8]">meta/muse-ember-1.1:free</code> via{' '}
+                <code className="font-mono text-[#50C6E8]">
+                  {serviceStatus?.model ?? OPENROUTER_MODEL}
+                </code>{' '}
+                via{' '}
                 <code className="font-mono text-[#A5A7C4]">POST /api/ai/chat</code>.
               </p>
               {onToggleDemoMode && (
@@ -551,32 +547,7 @@ export default function CompanionPanel({
                     )}
                     {!isUser ? (
                       <div className="abyss-chat-content">
-                        <Markdown
-                          components={{
-                            a: ({ href, children }) => {
-                              const safeHref =
-                                typeof href === 'string' &&
-                                (href.startsWith('https://') ||
-                                  href.startsWith('http://'))
-                                  ? href
-                                  : undefined;
-                              return safeHref ? (
-                                <a
-                                  href={safeHref}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="text-[#50C6E8] underline decoration-[#50C6E8]/40 underline-offset-2 transition-colors hover:text-[#7FD8F0]"
-                                >
-                                  {children}
-                                </a>
-                              ) : (
-                                <span>{children}</span>
-                              );
-                            },
-                          }}
-                        >
-                          {msg.content}
-                        </Markdown>
+                        <AbyssMarkdown content={msg.content} />
                       </div>
                     ) : (
                       <p className="whitespace-pre-wrap">{msg.content}</p>
@@ -615,25 +586,7 @@ export default function CompanionPanel({
           })
         )}
 
-        {isLoading && (
-          <div
-            role="status"
-            data-testid="abyss-ai-loading"
-            className="abyss-message-enter flex items-start gap-2.5"
-          >
-            <AssistantGlyph />
-            <div className="rounded-[20px] rounded-bl-md border border-white/10 bg-[#101329]/80 px-4 py-3 backdrop-blur-md">
-              <div className="flex items-center gap-2.5 text-xs text-[#B9BBD4]">
-                <span className="flex items-center gap-1" aria-hidden="true">
-                  <span className="abyss-typing-dot h-1.5 w-1.5 rounded-full bg-[#7FD8F0]" />
-                  <span className="abyss-typing-dot h-1.5 w-1.5 rounded-full bg-[#A78BFA]" />
-                  <span className="abyss-typing-dot h-1.5 w-1.5 rounded-full bg-[#50C6E8]" />
-                </span>
-                <span>Abyss AI is thinking through the astronomy...</span>
-              </div>
-            </div>
-          </div>
-        )}
+        {isLoading && <CompanionLoadingIndicator />}
 
         {normalizedError && (
           <div
@@ -659,7 +612,8 @@ export default function CompanionPanel({
             <div className="flex flex-wrap items-center gap-2 pl-6">
               {canRetry &&
                 onRetryLastMessage &&
-                normalizedError.code !== 'MISSING_API_KEY' && (
+                normalizedError.code !== 'MISSING_API_KEY' &&
+                normalizedError.retryable !== false && (
                   <button
                     type="button"
                     onClick={() => void onRetryLastMessage()}

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { normalizeLearningProgress } from '@/lib/storage';
+import { readBoundedJsonBody } from '@/lib/http/bounded-json';
 import { loadCloudProgress, persistCloudProgress } from '@/lib/supabase/progress-store';
 import { mergeGuestProgressWithCloud } from '@/lib/supabase/progress-sync';
 import {
@@ -7,7 +7,7 @@ import {
   requireAuthenticatedUser,
   verifySameOriginRequest,
 } from '@/lib/supabase/server';
-import type { LearningProgress } from '@/lib/types';
+import { validateProgressMigratePayload } from '@/lib/validation/progress';
 
 /**
  * Non-destructively merges local guest browser progress into the authenticated user's
@@ -20,20 +20,24 @@ export async function POST(req: NextRequest) {
   const auth = await requireAuthenticatedUser();
   if (!auth.ok) return auth.response;
 
-  let body: { guestProgress?: Partial<LearningProgress> };
-  try {
-    body = (await req.json()) as { guestProgress?: Partial<LearningProgress> };
-  } catch {
-    return NextResponse.json({ error: 'Invalid JSON payload.' }, { status: 400 });
+  const parsedBody = await readBoundedJsonBody(req);
+  if (!parsedBody.ok) {
+    return NextResponse.json(
+      {
+        error:
+          parsedBody.status === 400 ? 'Invalid JSON payload.' : parsedBody.error,
+      },
+      { status: parsedBody.status }
+    );
   }
-
-  if (!body.guestProgress || typeof body.guestProgress !== 'object') {
-    return NextResponse.json({ error: 'Missing guestProgress payload.' }, { status: 400 });
+  const validated = validateProgressMigratePayload(parsedBody.value);
+  if (!validated.ok) {
+    return NextResponse.json({ error: validated.error }, { status: 400 });
   }
 
   try {
     const cloudProgress = await loadCloudProgress(auth.supabase, auth.user.id);
-    const guestNormalized = normalizeLearningProgress(body.guestProgress);
+    const guestNormalized = validated.data;
     const merged = mergeGuestProgressWithCloud(cloudProgress, guestNormalized);
 
     await persistCloudProgress(auth.supabase, auth.user.id, merged);

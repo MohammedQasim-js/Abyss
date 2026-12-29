@@ -6,6 +6,8 @@ import Image, { type StaticImageData } from 'next/image';
 import { Eye, ImageOff, Info, Loader2, SlidersHorizontal } from 'lucide-react';
 import { JOURNEY_COVER_IMAGES } from '@/lib/data/media-assets';
 import { computeRelativityMetrics } from '@/lib/physics/relativity';
+import { useAbyssMotionPreference } from '@/components/motion/Reveal';
+import { useRenderActivity } from '@/lib/browser/render-activity';
 import type { CosmicJourney, JourneyChapter } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { Range } from '@/components/ui';
@@ -127,15 +129,19 @@ export default function JourneyStageVisual({
     [dilationRs]
   );
 
-  // Smooth ticking clock effect for Stage 3 (respects pause + reduced motion).
-  // Runs at ~10 Hz instead of re-rendering React on every animation frame.
+  // Smooth ticking clock effect for Stage 3 (respects pause, tab visibility,
+  // and offscreen position; keeps running under reduced motion as an
+  // educational readout). Runs at ~10 Hz instead of re-rendering React on
+  // every animation frame.
+  const clockSectionRef = React.useRef<HTMLDivElement>(null);
+  const reducedMotion = useAbyssMotionPreference();
+  const clockActive = useRenderActivity(
+    clockSectionRef,
+    stage.interactiveType === 'bh-time-dilation' && !isPaused
+  );
+
   React.useEffect(() => {
-    if (stage.interactiveType !== 'bh-time-dilation' || isPaused) return;
-    const prefersReducedMotion =
-      document.documentElement.dataset.reducedMotion === 'true' ||
-      (typeof window.matchMedia === 'function' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    if (prefersReducedMotion) return;
+    if (!clockActive) return;
 
     let lastTs = performance.now();
     const intervalId = window.setInterval(() => {
@@ -147,7 +153,7 @@ export default function JourneyStageVisual({
     }, 100);
 
     return () => window.clearInterval(intervalId);
-  }, [stage.interactiveType, isPaused, dilationMetrics.timeDilationFactor]);
+  }, [clockActive, dilationMetrics.timeDilationFactor]);
 
   const stage5Metrics = React.useMemo(
     () =>
@@ -242,7 +248,7 @@ export default function JourneyStageVisual({
           <div className="relative flex flex-wrap items-start justify-between gap-2">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-[#070A1A]/65 px-3 py-1.5 font-mono text-[10px] tracking-[0.14em] text-[#7FD8F0] uppercase backdrop-blur-md">
               <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
-                {(!isPaused || !isBlackHoleStage) && (
+                {!isPaused && !reducedMotion && (
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#50C6E8] opacity-60" />
                 )}
                 <span
@@ -255,7 +261,9 @@ export default function JourneyStageVisual({
               {isBlackHoleStage
                 ? isPaused
                   ? 'Scene frozen'
-                  : 'Live cinematic scene'
+                  : reducedMotion
+                    ? 'Static scene · reduced motion'
+                    : 'Live cinematic scene'
                 : 'Observatory cover'}
               <span className="text-[#A5A7C4]" aria-hidden="true">
                 ·
@@ -599,7 +607,7 @@ export default function JourneyStageVisual({
       )}
 
       {stage.interactiveType === 'bh-time-dilation' && (
-        <div className="p-5 sm:p-6">
+        <div ref={clockSectionRef} className="p-5 sm:p-6">
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
             <div className="grid grid-cols-2 gap-4 lg:col-span-7">
               {[

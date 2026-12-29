@@ -3,6 +3,7 @@
 import * as React from 'react';
 import { ExternalLink, RefreshCw, Sparkles, Telescope } from 'lucide-react';
 import type { NasaApodResponseEnvelope } from '@/lib/nasa/apod';
+import { fetchNasaJson } from '@/lib/nasa/client-cache';
 import {
   formatRetrievedTimestamp,
   NasaSafeImage,
@@ -25,19 +26,19 @@ export default function NasaApodCard({
   const [loading, setLoading] = React.useState(true);
   const [expanded, setExpanded] = React.useState(false);
   const [refreshTick, setRefreshTick] = React.useState(0);
+  const forceRefreshRef = React.useRef(false);
 
   const handleRefresh = React.useCallback(() => {
+    forceRefreshRef.current = true;
     setLoading(true);
     setRefreshTick((t) => t + 1);
   }, []);
 
   React.useEffect(() => {
     let cancelled = false;
-    fetch('/api/nasa/apod')
-      .then(async (res) => {
-        if (!res.ok) throw new Error('APOD fetch failed');
-        return (await res.json()) as NasaApodResponseEnvelope;
-      })
+    const forceRefresh = forceRefreshRef.current;
+    forceRefreshRef.current = false;
+    fetchNasaJson<NasaApodResponseEnvelope>('/api/nasa/apod', { forceRefresh })
       .then((json) => {
         if (!cancelled) setData(json);
       })

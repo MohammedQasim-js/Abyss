@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { readBoundedMultipartFormData } from '@/lib/http/bounded-multipart';
 import { MAX_AVATAR_BYTES, validateAvatarUploadMeta } from '@/lib/supabase/config';
 import {
   formatSupabaseDbError,
@@ -15,21 +16,19 @@ export async function POST(req: NextRequest) {
   const auth = await requireAuthenticatedUser();
   if (!auth.ok) return auth.response;
 
-  // Reject clearly oversized multipart bodies before parsing/buffering them.
-  const declaredLength = Number(req.headers.get('content-length') ?? '0');
-  if (Number.isFinite(declaredLength) && declaredLength > MAX_AVATAR_BYTES + 256 * 1024) {
-    return NextResponse.json(
-      { error: 'Avatar image must be 2 MB or smaller.' },
-      { status: 413 }
-    );
+  // Enforce the multipart body cap against both Content-Length and the actual
+  // streamed bytes before FormData parsing so chunked/spoofed uploads cannot
+  // force unbounded server memory usage.
+  const parsedForm = await readBoundedMultipartFormData(req, {
+    maxContentBytes: MAX_AVATAR_BYTES,
+    invalidContentTypeMessage: 'Expected multipart/form-data upload.',
+    invalidBodyMessage: 'Expected multipart/form-data upload.',
+    tooLargeMessage: 'Avatar image must be 2 MB or smaller.',
+  });
+  if (!parsedForm.ok) {
+    return NextResponse.json({ error: parsedForm.error }, { status: parsedForm.status });
   }
-
-  let formData: FormData;
-  try {
-    formData = await req.formData();
-  } catch {
-    return NextResponse.json({ error: 'Expected multipart/form-data upload.' }, { status: 400 });
-  }
+  const formData = parsedForm.formData;
 
   const file = formData.get('avatar');
   if (!(file instanceof File)) {
@@ -100,6 +99,15 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  // Best-effort cleanup of stale avatar objects from earlier formats so a user
+  // folder does not accumulate unused images after changing formats.
+  const stalePaths = ['png', 'jpg', 'webp']
+    .filter((ext) => ext !== validation.ext)
+    .map((ext) => `${auth.user.id}/avatar.${ext}`);
+  if (stalePaths.length > 0) {
+    await auth.supabase.storage.from(AVATAR_BUCKET).remove(stalePaths).catch(() => null);
+  }
+
   return NextResponse.json({ profile, avatarUrl: cacheBustedUrl });
 }
 
@@ -116,7 +124,12 @@ export async function DELETE(req: NextRequest) {
     `${auth.user.id}/avatar.webp`,
   ];
 
-  await auth.supabase.storage.from(AVATAR_BUCKET).remove(candidatePaths);
+  try {
+    await auth.supabase.storage.from(AVATAR_BUCKET).remove(candidatePaths);
+  } catch {
+    // Best-effort object cleanup; clearing the profile link is still valid
+    // and orphaned objects can be retried by a later upload/delete.
+  }
 
   const { data: profile, error } = await auth.supabase
     .from('profiles')

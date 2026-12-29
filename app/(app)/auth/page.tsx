@@ -18,6 +18,7 @@ export default async function AuthPage({
     mode?: string | string[];
     next?: string | string[];
     error?: string | string[];
+    error_code?: string | string[];
   }>;
 }) {
   // Read query params on the server so the initial HTML contains the real
@@ -28,12 +29,16 @@ export default async function AuthPage({
     modeParam === 'signup' || modeParam === 'reset' || modeParam === 'signin'
       ? modeParam
       : 'signin';
+  const initialNext = firstParam(params.next);
+  const initialError =
+    firstParam(params.error) ?? firstParam(params.error_code) ?? null;
 
   return (
     <AuthView
+      key={`${initialMode}:${initialNext ?? ''}:${initialError ?? ''}`}
       initialMode={initialMode}
-      initialNext={firstParam(params.next)}
-      initialError={firstParam(params.error)}
+      initialNext={initialNext}
+      initialError={initialError}
     />
   );
 }

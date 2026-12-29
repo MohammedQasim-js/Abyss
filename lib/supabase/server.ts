@@ -2,6 +2,7 @@ import { createServerClient } from '@supabase/ssr';
 import type { SupabaseClient, User } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
 import { NextRequest, NextResponse } from 'next/server';
+import { verifySameOriginHeaders } from '@/lib/http/same-origin';
 import { getSupabasePublicConfig } from '@/lib/supabase/config';
 
 /**
@@ -80,28 +81,12 @@ export async function requireAuthenticatedUser(): Promise<AuthGuardResult> {
  * Basic same-origin check for state-changing cookie-authenticated API routes.
  */
 export function verifySameOriginRequest(req: NextRequest): NextResponse | null {
-  const origin = req.headers.get('origin');
-  if (!origin) return null;
-
-  const host = req.headers.get('x-forwarded-host') ?? req.headers.get('host');
-  if (!host) return null;
-
-  try {
-    const parsedOrigin = new URL(origin);
-    if (parsedOrigin.host !== host) {
-      return NextResponse.json(
-        { error: 'Cross-origin request rejected.', code: 'FORBIDDEN_ORIGIN' },
-        { status: 403 }
-      );
-    }
-  } catch {
-    return NextResponse.json(
-      { error: 'Invalid request origin.', code: 'FORBIDDEN_ORIGIN' },
-      { status: 403 }
-    );
-  }
-
-  return null;
+  const result = verifySameOriginHeaders(req.headers);
+  if (result.ok) return null;
+  return NextResponse.json(
+    { error: result.error, code: 'FORBIDDEN_ORIGIN' },
+    { status: 403 }
+  );
 }
 
 interface PostgrestErrorLike {
@@ -109,6 +94,28 @@ interface PostgrestErrorLike {
   message?: unknown;
   hint?: unknown;
   details?: unknown;
+}
+
+const MAX_LOG_FIELD_LENGTH = 400;
+const LOG_BEARER_PATTERN = /\bBearer\s+[A-Za-z0-9._~+/-]+=*/gi;
+const LOG_JWT_PATTERN = /\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b/g;
+const LOG_SECRET_ASSIGNMENT_PATTERN =
+  /\b(api[_-]?key|service[_-]?role[_-]?key|access[_-]?token|refresh[_-]?token|token|secret|password|authorization)\s*[:=]\s*(?:Bearer\s+)?(?:"[^"]*"|'[^']*'|[^\s,;]+)/gi;
+const LOG_EMAIL_PATTERN = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
+
+function sanitizeLogField(value: unknown): string | undefined {
+  if (typeof value !== 'string') return undefined;
+  let cleaned = value.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim();
+  if (!cleaned) return undefined;
+  cleaned = cleaned
+    .replace(LOG_BEARER_PATTERN, 'Bearer [REDACTED]')
+    .replace(LOG_JWT_PATTERN, '[REDACTED_JWT]')
+    .replace(LOG_SECRET_ASSIGNMENT_PATTERN, (_match, key: string) => `${key}=[REDACTED]`)
+    .replace(LOG_EMAIL_PATTERN, '[REDACTED_EMAIL]');
+  if (!cleaned) return undefined;
+  return cleaned.length > MAX_LOG_FIELD_LENGTH
+    ? `${cleaned.slice(0, MAX_LOG_FIELD_LENGTH)}...`
+    : cleaned;
 }
 
 /**
@@ -125,7 +132,11 @@ export function formatSupabaseDbError(
   const message = typeof err.message === 'string' ? err.message : undefined;
   const hint = typeof err.hint === 'string' ? err.hint : undefined;
 
-  console.error(`[ABYSS Supabase:${contextLabel}]`, { code, message, hint });
+  console.error(`[ABYSS Supabase:${contextLabel}]`, {
+    code: sanitizeLogField(code),
+    message: sanitizeLogField(message),
+    hint: sanitizeLogField(hint),
+  });
 
   if (code === '42501') {
     return {

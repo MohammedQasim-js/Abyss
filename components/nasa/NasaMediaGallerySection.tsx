@@ -3,6 +3,7 @@
 import * as React from 'react';
 import { Compass, ExternalLink, Image as ImageIcon, RefreshCw } from 'lucide-react';
 import type { NasaMediaSearchResponseEnvelope } from '@/lib/nasa/images';
+import { fetchNasaJson } from '@/lib/nasa/client-cache';
 import {
   formatRetrievedTimestamp,
   NasaSafeImage,
@@ -31,23 +32,26 @@ export default function NasaMediaGallerySection({
   const [data, setData] = React.useState<NasaMediaSearchResponseEnvelope | null>(null);
   const [loading, setLoading] = React.useState(true);
   const [refreshTick, setRefreshTick] = React.useState(0);
+  const forceRefreshRef = React.useRef(false);
 
   const handleRefresh = React.useCallback(() => {
+    forceRefreshRef.current = true;
     setLoading(true);
     setRefreshTick((t) => t + 1);
   }, []);
 
   React.useEffect(() => {
     let cancelled = false;
+    const forceRefresh = forceRefreshRef.current;
+    forceRefreshRef.current = false;
     const qs = new URLSearchParams();
     if (targetType === 'object') qs.set('slug', targetKey);
     else qs.set('lesson', targetKey);
     qs.set('limit', String(limit));
-    fetch(`/api/nasa/media?${qs.toString()}`)
-      .then(async (res) => {
-        if (!res.ok) throw new Error('NASA media request failed');
-        return (await res.json()) as NasaMediaSearchResponseEnvelope;
-      })
+    fetchNasaJson<NasaMediaSearchResponseEnvelope>(
+      `/api/nasa/media?${qs.toString()}`,
+      { forceRefresh }
+    )
       .then((json) => {
         if (!cancelled) setData(json);
       })

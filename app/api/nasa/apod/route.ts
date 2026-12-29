@@ -1,7 +1,13 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { fetchNasaApod } from '@/lib/nasa/apod';
+import { validateApodQuery } from '@/lib/validation/nasa-query';
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+  const validated = validateApodQuery(req.nextUrl.searchParams);
+  if (!validated.ok) {
+    return NextResponse.json({ error: validated.error }, { status: 400 });
+  }
+
   const envelope = await fetchNasaApod();
 
   const cacheHeader =

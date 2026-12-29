@@ -33,6 +33,11 @@ import { COSMIC_JOURNEYS, getJourneyBySlug } from '@/lib/data/journeys';
 import { EXPLORER_OBJECTS } from '@/lib/data/explorer-objects';
 import { computeOverallMasteryPercent } from '@/lib/storage';
 import type { AbyssTheme } from '@/lib/settings';
+import { validateNewPassword } from '@/lib/auth/validation';
+import {
+  AVATAR_FILE_INPUT_ACCEPT,
+  validateAvatarUploadMeta,
+} from '@/lib/supabase/config';
 import {
   Badge,
   Button,
@@ -241,7 +246,18 @@ export default function AccountSettingsView() {
   const [confirmPassword, setConfirmPassword] = React.useState('');
   const [updatingPassword, setUpdatingPassword] = React.useState(false);
   const [resetModalOpen, setResetModalOpen] = React.useState(false);
+  const [resettingProgress, setResettingProgress] = React.useState(false);
   const fileInputRef = React.useRef<HTMLInputElement | null>(null);
+  const noticeTimerRef = React.useRef<number | null>(null);
+
+  React.useEffect(
+    () => () => {
+      if (noticeTimerRef.current !== null) {
+        window.clearTimeout(noticeTimerRef.current);
+      }
+    },
+    []
+  );
 
   const currentDisplayName = user
     ? profile?.display_name ?? settings.observerName
@@ -271,30 +287,42 @@ export default function AccountSettingsView() {
   const showConfirmation = (message: string) => {
     setErrorNotice(null);
     setSavedNotice(message);
-    window.setTimeout(() => {
+    if (noticeTimerRef.current !== null) {
+      window.clearTimeout(noticeTimerRef.current);
+    }
+    noticeTimerRef.current = window.setTimeout(() => {
       setSavedNotice((curr) => (curr === message ? null : curr));
     }, 3200);
   };
 
   const showError = (message: string) => {
+    if (noticeTimerRef.current !== null) {
+      window.clearTimeout(noticeTimerRef.current);
+      noticeTimerRef.current = null;
+    }
     setSavedNotice(null);
     setErrorNotice(message);
   };
 
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (savingProfile) return;
     const trimmed = nameInput.trim();
     if (user) {
       setSavingProfile(true);
-      const res = await updateProfile({ display_name: trimmed });
-      setSavingProfile(false);
-      if (!res.ok) {
-        showError(res.error ?? 'Unable to save profile.');
-        return;
+      setErrorNotice(null);
+      try {
+        const res = await updateProfile({ display_name: trimmed });
+        if (!res.ok) {
+          showError(res.error ?? 'Unable to save profile.');
+          return;
+        }
+        updateSettings({ observerName: trimmed });
+        setNameDraft(null);
+        showConfirmation(res.message ?? 'Profile saved to Supabase.');
+      } finally {
+        setSavingProfile(false);
       }
-      updateSettings({ observerName: trimmed });
-      setNameDraft(null);
-      showConfirmation(res.message ?? 'Profile saved to Supabase.');
       return;
     }
 
@@ -307,35 +335,55 @@ export default function AccountSettingsView() {
     e: React.ChangeEvent<HTMLInputElement>
   ) => {
     const file = e.target.files?.[0];
-    if (!file) return;
-    setUploadingAvatar(true);
-    setErrorNotice(null);
-    const res = await uploadAvatar(file);
-    setUploadingAvatar(false);
     e.target.value = '';
-    if (!res.ok) {
-      showError(res.error ?? 'Unable to upload avatar.');
+    if (!user || uploadingAvatar || !file) return;
+
+    const validation = validateAvatarUploadMeta({
+      mimeType: file.type,
+      sizeBytes: file.size,
+    });
+    if (!validation.ok) {
+      showError(validation.error);
       return;
     }
-    showConfirmation(res.message ?? 'Avatar uploaded to Supabase Storage.');
+
+    setUploadingAvatar(true);
+    setErrorNotice(null);
+    try {
+      const res = await uploadAvatar(file);
+      if (!res.ok) {
+        showError(res.error ?? 'Unable to upload avatar.');
+        return;
+      }
+      showConfirmation(res.message ?? 'Avatar uploaded to Supabase Storage.');
+    } finally {
+      setUploadingAvatar(false);
+    }
   };
 
   const handleRemoveAvatar = async () => {
+    if (!user || uploadingAvatar) return;
     setUploadingAvatar(true);
-    const res = await removeAvatar();
-    setUploadingAvatar(false);
-    if (!res.ok) {
-      showError(res.error ?? 'Unable to remove avatar.');
-      return;
+    setErrorNotice(null);
+    try {
+      const res = await removeAvatar();
+      if (!res.ok) {
+        showError(res.error ?? 'Unable to remove avatar.');
+        return;
+      }
+      showConfirmation('Avatar removed.');
+    } finally {
+      setUploadingAvatar(false);
     }
-    showConfirmation('Avatar removed.');
   };
 
   const handleUpdatePassword = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!user || updatingPassword) return;
     setErrorNotice(null);
-    if (newPassword.length < 8) {
-      showError('New password must be at least 8 characters.');
+    const validation = validateNewPassword(newPassword, { label: 'New password' });
+    if (!validation.ok) {
+      showError(validation.error);
       return;
     }
     if (newPassword !== confirmPassword) {
@@ -343,15 +391,18 @@ export default function AccountSettingsView() {
       return;
     }
     setUpdatingPassword(true);
-    const res = await updatePassword(newPassword);
-    setUpdatingPassword(false);
-    if (!res.ok) {
-      showError(res.error ?? 'Unable to update password.');
-      return;
+    try {
+      const res = await updatePassword(validation.value);
+      if (!res.ok) {
+        showError(res.error ?? 'Unable to update password.');
+        return;
+      }
+      setNewPassword('');
+      setConfirmPassword('');
+      showConfirmation(res.message ?? 'Password updated.');
+    } finally {
+      setUpdatingPassword(false);
     }
-    setNewPassword('');
-    setConfirmPassword('');
-    showConfirmation(res.message ?? 'Password updated.');
   };
 
   const handleSignOut = async () => {
@@ -372,14 +423,25 @@ export default function AccountSettingsView() {
     showConfirmation('Local guest progress merged into your Supabase account.');
   };
 
-  const handleConfirmResetProgress = () => {
-    resetProgress();
-    setResetModalOpen(false);
-    showConfirmation(
-      user
-        ? 'Cloud learning progress has been reset.'
-        : 'Local observatory learning progress has been reset.'
-    );
+  const handleConfirmResetProgress = async () => {
+    if (resettingProgress) return;
+    setResettingProgress(true);
+    setErrorNotice(null);
+    try {
+      const ok = await resetProgress();
+      setResetModalOpen(false);
+      if (!ok) {
+        showError('Unable to reset learning progress right now. Please try again.');
+        return;
+      }
+      showConfirmation(
+        user
+          ? 'Cloud learning progress has been reset.'
+          : 'Local observatory learning progress has been reset.'
+      );
+    } finally {
+      setResettingProgress(false);
+    }
   };
 
   return (
@@ -734,7 +796,7 @@ export default function AccountSettingsView() {
                       <input
                         ref={fileInputRef}
                         type="file"
-                        accept="image/png,image/jpeg,image/webp"
+                        accept={AVATAR_FILE_INPUT_ACCEPT}
                         className="sr-only"
                         tabIndex={-1}
                         aria-label="Upload profile avatar"
@@ -1500,7 +1562,11 @@ export default function AccountSettingsView() {
             <Button variant="outline" onClick={() => setResetModalOpen(false)}>
               Cancel
             </Button>
-            <Button variant="danger" onClick={handleConfirmResetProgress}>
+            <Button
+              variant="danger"
+              isLoading={resettingProgress}
+              onClick={() => void handleConfirmResetProgress()}
+            >
               Confirm Reset
             </Button>
           </>

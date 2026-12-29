@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { sanitizeSettings, type AbyssSettings } from '@/lib/settings';
+import { readBoundedJsonBody } from '@/lib/http/bounded-json';
+import { sanitizeSettings } from '@/lib/settings';
 import {
   mapPreferencesRowToSettings,
   mapSettingsToPreferencesRow,
@@ -10,6 +11,10 @@ import {
   requireAuthenticatedUser,
   verifySameOriginRequest,
 } from '@/lib/supabase/server';
+import { validatePreferencesPatchPayload } from '@/lib/validation/settings';
+
+const PREFERENCES_COLUMNS =
+  'user_id, preferred_difficulty, preferred_theme, distance_unit, sidebar_collapsed, reduced_motion, show_citations, updated_at';
 
 export async function GET() {
   const auth = await requireAuthenticatedUser();
@@ -17,9 +22,7 @@ export async function GET() {
 
   const { data, error } = await auth.supabase
     .from('user_preferences')
-    .select(
-      'user_id, preferred_difficulty, preferred_theme, distance_unit, sidebar_collapsed, reduced_motion, show_citations, updated_at'
-    )
+    .select(PREFERENCES_COLUMNS)
     .eq('user_id', auth.user.id)
     .maybeSingle();
 
@@ -46,22 +49,50 @@ export async function PATCH(req: NextRequest) {
   const auth = await requireAuthenticatedUser();
   if (!auth.ok) return auth.response;
 
-  let body: Partial<AbyssSettings>;
-  try {
-    body = (await req.json()) as Partial<AbyssSettings>;
-  } catch {
-    return NextResponse.json({ error: 'Invalid JSON payload.' }, { status: 400 });
+  const parsedBody = await readBoundedJsonBody(req);
+  if (!parsedBody.ok) {
+    return NextResponse.json(
+      {
+        error:
+          parsedBody.status === 400 ? 'Invalid JSON payload.' : parsedBody.error,
+      },
+      { status: parsedBody.status }
+    );
+  }
+  const validated = validatePreferencesPatchPayload(parsedBody.value);
+  if (!validated.ok) {
+    return NextResponse.json({ error: validated.error }, { status: 400 });
   }
 
-  const sanitized = sanitizeSettings(body);
-  const row = mapSettingsToPreferencesRow(auth.user.id, sanitized);
+  // Merge the validated partial patch onto the stored row so omitted fields
+  // keep their persisted values instead of silently resetting to defaults.
+  const existingResult = await auth.supabase
+    .from('user_preferences')
+    .select(PREFERENCES_COLUMNS)
+    .eq('user_id', auth.user.id)
+    .maybeSingle();
+
+  if (existingResult.error) {
+    return NextResponse.json(
+      formatSupabaseDbError(
+        existingResult.error,
+        'Unable to save learning preferences right now.',
+        'preferences:PATCH'
+      ),
+      { status: 500 }
+    );
+  }
+
+  const existing = mapPreferencesRowToSettings(
+    (existingResult.data as DbUserPreferencesRow | null) ?? null
+  );
+  const merged = sanitizeSettings({ ...existing, ...validated.data });
+  const row = mapSettingsToPreferencesRow(auth.user.id, merged);
 
   const { data, error } = await auth.supabase
     .from('user_preferences')
     .upsert(row, { onConflict: 'user_id' })
-    .select(
-      'user_id, preferred_difficulty, preferred_theme, distance_unit, sidebar_collapsed, reduced_motion, show_citations, updated_at'
-    )
+    .select(PREFERENCES_COLUMNS)
     .single();
 
   if (error) {

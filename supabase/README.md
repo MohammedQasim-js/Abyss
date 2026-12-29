@@ -6,10 +6,11 @@ Add the following variables to your server environment (never commit real secret
 ```bash
 NEXT_PUBLIC_SUPABASE_URL=https://<your-project-ref>.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=<your-anon-key>
+# Optional: only needed if server-side admin helpers in lib/supabase/admin.ts are used.
 SUPABASE_SERVICE_ROLE_KEY=<your-service-role-key>
 ```
 
-`SUPABASE_SERVICE_ROLE_KEY` is strictly server-side (`lib/supabase/admin.ts`) and is never exposed to client bundles.
+Set `NEXT_PUBLIC_*` before `npm run build` because Next.js inlines them into client bundles. `SUPABASE_SERVICE_ROLE_KEY` is strictly server-side (`lib/supabase/admin.ts`), is not required by current routes, and is never exposed to client bundles.
 
 ## 2. Run Non-Destructive SQL Migrations
 Execute all four migration files in order via the Supabase SQL Editor or Supabase CLI (`supabase db push`):
@@ -26,7 +27,13 @@ Execute all four migration files in order via the Supabase SQL Editor or Supabas
    - Grants `USAGE` on `public` and required `SELECT`/`INSERT`/`UPDATE`/`DELETE` privileges to `anon`, `authenticated`, and `service_role` (fixing PostgreSQL `42501` permission denied errors), and backfills missing `profiles`/`user_preferences` rows for existing `auth.users`.
 
 ## 3. Auth Redirect URLs
-In **Supabase Dashboard → Authentication → URL Configuration**, add your application callback URLs:
+In **Supabase Dashboard → Authentication → URL Configuration**:
 
-- `http://localhost:3000/auth/callback`
-- `https://<your-production-domain>/auth/callback`
+- Set **Site URL** to your production origin (`https://<your-production-domain>`).
+- Add these **Redirect URLs**:
+  - `http://localhost:3000/auth/callback`
+  - `http://localhost:3000/auth/reset-password`
+  - `https://<your-production-domain>/auth/callback`
+  - `https://<your-production-domain>/auth/reset-password`
+
+Signup confirmation redirects through `/auth/callback?next=/settings`, and password recovery redirects through `/auth/callback?next=/auth/reset-password`, which lands on `/auth/reset-password`. If your project rejects redirect URLs with query strings during validation, add `https://<your-production-domain>/auth/callback?next=*` (and the localhost equivalent) alongside the entries above. No OAuth providers are configured; ABYSS currently uses email/password authentication. Ensure the Email provider is enabled and confirmation/recovery templates are configured in the dashboard.

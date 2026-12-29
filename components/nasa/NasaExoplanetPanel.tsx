@@ -7,6 +7,7 @@ import type {
   AllowedExoplanetHost,
   NasaExoplanetResponseEnvelope,
 } from '@/lib/nasa/exoplanets';
+import { fetchNasaJson } from '@/lib/nasa/client-cache';
 import {
   formatRetrievedTimestamp,
   NasaSourceModeBadge,
@@ -41,10 +42,12 @@ export default function NasaExoplanetPanel({
   const [data, setData] = React.useState<NasaExoplanetResponseEnvelope | null>(null);
   const [loading, setLoading] = React.useState(true);
   const [refreshTick, setRefreshTick] = React.useState(0);
+  const forceRefreshRef = React.useRef(false);
 
   const activeHost = fixedHost ?? (selectedHost === 'All' ? null : selectedHost);
 
   const handleRefresh = React.useCallback(() => {
+    forceRefreshRef.current = true;
     setLoading(true);
     setRefreshTick((t) => t + 1);
   }, []);
@@ -56,14 +59,15 @@ export default function NasaExoplanetPanel({
 
   React.useEffect(() => {
     let cancelled = false;
+    const forceRefresh = forceRefreshRef.current;
+    forceRefreshRef.current = false;
     const qs = new URLSearchParams();
     if (activeHost) qs.set('host', activeHost);
     qs.set('limit', compact ? '8' : '14');
-    fetch(`/api/nasa/exoplanets?${qs.toString()}`)
-      .then(async (res) => {
-        if (!res.ok) throw new Error('Exoplanet request failed');
-        return (await res.json()) as NasaExoplanetResponseEnvelope;
-      })
+    fetchNasaJson<NasaExoplanetResponseEnvelope>(
+      `/api/nasa/exoplanets?${qs.toString()}`,
+      { forceRefresh }
+    )
       .then((json) => {
         if (!cancelled) setData(json);
       })

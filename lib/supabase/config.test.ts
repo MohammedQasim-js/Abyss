@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  AVATAR_FILE_INPUT_ACCEPT,
   getSupabasePublicConfig,
   MAX_AVATAR_BYTES,
+  sanitizeOwnedAvatarUrl,
   sanitizeRedirectPath,
   sanitizeSafeImageUrl,
   validateAvatarUploadMeta,
@@ -89,4 +91,30 @@ test('validateAvatarUploadMeta checks MIME type, size bounds, and magic bytes', 
     headerBytes: new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
   });
   assert.deepEqual(realPng, { ok: true, mime: 'image/png', ext: 'png' });
+});
+
+test('sanitizeOwnedAvatarUrl only accepts the user own Supabase avatar object URL', () => {
+  const base = 'https://abc.supabase.co';
+  const userId = '11111111-1111-4111-8111-111111111111';
+  const own = `${base}/storage/v1/object/public/avatars/${userId}/avatar.png?v=123`;
+  assert.equal(sanitizeOwnedAvatarUrl(own, userId, base), own);
+
+  const otherUser =
+    'https://abc.supabase.co/storage/v1/object/public/avatars/22222222-2222-4222-8222-222222222222/avatar.png';
+  assert.equal(sanitizeOwnedAvatarUrl(otherUser, userId, base), null);
+  assert.equal(
+    sanitizeOwnedAvatarUrl(`${base}/storage/v1/object/public/avatars/${userId}/avatar.svg`, userId, base),
+    null
+  );
+  assert.equal(
+    sanitizeOwnedAvatarUrl(`${base}/storage/v1/object/public/avatars/${userId}/other.png`, userId, base),
+    null
+  );
+  assert.equal(sanitizeOwnedAvatarUrl('https://evil.example/avatar.png', userId, base), null);
+  assert.equal(sanitizeOwnedAvatarUrl('javascript:alert(1)', userId, base), null);
+  assert.equal(sanitizeOwnedAvatarUrl(null, userId, base), null);
+});
+
+test('avatar file input accepts exactly the allowed MIME types', () => {
+  assert.equal(AVATAR_FILE_INPUT_ACCEPT, 'image/png,image/jpeg,image/webp');
 });

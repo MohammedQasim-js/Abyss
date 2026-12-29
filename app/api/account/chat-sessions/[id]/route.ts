@@ -4,13 +4,12 @@ import {
   requireAuthenticatedUser,
   verifySameOriginRequest,
 } from '@/lib/supabase/server';
+import { readBoundedJsonBody } from '@/lib/http/bounded-json';
+import {
+  isValidChatSessionId,
+  validateAppendChatMessagesPayload,
+} from '@/lib/validation/chat-sessions';
 
-const UUID_PATTERN =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-
-function isValidUuid(id: string): boolean {
-  return UUID_PATTERN.test(id);
-}
 
 export async function GET(
   _req: NextRequest,
@@ -20,7 +19,7 @@ export async function GET(
   if (!auth.ok) return auth.response;
 
   const { id } = await context.params;
-  if (!isValidUuid(id)) {
+  if (!isValidChatSessionId(id)) {
     return NextResponse.json({ error: 'Invalid chat session ID.' }, { status: 400 });
   }
 
@@ -70,62 +69,52 @@ export async function POST(
   if (!auth.ok) return auth.response;
 
   const { id } = await context.params;
-  if (!isValidUuid(id)) {
+  if (!isValidChatSessionId(id)) {
     return NextResponse.json({ error: 'Invalid chat session ID.' }, { status: 400 });
   }
 
-  let body: {
-    messages?: Array<{
-      role?: unknown;
-      content?: unknown;
-      contextTitle?: unknown;
-      model?: unknown;
-      isDemo?: unknown;
-    }>;
-  };
-  try {
-    body = (await req.json()) as typeof body;
-  } catch {
-    return NextResponse.json({ error: 'Invalid JSON payload.' }, { status: 400 });
-  }
-
-  if (!Array.isArray(body.messages) || body.messages.length === 0 || body.messages.length > 4) {
+  const parsedBody = await readBoundedJsonBody(req);
+  if (!parsedBody.ok) {
     return NextResponse.json(
-      { error: 'Expected 1 to 4 messages to append.' },
-      { status: 400 }
+      {
+        error:
+          parsedBody.status === 400 ? 'Invalid JSON payload.' : parsedBody.error,
+      },
+      { status: parsedBody.status }
     );
   }
+  const validated = validateAppendChatMessagesPayload(parsedBody.value);
+  if (!validated.ok) {
+    return NextResponse.json({ error: validated.error }, { status: 400 });
+  }
+  const messages = validated.data;
 
-  const { data: session } = await auth.supabase
+  const { data: session, error: sessionError } = await auth.supabase
     .from('chat_sessions')
     .select('id')
     .eq('id', id)
     .eq('user_id', auth.user.id)
     .maybeSingle();
 
+  if (sessionError) {
+    return NextResponse.json(
+      formatSupabaseDbError(sessionError, 'Unable to load chat session.', 'chat-session:POST'),
+      { status: 500 }
+    );
+  }
   if (!session) {
     return NextResponse.json({ error: 'Chat session not found.' }, { status: 404 });
   }
 
-  const rows = [];
-  for (const msg of body.messages) {
-    if (msg.role !== 'user' && msg.role !== 'assistant') {
-      return NextResponse.json({ error: 'Invalid message role.' }, { status: 400 });
-    }
-    if (typeof msg.content !== 'string' || !msg.content.trim()) {
-      return NextResponse.json({ error: 'Message content cannot be empty.' }, { status: 400 });
-    }
-    rows.push({
-      session_id: id,
-      user_id: auth.user.id,
-      role: msg.role,
-      content: msg.content.slice(0, 12000),
-      context_title:
-        typeof msg.contextTitle === 'string' ? msg.contextTitle.slice(0, 160) : null,
-      model: typeof msg.model === 'string' ? msg.model.slice(0, 120) : null,
-      is_demo: Boolean(msg.isDemo),
-    });
-  }
+  const rows = messages.map((msg) => ({
+    session_id: id,
+    user_id: auth.user.id,
+    role: msg.role,
+    content: msg.content,
+    context_title: msg.context_title,
+    model: msg.model,
+    is_demo: msg.is_demo,
+  }));
 
   const { data: inserted, error } = await auth.supabase
     .from('chat_messages')
@@ -159,7 +148,7 @@ export async function DELETE(
   if (!auth.ok) return auth.response;
 
   const { id } = await context.params;
-  if (!isValidUuid(id)) {
+  if (!isValidChatSessionId(id)) {
     return NextResponse.json({ error: 'Invalid chat session ID.' }, { status: 400 });
   }
 

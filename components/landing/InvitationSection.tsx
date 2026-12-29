@@ -52,7 +52,7 @@ export default function InvitationSection() {
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[radial-gradient(75%_75%_at_50%_50%,rgba(4,6,15,0.38)_0%,rgba(4,6,15,0.82)_72%,#04060f_100%)]"
+        className="landing-invitation-vignette absolute inset-0 -z-10"
       />
       <div
         aria-hidden="true"

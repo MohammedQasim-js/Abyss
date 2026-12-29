@@ -4,6 +4,8 @@ import {
   requireAuthenticatedUser,
   verifySameOriginRequest,
 } from '@/lib/supabase/server';
+import { readBoundedJsonBody } from '@/lib/http/bounded-json';
+import { validateCreateChatSessionPayload } from '@/lib/validation/chat-sessions';
 
 export async function GET() {
   const auth = await requireAuthenticatedUser();
@@ -37,27 +39,21 @@ export async function POST(req: NextRequest) {
   const auth = await requireAuthenticatedUser();
   if (!auth.ok) return auth.response;
 
-  let body: { title?: unknown; context_module?: unknown; context_slug?: unknown };
-  try {
-    body = (await req.json()) as {
-      title?: unknown;
-      context_module?: unknown;
-      context_slug?: unknown;
-    };
-  } catch {
-    return NextResponse.json({ error: 'Invalid JSON payload.' }, { status: 400 });
+  const parsedBody = await readBoundedJsonBody(req);
+  if (!parsedBody.ok) {
+    return NextResponse.json(
+      {
+        error:
+          parsedBody.status === 400 ? 'Invalid JSON payload.' : parsedBody.error,
+      },
+      { status: parsedBody.status }
+    );
   }
-
-  const rawTitle = typeof body.title === 'string' ? body.title.trim() : '';
-  const title = (rawTitle || 'Observatory Conversation').slice(0, 160);
-  const contextModule =
-    typeof body.context_module === 'string' && body.context_module.trim()
-      ? body.context_module.trim().slice(0, 40)
-      : 'explorer';
-  const contextSlug =
-    typeof body.context_slug === 'string' && body.context_slug.trim()
-      ? body.context_slug.trim().slice(0, 120)
-      : null;
+  const validated = validateCreateChatSessionPayload(parsedBody.value);
+  if (!validated.ok) {
+    return NextResponse.json({ error: validated.error }, { status: 400 });
+  }
+  const { title, context_module: contextModule, context_slug: contextSlug } = validated.data;
 
   const { data, error } = await auth.supabase
     .from('chat_sessions')

@@ -10,6 +10,8 @@ import {
   createStarfieldInstancedMesh,
   type BuiltSceneRig,
 } from '@/lib/three/scene-builders';
+import { useAbyssMotionPreference } from '@/components/motion/Reveal';
+import { observeRenderActivity } from '@/lib/browser/render-activity';
 
 interface CosmicCanvasProps {
   sceneId: SceneId;
@@ -55,6 +57,7 @@ export default function CosmicCanvas({
 }: CosmicCanvasProps) {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const [contextError, setContextError] = useState<string | null>(null);
+  const reducedMotion = useAbyssMotionPreference();
 
   // Store mutable props in refs so React UI updates never tear down WebGLRenderer
   const stateRef = useRef({
@@ -64,6 +67,7 @@ export default function CosmicCanvas({
     timeScale,
     showOrbits,
     onSelectObject,
+    reducedMotion,
   });
 
   useEffect(() => {
@@ -74,15 +78,29 @@ export default function CosmicCanvas({
       timeScale,
       showOrbits,
       onSelectObject,
+      reducedMotion,
     };
-  }, [sceneId, selectedObjectId, isPlaying, timeScale, showOrbits, onSelectObject]);
+  }, [
+    sceneId,
+    selectedObjectId,
+    isPlaying,
+    timeScale,
+    showOrbits,
+    onSelectObject,
+    reducedMotion,
+  ]);
 
   // Bridge imperative actions (scene switch, camera focus, camera reset)
   const actionsRef = useRef<{
     switchScene?: (nextId: SceneId) => void;
     focusObject?: (objectId: string | null) => void;
     resetCamera?: () => void;
+    wake?: () => void;
   }>({});
+
+  useEffect(() => {
+    actionsRef.current.wake?.();
+  }, [reducedMotion, showOrbits, isPlaying, timeScale]);
 
   useEffect(() => {
     const container = mountRef.current;
@@ -159,25 +177,46 @@ export default function CosmicCanvas({
     controls.rotateSpeed = 0.7;
 
     let activeRig: BuiltSceneRig | null = null;
+    let mountedSceneId: SceneId | null = null;
     const maxAniso = renderer.capabilities.getMaxAnisotropy();
+    const gl = renderer.getContext();
+    const gl2 =
+      typeof WebGL2RenderingContext !== 'undefined' &&
+      gl instanceof WebGL2RenderingContext
+        ? gl
+        : null;
+
+    let disposed = false;
+    let renderActive = false;
+    let frameId: number | null = null;
+    let frameKind: 'raf' | 'timeout' | null = null;
+    let pendingSync: WebGLSync | null = null;
+    let lastTime = performance.now();
 
     // Smooth camera transition goal (cancelled on arrival or manual OrbitControls start)
     let transitionActive = false;
+    let programmaticUpdate = false;
     const goalCamPos = new THREE.Vector3();
     const goalTarget = new THREE.Vector3();
 
     const onControlStart = () => {
       transitionActive = false;
     };
+    const onControlChange = () => {
+      if (!programmaticUpdate) scheduleFrame();
+    };
     controls.addEventListener('start', onControlStart);
+    controls.addEventListener('change', onControlChange);
 
     const mountScene = (nextSceneId: SceneId) => {
+      if (activeRig && mountedSceneId === nextSceneId) return;
       if (activeRig) {
         scene.remove(activeRig.root);
         activeRig.dispose();
         activeRig = null;
       }
       activeRig = buildCelestialScene(nextSceneId, maxAniso);
+      mountedSceneId = nextSceneId;
       activeRig.orbitLinesGroup.visible = stateRef.current.showOrbits;
       scene.add(activeRig.root);
 
@@ -198,8 +237,11 @@ export default function CosmicCanvas({
 
       camera.position.copy(activeRig.defaultCameraPos);
       controls.target.copy(activeRig.defaultCameraTarget);
+      programmaticUpdate = true;
       controls.update();
+      programmaticUpdate = false;
       transitionActive = false;
+      scheduleFrame();
     };
 
     const focusOnObject = (objectId: string | null) => {
@@ -218,20 +260,41 @@ export default function CosmicCanvas({
         .copy(_targetWorldPos)
         .addScaledVector(_offsetDir, anchor.viewDistance);
       goalCamPos.y = Math.max(goalCamPos.y, _targetWorldPos.y + anchor.viewDistance * 0.28);
-      transitionActive = true;
+      if (stateRef.current.reducedMotion) {
+        camera.position.copy(goalCamPos);
+        controls.target.copy(goalTarget);
+        transitionActive = false;
+        programmaticUpdate = true;
+        controls.update();
+        programmaticUpdate = false;
+      } else {
+        transitionActive = true;
+      }
+      scheduleFrame();
     };
 
     const resetCameraView = () => {
       if (!activeRig) return;
       goalCamPos.copy(activeRig.defaultCameraPos);
       goalTarget.copy(activeRig.defaultCameraTarget);
-      transitionActive = true;
+      if (stateRef.current.reducedMotion) {
+        camera.position.copy(goalCamPos);
+        controls.target.copy(goalTarget);
+        transitionActive = false;
+        programmaticUpdate = true;
+        controls.update();
+        programmaticUpdate = false;
+      } else {
+        transitionActive = true;
+      }
+      scheduleFrame();
     };
 
     actionsRef.current = {
       switchScene: mountScene,
       focusObject: focusOnObject,
       resetCamera: resetCameraView,
+      wake: scheduleFrame,
     };
 
     mountScene(stateRef.current.sceneId);
@@ -278,6 +341,7 @@ export default function CosmicCanvas({
     };
     const onContextRestored = () => {
       setContextError(null);
+      scheduleFrame();
     };
     renderer.domElement.addEventListener('webglcontextlost', onContextLost);
     renderer.domElement.addEventListener('webglcontextrestored', onContextRestored);
@@ -289,86 +353,148 @@ export default function CosmicCanvas({
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
+      scheduleFrame();
     });
     resizeObserver.observe(container);
 
-    // Render loop with mandatory software-WebGL afterDraw CPU pacing
-    let disposed = false;
-    let frameId = 0;
-    let lastTime = performance.now();
-
-    function afterDraw(cb: () => void) {
-      if (disposed) return;
-      const gl = renderer.getContext();
-      if (gl instanceof WebGL2RenderingContext) {
-        const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
-        gl.flush();
-        const poll = () => {
-          if (disposed) {
-            if (sync) gl.deleteSync(sync);
-            return;
-          }
-          const status = sync ? gl.getSyncParameter(sync, gl.SYNC_STATUS) : gl.SIGNALED;
-          if (status === gl.UNSIGNALED) {
-            frameId = window.setTimeout(poll, 6);
-          } else {
-            if (sync) gl.deleteSync(sync);
-            frameId = window.setTimeout(cb, 85);
-          }
-        };
-        frameId = window.setTimeout(poll, 6);
-      } else {
-        frameId = window.setTimeout(cb, 100);
+    // On-demand loop: paused offscreen/hidden, and static under reduced motion
+    // unless the user orbits, focuses, or resets the camera.
+    function clearScheduledFrame() {
+      if (frameId !== null) {
+        if (frameKind === 'raf') window.cancelAnimationFrame(frameId);
+        else window.clearTimeout(frameId);
+        frameId = null;
+        frameKind = null;
+      }
+      if (pendingSync) {
+        if (gl2) gl2.deleteSync(pendingSync);
+        pendingSync = null;
       }
     }
 
+    function runTickFromTimeout() {
+      frameId = null;
+      frameKind = null;
+      tick();
+    }
+
+    function scheduleAfterDraw() {
+      // Mandatory software-WebGL pacing: wait for the GPU fence and throttle.
+      if (gl2) {
+        const sync = gl2.fenceSync(gl2.SYNC_GPU_COMMANDS_COMPLETE, 0);
+        pendingSync = sync;
+        gl2.flush();
+        const poll = () => {
+          frameId = null;
+          frameKind = null;
+          if (disposed || !renderActive) {
+            if (sync) gl2.deleteSync(sync);
+            if (pendingSync === sync) pendingSync = null;
+            return;
+          }
+          const status = sync ? gl2.getSyncParameter(sync, gl2.SYNC_STATUS) : gl2.SIGNALED;
+          if (status === gl2.UNSIGNALED) {
+            frameKind = 'timeout';
+            frameId = window.setTimeout(poll, 6);
+          } else {
+            if (sync) gl2.deleteSync(sync);
+            if (pendingSync === sync) pendingSync = null;
+            frameKind = 'timeout';
+            frameId = window.setTimeout(runTickFromTimeout, 85);
+          }
+        };
+        frameKind = 'timeout';
+        frameId = window.setTimeout(poll, 6);
+      } else {
+        frameKind = 'timeout';
+        frameId = window.setTimeout(runTickFromTimeout, 100);
+      }
+    }
+
+    function queueNextTick() {
+      if (disposed || !renderActive || frameId !== null) return;
+      if (isSoftwareGl) {
+        scheduleAfterDraw();
+      } else {
+        frameKind = 'raf';
+        frameId = window.requestAnimationFrame(tick);
+      }
+    }
+
+    function scheduleFrame() {
+      if (disposed || !renderActive || frameId !== null) return;
+      lastTime = performance.now();
+      queueNextTick();
+    }
+
     function tick() {
-      if (disposed) return;
+      frameId = null;
+      frameKind = null;
+      if (disposed || !renderActive) return;
+
       const now = performance.now();
-      const dt = Math.min(0.08, (now - lastTime) / 1000);
+      const dt = Math.min(0.08, Math.max(0, (now - lastTime) / 1000));
       lastTime = now;
 
       const cur = stateRef.current;
       if (activeRig) {
         activeRig.orbitLinesGroup.visible = cur.showOrbits;
-        if (cur.isPlaying) {
+        if (cur.isPlaying && !cur.reducedMotion) {
           activeRig.update(dt, now / 1000, cur.timeScale);
         }
       }
 
       if (transitionActive) {
-        const factor = 1 - Math.exp(-5.5 * dt);
-        _desiredCamPos.copy(goalCamPos);
-        camera.position.lerp(_desiredCamPos, factor);
-        controls.target.lerp(goalTarget, factor);
-        if (
-          camera.position.distanceToSquared(goalCamPos) < 0.02 &&
-          controls.target.distanceToSquared(goalTarget) < 0.02
-        ) {
+        if (cur.reducedMotion) {
           camera.position.copy(goalCamPos);
           controls.target.copy(goalTarget);
           transitionActive = false;
+        } else {
+          const factor = 1 - Math.exp(-5.5 * dt);
+          _desiredCamPos.copy(goalCamPos);
+          camera.position.lerp(_desiredCamPos, factor);
+          controls.target.lerp(goalTarget, factor);
+          if (
+            camera.position.distanceToSquared(goalCamPos) < 0.02 &&
+            controls.target.distanceToSquared(goalTarget) < 0.02
+          ) {
+            camera.position.copy(goalCamPos);
+            controls.target.copy(goalTarget);
+            transitionActive = false;
+          }
         }
       }
 
-      controls.update();
+      programmaticUpdate = true;
+      const controlsChanged = controls.update();
+      programmaticUpdate = false;
       renderer.render(scene, camera);
 
-      if (isSoftwareGl) {
-        afterDraw(tick);
-      } else {
-        frameId = window.requestAnimationFrame(tick);
+      const continueMotion =
+        (stateRef.current.isPlaying && !stateRef.current.reducedMotion) ||
+        transitionActive;
+      if (continueMotion || controlsChanged) {
+        queueNextTick();
       }
     }
 
-    tick();
+    const stopObserving = observeRenderActivity(container, (active) => {
+      renderActive = active;
+      if (!active) {
+        clearScheduledFrame();
+        return;
+      }
+      scheduleFrame();
+    });
 
     return () => {
       disposed = true;
-      window.cancelAnimationFrame(frameId);
-      window.clearTimeout(frameId);
+      renderActive = false;
+      stopObserving();
+      clearScheduledFrame();
       resizeObserver.disconnect();
       controls.removeEventListener('start', onControlStart);
+      controls.removeEventListener('change', onControlChange);
       controls.dispose();
       renderer.domElement.removeEventListener('pointerdown', handlePointerDown);
       renderer.domElement.removeEventListener('pointerup', handlePointerUp);
@@ -382,6 +508,10 @@ export default function CosmicCanvas({
       (starfield.material as THREE.Material).dispose();
       envTarget.dispose();
       renderer.dispose();
+      renderer.forceContextLoss();
+      if (renderer.domElement.parentNode === container) {
+        container.removeChild(renderer.domElement);
+      }
     };
   }, []);
 

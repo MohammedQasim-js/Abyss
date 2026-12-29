@@ -1,10 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { sanitizeSafeImageUrl, validateDisplayName } from '@/lib/supabase/config';
+import { readBoundedJsonBody } from '@/lib/http/bounded-json';
+import {
+  getSupabasePublicConfig,
+  sanitizeOwnedAvatarUrl,
+} from '@/lib/supabase/config';
 import {
   formatSupabaseDbError,
   requireAuthenticatedUser,
   verifySameOriginRequest,
 } from '@/lib/supabase/server';
+import { validateProfilePatchPayload } from '@/lib/validation/profile';
 
 export async function GET() {
   const auth = await requireAuthenticatedUser();
@@ -42,36 +47,44 @@ export async function PATCH(req: NextRequest) {
   const auth = await requireAuthenticatedUser();
   if (!auth.ok) return auth.response;
 
-  let body: { display_name?: unknown; avatar_url?: unknown };
-  try {
-    body = (await req.json()) as { display_name?: unknown; avatar_url?: unknown };
-  } catch {
-    return NextResponse.json({ error: 'Invalid JSON body.' }, { status: 400 });
+  const parsedBody = await readBoundedJsonBody(req);
+  if (!parsedBody.ok) {
+    return NextResponse.json(
+      {
+        error:
+          parsedBody.status === 400 ? 'Invalid JSON body.' : parsedBody.error,
+      },
+      { status: parsedBody.status }
+    );
+  }
+  const validated = validateProfilePatchPayload(parsedBody.value);
+  if (!validated.ok) {
+    return NextResponse.json({ error: validated.error }, { status: 400 });
   }
 
   const updates: { id: string; display_name?: string; avatar_url?: string | null } = {
     id: auth.user.id,
   };
 
-  if (body.display_name !== undefined) {
-    const validated = validateDisplayName(body.display_name);
-    if (!validated.ok) {
-      return NextResponse.json({ error: validated.error }, { status: 400 });
-    }
-    updates.display_name = validated.value;
+  if (validated.data.display_name !== undefined) {
+    updates.display_name = validated.data.display_name;
   }
 
-  if (body.avatar_url !== undefined) {
-    if (body.avatar_url === null || body.avatar_url === '') {
+  if (validated.data.avatar_url !== undefined) {
+    if (validated.data.avatar_url === null) {
       updates.avatar_url = null;
-    } else if (typeof body.avatar_url === 'string') {
-      const safeUrl = sanitizeSafeImageUrl(body.avatar_url);
+    } else {
+      const config = getSupabasePublicConfig();
+      const safeUrl = config
+        ? sanitizeOwnedAvatarUrl(validated.data.avatar_url, auth.user.id, config.url)
+        : null;
       if (!safeUrl) {
-        return NextResponse.json({ error: 'Invalid avatar URL.' }, { status: 400 });
+        return NextResponse.json(
+          { error: 'Avatar URL must point to your own ABYSS avatar upload.' },
+          { status: 400 }
+        );
       }
       updates.avatar_url = safeUrl;
-    } else {
-      return NextResponse.json({ error: 'Invalid avatar URL.' }, { status: 400 });
     }
   }
 

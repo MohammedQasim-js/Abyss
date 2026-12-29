@@ -1,17 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getExplorerObjectBySlug } from '@/lib/data/explorer-objects';
 import { fetchNasaMediaForTarget } from '@/lib/nasa/images';
+import { validateMediaQuery } from '@/lib/validation/nasa-query';
 
 export async function GET(req: NextRequest) {
-  const rawSlug = req.nextUrl.searchParams.get('slug');
-  const rawLesson = req.nextUrl.searchParams.get('lesson');
-  const rawLimit = req.nextUrl.searchParams.get('limit');
+  const validated = validateMediaQuery(req.nextUrl.searchParams);
+  if (!validated.ok) {
+    return NextResponse.json({ error: validated.error }, { status: 400 });
+  }
+  const { slug: rawSlug, lessonId: rawLesson, limit } = validated.data;
 
   const resolvedSlug = rawSlug
     ? getExplorerObjectBySlug(rawSlug)?.slug ?? rawSlug
     : null;
-  const parsedLimit = rawLimit ? Number.parseInt(rawLimit, 10) : 3;
-  const limit = Number.isFinite(parsedLimit) ? parsedLimit : 3;
 
   const envelope = await fetchNasaMediaForTarget({
     slug: resolvedSlug,

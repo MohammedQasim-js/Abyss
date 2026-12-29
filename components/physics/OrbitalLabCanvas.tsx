@@ -7,6 +7,7 @@ import {
   sampleOrbitEllipse,
   type OrbitalParams,
 } from '@/lib/physics/orbital';
+import { observeRenderActivity } from '@/lib/browser/render-activity';
 
 interface OrbitalLabCanvasProps {
   params: OrbitalParams;
@@ -24,22 +25,36 @@ export default function OrbitalLabCanvas({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const phaseRef = useRef(0.12);
   const propsRef = useRef({ params, isPlaying, showEqualArea, onPhaseReadout });
+  const wakeRef = useRef<() => void>(() => {});
 
   useEffect(() => {
     propsRef.current = { params, isPlaying, showEqualArea, onPhaseReadout };
+    wakeRef.current();
   }, [params, isPlaying, showEqualArea, onPhaseReadout]);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    const canvasElement = canvasRef.current;
+    if (!canvasElement) return;
+    const canvas = canvasElement;
+    const canvasContext = canvas.getContext('2d');
+    if (!canvasContext) return;
+    const ctx = canvasContext;
 
     let animId = 0;
+    let disposed = false;
+    let renderActive = false;
     let lastTs = performance.now();
     let lastReadoutTs = 0;
 
-    const drawFrame = (now: number) => {
+    function scheduleFrame() {
+      if (disposed || !renderActive || animId) return;
+      lastTs = performance.now();
+      animId = window.requestAnimationFrame(drawFrame);
+    }
+
+    function drawFrame(now: number) {
+      animId = 0;
+      if (disposed || !renderActive) return;
       const dt = Math.min(0.05, (now - lastTs) / 1000);
       lastTs = now;
 
@@ -208,11 +223,32 @@ export default function OrbitalLabCanvas({
         notifyReadout(state.radiusAu, state.speedKmS);
       }
 
-      animId = window.requestAnimationFrame(drawFrame);
-    };
+      if (propsRef.current.isPlaying) {
+        animId = window.requestAnimationFrame(drawFrame);
+      }
+    }
 
-    animId = window.requestAnimationFrame(drawFrame);
-    return () => window.cancelAnimationFrame(animId);
+    wakeRef.current = scheduleFrame;
+    const stopObserving = observeRenderActivity(canvas, (active) => {
+      renderActive = active;
+      if (!active) {
+        window.cancelAnimationFrame(animId);
+        animId = 0;
+        return;
+      }
+      scheduleFrame();
+    });
+    const resizeObserver = new ResizeObserver(() => scheduleFrame());
+    resizeObserver.observe(canvas);
+
+    return () => {
+      disposed = true;
+      renderActive = false;
+      window.cancelAnimationFrame(animId);
+      stopObserving();
+      resizeObserver.disconnect();
+      wakeRef.current = () => {};
+    };
   }, []);
 
   return (

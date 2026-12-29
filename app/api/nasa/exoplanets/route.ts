@@ -4,9 +4,14 @@ import {
   fetchNasaExoplanets,
   resolveAllowedExoplanetHost,
 } from '@/lib/nasa/exoplanets';
+import { validateExoplanetQuery } from '@/lib/validation/nasa-query';
 
 export async function GET(req: NextRequest) {
-  const hostParam = req.nextUrl.searchParams.get('host');
+  const validated = validateExoplanetQuery(req.nextUrl.searchParams);
+  if (!validated.ok) {
+    return NextResponse.json({ error: validated.error }, { status: 400 });
+  }
+  const { host: hostParam, limit } = validated.data;
   if (hostParam && !resolveAllowedExoplanetHost(hostParam)) {
     return NextResponse.json(
       {
@@ -15,10 +20,6 @@ export async function GET(req: NextRequest) {
       { status: 400 }
     );
   }
-
-  const limitParam = req.nextUrl.searchParams.get('limit');
-  const parsedLimit = limitParam ? Number.parseInt(limitParam, 10) : 14;
-  const limit = Number.isFinite(parsedLimit) ? parsedLimit : 14;
 
   const envelope = await fetchNasaExoplanets({
     host: hostParam,

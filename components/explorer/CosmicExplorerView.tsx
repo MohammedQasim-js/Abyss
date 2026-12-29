@@ -17,6 +17,8 @@ import {
   X,
 } from 'lucide-react';
 import CosmicCanvas from './CosmicCanvas';
+import { useAbyssMotionPreference } from '@/components/motion/Reveal';
+import { fetchNasaJson } from '@/lib/nasa/client-cache';
 import {
   getObjectById,
   getObjectsForScene,
@@ -52,6 +54,7 @@ export default function CosmicExplorerView({
   onOpenLab,
   onAskCompanion,
 }: CosmicExplorerViewProps) {
+  const reducedMotion = useAbyssMotionPreference();
   const [isPlaying, setIsPlaying] = useState(true);
   const [timeScale, setTimeScale] = useState<number>(1);
   const [showOrbits, setShowOrbits] = useState(true);
@@ -99,12 +102,10 @@ export default function CosmicExplorerView({
     setExoLoading(true);
     setExoError(null);
     try {
-      const res = await fetch('/api/nasa/exoplanets');
-      if (!res.ok) throw new Error('Unable to load NASA Exoplanet Archive');
-      const data = (await res.json()) as {
+      const data = await fetchNasaJson<{
         sourceLabel: string;
         records: ExoplanetRecord[];
-      };
+      }>('/api/nasa/exoplanets');
       setExoplanets(data.records);
       setExoSourceLabel(data.sourceLabel);
     } catch {
@@ -461,11 +462,23 @@ export default function CosmicExplorerView({
                 <button
                   type="button"
                   onClick={() => setIsPlaying((p) => !p)}
-                  aria-label={isPlaying ? 'Pause orbital motion' : 'Resume orbital motion'}
-                  className="abyss-neumo abyss-neumo-hover inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-medium text-[#F5F4FF] whitespace-nowrap shrink-0"
+                  disabled={reducedMotion}
+                  aria-label={
+                    reducedMotion
+                      ? 'Orbital auto-motion reduced by motion preference'
+                      : isPlaying
+                        ? 'Pause orbital motion'
+                        : 'Resume orbital motion'
+                  }
+                  title={reducedMotion ? 'Auto-motion reduced. Drag to orbit manually.' : undefined}
+                  className="abyss-neumo abyss-neumo-hover inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-medium text-[#F5F4FF] whitespace-nowrap shrink-0 disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  {isPlaying ? <Pause className="h-3.5 w-3.5 text-[#50C6E8]" /> : <Play className="h-3.5 w-3.5 text-[#50C6E8]" />}
-                  {isPlaying ? 'Pause' : 'Play'}
+                  {isPlaying && !reducedMotion ? (
+                    <Pause className="h-3.5 w-3.5 text-[#50C6E8]" />
+                  ) : (
+                    <Play className="h-3.5 w-3.5 text-[#50C6E8]" />
+                  )}
+                  {reducedMotion ? 'Reduced' : isPlaying ? 'Pause' : 'Play'}
                 </button>
 
                 <button

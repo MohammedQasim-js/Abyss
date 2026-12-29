@@ -1571,6 +1571,16 @@ html[data-reduced-motion="true"] .abyss-liquid:active {
       linear-gradient(180deg, rgba(4, 6, 15, 0.55) 0%, transparent 22%, transparent 70%, #04060f 100%);
   }
 
+  /* var() keeps the explicit center from collapsing into outdated gradient syntax. */
+  .landing-invitation-vignette {
+    background-image: radial-gradient(
+      75% 75% at var(--abyss-vignette-x, 50%) var(--abyss-vignette-y, 50%),
+      rgba(4, 6, 15, 0.38) 0%,
+      rgba(4, 6, 15, 0.82) 72%,
+      #04060f 100%
+    );
+  }
+
   /* Module bento cards on the public landing page */
   .landing-card {
     background:

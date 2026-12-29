@@ -13,6 +13,7 @@ import {
   type OrbitalLiveTelemetry,
   type OrbitalStateVector,
 } from '@/lib/physics/orbital-dynamics';
+import { observeRenderActivity } from '@/lib/browser/render-activity';
 
 interface OrbitalDynamicsCanvasProps {
   params: OrbitalDynamicsParams;
@@ -83,6 +84,7 @@ export default function OrbitalDynamicsCanvas({
   const canvasRef = React.useRef<HTMLCanvasElement | null>(null);
   const stateRef = React.useRef<OrbitalStateVector>(createInitialOrbitalState(params));
   const trailRef = React.useRef<Array<{ xAu: number; yAu: number }>>([]);
+  const wakeRef = React.useRef<() => void>(() => {});
   const onTelemetryRef = React.useRef(onTelemetryUpdate);
   React.useEffect(() => {
     onTelemetryRef.current = onTelemetryUpdate;
@@ -104,6 +106,7 @@ export default function OrbitalDynamicsCanvas({
     onTelemetryRef.current?.(
       computeOrbitalLiveTelemetry(initial, clampedParams, summary.specificEnergyKm2S2)
     );
+    wakeRef.current();
   }, [
     paramResetKey,
     clampedParams,
@@ -117,22 +120,27 @@ export default function OrbitalDynamicsCanvas({
 
   React.useEffect(() => {
     isPlayingRef.current = isPlaying;
+    wakeRef.current();
   }, [isPlaying]);
   React.useEffect(() => {
     speedRef.current = clampedParams.simulationSpeed;
   }, [clampedParams.simulationSpeed]);
   React.useEffect(() => {
     showVectorsRef.current = showVectors;
+    wakeRef.current();
   }, [showVectors]);
   React.useEffect(() => {
     showPredictedRef.current = showPredictedPath;
+    wakeRef.current();
   }, [showPredictedPath]);
 
   React.useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    const canvasElement = canvasRef.current;
+    if (!canvasElement) return;
+    const canvas = canvasElement;
+    const canvasContext = canvas.getContext('2d');
+    if (!canvasContext) return;
+    const ctx = canvasContext;
 
     const predictedPath = samplePredictedConicPath(clampedParams, 180, 6.8);
 
@@ -145,10 +153,20 @@ export default function OrbitalDynamicsCanvas({
     })();
 
     let rafId = 0;
+    let disposed = false;
+    let renderActive = false;
     let lastTimeMs = performance.now();
     let lastTelemetryMs = 0;
 
-    const renderFrame = (nowMs: number) => {
+    function scheduleFrame() {
+      if (disposed || !renderActive || rafId) return;
+      lastTimeMs = performance.now();
+      rafId = requestAnimationFrame(renderFrame);
+    }
+
+    function renderFrame(nowMs: number) {
+      rafId = 0;
+      if (disposed || !renderActive) return;
       const dtSec = Math.min(Math.max((nowMs - lastTimeMs) / 1000, 0), 0.05);
       lastTimeMs = nowMs;
 
@@ -425,11 +443,32 @@ export default function OrbitalDynamicsCanvas({
         ctx.restore();
       }
 
-      rafId = requestAnimationFrame(renderFrame);
-    };
+      if (isPlayingRef.current && !stateRef.current.impacted) {
+        rafId = requestAnimationFrame(renderFrame);
+      }
+    }
 
-    rafId = requestAnimationFrame(renderFrame);
-    return () => cancelAnimationFrame(rafId);
+    wakeRef.current = scheduleFrame;
+    const stopObserving = observeRenderActivity(canvas, (active) => {
+      renderActive = active;
+      if (!active) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+        return;
+      }
+      scheduleFrame();
+    });
+    const resizeObserver = new ResizeObserver(() => scheduleFrame());
+    resizeObserver.observe(canvas);
+
+    return () => {
+      disposed = true;
+      renderActive = false;
+      cancelAnimationFrame(rafId);
+      stopObserving();
+      resizeObserver.disconnect();
+      wakeRef.current = () => {};
+    };
   }, [clampedParams, summary]);
 
   return (

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { normalizeLearningProgress } from '@/lib/storage';
+import { readBoundedJsonBody } from '@/lib/http/bounded-json';
 import { loadCloudProgress, persistCloudProgress } from '@/lib/supabase/progress-store';
 import { createEmptyCloudProgress } from '@/lib/supabase/progress-sync';
 import {
@@ -7,7 +7,7 @@ import {
   requireAuthenticatedUser,
   verifySameOriginRequest,
 } from '@/lib/supabase/server';
-import type { LearningProgress } from '@/lib/types';
+import { validateProgressPutPayload } from '@/lib/validation/progress';
 
 export async function GET() {
   const auth = await requireAuthenticatedUser();
@@ -35,18 +35,21 @@ export async function PUT(req: NextRequest) {
   const auth = await requireAuthenticatedUser();
   if (!auth.ok) return auth.response;
 
-  let body: { progress?: Partial<LearningProgress> };
-  try {
-    body = (await req.json()) as { progress?: Partial<LearningProgress> };
-  } catch {
-    return NextResponse.json({ error: 'Invalid JSON payload.' }, { status: 400 });
+  const parsedBody = await readBoundedJsonBody(req);
+  if (!parsedBody.ok) {
+    return NextResponse.json(
+      {
+        error:
+          parsedBody.status === 400 ? 'Invalid JSON payload.' : parsedBody.error,
+      },
+      { status: parsedBody.status }
+    );
   }
-
-  if (!body.progress || typeof body.progress !== 'object') {
-    return NextResponse.json({ error: 'Missing progress object.' }, { status: 400 });
+  const validated = validateProgressPutPayload(parsedBody.value);
+  if (!validated.ok) {
+    return NextResponse.json({ error: validated.error }, { status: 400 });
   }
-
-  const normalized = normalizeLearningProgress(body.progress);
+  const normalized = validated.data;
 
   try {
     await persistCloudProgress(auth.supabase, auth.user.id, normalized);

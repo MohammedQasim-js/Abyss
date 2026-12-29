@@ -16,6 +16,12 @@ import {
 } from 'lucide-react';
 import { useAuth } from '@/components/providers/AuthProvider';
 import { sanitizeRedirectPath } from '@/lib/supabase/config';
+import { getAuthQueryErrorMessage } from '@/lib/supabase/auth-errors';
+import {
+  validateEmailAddress,
+  validateNewPassword,
+  validateSignInPassword,
+} from '@/lib/auth/validation';
 import { Button, ButtonLink, Card, Input, Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui';
 import { Reveal } from '@/components/motion/Reveal';
 
@@ -42,35 +48,30 @@ export default function AuthView({
   const [password, setPassword] = React.useState('');
   const [displayName, setDisplayName] = React.useState('');
   const [submitting, setSubmitting] = React.useState(false);
-  const [errorMessage, setErrorMessage] = React.useState<string | null>(() => {
-    if (queryError === 'callback_failed') {
-      return 'We could not complete your authentication callback. Please try signing in again.';
-    }
-    if (queryError === 'not_configured') {
-      return 'Supabase environment variables are not configured yet in this deployment.';
-    }
-    return null;
-  });
+  const [errorMessage, setErrorMessage] = React.useState<string | null>(() =>
+    getAuthQueryErrorMessage(queryError)
+  );
   const [successMessage, setSuccessMessage] = React.useState<string | null>(null);
-
-  const validateEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
 
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
     setErrorMessage(null);
     setSuccessMessage(null);
 
-    if (!validateEmail(email)) {
-      setErrorMessage('Enter a valid email address.');
+    const emailCheck = validateEmailAddress(email);
+    if (!emailCheck.ok) {
+      setErrorMessage(emailCheck.error);
       return;
     }
-    if (password.length < 6) {
-      setErrorMessage('Password must be at least 6 characters.');
+    const passwordCheck = validateSignInPassword(password);
+    if (!passwordCheck.ok) {
+      setErrorMessage(passwordCheck.error);
       return;
     }
 
     setSubmitting(true);
-    const result = await signIn(email, password);
+    const result = await signIn(emailCheck.value, passwordCheck.value);
     setSubmitting(false);
 
     if (!result.ok) {
@@ -82,20 +83,23 @@ export default function AuthView({
 
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
     setErrorMessage(null);
     setSuccessMessage(null);
 
-    if (!validateEmail(email)) {
-      setErrorMessage('Enter a valid email address.');
+    const emailCheck = validateEmailAddress(email);
+    if (!emailCheck.ok) {
+      setErrorMessage(emailCheck.error);
       return;
     }
-    if (password.length < 8) {
-      setErrorMessage('Choose a password with at least 8 characters.');
+    const passwordCheck = validateNewPassword(password, { label: 'Password' });
+    if (!passwordCheck.ok) {
+      setErrorMessage(passwordCheck.error);
       return;
     }
 
     setSubmitting(true);
-    const result = await signUp(email, password, displayName);
+    const result = await signUp(emailCheck.value, passwordCheck.value, displayName);
     setSubmitting(false);
 
     if (!result.ok) {
@@ -103,23 +107,25 @@ export default function AuthView({
       return;
     }
     setSuccessMessage(result.message ?? 'Account created.');
-    if (result.message?.includes('signed in')) {
+    if (result.signedIn) {
       router.push(nextPath);
     }
   };
 
   const handleResetRequest = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
     setErrorMessage(null);
     setSuccessMessage(null);
 
-    if (!validateEmail(email)) {
-      setErrorMessage('Enter the email address associated with your account.');
+    const emailCheck = validateEmailAddress(email);
+    if (!emailCheck.ok) {
+      setErrorMessage(emailCheck.error);
       return;
     }
 
     setSubmitting(true);
-    const result = await requestPasswordReset(email);
+    const result = await requestPasswordReset(emailCheck.value);
     setSubmitting(false);
 
     if (!result.ok) {
@@ -165,6 +171,17 @@ export default function AuthView({
                 </p>
               </div>
             </div>
+
+            {errorMessage && (
+              <div
+                role="alert"
+                data-testid="auth-error-alert"
+                className="flex items-start gap-2.5 rounded-2xl border border-rose-400/35 bg-rose-500/10 p-3.5 text-xs leading-relaxed text-rose-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md"
+              >
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" aria-hidden="true" />
+                <span>{errorMessage}</span>
+              </div>
+            )}
 
             <p className="text-sm leading-relaxed text-[#A5A7C4]">
               Your observatory progress, completed lessons, guided journeys, quiz history, and

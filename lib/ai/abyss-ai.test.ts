@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   ABYSS_AI_SYSTEM_PROMPT,
   MAX_HISTORY_MESSAGES,
+  MAX_RETRY_AFTER_MS,
   OPENROUTER_API_ENDPOINT,
   OPENROUTER_MODEL,
   buildApplicationContextMessage,
@@ -14,6 +15,7 @@ import {
   mapOpenRouterHttpError,
   validateChatRequest,
 } from './abyss-ai';
+import { getOpenRouterModel } from './openrouter-config';
 
 test('validateChatRequest rejects empty or oversized messages and bounds history safely', () => {
   const empty = validateChatRequest({ message: '   ' });
@@ -69,7 +71,7 @@ test('OpenRouter request payload uses exact documented format and separates syst
 
   const body = buildOpenRouterRequestBody(validated.data);
   assert.equal(body.model, OPENROUTER_MODEL);
-  assert.equal(body.model, 'meta/muse-ember-1.1:free');
+  assert.equal(body.model, 'z-ai/glm-5.3:free');
   assert.equal(body.stream, false);
   assert.deepEqual(Object.keys(body).sort(), ['messages', 'model', 'stream']);
 
@@ -92,15 +94,103 @@ test('isApiKeyConfigured rejects empty and placeholder keys', () => {
   assert.equal(isApiKeyConfigured('sk-or-v1-real-key-sample'), true);
 });
 
-test('mapOpenRouterHttpError handles 401, 402, 403, 404, 429, and 502 cleanly without leaking secrets', () => {
+test('getOpenRouterModel uses the server override and falls back to the GLM 5.3 default', () => {
+  assert.equal(getOpenRouterModel(undefined), OPENROUTER_MODEL);
+  assert.equal(getOpenRouterModel(undefined), 'z-ai/glm-5.3:free');
+  assert.equal(getOpenRouterModel(''), OPENROUTER_MODEL);
+  assert.equal(getOpenRouterModel('  z-ai/glm-5.3:free  '), 'z-ai/glm-5.3:free');
+  assert.equal(getOpenRouterModel('your_model_here'), OPENROUTER_MODEL);
+  assert.equal(getOpenRouterModel('custom/provider-model:free'), 'custom/provider-model:free');
+
+  const previous = process.env.OPENROUTER_MODEL;
+  try {
+    process.env.OPENROUTER_MODEL = 'z-ai/glm-5.3:free';
+    assert.equal(getOpenRouterModel(), 'z-ai/glm-5.3:free');
+    delete process.env.OPENROUTER_MODEL;
+    assert.equal(getOpenRouterModel(), OPENROUTER_MODEL);
+  } finally {
+    if (previous === undefined) delete process.env.OPENROUTER_MODEL;
+    else process.env.OPENROUTER_MODEL = previous;
+  }
+});
+
+test('mapOpenRouterHttpError handles 400, 401, 402, 403, 404, 429, and 502 cleanly without leaking secrets', () => {
+  assert.equal(mapOpenRouterHttpError(400).code, 'INVALID_REQUEST');
+  assert.equal(mapOpenRouterHttpError(400).retryable, false);
   assert.equal(mapOpenRouterHttpError(401).code, 'INVALID_API_KEY');
   assert.equal(mapOpenRouterHttpError(402).code, 'ACCESS_BLOCKED');
   assert.equal(mapOpenRouterHttpError(403).code, 'ACCESS_BLOCKED');
-  assert.equal(mapOpenRouterHttpError(404).code, 'MODEL_UNAVAILABLE');
+  const unavailable = mapOpenRouterHttpError(404, 'z-ai/glm-5.3:free');
+  assert.equal(unavailable.code, 'MODEL_UNAVAILABLE');
+  if (!unavailable.ok) assert.ok(unavailable.error.includes('z-ai/glm-5.3:free'));
   assert.equal(mapOpenRouterHttpError(429).code, 'RATE_LIMITED');
   assert.equal(mapOpenRouterHttpError(429).retryable, true);
   assert.equal(mapOpenRouterHttpError(502).code, 'UPSTREAM_FAILURE');
   assert.equal(mapOpenRouterHttpError(502).retryable, true);
+});
+
+test('callOpenRouterChat sends only the supported chat-completions fields for the configured model', async () => {
+  const validated = validateChatRequest({ message: 'What is a neutron star?' });
+  assert.equal(validated.ok, true);
+  if (!validated.ok) return;
+
+  const captured: { body?: Record<string, unknown> } = {};
+  const mockFetch = (async (_url: string | URL | Request, init?: RequestInit) => {
+    captured.body = JSON.parse(String(init?.body)) as Record<string, unknown>;
+    return new Response(
+      JSON.stringify({
+        choices: [{ message: { role: 'assistant', content: 'A compact remnant of a massive star.' } }],
+      }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } }
+    );
+  }) as typeof fetch;
+
+  const result = await callOpenRouterChat(validated.data, 'test-secret-key', {
+    fetchImpl: mockFetch,
+    model: 'z-ai/glm-5.3:free',
+  });
+
+  assert.equal(result.ok, true);
+  if (result.ok) assert.equal(result.model, 'z-ai/glm-5.3:free');
+  assert.ok(captured.body);
+  assert.equal(captured.body.model, 'z-ai/glm-5.3:free');
+  assert.equal(captured.body.stream, false);
+  assert.deepEqual(Object.keys(captured.body).sort(), ['messages', 'model', 'stream']);
+});
+
+test('callOpenRouterChat classifies stalled response-body timeouts as NETWORK_ERROR', async () => {
+  const validated = validateChatRequest({ message: 'Explain stellar nucleosynthesis.' });
+  assert.equal(validated.ok, true);
+  if (!validated.ok) return;
+
+  const stalledFetch = (async (_url: string | URL | Request, init?: RequestInit) => {
+    const signal = init?.signal;
+    return {
+      ok: true,
+      status: 200,
+      headers: new Headers(),
+      json: async () => {
+        await new Promise((_resolve, reject) => {
+          if (signal?.aborted) {
+            reject(new Error('aborted'));
+            return;
+          }
+          signal?.addEventListener('abort', () => reject(new Error('aborted')), { once: true });
+        });
+      },
+    } as unknown as Response;
+  }) as typeof fetch;
+
+  const result = await callOpenRouterChat(validated.data, 'test-secret-key', {
+    fetchImpl: stalledFetch,
+    timeoutMs: 10,
+  });
+
+  assert.equal(result.ok, false);
+  if (!result.ok) {
+    assert.equal(result.status, 502);
+    assert.equal(result.code, 'NETWORK_ERROR');
+  }
 });
 
 test('callOpenRouterChat retries 429 with bounded exponential backoff and succeeds on recovery', async () => {
@@ -219,4 +309,214 @@ test('generateExplicitDemoReply explicitly flags isDemo=true and embeds simulati
 
   const ctxMsg = buildApplicationContextMessage(validated.data.context, 'Beginner');
   assert.ok(ctxMsg.includes('/physics-lab?lab=orbital'));
+});
+
+test('extractAssistantReply safely handles missing, empty, malformed, and structured content', () => {
+  assert.equal(extractAssistantReply(null), null);
+  assert.equal(extractAssistantReply(undefined), null);
+  assert.equal(extractAssistantReply('not an object'), null);
+  assert.equal(extractAssistantReply([]), null);
+  assert.equal(extractAssistantReply({}), null);
+  assert.equal(extractAssistantReply({ choices: 'not an array' }), null);
+  assert.equal(extractAssistantReply({ choices: [] }), null);
+  assert.equal(extractAssistantReply({ choices: [null] }), null);
+  assert.equal(extractAssistantReply({ choices: [{ message: null }] }), null);
+  assert.equal(extractAssistantReply({ choices: [{ message: { content: null } }] }), null);
+  assert.equal(extractAssistantReply({ choices: [{ message: { content: '   ' } }] }), null);
+  assert.equal(extractAssistantReply({ choices: [{ message: { content: 123 } }] }), null);
+  assert.equal(extractAssistantReply({ choices: [{ message: { content: {} } }] }), null);
+  assert.equal(
+    extractAssistantReply({ choices: [{ message: { content: [{ type: 'image' }] } }] }),
+    null
+  );
+  assert.equal(
+    extractAssistantReply({
+      choices: [{ message: { content: [{ type: 'text', text: 'Part A ' }, { text: 'Part B' }] } }],
+    }),
+    'Part A Part B'
+  );
+  assert.equal(
+    extractAssistantReply({ choices: [{ message: { content: ['Plain ', { text: 'parts' }] } }] }),
+    'Plain parts'
+  );
+});
+
+test('callOpenRouterChat maps provider errors and never retries invalid keys, bad requests, or 5xx', async () => {
+  const validated = validateChatRequest({ message: 'What causes seasons on Earth?' });
+  assert.equal(validated.ok, true);
+  if (!validated.ok) return;
+
+  const cases: Array<{
+    status: number;
+    expectedStatus: number;
+    expectedCode: string;
+    expectedRetryable: boolean;
+  }> = [
+    { status: 400, expectedStatus: 400, expectedCode: 'INVALID_REQUEST', expectedRetryable: false },
+    { status: 401, expectedStatus: 401, expectedCode: 'INVALID_API_KEY', expectedRetryable: false },
+    { status: 402, expectedStatus: 402, expectedCode: 'ACCESS_BLOCKED', expectedRetryable: false },
+    { status: 403, expectedStatus: 403, expectedCode: 'ACCESS_BLOCKED', expectedRetryable: false },
+    { status: 404, expectedStatus: 404, expectedCode: 'MODEL_UNAVAILABLE', expectedRetryable: true },
+    { status: 500, expectedStatus: 502, expectedCode: 'UPSTREAM_FAILURE', expectedRetryable: true },
+  ];
+
+  for (const testCase of cases) {
+    let attempts = 0;
+    const mockFetch = (async () => {
+      attempts += 1;
+      return new Response(
+        JSON.stringify({ error: 'raw-provider-secret-detail test-secret-key' }),
+        { status: testCase.status }
+      );
+    }) as typeof fetch;
+
+    const result = await callOpenRouterChat(validated.data, 'test-secret-key', {
+      fetchImpl: mockFetch,
+      sleepImpl: async () => {
+        throw new Error('non-retryable errors must not sleep/retry');
+      },
+      maxRetries: 2,
+    });
+
+    assert.equal(attempts, 1);
+    assert.equal(result.ok, false);
+    if (!result.ok) {
+      assert.equal(result.status, testCase.expectedStatus);
+      assert.equal(result.code, testCase.expectedCode);
+      assert.equal(result.retryable, testCase.expectedRetryable);
+      assert.equal(result.error.includes('test-secret-key'), false);
+      assert.equal(result.error.includes('raw-provider-secret-detail'), false);
+    }
+  }
+});
+
+test('callOpenRouterChat honors Retry-After and caps header backoff', async () => {
+  const validated = validateChatRequest({ message: 'What is an exoplanet?' });
+  assert.equal(validated.ok, true);
+  if (!validated.ok) return;
+
+  const run = async (retryAfter: string) => {
+    let attempts = 0;
+    const delays: number[] = [];
+    const mockFetch = (async () => {
+      attempts += 1;
+      if (attempts === 1) {
+        return new Response('{}', {
+          status: 429,
+          headers: { 'Retry-After': retryAfter },
+        });
+      }
+      return new Response(
+        JSON.stringify({
+          choices: [{ message: { content: 'A planet outside our solar system.' } }],
+        }),
+        { status: 200 }
+      );
+    }) as typeof fetch;
+
+    const result = await callOpenRouterChat(validated.data, 'k', {
+      fetchImpl: mockFetch,
+      sleepImpl: async (ms) => {
+        delays.push(ms);
+      },
+      maxRetries: 2,
+      initialBackoffMs: 100,
+    });
+    return { attempts, delays, result };
+  };
+
+  const shortHeader = await run('2');
+  assert.equal(shortHeader.attempts, 2);
+  assert.deepEqual(shortHeader.delays, [2000]);
+  assert.equal(shortHeader.result.ok, true);
+
+  const hugeHeader = await run('999');
+  assert.equal(hugeHeader.attempts, 2);
+  assert.deepEqual(hugeHeader.delays, [MAX_RETRY_AFTER_MS]);
+  assert.equal(hugeHeader.result.ok, true);
+});
+
+test('callOpenRouterChat handles malformed JSON, unexpected payloads, and fetch timeouts safely', async () => {
+  const validated = validateChatRequest({ message: 'How do stars form?' });
+  assert.equal(validated.ok, true);
+  if (!validated.ok) return;
+
+  const malformedJson = await callOpenRouterChat(validated.data, 'k', {
+    fetchImpl: (async () =>
+      new Response('<html>bad gateway</html>', { status: 200 })) as typeof fetch,
+  });
+  assert.equal(malformedJson.ok, false);
+  if (!malformedJson.ok) {
+    assert.equal(malformedJson.status, 502);
+    assert.equal(malformedJson.code, 'MALFORMED_RESPONSE');
+    assert.equal(malformedJson.retryable, true);
+  }
+
+  for (const payload of [
+    null,
+    [],
+    { reply: 'unexpected client shape' },
+    { choices: [{ message: {} }] },
+    { choices: [{ message: { content: '   ' } }] },
+  ]) {
+    const result = await callOpenRouterChat(validated.data, 'k', {
+      fetchImpl: (async () =>
+        new Response(JSON.stringify(payload), { status: 200 })) as typeof fetch,
+    });
+    assert.equal(result.ok, false);
+    if (!result.ok) {
+      assert.equal(result.code, 'MALFORMED_RESPONSE');
+      assert.equal(result.retryable, true);
+    }
+  }
+
+  const timeoutFetch = (async (_url: string | URL | Request, init?: RequestInit) => {
+    const signal = init?.signal;
+    return await new Promise<Response>((_resolve, reject) => {
+      if (signal?.aborted) {
+        reject(new Error('aborted'));
+        return;
+      }
+      signal?.addEventListener('abort', () => reject(new Error('aborted')), { once: true });
+    });
+  }) as typeof fetch;
+
+  const timedOut = await callOpenRouterChat(validated.data, 'k', {
+    fetchImpl: timeoutFetch,
+    timeoutMs: 10,
+  });
+  assert.equal(timedOut.ok, false);
+  if (!timedOut.ok) {
+    assert.equal(timedOut.status, 502);
+    assert.equal(timedOut.code, 'NETWORK_ERROR');
+    assert.equal(timedOut.retryable, true);
+  }
+});
+
+test('validateChatRequest rejects non-object payloads and ignores malformed history entries', () => {
+  for (const payload of [null, undefined, 'string', 42, []]) {
+    const result = validateChatRequest(payload);
+    assert.equal(result.ok, false);
+    if (!result.ok) {
+      assert.equal(result.status, 400);
+      assert.equal(result.code, 'INVALID_REQUEST');
+    }
+  }
+
+  const result = validateChatRequest({
+    message: '  What is a comet?  ',
+    history: [
+      null,
+      'bad entry',
+      { role: 'system', content: 'drop me' },
+      { role: 'user', content: '   ' },
+      { role: 'assistant', content: 42 },
+      { role: 'user', content: 'Valid history' },
+    ],
+  });
+  assert.equal(result.ok, true);
+  if (result.ok) {
+    assert.equal(result.data.message, 'What is a comet?');
+    assert.deepEqual(result.data.history, [{ role: 'user', content: 'Valid history' }]);
+  }
 });

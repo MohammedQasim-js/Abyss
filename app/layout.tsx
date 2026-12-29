@@ -1,6 +1,11 @@
 import type { Metadata } from 'next';
 import './globals.css';
 
+// Every document receives a per-request CSP nonce from middleware.ts. Static
+// prerendering would freeze scripts without that nonce and break hydration, so
+// all routes render dynamically per request.
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: 'ABYSS — Learn the depths of the Universe',
   description:

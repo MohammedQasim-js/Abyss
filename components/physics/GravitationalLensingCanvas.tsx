@@ -8,6 +8,7 @@ import {
   computeLensingMetrics,
   type LensingParams,
 } from '@/lib/physics/lensing';
+import { observeRenderActivity } from '@/lib/browser/render-activity';
 
 interface GravitationalLensingCanvasProps {
   params: LensingParams;
@@ -26,6 +27,8 @@ export default function GravitationalLensingCanvas({
 }: GravitationalLensingCanvasProps) {
   const benchCanvasRef = React.useRef<HTMLCanvasElement | null>(null);
   const skyCanvasRef = React.useRef<HTMLCanvasElement | null>(null);
+  const skySizeRef = React.useRef<{ width: number; height: number } | null>(null);
+  const [skyResizeTick, setSkyResizeTick] = React.useState(0);
 
   const clampedParams = React.useMemo(() => clampLensingParams(params), [params]);
   const metrics = React.useMemo(
@@ -42,40 +45,70 @@ export default function GravitationalLensingCanvas({
   const autoSweepRef = React.useRef(autoSweepSource);
   const onSweepRef = React.useRef(onSweepOffsetChange);
   const sweepPhaseRef = React.useRef(Math.asin(Math.max(-1, Math.min(1, clampedParams.sourceOffsetArcsec / 2.6))));
+  const visualsRef = React.useRef({
+    clampedParams,
+    metrics,
+    rayPaths,
+    showApparentLines,
+  });
+  const wakeRef = React.useRef<() => void>(() => {});
 
   React.useEffect(() => {
     isPlayingRef.current = isPlaying;
+    wakeRef.current();
   }, [isPlaying]);
   React.useEffect(() => {
     autoSweepRef.current = autoSweepSource;
+    wakeRef.current();
   }, [autoSweepSource]);
   React.useEffect(() => {
     onSweepRef.current = onSweepOffsetChange;
   }, [onSweepOffsetChange]);
+  React.useEffect(() => {
+    visualsRef.current = { clampedParams, metrics, rayPaths, showApparentLines };
+    wakeRef.current();
+  }, [clampedParams, metrics, rayPaths, showApparentLines]);
 
   // Optical-bench curved light-ray animation loop
   React.useEffect(() => {
-    const canvas = benchCanvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    const benchCanvas = benchCanvasRef.current;
+    if (!benchCanvas) return;
+    const canvas = benchCanvas;
+    const benchContext = canvas.getContext('2d');
+    if (!benchContext) return;
+    const ctx = benchContext;
 
     let rafId = 0;
+    let disposed = false;
+    let renderActive = false;
     let phase = 0;
     let lastMs = performance.now();
     let lastSweepEmitMs = 0;
 
-    const renderBench = (nowMs: number) => {
+    function scheduleFrame() {
+      if (disposed || !renderActive || rafId) return;
+      lastMs = performance.now();
+      rafId = requestAnimationFrame(renderBench);
+    }
+
+    function renderBench(nowMs: number) {
+      rafId = 0;
+      if (disposed || !renderActive) return;
+
+      const { clampedParams, metrics, rayPaths, showApparentLines } = visualsRef.current;
       const dt = Math.min(Math.max((nowMs - lastMs) / 1000, 0), 0.05);
       lastMs = nowMs;
 
       if (isPlayingRef.current) {
         phase = (phase + dt * 0.42) % 1;
-        if (autoSweepRef.current && nowMs - lastSweepEmitMs > 60) {
-          lastSweepEmitMs = nowMs;
+        if (autoSweepRef.current) {
           sweepPhaseRef.current += dt * 0.95;
-          const nextOffset = Number((Math.sin(sweepPhaseRef.current) * 2.5).toFixed(2));
-          onSweepRef.current?.(nextOffset);
+          // Throttle parent state updates; the sweep phase itself stays frame-accurate.
+          if (nowMs - lastSweepEmitMs > 80) {
+            lastSweepEmitMs = nowMs;
+            const nextOffset = Number((Math.sin(sweepPhaseRef.current) * 2.5).toFixed(2));
+            onSweepRef.current?.(nextOffset);
+          }
         }
       }
 
@@ -301,14 +334,50 @@ export default function GravitationalLensingCanvas({
       ctx.fill();
       ctx.restore();
 
-      rafId = requestAnimationFrame(renderBench);
-    };
+      if (isPlayingRef.current) {
+        rafId = requestAnimationFrame(renderBench);
+      }
+    }
 
-    rafId = requestAnimationFrame(renderBench);
-    return () => cancelAnimationFrame(rafId);
-  }, [clampedParams, metrics, rayPaths, showApparentLines]);
+    wakeRef.current = scheduleFrame;
+    const stopObserving = observeRenderActivity(canvas, (active) => {
+      renderActive = active;
+      if (!active) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+        return;
+      }
+      scheduleFrame();
+    });
+    const resizeObserver = new ResizeObserver(() => scheduleFrame());
+    resizeObserver.observe(canvas);
+
+    return () => {
+      disposed = true;
+      renderActive = false;
+      cancelAnimationFrame(rafId);
+      stopObserving();
+      resizeObserver.disconnect();
+      wakeRef.current = () => {};
+    };
+  }, []);
 
   // Observer Sky-Plane Canvas (Telescope Eyepiece View)
+  React.useEffect(() => {
+    const canvas = skyCanvasRef.current;
+    if (!canvas) return;
+
+    const observer = new ResizeObserver(() => {
+      const measuredWidth = Math.max(220, Math.round(canvas.getBoundingClientRect().width));
+      const measuredHeight = Math.max(240, Math.round(canvas.getBoundingClientRect().height));
+      const last = skySizeRef.current;
+      if (last && last.width === measuredWidth && last.height === measuredHeight) return;
+      setSkyResizeTick((tick) => tick + 1);
+    });
+    observer.observe(canvas);
+    return () => observer.disconnect();
+  }, []);
+
   React.useEffect(() => {
     const canvas = skyCanvasRef.current;
     if (!canvas) return;
@@ -319,6 +388,7 @@ export default function GravitationalLensingCanvas({
     const rect = canvas.getBoundingClientRect();
     const width = Math.max(220, Math.round(rect.width));
     const height = Math.max(240, Math.round(rect.height));
+    skySizeRef.current = { width, height };
 
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
@@ -437,7 +507,7 @@ export default function GravitationalLensingCanvas({
     ctx.fillStyle = '#A5A7C4';
     ctx.font = '10px var(--font-mono, monospace)';
     ctx.fillText('Dotted = True source · Glow = Lensed view', 12, height - 10);
-  }, [clampedParams, metrics, skyArcs]);
+  }, [clampedParams, metrics, skyArcs, skyResizeTick]);
 
   return (
     <div

@@ -3,6 +3,7 @@
 import * as React from 'react';
 import Image, { type StaticImageData } from 'next/image';
 import { useAbyssMotionPreference } from '@/components/motion/Reveal';
+import { observeRenderActivity } from '@/lib/browser/render-activity';
 import { cn } from '@/lib/utils';
 
 interface JourneyBlackHoleSceneProps {
@@ -487,6 +488,14 @@ export default function JourneyBlackHoleScene({
     let pointerY = 0;
     let targetPointerX = 0;
     let targetPointerY = 0;
+    let scrollNorm = reduced
+      ? 0
+      : Math.min(1, Math.max(0, window.scrollY / Math.max(1, window.innerHeight)));
+
+    let disposed = false;
+    let renderActive = false;
+    let rafId = 0;
+    let last = performance.now();
 
     const renderFrame = (advance: boolean, dt: number) => {
       if (width <= 0 || height <= 0) return;
@@ -504,10 +513,13 @@ export default function JourneyBlackHoleScene({
         pointerY += (targetPointerY - pointerY) * pointerEase;
         timeRef.current += dt;
       }
-      const scrollNorm = reduced
+      drawScene(ctx, width, height, current, timeRef.current, pointerX, pointerY, scrollNorm);
+    };
+
+    const updateScrollNorm = () => {
+      scrollNorm = reduced
         ? 0
         : Math.min(1, Math.max(0, window.scrollY / Math.max(1, window.innerHeight)));
-      drawScene(ctx, width, height, current, timeRef.current, pointerX, pointerY, scrollNorm);
     };
 
     const resize = () => {
@@ -518,6 +530,7 @@ export default function JourneyBlackHoleScene({
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      updateScrollNorm();
       renderFrame(false, 0);
     };
 
@@ -544,24 +557,37 @@ export default function JourneyBlackHoleScene({
     };
     wrap.addEventListener('pointermove', handlePointerMove);
     wrap.addEventListener('pointerleave', handlePointerLeave);
+    window.addEventListener('scroll', updateScrollNorm, { passive: true });
 
-    let rafId = 0;
-    if (!reduced && !isPaused) {
-      let last = performance.now();
-      const loop = (now: number) => {
-        const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
-        last = now;
-        renderFrame(true, dt);
+    const loop = (now: number) => {
+      rafId = 0;
+      if (disposed || !renderActive) return;
+      const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
+      last = now;
+      renderFrame(true, dt);
+      if (renderActive) rafId = requestAnimationFrame(loop);
+    };
+
+    const stopObserving = observeRenderActivity(wrap, (active) => {
+      renderActive = active;
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+      if (!active) return;
+      if (!reduced && !isPaused) {
+        last = performance.now();
         rafId = requestAnimationFrame(loop);
-      };
-      rafId = requestAnimationFrame(loop);
-    } else {
-      renderFrame(false, 0);
-    }
+      } else {
+        renderFrame(false, 0);
+      }
+    });
 
     return () => {
+      disposed = true;
+      renderActive = false;
       cancelAnimationFrame(rafId);
+      stopObserving();
       observer.disconnect();
+      window.removeEventListener('scroll', updateScrollNorm);
       wrap.removeEventListener('pointermove', handlePointerMove);
       wrap.removeEventListener('pointerleave', handlePointerLeave);
     };

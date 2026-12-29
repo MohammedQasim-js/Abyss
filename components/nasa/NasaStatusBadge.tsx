@@ -5,6 +5,7 @@ import Image, { type StaticImageData } from 'next/image';
 import { CheckCircle2, Clock, Sparkles } from 'lucide-react';
 import { EXPLORER_OBJECT_IMAGES } from '@/lib/data/media-assets';
 import type { NasaDataSourceMode } from '@/lib/nasa/cache';
+import { sanitizeNasaDisplayImageUrl } from '@/lib/security/media-hosts';
 import { cn } from '@/lib/utils';
 
 export function formatRetrievedTimestamp(iso: string | null | undefined): string {
@@ -103,8 +104,9 @@ export function NasaSafeImage({
   alt: string;
   className?: string;
 }) {
+  const safeSrc = sanitizeNasaDisplayImageUrl(src);
   const [failedSrc, setFailedSrc] = React.useState<string | null>(null);
-  const showFallback = !src || failedSrc === src;
+  const showFallback = !safeSrc || failedSrc === safeSrc;
 
   if (showFallback) {
     const fallbackAsset = resolveFallbackStaticImage(localAssetKey);
@@ -120,15 +122,15 @@ export function NasaSafeImage({
   }
 
   return (
-    // eslint-disable-next-line @next/next/no-img-element -- Validated HTTPS NASA & contributor APOD domains may vary dynamically
+    // eslint-disable-next-line @next/next/no-img-element -- Validated HTTPS NASA/video CDN hosts match the CSP img-src allowlist
     <img
-      src={src}
+      src={safeSrc}
       alt={alt}
       width={640}
       height={400}
       loading="lazy"
       referrerPolicy="no-referrer"
-      onError={() => setFailedSrc(src)}
+      onError={() => setFailedSrc(safeSrc)}
       className={cn('h-full w-full object-cover', className)}
     />
   );

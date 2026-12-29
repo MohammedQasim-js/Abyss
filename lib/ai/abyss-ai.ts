@@ -1,7 +1,13 @@
 import type { CompanionContextPayload, LearningDifficulty } from '@/lib/types';
+import { isValidDifficulty, validateCompanionContext } from '@/lib/validation/ai';
+import {
+  hasKey,
+  hasOnlyKeys,
+  isPlainObject,
+} from '@/lib/validation/core';
 
 export const OPENROUTER_API_ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions';
-export const OPENROUTER_MODEL = 'meta/muse-ember-1.1:free';
+export const OPENROUTER_MODEL = 'z-ai/glm-5.3:free';
 
 export const MAX_USER_MESSAGE_CHARS = 2000;
 export const MAX_HISTORY_MESSAGES = 8;
@@ -109,194 +115,47 @@ function cleanBoundedString(value: unknown, maxLen: number): string | undefined 
   return trimmed.slice(0, maxLen);
 }
 
-function cleanStringRecord(
-  value: unknown,
-  maxEntries: number,
-  maxValueLen: number
-): Record<string, string> {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) return {};
-  const result: Record<string, string> = {};
-  let count = 0;
-  for (const [key, val] of Object.entries(value as Record<string, unknown>)) {
-    if (count >= maxEntries) break;
-    const cleanKey = cleanBoundedString(key, 64);
-    const cleanVal =
-      typeof val === 'string'
-        ? cleanBoundedString(val, maxValueLen)
-        : typeof val === 'number' && Number.isFinite(val)
-          ? String(val)
-          : undefined;
-    if (cleanKey && cleanVal) {
-      result[cleanKey] = cleanVal;
-      count += 1;
-    }
-  }
-  return result;
-}
-
-function normalizeDifficulty(value: unknown): LearningDifficulty {
-  if (value === 'Beginner' || value === 'Intermediate' || value === 'Advanced') {
-    return value;
-  }
-  return 'Intermediate';
-}
-
-function sanitizeContext(raw: unknown): CompanionContextPayload | null {
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
-  const obj = raw as Record<string, unknown>;
-
-  const validModules = new Set(['explorer', 'physics', 'journeys', 'hub', 'companion']);
-  const sourceModule =
-    typeof obj.sourceModule === 'string' && validModules.has(obj.sourceModule)
-      ? (obj.sourceModule as CompanionContextPayload['sourceModule'])
-      : 'explorer';
-
-  const title = cleanBoundedString(obj.title, 180) ?? 'ABYSS Observatory';
-  const summary = cleanBoundedString(obj.summary, 600) ?? '';
-  const currentPage = cleanBoundedString(obj.currentPage, 120);
-
-  const scientificFacts = Array.isArray(obj.scientificFacts)
-    ? obj.scientificFacts
-        .map((item) => cleanBoundedString(item, 280))
-        .filter((item): item is string => Boolean(item))
-        .slice(0, 10)
-    : [];
-
-  const suggestedPrompts = Array.isArray(obj.suggestedPrompts)
-    ? obj.suggestedPrompts
-        .map((item) => cleanBoundedString(item, 180))
-        .filter((item): item is string => Boolean(item))
-        .slice(0, 6)
-    : [];
-
-  let selectedObject: CompanionContextPayload['selectedObject'];
-  if (obj.selectedObject && typeof obj.selectedObject === 'object' && !Array.isArray(obj.selectedObject)) {
-    const so = obj.selectedObject as Record<string, unknown>;
-    const id = cleanBoundedString(so.id, 80);
-    const name = cleanBoundedString(so.name, 120);
-    if (id && name) {
-      selectedObject = {
-        id,
-        name,
-        category: cleanBoundedString(so.category, 60),
-        classification: cleanBoundedString(so.classification, 120),
-      };
-    }
-  }
-
-  let currentJourney: CompanionContextPayload['currentJourney'];
-  if (obj.currentJourney && typeof obj.currentJourney === 'object' && !Array.isArray(obj.currentJourney)) {
-    const cj = obj.currentJourney as Record<string, unknown>;
-    const id = cleanBoundedString(cj.id, 80);
-    const jTitle = cleanBoundedString(cj.title, 160);
-    if (id && jTitle) {
-      currentJourney = {
-        id,
-        title: jTitle,
-        stageNumber: typeof cj.stageNumber === 'number' ? Math.max(1, Math.min(50, Math.round(cj.stageNumber))) : undefined,
-        totalStages: typeof cj.totalStages === 'number' ? Math.max(1, Math.min(50, Math.round(cj.totalStages))) : undefined,
-        stageTitle: cleanBoundedString(cj.stageTitle, 140),
-      };
-    }
-  }
-
-  let currentLesson: CompanionContextPayload['currentLesson'];
-  if (obj.currentLesson && typeof obj.currentLesson === 'object' && !Array.isArray(obj.currentLesson)) {
-    const cl = obj.currentLesson as Record<string, unknown>;
-    const id = cleanBoundedString(cl.id, 80);
-    const lTitle = cleanBoundedString(cl.title, 160);
-    if (id && lTitle) {
-      currentLesson = {
-        id,
-        title: lTitle,
-        category: cleanBoundedString(cl.category, 80),
-        difficulty: cl.difficulty ? normalizeDifficulty(cl.difficulty) : undefined,
-      };
-    }
-  }
-
-  let simulationSnapshot: CompanionContextPayload['simulationSnapshot'];
-  if (obj.simulationSnapshot && typeof obj.simulationSnapshot === 'object' && !Array.isArray(obj.simulationSnapshot)) {
-    const sim = obj.simulationSnapshot as Record<string, unknown>;
-    const labName = cleanBoundedString(sim.labName, 120);
-    if (labName) {
-      simulationSnapshot = {
-        labName,
-        parameters: cleanStringRecord(sim.parameters, 12, 120),
-        computedResults: cleanStringRecord(sim.computedResults, 12, 120),
-        assumptions: Array.isArray(sim.assumptions)
-          ? sim.assumptions
-              .map((a) => cleanBoundedString(a, 240))
-              .filter((a): a is string => Boolean(a))
-              .slice(0, 6)
-          : [],
-      };
-    }
-  }
-
-  return {
-    sourceModule,
-    currentPage,
-    title,
-    summary,
-    scientificFacts,
-    selectedObject,
-    currentJourney,
-    currentLesson,
-    difficultyLevel: obj.difficultyLevel ? normalizeDifficulty(obj.difficultyLevel) : undefined,
-    simulationSnapshot,
-    suggestedPrompts,
-  };
-}
-
 export function validateChatRequest(
   rawBody: unknown
 ): { ok: true; data: ValidatedChatRequest } | AbyssAiErrorResult {
-  if (!rawBody || typeof rawBody !== 'object' || Array.isArray(rawBody)) {
-    return {
-      ok: false,
-      status: 400,
-      code: 'INVALID_REQUEST',
-      error: 'Invalid request payload. Expected a JSON object containing a message.',
-      retryable: false,
-    };
+  const invalidRequest = (error: string): AbyssAiErrorResult => ({
+    ok: false,
+    status: 400,
+    code: 'INVALID_REQUEST',
+    error,
+    retryable: false,
+  });
+
+  if (!isPlainObject(rawBody)) {
+    return invalidRequest(
+      'Invalid request payload. Expected a JSON object containing a message.'
+    );
+  }
+  if (!hasOnlyKeys(rawBody, ['message', 'history', 'context', 'difficulty', 'demoMode'])) {
+    return invalidRequest('Invalid request payload. Unexpected field.');
   }
 
-  const body = rawBody as Record<string, unknown>;
-  if (typeof body.message !== 'string') {
-    return {
-      ok: false,
-      status: 400,
-      code: 'INVALID_REQUEST',
-      error: 'Please enter an astronomy question for Abyss AI.',
-      retryable: false,
-    };
+  if (!hasKey(rawBody, 'message') || typeof rawBody.message !== 'string') {
+    return invalidRequest('Please enter an astronomy question for Abyss AI.');
   }
 
-  const trimmed = body.message.trim();
+  const trimmed = rawBody.message.trim();
   if (!trimmed) {
-    return {
-      ok: false,
-      status: 400,
-      code: 'INVALID_REQUEST',
-      error: 'Please enter an astronomy question for Abyss AI.',
-      retryable: false,
-    };
+    return invalidRequest('Please enter an astronomy question for Abyss AI.');
   }
 
   if (trimmed.length > MAX_USER_MESSAGE_CHARS) {
-    return {
-      ok: false,
-      status: 400,
-      code: 'INVALID_REQUEST',
-      error: `Your question exceeds the ${MAX_USER_MESSAGE_CHARS.toLocaleString()}-character limit. Please shorten it and try again.`,
-      retryable: false,
-    };
+    return invalidRequest(
+      `Your question exceeds the ${MAX_USER_MESSAGE_CHARS.toLocaleString()}-character limit. Please shorten it and try again.`
+    );
   }
 
   const history: Array<{ role: 'user' | 'assistant'; content: string }> = [];
-  if (Array.isArray(body.history)) {
-    const tail = body.history.slice(-MAX_HISTORY_MESSAGES);
+  if (hasKey(rawBody, 'history') && rawBody.history !== undefined) {
+    if (!Array.isArray(rawBody.history)) {
+      return invalidRequest('Invalid chat history payload. Expected an array.');
+    }
+    const tail = rawBody.history.slice(-MAX_HISTORY_MESSAGES);
     for (const item of tail) {
       if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
       const entry = item as Record<string, unknown>;
@@ -307,9 +166,29 @@ export function validateChatRequest(
     }
   }
 
-  const context = sanitizeContext(body.context);
-  const difficulty = normalizeDifficulty(body.difficulty ?? context?.difficultyLevel);
-  const demoMode = body.demoMode === true;
+  const contextValidation = validateCompanionContext(rawBody.context);
+  if (!contextValidation.ok) {
+    return invalidRequest(contextValidation.error);
+  }
+  const context = contextValidation.data;
+
+  let difficulty: LearningDifficulty;
+  if (hasKey(rawBody, 'difficulty') && rawBody.difficulty !== undefined) {
+    if (!isValidDifficulty(rawBody.difficulty)) {
+      return invalidRequest('Invalid learning difficulty.');
+    }
+    difficulty = rawBody.difficulty;
+  } else {
+    difficulty = context?.difficultyLevel ?? 'Intermediate';
+  }
+
+  let demoMode = false;
+  if (hasKey(rawBody, 'demoMode') && rawBody.demoMode !== undefined) {
+    if (typeof rawBody.demoMode !== 'boolean') {
+      return invalidRequest('Invalid demoMode flag.');
+    }
+    demoMode = rawBody.demoMode;
+  }
 
   return {
     ok: true,
@@ -322,7 +201,6 @@ export function validateChatRequest(
     },
   };
 }
-
 export function buildApplicationContextMessage(
   context: CompanionContextPayload | null,
   difficulty: LearningDifficulty
@@ -390,7 +268,8 @@ export function buildApplicationContextMessage(
 }
 
 export function buildOpenRouterRequestBody(
-  request: ValidatedChatRequest
+  request: ValidatedChatRequest,
+  model: string = OPENROUTER_MODEL
 ): OpenRouterRequestBody {
   const messages: OpenRouterChatMessage[] = [
     { role: 'system', content: ABYSS_AI_SYSTEM_PROMPT },
@@ -406,7 +285,7 @@ export function buildOpenRouterRequestBody(
   ];
 
   return {
-    model: OPENROUTER_MODEL,
+    model,
     messages,
     stream: false,
   };
@@ -426,7 +305,21 @@ export function isApiKeyConfigured(rawKey: string | undefined): boolean {
   return true;
 }
 
-export function mapOpenRouterHttpError(status: number): AbyssAiErrorResult {
+export function mapOpenRouterHttpError(
+  status: number,
+  model: string = OPENROUTER_MODEL
+): AbyssAiErrorResult {
+  if (status === 400) {
+    return {
+      ok: false,
+      status: 400,
+      code: 'INVALID_REQUEST',
+      error:
+        'Abyss AI could not process that request because the AI provider rejected its format or parameters. Try rephrasing your question.',
+      retryable: false,
+    };
+  }
+
   if (status === 401) {
     return {
       ok: false,
@@ -438,13 +331,24 @@ export function mapOpenRouterHttpError(status: number): AbyssAiErrorResult {
     };
   }
 
-  if (status === 402 || status === 403) {
+  if (status === 402) {
     return {
       ok: false,
-      status,
+      status: 402,
       code: 'ACCESS_BLOCKED',
       error:
-        'Access to OpenRouter was blocked or requires account credits/permissions. Check your OpenRouter account status and model access.',
+        'Abyss AI is unavailable because the OpenRouter account has insufficient credits. Check the OpenRouter account billing status.',
+      retryable: false,
+    };
+  }
+
+  if (status === 403) {
+    return {
+      ok: false,
+      status: 403,
+      code: 'ACCESS_BLOCKED',
+      error:
+        'Access to OpenRouter was blocked or the account spending limit was reached. Check your OpenRouter account status and model access.',
       retryable: false,
     };
   }
@@ -454,8 +358,7 @@ export function mapOpenRouterHttpError(status: number): AbyssAiErrorResult {
       ok: false,
       status: 404,
       code: 'MODEL_UNAVAILABLE',
-      error:
-        'The configured Meta Muse Ember 1.1 model is currently unavailable on OpenRouter. Please try again later.',
+      error: `The configured ${model} model is currently unavailable on OpenRouter. Please try again later.`,
       retryable: true,
     };
   }
@@ -531,11 +434,26 @@ export function extractAssistantReply(payload: unknown): string | null {
 
 function parseRetryAfterMs(headerValue: string | null): number | null {
   if (!headerValue) return null;
-  const seconds = Number(headerValue);
+  const trimmed = headerValue.trim();
+  if (!trimmed) return null;
+  const seconds = Number(trimmed);
   if (Number.isFinite(seconds) && seconds > 0) {
     return Math.min(MAX_RETRY_AFTER_MS, Math.round(seconds * 1000));
   }
+  const retryAt = Date.parse(trimmed);
+  if (Number.isFinite(retryAt)) {
+    const deltaMs = retryAt - Date.now();
+    if (deltaMs > 0) return Math.min(MAX_RETRY_AFTER_MS, Math.round(deltaMs));
+  }
   return null;
+}
+
+async function discardResponseBody(response: Response): Promise<void> {
+  try {
+    await response.body?.cancel();
+  } catch {
+    // Ignore cancellation errors from proxies or mocked responses.
+  }
 }
 
 export async function callOpenRouterChat(
@@ -546,6 +464,8 @@ export async function callOpenRouterChat(
     sleepImpl?: (ms: number) => Promise<void>;
     maxRetries?: number;
     initialBackoffMs?: number;
+    model?: string;
+    timeoutMs?: number;
   }
 ): Promise<AbyssAiResult> {
   const fetchFn = options?.fetchImpl ?? fetch;
@@ -556,28 +476,31 @@ export async function callOpenRouterChat(
     Math.max(0, options?.maxRetries ?? MAX_RATE_LIMIT_RETRIES)
   );
   const initialBackoff = options?.initialBackoffMs ?? INITIAL_BACKOFF_MS;
+  const model = options?.model?.trim() || OPENROUTER_MODEL;
+  const timeoutMs =
+    typeof options?.timeoutMs === 'number' && options.timeoutMs > 0
+      ? options.timeoutMs
+      : UPSTREAM_TIMEOUT_MS;
 
-  const body = buildOpenRouterRequestBody(request);
+  const body = buildOpenRouterRequestBody(request, model);
 
   for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+
     let response: Response;
     try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
-      try {
-        response = await fetchFn(OPENROUTER_API_ENDPOINT, {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${apiKey}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(body),
-          signal: controller.signal,
-        });
-      } finally {
-        clearTimeout(timeoutId);
-      }
+      response = await fetchFn(OPENROUTER_API_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(body),
+        signal: controller.signal,
+      });
     } catch {
+      clearTimeout(timeoutId);
       return {
         ok: false,
         status: 502,
@@ -589,28 +512,36 @@ export async function callOpenRouterChat(
     }
 
     if (response.status === 429 && attempt < maxRetries) {
+      clearTimeout(timeoutId);
       const retryAfter = parseRetryAfterMs(response.headers?.get?.('retry-after') ?? null);
       const backoffMs = retryAfter ?? initialBackoff * Math.pow(2, attempt);
+      await discardResponseBody(response);
       await sleepFn(Math.min(MAX_RETRY_AFTER_MS, backoffMs));
       continue;
     }
 
     if (!response.ok) {
-      return mapOpenRouterHttpError(response.status);
+      clearTimeout(timeoutId);
+      await discardResponseBody(response);
+      return mapOpenRouterHttpError(response.status, model);
     }
 
     let parsed: unknown;
     try {
       parsed = await response.json();
     } catch {
+      const timedOut = controller.signal.aborted;
       return {
         ok: false,
         status: 502,
-        code: 'MALFORMED_RESPONSE',
-        error:
-          'Abyss AI received a malformed response from the model provider. Please click Retry.',
+        code: timedOut ? 'NETWORK_ERROR' : 'MALFORMED_RESPONSE',
+        error: timedOut
+          ? 'OpenRouter timed out before completing the response. Please click Retry.'
+          : 'Abyss AI received a malformed response from the model provider. Please click Retry.',
         retryable: true,
       };
+    } finally {
+      clearTimeout(timeoutId);
     }
 
     const reply = extractAssistantReply(parsed);
@@ -628,13 +559,13 @@ export async function callOpenRouterChat(
     return {
       ok: true,
       reply,
-      model: OPENROUTER_MODEL,
+      model,
       provider: 'openrouter',
       isDemo: false,
     };
   }
 
-  return mapOpenRouterHttpError(429);
+  return mapOpenRouterHttpError(429, model);
 }
 
 /**
@@ -762,7 +693,7 @@ export function generateExplicitDemoReply(
 
   return {
     ok: true,
-    reply: `${levelIntro}\n\nYou are currently in **${context?.title ?? 'ABYSS Observatory'}** (${difficulty} level). ${context?.summary ?? 'You can explore 3D celestial bodies, run deterministic physics simulations, follow guided journeys, and study curated astronomy lessons.'}\n\nTo get deeper, live conversational responses tailored to any open-ended astronomy question, configure \`OPENROUTER_API_KEY\` on the server for **Meta Muse Ember 1.1** via OpenRouter.\n\n**What would you like to explore next?** Try asking about a specific celestial object, a Physics Lab simulation, or click *"Test my understanding."*`,
+    reply: `${levelIntro}\n\nYou are currently in **${context?.title ?? 'ABYSS Observatory'}** (${difficulty} level). ${context?.summary ?? 'You can explore 3D celestial bodies, run deterministic physics simulations, follow guided journeys, and study curated astronomy lessons.'}\n\nTo get deeper, live conversational responses tailored to any open-ended astronomy question, configure \`OPENROUTER_API_KEY\` on the server for **${OPENROUTER_MODEL}** via OpenRouter.\n\n**What would you like to explore next?** Try asking about a specific celestial object, a Physics Lab simulation, or click *"Test my understanding."*`,
     model: 'local-demo',
     provider: 'local-demo',
     isDemo: true,
