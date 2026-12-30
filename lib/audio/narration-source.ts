@@ -1,4 +1,5 @@
 import { getJourneyNarrationAsset } from '@/lib/audio/journey-narration-manifest';
+import { createGeneratedNarrationSource } from '@/lib/audio/narration-client';
 
 export interface NarrationGenerationRequest {
   journeyId: string;
@@ -21,20 +22,25 @@ export interface GeneratedNarrationSource {
 
 export type NarrationSource = LocalNarrationSource | GeneratedNarrationSource;
 
-/** Configured sources for a stage, in playback priority order. */
+/**
+ * Configured sources for a stage, in playback priority order: hash-verified
+ * static audio first, then cached/live TTS generated on explicit Play.
+ */
 export function getJourneyNarrationSources(
   journeyId: string,
   stageId: string
 ): NarrationSource[] {
   const asset = getJourneyNarrationAsset(journeyId, stageId);
-  if (!asset) return [];
-  return [
-    {
+  const sources: NarrationSource[] = [];
+  if (asset) {
+    sources.push({
       type: 'local',
       src: asset.src,
       narrationHash: asset.narrationHash,
-    },
-  ];
+    });
+  }
+  sources.push(createGeneratedNarrationSource());
+  return sources;
 }
 
 /**

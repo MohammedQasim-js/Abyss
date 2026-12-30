@@ -60,29 +60,39 @@ test('narration source resolution skips missing mappings and stale local audio h
   const currentHash = await hashNarrationText(chapter.narrative);
 
   const sources = getJourneyNarrationSources('into-the-abyss', 'abyss-1');
-  assert.equal(sources.length, 1);
+  assert.equal(sources.length, 2);
+  assert.equal(sources[0].type, 'local');
+  assert.equal(sources[1].type, 'generated');
   assert.deepEqual(
     findNextUsableNarrationSource(sources, 0, currentHash),
     { index: 0, source: sources[0] }
   );
   assert.equal(
-    findNextUsableNarrationSource(sources, 0, 'stale-narration-hash'),
-    null
-  );
-  assert.deepEqual(getJourneyNarrationSources('into-the-abyss', 'abyss-4'), []);
-
-  const generate = async () => new Blob(['audio']);
-  const withFallback: NarrationSource[] = [
-    ...sources,
-    { type: 'generated', generate },
-  ];
-  assert.equal(
-    findNextUsableNarrationSource(withFallback, 0, 'stale-narration-hash')
-      ?.index,
+    findNextUsableNarrationSource(sources, 0, 'stale-narration-hash')?.index,
     1
   );
+
+  const generatedOnly = getJourneyNarrationSources(
+    'into-the-abyss',
+    'abyss-4'
+  );
+  assert.equal(generatedOnly.length, 1);
+  assert.equal(generatedOnly[0].type, 'generated');
   assert.equal(
-    findNextUsableNarrationSource(withFallback, 1, currentHash)?.index,
+    findNextUsableNarrationSource(generatedOnly, 0, currentHash)?.index,
+    0
+  );
+
+  const unmappedStage = getJourneyNarrationSources('outer-giants', 'abyss-1');
+  assert.equal(unmappedStage.length, 1);
+  assert.equal(unmappedStage[0].type, 'generated');
+
+  const forcedFallback: NarrationSource[] = [
+    ...sources,
+    { type: 'generated', generate: async () => new Blob(['audio']) },
+  ];
+  assert.equal(
+    findNextUsableNarrationSource(forcedFallback, 1, currentHash)?.index,
     1
   );
 });

@@ -56,6 +56,8 @@ export function buildContentSecurityPolicy(options: {
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com data:",
     `img-src ${CSP_IMAGE_SOURCES.join(' ')}`,
+    // Journey narration plays local MP3s and generated Blob URLs from our API.
+    "media-src 'self' blob:",
     `connect-src ${connectSrc.join(' ')}`,
     "frame-src 'none'",
     "object-src 'none'",

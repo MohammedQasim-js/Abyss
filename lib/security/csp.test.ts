@@ -65,6 +65,7 @@ test('buildContentSecurityPolicy enforces nonce scripts and least-privilege prod
   assert.equal(map.get('base-uri'), "'self'");
   assert.equal(map.get('form-action'), "'self'");
   assert.equal(map.get('frame-ancestors'), "'none'");
+  assert.equal(map.get('media-src'), "'self' blob:");
   assert.equal(map.get('script-src')?.includes('unsafe-eval'), false);
   assert.equal(map.get('connect-src')?.includes('ws:'), false);
   assert.equal(map.get('connect-src')?.includes('http://localhost'), false);

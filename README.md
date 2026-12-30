@@ -58,6 +58,8 @@ Configure these in `.env` (for local development) or in your hosting platform's 
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Client & Server; set before build | For auth/cloud sync | Public anonymous / publishable key enforced by Supabase RLS. Leave unset for guest-only mode. |
 | `SUPABASE_SERVICE_ROLE_KEY` | Server runtime only | Conditional | Only needed if server-side admin helpers in `lib/supabase/admin.ts` are used; current application routes do not require it. **Never expose to browser code.** |
 | `OPENROUTER_API_KEY` | Server runtime only | For live AI Companion | Secret key used by `app/api/ai/chat/route.ts` for OpenRouter requests. Without it, the companion offers explicit Demo Mode. |
+| `NARRATION_TTS_PRIMARY_MODEL` | Server runtime only | Optional | Primary Journey narration TTS model. Only the free `fish-audio/s3-pro:free` (default) is accepted; paid IDs are ignored. |
+| `NARRATION_TTS_FALLBACK_MODEL` | Server runtime only | Optional | Fallback Journey narration TTS model. Only the free `fish-audio/s2.1-pro-free:free` (default) is accepted; paid IDs are ignored. |
 | `NASA_API_KEY` | Server runtime only | Optional | Server-only key from [api.nasa.gov](https://api.nasa.gov/) for higher APOD rate limits (defaults server-side to `DEMO_KEY`). Never prefix with `NEXT_PUBLIC_`. |
 
 Build-time catalog fetches from Supabase are skipped because all application routes render dynamically per request for the CSP nonce; production `next build` does not require network access to Supabase.
@@ -95,6 +97,7 @@ See [supabase/README.md](./supabase/README.md) for additional schema details.
 3. No single-model variable is needed. Requests send OpenRouter's native `models` priority list, all on `:free` variants: `google/gemma-4-31b-it:free`, `nvidia/nemotron-3.5-lightning:free`, then `z-ai/glm-5.3:free`. OpenRouter handles sequential fallback inside one request, and the response's `model` metadata identifies which model answered.
 4. Verify configuration via `GET /api/ai/chat` (returns `{ configured: true | false, model, demoAvailable }`, where `model` is the primary priority entry). When unconfigured or offline, users can explicitly activate **Demo Mode** inside the Companion drawer.
 5. Live chat requests are non-streaming, validate and cap request bodies, time out upstream calls, retry only bounded HTTP 429 responses with backoff, and map provider failures without exposing secrets. Model fallback cannot recover invalid API keys, malformed requests, or exhausted account-wide quotas. Assistant markdown supports headings, emphasis, lists, GFM tables, inline/block code, and safe `http(s)` links; raw HTML is skipped and markdown images are not auto-loaded.
+6. Journey narration uses `POST /api/journeys/narration` to synthesize the server-resolved canonical Narrative Scene text with Fish Audio (`fish-audio/s3-pro:free`, then `fish-audio/s2.1-pro-free:free` on eligible failures). Static hash-verified MP3s play first; otherwise generated audio is cached in the browser and requested only after the user presses Play.
 
 ---
 

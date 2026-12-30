@@ -240,6 +240,7 @@ export function useNarrationPlayback({
     }
     if (runId !== runIdRef.current) return;
 
+    let lastGeneratedErrorMessage: string | null = null;
     const attemptSource = async (startIndex: number): Promise<void> => {
       if (runId !== runIdRef.current) return;
       const match = findNextUsableNarrationSource(sources, startIndex, textHash);
@@ -247,9 +248,10 @@ export function useNarrationPlayback({
         const hadMatchingSource =
           findNextUsableNarrationSource(sources, 0, textHash) !== null;
         setErrorMessage(
-          startIndex > 0 && hadMatchingSource
-            ? 'Narration audio could not be loaded for this scene.'
-            : 'Narration audio is not available for the current scene text yet.'
+          lastGeneratedErrorMessage ??
+            (startIndex > 0 && hadMatchingSource
+              ? 'Narration audio could not be loaded for this scene.'
+              : 'Narration audio is not available for the current scene text yet.')
         );
         updateStatus('error');
         return;
@@ -281,9 +283,12 @@ export function useNarrationPlayback({
           }
           objectUrl = URL.createObjectURL(blob);
           src = objectUrl;
-        } catch {
+        } catch (error) {
           if (runId !== runIdRef.current) return;
           abortRef.current = null;
+          if (error instanceof Error && error.message.trim()) {
+            lastGeneratedErrorMessage = error.message;
+          }
           await attemptSource(index + 1);
           return;
         }
