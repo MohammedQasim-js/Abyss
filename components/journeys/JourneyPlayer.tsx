@@ -18,9 +18,11 @@ import {
   Route,
 } from 'lucide-react';
 import JourneyStageVisual from '@/components/journeys/JourneyStageVisual';
+import NarrationAudioPlayer from '@/components/journeys/NarrationAudioPlayer';
 import QuizWidget from '@/components/learning/QuizWidget';
 import { useAbyss } from '@/components/providers/AbyssProvider';
 import { useAbyssMotionPreference } from '@/components/motion/Reveal';
+import { getJourneyNarrationSources } from '@/lib/audio/narration-source';
 import { getExplorerObjectBySlug } from '@/lib/data/explorer-objects';
 import type { CosmicJourney } from '@/lib/types';
 import { cn } from '@/lib/utils';
@@ -637,6 +639,16 @@ export default function JourneyPlayer({ journey }: JourneyPlayerProps) {
                     <p className="mt-3 text-[15px] leading-[1.8] text-[#F5F4FF]/92 sm:text-base">
                       {activeStage.narrative}
                     </p>
+                    <NarrationAudioPlayer
+                      journeyId={journey.id}
+                      stageId={activeStage.id}
+                      narrationText={activeStage.narrative}
+                      sources={getJourneyNarrationSources(
+                        journey.id,
+                        activeStage.id
+                      )}
+                      paused={isPaused}
+                    />
                   </div>
                 </div>
 
