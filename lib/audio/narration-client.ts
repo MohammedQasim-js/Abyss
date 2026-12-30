@@ -2,61 +2,63 @@ import type {
   GeneratedNarrationSource,
   NarrationGenerationRequest,
 } from '@/lib/audio/narration-source';
+import {
+  ALLOWED_NARRATION_TTS_MODELS,
+  NARRATION_AUDIO_FORMAT,
+  NARRATION_DELIVERY_INSTRUCTIONS,
+  NARRATION_SYNTHESIS_SPEED,
+  NARRATION_VOICE_CONFIG,
+  isAllowedNarrationTtsModel,
+  type AllowedNarrationTtsModel,
+} from '@/lib/audio/narration-config';
+import {
+  readNarrationCache,
+  writeNarrationCache,
+  type NarrationCacheIdentity,
+} from '@/lib/audio/narration-cache';
 
 export const NARRATION_SPEECH_ENDPOINT = '/api/journeys/narration';
-const NARRATION_CACHE_NAME = 'abyss-journey-narration-v1';
-const memoryCache = new Map<string, Blob>();
 
-function getCacheKey(request: NarrationGenerationRequest): string {
-  const origin =
-    typeof location !== 'undefined' && location.origin
-      ? location.origin
-      : 'http://localhost';
-  const path = [
-    '/__abyss_narration_cache__',
-    encodeURIComponent(request.journeyId),
-    encodeURIComponent(request.stageId),
-    encodeURIComponent(request.narrationHash),
-  ].join('/');
-  return `${origin}${path}`;
+const inFlightRequests = new Map<string, Promise<Blob>>();
+
+function buildCacheIdentity(
+  request: NarrationGenerationRequest,
+  model: AllowedNarrationTtsModel
+): NarrationCacheIdentity {
+  return {
+    journeyId: request.journeyId,
+    stageId: request.stageId,
+    narrationHash: request.narrationHash,
+    model,
+    voiceConfig: NARRATION_VOICE_CONFIG,
+    synthesisSpeed: NARRATION_SYNTHESIS_SPEED,
+    format: NARRATION_AUDIO_FORMAT,
+    deliveryInstructions: NARRATION_DELIVERY_INSTRUCTIONS,
+  };
 }
 
-function canUseCacheStorage(): boolean {
-  return typeof caches !== 'undefined' && typeof caches.open === 'function';
+function buildInFlightKey(request: NarrationGenerationRequest): string {
+  return [
+    request.journeyId,
+    request.stageId,
+    request.narrationHash,
+    NARRATION_VOICE_CONFIG,
+    NARRATION_SYNTHESIS_SPEED,
+    NARRATION_AUDIO_FORMAT,
+    NARRATION_DELIVERY_INSTRUCTIONS,
+  ]
+    .map((part) => encodeURIComponent(String(part)))
+    .join('|');
 }
 
-async function readCachedNarration(key: string): Promise<Blob | null> {
-  const inMemory = memoryCache.get(key);
-  if (inMemory) return inMemory;
-  if (!canUseCacheStorage()) return null;
-  try {
-    const cache = await caches.open(NARRATION_CACHE_NAME);
-    const response = await cache.match(key);
-    if (!response) return null;
-    const blob = await response.blob();
-    if (!blob || blob.size === 0) return null;
-    memoryCache.set(key, blob);
-    return blob;
-  } catch {
-    return null;
+async function readCachedNarration(
+  request: NarrationGenerationRequest
+): Promise<Blob | null> {
+  for (const model of ALLOWED_NARRATION_TTS_MODELS) {
+    const cached = await readNarrationCache(buildCacheIdentity(request, model));
+    if (cached && cached.size > 0) return cached;
   }
-}
-
-async function writeCachedNarration(key: string, blob: Blob): Promise<void> {
-  memoryCache.set(key, blob);
-  if (!canUseCacheStorage()) return;
-  try {
-    const cache = await caches.open(NARRATION_CACHE_NAME);
-    await cache.put(
-      key,
-      new Response(blob, {
-        status: 200,
-        headers: { 'Content-Type': blob.type || 'audio/mpeg' },
-      })
-    );
-  } catch {
-    // Cache Storage may be disabled/full (private mode); playback still works.
-  }
+  return null;
 }
 
 async function readErrorMessage(response: Response): Promise<string | null> {
@@ -79,10 +81,16 @@ async function readErrorMessage(response: Response): Promise<string | null> {
   }
 }
 
+interface FetchedNarrationAudio {
+  blob: Blob;
+  model: AllowedNarrationTtsModel;
+  contentType: string;
+}
+
 async function fetchNarrationAudio(
   request: NarrationGenerationRequest,
   fetchImpl: typeof fetch
-): Promise<Blob> {
+): Promise<FetchedNarrationAudio> {
   let response: Response;
   try {
     response = await fetchImpl(NARRATION_SPEECH_ENDPOINT, {
@@ -138,11 +146,25 @@ async function fetchNarrationAudio(
     throw new Error('Narration audio did not match the current scene text.');
   }
 
+  const responseModel =
+    response.headers.get('x-narration-model')?.trim() ?? '';
+  if (!isAllowedNarrationTtsModel(responseModel)) {
+    try {
+      await response.body?.cancel();
+    } catch {
+      // Ignore cancellation errors.
+    }
+    throw new Error('Narration audio response did not identify an allowed speech model.');
+  }
+
   const rawBlob = await response.blob();
   if (!rawBlob || rawBlob.size === 0) {
     throw new Error('Narration audio returned no data.');
   }
-  return rawBlob.type ? rawBlob : new Blob([rawBlob], { type: contentType });
+  const blob = rawBlob.type
+    ? rawBlob
+    : new Blob([rawBlob], { type: contentType });
+  return { blob, model: responseModel, contentType };
 }
 
 export async function requestNarrationAudio(
@@ -152,13 +174,34 @@ export async function requestNarrationAudio(
   if (request.signal.aborted) {
     throw new DOMException('Narration request aborted.', 'AbortError');
   }
-  const cacheKey = getCacheKey(request);
-  const cached = await readCachedNarration(cacheKey);
-  if (cached) return cached;
 
-  const blob = await fetchNarrationAudio(request, fetchImpl);
-  await writeCachedNarration(cacheKey, blob);
-  return blob;
+  const cached = await readCachedNarration(request);
+  if (cached) return cached;
+  if (request.signal.aborted) {
+    throw new DOMException('Narration request aborted.', 'AbortError');
+  }
+
+  const inFlightKey = buildInFlightKey(request);
+  const pending = inFlightRequests.get(inFlightKey);
+  if (pending) return pending;
+
+  const requestPromise = (async () => {
+    const generated = await fetchNarrationAudio(request, fetchImpl);
+    await writeNarrationCache(
+      buildCacheIdentity(request, generated.model),
+      generated.blob,
+      generated.contentType
+    );
+    return generated.blob;
+  })();
+  inFlightRequests.set(inFlightKey, requestPromise);
+  try {
+    return await requestPromise;
+  } finally {
+    if (inFlightRequests.get(inFlightKey) === requestPromise) {
+      inFlightRequests.delete(inFlightKey);
+    }
+  }
 }
 
 export function createGeneratedNarrationSource(): GeneratedNarrationSource {

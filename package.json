@@ -9,6 +9,7 @@
     "start": "node .next/standalone/server.js",
     "lint": "eslint .",
     "test": "node --experimental-test-module-mocks scripts/run-unit-tests.mjs",
+    "narration:generate": "node --env-file-if-exists=.env --import ./scripts/register-test-ts-loader.mjs scripts/generate-journey-narration.mjs",
     "clean": "next clean"
   },
   "dependencies": {

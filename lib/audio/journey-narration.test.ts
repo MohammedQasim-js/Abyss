@@ -1,5 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { COSMIC_JOURNEYS } from '@/lib/data/journeys';
 import type { JourneyChapter } from '@/lib/types';
 import { hashNarrationText } from './narration-hash';
@@ -13,9 +16,19 @@ import {
   type NarrationSource,
 } from './narration-source';
 
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const blackHoleJourney = COSMIC_JOURNEYS.find(
   (journey) => journey.id === 'into-the-abyss'
 );
+
+function isMp3File(filePath: string): boolean {
+  const bytes = fs.readFileSync(filePath);
+  if (bytes.length < 3) return false;
+  if (bytes[0] === 0x49 && bytes[1] === 0x44 && bytes[2] === 0x33) {
+    return true;
+  }
+  return bytes[0] === 0xff && (bytes[1] & 0xe0) === 0xe0;
+}
 
 test('hashNarrationText returns the SHA-256 hex digest of the exact text', async () => {
   assert.equal(
@@ -28,9 +41,9 @@ test('hashNarrationText returns the SHA-256 hex digest of the exact text', async
   );
 });
 
-test('narration manifest maps the first three black-hole stages to local MP3 paths and current text hashes', async () => {
+test('narration manifest maps configured black-hole stages to verified local MP3s and current text hashes', async () => {
   assert.ok(blackHoleJourney, 'into-the-abyss journey must exist');
-  assert.equal(JOURNEY_NARRATION_ASSETS.length, 3);
+  assert.ok(JOURNEY_NARRATION_ASSETS.length >= 3);
 
   const expected = [
     ['abyss-1', '/audio/journeys/into-the-abyss/abyss-1.mp3'],
@@ -50,11 +63,35 @@ test('narration manifest maps the first three black-hole stages to local MP3 pat
     assert.equal(asset.narrationHash, await hashNarrationText(chapter.narrative));
   }
 
-  assert.equal(getJourneyNarrationAsset('into-the-abyss', 'abyss-4'), undefined);
+  for (const asset of JOURNEY_NARRATION_ASSETS) {
+    const journey = COSMIC_JOURNEYS.find((item) => item.id === asset.journeyId);
+    const chapter = journey?.chapters.find((item) => item.id === asset.stageId);
+    assert.ok(chapter, `Unknown journey stage ${asset.journeyId}/${asset.stageId}`);
+    assert.equal(
+      asset.narrationHash,
+      await hashNarrationText(chapter.narrative),
+      `Stale narration hash for ${asset.journeyId}/${asset.stageId}`
+    );
+    assert.equal(asset.src, `/audio/journeys/${asset.journeyId}/${asset.stageId}.mp3`);
+    assert.equal(asset.format, 'mp3');
+    assert.equal(asset.source, 'local');
+    assert.ok(asset.ttsModel.trim().length > 0);
+    assert.ok(asset.voiceConfig.trim().length > 0);
+    assert.ok(asset.deliveryInstructions.trim().length > 0);
+    if (asset.durationSeconds !== null) {
+      assert.ok(asset.durationSeconds > 0);
+    }
+
+    const filePath = path.join(ROOT, 'public', asset.src.replace(/^\//, ''));
+    assert.ok(fs.existsSync(filePath), `Missing local MP3 for ${asset.src}`);
+    assert.ok(fs.statSync(filePath).size > 0, `Empty local MP3 for ${asset.src}`);
+    assert.ok(isMp3File(filePath), `Not an MP3 file for ${asset.src}`);
+  }
+
   assert.equal(getJourneyNarrationAsset('outer-giants', 'abyss-1'), undefined);
 });
 
-test('narration source resolution skips missing mappings and stale local audio hashes', async () => {
+test('narration source resolution prefers local, rejects stale local hashes, and falls back to generated', async () => {
   const chapter = blackHoleJourney?.chapters.find((item) => item.id === 'abyss-1');
   assert.ok(chapter);
   const currentHash = await hashNarrationText(chapter.narrative);
@@ -67,25 +104,41 @@ test('narration source resolution skips missing mappings and stale local audio h
     findNextUsableNarrationSource(sources, 0, currentHash),
     { index: 0, source: sources[0] }
   );
-  assert.equal(
-    findNextUsableNarrationSource(sources, 0, 'stale-narration-hash')?.index,
-    1
-  );
 
+  // A stale manifest hash or changed canonical text must never play local audio.
+  const fallback = findNextUsableNarrationSource(
+    sources,
+    0,
+    'stale-narration-hash'
+  );
+  assert.equal(fallback?.index, 1);
+  assert.equal(fallback?.source.type, 'generated');
+
+  const unmappedStage = blackHoleJourney?.chapters.find(
+    (item) => !getJourneyNarrationAsset('into-the-abyss', item.id)
+  );
+  assert.ok(unmappedStage, 'Expected at least one live-only stage');
   const generatedOnly = getJourneyNarrationSources(
     'into-the-abyss',
-    'abyss-4'
+    unmappedStage.id
   );
   assert.equal(generatedOnly.length, 1);
   assert.equal(generatedOnly[0].type, 'generated');
   assert.equal(
-    findNextUsableNarrationSource(generatedOnly, 0, currentHash)?.index,
+    findNextUsableNarrationSource(
+      generatedOnly,
+      0,
+      await hashNarrationText(unmappedStage.narrative)
+    )?.index,
     0
   );
 
-  const unmappedStage = getJourneyNarrationSources('outer-giants', 'abyss-1');
-  assert.equal(unmappedStage.length, 1);
-  assert.equal(unmappedStage[0].type, 'generated');
+  const unmappedJourneyStage = getJourneyNarrationSources(
+    'outer-giants',
+    'abyss-1'
+  );
+  assert.equal(unmappedJourneyStage.length, 1);
+  assert.equal(unmappedJourneyStage[0].type, 'generated');
 
   const forcedFallback: NarrationSource[] = [
     ...sources,

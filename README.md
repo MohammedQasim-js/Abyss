@@ -97,7 +97,8 @@ See [supabase/README.md](./supabase/README.md) for additional schema details.
 3. No single-model variable is needed. Requests send OpenRouter's native `models` priority list, all on `:free` variants: `google/gemma-4-31b-it:free`, `nvidia/nemotron-3.5-lightning:free`, then `z-ai/glm-5.3:free`. OpenRouter handles sequential fallback inside one request, and the response's `model` metadata identifies which model answered.
 4. Verify configuration via `GET /api/ai/chat` (returns `{ configured: true | false, model, demoAvailable }`, where `model` is the primary priority entry). When unconfigured or offline, users can explicitly activate **Demo Mode** inside the Companion drawer.
 5. Live chat requests are non-streaming, validate and cap request bodies, time out upstream calls, retry only bounded HTTP 429 responses with backoff, and map provider failures without exposing secrets. Model fallback cannot recover invalid API keys, malformed requests, or exhausted account-wide quotas. Assistant markdown supports headings, emphasis, lists, GFM tables, inline/block code, and safe `http(s)` links; raw HTML is skipped and markdown images are not auto-loaded.
-6. Journey narration uses `POST /api/journeys/narration` to synthesize the server-resolved canonical Narrative Scene text with Fish Audio (`fish-audio/s3-pro:free`, then `fish-audio/s2.1-pro-free:free` on eligible failures). Static hash-verified MP3s play first; otherwise generated audio is cached in the browser and requested only after the user presses Play.
+6. Journey narration uses `POST /api/journeys/narration` to synthesize the server-resolved canonical Narrative Scene text with Fish Audio (`fish-audio/s3-pro:free`, then `fish-audio/s2.1-pro-free:free` on eligible failures). Source priority is hash-verified local MP3, then hash- and model-keyed IndexedDB cached MP3, then live TTS requested only after the user presses Play. The central manifest lives in `lib/audio/journey-narration-manifest.ts` (generated entries in `lib/audio/journey-narration-assets.generated.ts`).
+7. Optional static narration assets can be generated for explicitly selected stages with `npm run narration:generate -- --journey into-the-abyss --stages abyss-4` (use `--force` to replace an existing matching stage; requires server-side `OPENROUTER_API_KEY`). The utility validates MP3 output, writes `public/audio/journeys/<journey>/<stage>.mp3`, and updates the manifest hash, duration, and model metadata without committing placeholder audio.
 
 ---
 
@@ -121,6 +122,9 @@ npm run lint
 
 # Run deterministic unit/route tests (mocked OpenRouter responses)
 npm test
+
+# Generate selected static Journey narration MP3s and update the manifest
+npm run narration:generate -- --journey into-the-abyss --stages abyss-4
 
 # Run TypeScript type check
 npx next typegen && npx tsc --noEmit

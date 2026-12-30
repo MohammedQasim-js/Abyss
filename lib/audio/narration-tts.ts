@@ -1,19 +1,29 @@
-export const OPENROUTER_TTS_ENDPOINT = 'https://openrouter.ai/api/v1/audio/speech';
-export const NARRATION_TTS_PRIMARY_MODEL = 'fish-audio/s3-pro:free';
-export const NARRATION_TTS_FALLBACK_MODEL = 'fish-audio/s2.1-pro-free:free';
-export const ALLOWED_NARRATION_TTS_MODELS = [
-  NARRATION_TTS_PRIMARY_MODEL,
+import {
+  ALLOWED_NARRATION_TTS_MODELS,
+  NARRATION_AUDIO_FORMAT,
+  NARRATION_DELIVERY_INSTRUCTIONS,
+  NARRATION_PROVIDER_SLUG,
   NARRATION_TTS_FALLBACK_MODEL,
-] as const;
-export type AllowedNarrationTtsModel = (typeof ALLOWED_NARRATION_TTS_MODELS)[number];
+  NARRATION_TTS_PRIMARY_MODEL,
+  isAllowedNarrationTtsModel,
+  type AllowedNarrationTtsModel,
+} from '@/lib/audio/narration-config';
 
-export const NARRATION_PROVIDER_SLUG = 'fish-audio';
+export {
+  ALLOWED_NARRATION_TTS_MODELS,
+  NARRATION_AUDIO_FORMAT,
+  NARRATION_DELIVERY_INSTRUCTIONS,
+  NARRATION_PROVIDER_SLUG,
+  NARRATION_TTS_FALLBACK_MODEL,
+  NARRATION_TTS_PRIMARY_MODEL,
+};
+export type { AllowedNarrationTtsModel };
+
+export const OPENROUTER_TTS_ENDPOINT = 'https://openrouter.ai/api/v1/audio/speech';
 export const MAX_NARRATION_INPUT_CHARS = 4000;
 export const MAX_NARRATION_AUDIO_BYTES = 16 * 1024 * 1024;
 // Each model attempt is bounded; at most two attempts run per request.
 export const NARRATION_TTS_TIMEOUT_MS = 45000;
-export const NARRATION_DELIVERY_INSTRUCTIONS =
-  'Read the supplied text exactly as written. Use a calm, clear, engaging documentary-style astronomy narrator. Maintain measured pacing, natural pauses and clear pronunciation of scientific terms. Do not add, omit, paraphrase or alter any words.';
 
 export type NarrationTtsErrorCode =
   | 'INVALID_REQUEST'
@@ -54,13 +64,9 @@ type AttemptResult =
 interface NarrationSpeechRequestBody {
   model: AllowedNarrationTtsModel;
   input: string;
-  response_format: 'mp3';
+  response_format: typeof NARRATION_AUDIO_FORMAT;
   instructions: string;
   provider: { only: [typeof NARRATION_PROVIDER_SLUG]; allow_fallbacks: false };
-}
-
-function isAllowedModel(value: string): value is AllowedNarrationTtsModel {
-  return (ALLOWED_NARRATION_TTS_MODELS as readonly string[]).includes(value);
 }
 
 function pickConfiguredModel(
@@ -68,7 +74,7 @@ function pickConfiguredModel(
   fallback: AllowedNarrationTtsModel
 ): AllowedNarrationTtsModel {
   const trimmed = value?.trim();
-  return trimmed && isAllowedModel(trimmed) ? trimmed : fallback;
+  return trimmed && isAllowedNarrationTtsModel(trimmed) ? trimmed : fallback;
 }
 
 /**
@@ -98,7 +104,7 @@ export function buildNarrationSpeechBody(
   return {
     model,
     input: canonicalNarrative,
-    response_format: 'mp3',
+    response_format: NARRATION_AUDIO_FORMAT,
     instructions: NARRATION_DELIVERY_INSTRUCTIONS,
     // Both free Fish Audio models only expose the Fish Audio endpoint and no
     // published voice IDs, so omit `voice` and pin provider routing.
@@ -416,7 +422,9 @@ export async function synthesizeNarration(options: {
   }
 
   const configured = options.models ?? resolveNarrationTtsModels();
-  const models = configured.filter(isAllowedModel).slice(0, 2);
+  const models = configured
+    .filter(isAllowedNarrationTtsModel)
+    .slice(0, 2);
   if (models.length === 0) {
     return {
       ok: false,
