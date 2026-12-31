@@ -140,7 +140,7 @@ export default function CosmicExplorerView({
   return (
     <section
       aria-label="Cosmic Explorer 3D Observatory"
-      className="relative h-[calc(100vh-7rem)] min-h-[540px] w-full overflow-hidden bg-[#090B1B] lg:h-[calc(100vh-4rem)] lg:min-h-[600px]"
+      className="relative h-[calc(100vh-7rem)] min-h-[540px] w-full overflow-hidden bg-[#0b0f14] lg:h-[calc(100vh-4rem)] lg:min-h-[600px]"
     >
       {/* Full-bleed WebGL 3D Viewport */}
       <CosmicCanvas
@@ -159,33 +159,33 @@ export default function CosmicExplorerView({
 
       {/* Top-Left Minimal Observatory Title & Active Scene Header (no backdrop-filter over WebGL) */}
       <div className="pointer-events-none absolute top-5 left-5 z-10 max-w-md sm:left-7">
-        <p className="abyss-eyebrow drop-shadow-[0_1px_8px_rgba(1,3,10,0.95)]">
+        <p className="abyss-eyebrow drop-shadow-[0_1px_8px_rgba(5,_8,_11,0.95)]">
           {activeScene.region}
         </p>
         <h1
           data-testid="explorer-scene-title"
-          className="abyss-hero-title mt-2 text-[clamp(1.9rem,3.4vw,2.75rem)] text-[#F5F4FF] drop-shadow-[0_2px_16px_rgba(1,3,10,0.95)]"
+          className="abyss-hero-title mt-2 text-[clamp(1.9rem,3.4vw,2.75rem)] text-[#f1e9d8] drop-shadow-[0_2px_16px_rgba(5,_8,_11,0.95)]"
         >
           {activeScene.name}
         </h1>
-        <p className="mt-2 hidden text-sm leading-relaxed text-[#C9CBE0] drop-shadow-[0_1px_10px_rgba(1,3,10,0.95)] sm:block">
+        <p className="mt-2 hidden text-sm leading-relaxed text-[#c9c6b8] drop-shadow-[0_1px_10px_rgba(5,_8,_11,0.95)] sm:block">
           {activeScene.tagline}
         </p>
         <div className="pointer-events-auto mt-4 flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setDossierOpen((v) => !v)}
-            className="abyss-neumo abyss-neumo-hover inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium text-[#F5F4FF] whitespace-nowrap shrink-0"
+            className="abyss-neumo abyss-neumo-hover inline-flex items-center gap-2 rounded-[4px] px-3.5 py-2 text-xs font-medium text-[#f1e9d8] whitespace-nowrap shrink-0"
           >
-            <Info className="h-3.5 w-3.5 text-[#50C6E8]" />
+            <Info className="h-3.5 w-3.5 text-[#62c7d6]" />
             {dossierOpen ? 'Hide Object Dossier' : `Inspect ${selectedObject?.name}`}
           </button>
           <button
             type="button"
             onClick={loadExoplanetArchive}
-            className="abyss-neumo abyss-neumo-hover inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium text-[#C9CBE0] hover:text-[#F5F4FF] whitespace-nowrap shrink-0"
+            className="abyss-neumo abyss-neumo-hover inline-flex items-center gap-2 rounded-[4px] px-3.5 py-2 text-xs font-medium text-[#c9c6b8] hover:text-[#f1e9d8] whitespace-nowrap shrink-0"
           >
-            <Database className="h-3.5 w-3.5 text-[#A78BFA]" />
+            <Database className="h-3.5 w-3.5 text-[#e3a64b]" />
             NASA Exoplanet Data
           </button>
         </div>
@@ -195,18 +195,18 @@ export default function CosmicExplorerView({
       {dossierOpen && selectedObject && (
         <aside
           aria-label="Celestial Object Scientific Dossier"
-          className="absolute top-4 right-4 bottom-40 z-30 flex w-[calc(100vw-2rem)] max-w-[360px] flex-col overflow-hidden rounded-[24px] border border-white/12 bg-[#0E1126]/97 shadow-[0_40px_90px_-30px_rgba(1,3,10,0.98),0_0_60px_-34px_rgba(109,74,255,0.55)] sm:top-5 sm:right-6"
+          className="absolute top-4 right-4 bottom-40 z-30 flex w-[calc(100vw-2rem)] max-w-[360px] flex-col overflow-hidden rounded-[4px] border border-white/12 bg-[#10161d]/97 shadow-[0_40px_90px_-30px_rgba(5,_8,_11,0.98),0_0_60px_-34px_rgba(227,_166,_75,0.55)] sm:top-5 sm:right-6"
         >
-          <div className="flex items-start justify-between gap-3 border-b border-white/10 bg-gradient-to-b from-[#1D2038]/70 to-transparent px-5 py-4">
+          <div className="flex items-start justify-between gap-3 border-b border-white/10 bg-gradient-to-b from-[#1b242e]/70 to-transparent px-5 py-4">
             <div className="min-w-0">
-              <div className="flex items-center gap-2 text-xs text-[#A5A7C4]">
+              <div className="flex items-center gap-2 text-xs text-[#96a1aa]">
                 <span>{selectedObject.classification}</span>
                 <span aria-hidden="true">·</span>
-                <span className="truncate font-mono text-[11px] tracking-[0.06em] text-[#7FD8F0]">
+                <span className="truncate font-mono text-[11px] tracking-[0.06em] text-[#8ad6e2]">
                   {selectedObject.constellationOrRegion}
                 </span>
               </div>
-              <h2 className="mt-1.5 font-display text-xl font-semibold tracking-[-0.02em] text-[#F5F4FF]">
+              <h2 className="mt-1.5 font-display text-xl font-semibold tracking-[-0.02em] text-[#f1e9d8]">
                 {selectedObject.name}
               </h2>
             </div>
@@ -219,8 +219,8 @@ export default function CosmicExplorerView({
                     : `Bookmark ${selectedObject.name}`
                 }
                 onClick={() => onToggleBookmark(selectedObject.id)}
-                className={`abyss-neumo abyss-neumo-hover rounded-xl p-2 ${
-                  isBookmarked ? 'text-[#F0C377]' : 'text-[#A5A7C4] hover:text-[#F5F4FF]'
+                className={`abyss-neumo abyss-neumo-hover rounded-[4px] p-2 ${
+                  isBookmarked ? 'text-[#e9c48c]' : 'text-[#96a1aa] hover:text-[#f1e9d8]'
                 }`}
               >
                 <Bookmark className="h-4 w-4" fill={isBookmarked ? 'currentColor' : 'none'} />
@@ -229,7 +229,7 @@ export default function CosmicExplorerView({
                 type="button"
                 aria-label="Close Object Dossier"
                 onClick={() => setDossierOpen(false)}
-                className="abyss-neumo abyss-neumo-hover rounded-xl p-2 text-[#A5A7C4] hover:text-[#F5F4FF]"
+                className="abyss-neumo abyss-neumo-hover rounded-[4px] p-2 text-[#96a1aa] hover:text-[#f1e9d8]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -237,14 +237,14 @@ export default function CosmicExplorerView({
           </div>
 
           <div className="flex-1 space-y-5 overflow-y-auto px-5 py-4">
-            <p className="text-sm leading-relaxed text-[#F5F4FF]/90">
+            <p className="text-sm leading-relaxed text-[#f1e9d8]/90">
               {selectedObject.summary}
             </p>
 
             {/* Tabular Scientific Metrics Grid */}
             <div>
-              <div className="mb-2.5 flex items-center justify-between text-xs text-[#A5A7C4]">
-                <span className="font-mono text-[11px] font-medium tracking-[0.08em] text-[#F5F4FF] uppercase">
+              <div className="mb-2.5 flex items-center justify-between text-xs text-[#96a1aa]">
+                <span className="font-mono text-[11px] font-medium tracking-[0.08em] text-[#f1e9d8] uppercase">
                   Measured Parameters
                 </span>
                 <span className="font-mono text-[11px]">{selectedObject.distanceLabel}</span>
@@ -253,18 +253,18 @@ export default function CosmicExplorerView({
                 {selectedObject.metrics.map((metric) => (
                   <div
                     key={metric.label}
-                    className="abyss-neumo-inset rounded-xl px-3 py-2.5"
+                    className="abyss-neumo-inset rounded-[4px] px-3 py-2.5"
                   >
-                    <p className="text-[11px] text-[#A5A7C4]">{metric.label}</p>
-                    <p className="mt-1 font-mono text-sm font-semibold text-[#F5F4FF] tabular-nums">
+                    <p className="text-[11px] text-[#96a1aa]">{metric.label}</p>
+                    <p className="mt-1 font-mono text-sm font-semibold text-[#f1e9d8] tabular-nums">
                       {metric.value}
                       {metric.unit ? (
-                        <span className="ml-1 text-[11px] font-normal text-[#A5A7C4]">
+                        <span className="ml-1 text-[11px] font-normal text-[#96a1aa]">
                           {metric.unit}
                         </span>
                       ) : null}
                     </p>
-                    <p className="mt-0.5 text-[10px] text-[#7FD8F0]">
+                    <p className="mt-0.5 text-[10px] text-[#8ad6e2]">
                       {metric.basis === 'observed' ? 'Observed data' : 'Model-derived'}
                     </p>
                   </div>
@@ -273,28 +273,28 @@ export default function CosmicExplorerView({
             </div>
 
             <div className="space-y-2 border-t border-white/10 pt-4">
-              <h3 className="font-mono text-[11px] font-semibold tracking-[0.08em] text-[#F5F4FF] uppercase">
+              <h3 className="font-mono text-[11px] font-semibold tracking-[0.08em] text-[#f1e9d8] uppercase">
                 Astrophysical Context
               </h3>
-              <p className="text-xs leading-relaxed text-[#A5A7C4]">
+              <p className="text-xs leading-relaxed text-[#96a1aa]">
                 {selectedObject.scientificNote}
               </p>
             </div>
 
-            <div className="space-y-1.5 rounded-2xl border border-[#E5A952]/20 bg-[#E5A952]/[0.06] p-3.5">
-              <p className="text-[11px] font-medium text-[#F0C377]">
+            <div className="space-y-1.5 rounded-[6px] border border-[#e3a64b]/20 bg-[#e3a64b]/[0.06] p-3.5">
+              <p className="text-[11px] font-medium text-[#e9c48c]">
                 Visualization vs. Observation Note
               </p>
-              <p className="text-[11px] leading-relaxed text-[#A5A7C4]">
+              <p className="text-[11px] leading-relaxed text-[#96a1aa]">
                 {selectedObject.visualizationNote}
               </p>
-              <p className="pt-1 text-[11px] text-[#A5A7C4]/80">
+              <p className="pt-1 text-[11px] text-[#96a1aa]/80">
                 Source: {selectedObject.sourceCitation}
               </p>
             </div>
           </div>
 
-          <div className="flex flex-col gap-2 border-t border-white/10 bg-[#090B1B]/80 px-5 py-4">
+          <div className="flex flex-col gap-2 border-t border-white/10 bg-[#0b0f14]/80 px-5 py-4">
             {selectedObject.relatedLab && (
               <button
                 type="button"
@@ -304,7 +304,7 @@ export default function CosmicExplorerView({
                     selectedObject.relatedLab!.presetId
                   )
                 }
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#50C6E8]/35 bg-[#50C6E8]/12 px-4 py-2.5 text-xs font-medium text-[#7FD8F0] transition-colors hover:border-[#50C6E8]/60 hover:bg-[#50C6E8]/20"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-[4px] border border-[#62c7d6]/35 bg-[#62c7d6]/12 px-4 py-2.5 text-xs font-medium text-[#8ad6e2] transition-colors hover:border-[#62c7d6]/60 hover:bg-[#62c7d6]/20"
               >
                 <FlaskConical className="h-3.5 w-3.5" />
                 {selectedObject.relatedLab.label}
@@ -313,7 +313,7 @@ export default function CosmicExplorerView({
             <button
               type="button"
               onClick={handleAskAboutObject}
-              className="abyss-liquid inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold text-white"
+              className="abyss-liquid inline-flex w-full items-center justify-center gap-2 rounded-[4px] px-4 py-2.5 text-xs font-semibold text-white"
             >
               <MessageSquare className="h-3.5 w-3.5" />
               Ask Companion about {selectedObject.name}
@@ -327,16 +327,16 @@ export default function CosmicExplorerView({
         <div
           role="dialog"
           aria-label="NASA Exoplanet Archive Telemetry"
-          className="absolute inset-0 z-30 flex items-center justify-center bg-[#090B1B]/85 p-4"
+          className="absolute inset-0 z-30 flex items-center justify-center bg-[#0b0f14]/85 p-4"
         >
-          <div className="flex max-h-[82vh] w-full max-w-3xl flex-col overflow-hidden rounded-[26px] border border-white/12 bg-[#101329] shadow-[0_50px_120px_-36px_rgba(1,3,10,0.98),0_0_80px_-40px_rgba(109,74,255,0.5)]">
-            <div className="flex items-center justify-between gap-4 border-b border-white/10 bg-gradient-to-b from-[#1D2038]/70 to-transparent px-6 py-4">
+          <div className="flex max-h-[82vh] w-full max-w-3xl flex-col overflow-hidden rounded-[4px] border border-white/12 bg-[#11171e] shadow-[0_50px_120px_-36px_rgba(5,_8,_11,0.98),0_0_80px_-40px_rgba(227,_166,_75,0.5)]">
+            <div className="flex items-center justify-between gap-4 border-b border-white/10 bg-gradient-to-b from-[#1b242e]/70 to-transparent px-6 py-4">
               <div>
                 <p className="abyss-eyebrow">NASA Archive Telemetry</p>
-                <h2 className="mt-2 font-display text-xl font-semibold tracking-[-0.02em] text-[#F5F4FF]">
+                <h2 className="mt-2 font-display text-xl font-semibold tracking-[-0.02em] text-[#f1e9d8]">
                   Confirmed Exoplanet Archive
                 </h2>
-                <p className="mt-1 text-xs text-[#A5A7C4]">
+                <p className="mt-1 text-xs text-[#96a1aa]">
                   {exoSourceLabel || 'Querying NASA Exoplanet Archive (Caltech/IPAC)...'}
                 </p>
               </div>
@@ -344,7 +344,7 @@ export default function CosmicExplorerView({
                 type="button"
                 aria-label="Close Exoplanet Archive"
                 onClick={() => setArchiveOpen(false)}
-                className="abyss-neumo abyss-neumo-hover shrink-0 rounded-xl p-2 text-[#A5A7C4] hover:text-[#F5F4FF]"
+                className="abyss-neumo abyss-neumo-hover shrink-0 rounded-[4px] p-2 text-[#96a1aa] hover:text-[#f1e9d8]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -352,20 +352,20 @@ export default function CosmicExplorerView({
 
             <div className="flex-1 overflow-auto p-6">
               {exoLoading && (
-                <p className="py-10 text-center text-sm text-[#A5A7C4]">
+                <p className="py-10 text-center text-sm text-[#96a1aa]">
                   Retrieving confirmed planetary system parameters...
                 </p>
               )}
               {exoError && (
-                <p className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-200">
+                <p className="rounded-[6px] border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-200">
                   {exoError}
                 </p>
               )}
               {!exoLoading && !exoError && exoplanets.length > 0 && (
-                <div className="abyss-neumo-inset overflow-x-auto rounded-[18px]">
+                <div className="abyss-neumo-inset overflow-x-auto rounded-[4px]">
                   <table className="w-full border-collapse text-left text-xs">
                     <thead>
-                      <tr className="border-b border-white/10 bg-[#0D1024]/80 font-mono text-[11px] text-[#A5A7C4]">
+                      <tr className="border-b border-white/10 bg-[#0f151b]/80 font-mono text-[11px] text-[#96a1aa]">
                         <th className="py-3 pr-4 pl-4 font-medium">Planet</th>
                         <th className="py-3 pr-4 font-medium">Period (d)</th>
                         <th className="py-3 pr-4 font-medium">Orbit (AU)</th>
@@ -375,13 +375,13 @@ export default function CosmicExplorerView({
                         <th className="py-3 pr-4 font-medium">Year</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/8 font-mono tabular-nums text-[#F5F4FF]">
+                    <tbody className="divide-y divide-white/8 font-mono tabular-nums text-[#f1e9d8]">
                       {exoplanets.map((p) => (
-                        <tr key={p.name} className="transition-colors hover:bg-[#17182B]/70">
-                          <td className="py-3 pr-4 pl-4 font-sans font-medium text-[#F5F4FF]">
+                        <tr key={p.name} className="transition-colors hover:bg-[#151c24]/70">
+                          <td className="py-3 pr-4 pl-4 font-sans font-medium text-[#f1e9d8]">
                             {p.name}
                           </td>
-                          <td className="py-3 pr-4 text-[#7FD8F0]">
+                          <td className="py-3 pr-4 text-[#8ad6e2]">
                             {p.orbitalPeriodDays.toFixed(2)}
                           </td>
                           <td className="py-3 pr-4">
@@ -393,10 +393,10 @@ export default function CosmicExplorerView({
                           <td className="py-3 pr-4">
                             {p.equilibriumTempK !== null ? `${p.equilibriumTempK}` : '—'}
                           </td>
-                          <td className="py-3 pr-4 font-sans text-[#A5A7C4]">
+                          <td className="py-3 pr-4 font-sans text-[#96a1aa]">
                             {p.discoveryMethod}
                           </td>
-                          <td className="py-3 pr-4 text-[#A5A7C4]">{p.discoveryYear}</td>
+                          <td className="py-3 pr-4 text-[#96a1aa]">{p.discoveryYear}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -414,29 +414,29 @@ export default function CosmicExplorerView({
           type="button"
           onClick={() => setDockExpanded((prev) => !prev)}
           aria-expanded={dockExpanded}
-          className="pointer-events-auto mb-1.5 inline-flex items-center gap-1.5 rounded-t-xl border border-b-0 border-white/12 bg-[#101329]/96 px-4 py-1.5 text-[11px] font-medium text-[#C9CBE0] shadow-[0_-10px_30px_-18px_rgba(1,3,10,0.9)] transition-colors hover:text-white"
+          className="pointer-events-auto mb-1.5 inline-flex items-center gap-1.5 rounded-t-xl border border-b-0 border-white/12 bg-[#11171e]/96 px-4 py-1.5 text-[11px] font-medium text-[#c9c6b8] shadow-[0_-10px_30px_-18px_rgba(5,_8,_11,0.9)] transition-colors hover:text-white"
         >
           {dockExpanded ? (
             <>
-              <ChevronDown className="h-3.5 w-3.5 text-[#50C6E8]" />
+              <ChevronDown className="h-3.5 w-3.5 text-[#62c7d6]" />
               Hide Controls
             </>
           ) : (
             <>
-              <ChevronUp className="h-3.5 w-3.5 text-[#50C6E8]" />
+              <ChevronUp className="h-3.5 w-3.5 text-[#62c7d6]" />
               Show Controls
             </>
           )}
         </button>
 
         {dockExpanded && (
-          <div className="pointer-events-auto w-full max-w-[820px] rounded-[22px] border border-white/12 bg-[#101329]/96 px-4 py-3.5 shadow-[0_30px_70px_-24px_rgba(1,3,10,0.98),0_0_50px_-30px_rgba(109,74,255,0.5)]">
+          <div className="pointer-events-auto w-full max-w-[820px] rounded-[4px] border border-white/12 bg-[#11171e]/96 px-4 py-3.5 shadow-[0_30px_70px_-24px_rgba(5,_8,_11,0.98),0_0_50px_-30px_rgba(227,_166,_75,0.5)]">
             {/* Row 1: Scene Environment Selector + Playback/Camera Controls */}
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div
                 role="group"
                 aria-label="3D Celestial Environments"
-                className="abyss-neumo-inset flex flex-wrap items-center gap-1 rounded-[14px] p-1"
+                className="abyss-neumo-inset flex flex-wrap items-center gap-1 rounded-[3px] p-1"
               >
                 {SCENE_ENVIRONMENTS.map((env) => {
                   const active = env.id === activeSceneId;
@@ -446,10 +446,10 @@ export default function CosmicExplorerView({
                       type="button"
                       aria-pressed={active}
                       onClick={() => onChangeScene(env.id, env.defaultFocusId)}
-                      className={`rounded-[10px] px-3 py-1.5 text-xs font-medium transition-all duration-200 whitespace-nowrap shrink-0 ${
+                      className={`rounded-[3px] px-3 py-1.5 text-xs font-medium transition-all duration-200 whitespace-nowrap shrink-0 ${
                         active
-                          ? 'abyss-liquid text-[#F5F4FF]'
-                          : 'text-[#A5A7C4] hover:bg-[#17182B] hover:text-[#F5F4FF]'
+                          ? 'abyss-liquid text-[#f1e9d8]'
+                          : 'text-[#96a1aa] hover:bg-[#151c24] hover:text-[#f1e9d8]'
                       }`}
                     >
                       {env.shortName}
@@ -471,12 +471,12 @@ export default function CosmicExplorerView({
                         : 'Resume orbital motion'
                   }
                   title={reducedMotion ? 'Auto-motion reduced. Drag to orbit manually.' : undefined}
-                  className="abyss-neumo abyss-neumo-hover inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-medium text-[#F5F4FF] whitespace-nowrap shrink-0 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="abyss-neumo abyss-neumo-hover inline-flex items-center gap-1.5 rounded-[4px] px-2.5 py-1.5 text-xs font-medium text-[#f1e9d8] whitespace-nowrap shrink-0 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {isPlaying && !reducedMotion ? (
-                    <Pause className="h-3.5 w-3.5 text-[#50C6E8]" />
+                    <Pause className="h-3.5 w-3.5 text-[#62c7d6]" />
                   ) : (
-                    <Play className="h-3.5 w-3.5 text-[#50C6E8]" />
+                    <Play className="h-3.5 w-3.5 text-[#62c7d6]" />
                   )}
                   {reducedMotion ? 'Reduced' : isPlaying ? 'Pause' : 'Play'}
                 </button>
@@ -487,7 +487,7 @@ export default function CosmicExplorerView({
                     setTimeScale((prev) => (prev === 0.5 ? 1 : prev === 1 ? 2.5 : 0.5))
                   }
                   aria-label="Cycle orbital speed"
-                  className="abyss-neumo abyss-neumo-hover rounded-xl px-2.5 py-1.5 font-mono text-xs text-[#7FD8F0] tabular-nums whitespace-nowrap shrink-0"
+                  className="abyss-neumo abyss-neumo-hover rounded-[4px] px-2.5 py-1.5 font-mono text-xs text-[#8ad6e2] tabular-nums whitespace-nowrap shrink-0"
                 >
                   {timeScale}×
                 </button>
@@ -496,7 +496,7 @@ export default function CosmicExplorerView({
                   type="button"
                   onClick={() => setShowOrbits((v) => !v)}
                   aria-label={showOrbits ? 'Hide orbital paths' : 'Show orbital paths'}
-                  className="abyss-neumo abyss-neumo-hover inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs text-[#C9CBE0] hover:text-[#F5F4FF] whitespace-nowrap shrink-0"
+                  className="abyss-neumo abyss-neumo-hover inline-flex items-center gap-1 rounded-[4px] px-2.5 py-1.5 text-xs text-[#c9c6b8] hover:text-[#f1e9d8] whitespace-nowrap shrink-0"
                 >
                   {showOrbits ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
                   Orbits
@@ -506,7 +506,7 @@ export default function CosmicExplorerView({
                   type="button"
                   onClick={() => setResetCameraTrigger((n) => n + 1)}
                   aria-label="Reset 3D camera"
-                  className="abyss-neumo abyss-neumo-hover inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs text-[#C9CBE0] hover:text-[#F5F4FF] whitespace-nowrap shrink-0"
+                  className="abyss-neumo abyss-neumo-hover inline-flex items-center gap-1 rounded-[4px] px-2.5 py-1.5 text-xs text-[#c9c6b8] hover:text-[#f1e9d8] whitespace-nowrap shrink-0"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   Reset
@@ -517,7 +517,7 @@ export default function CosmicExplorerView({
             {/* Row 2: Focusable Objects in Current Scene + Scientific Scale Note */}
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="mr-1 font-mono text-[10px] tracking-[0.08em] text-[#A5A7C4] uppercase">Focus body:</span>
+                <span className="mr-1 font-mono text-[10px] tracking-[0.08em] text-[#96a1aa] uppercase">Focus body:</span>
                 {sceneObjects.map((obj) => {
                   const isSelected = obj.id === selectedObject?.id;
                   return (
@@ -525,10 +525,10 @@ export default function CosmicExplorerView({
                       key={obj.id}
                       type="button"
                       onClick={() => handleSelectAndFocus(obj.id, true)}
-                      className={`rounded-lg border px-2.5 py-1 text-xs transition-all duration-200 whitespace-nowrap shrink-0 ${
+                      className={`rounded-[3px] border px-2.5 py-1 text-xs transition-all duration-200 whitespace-nowrap shrink-0 ${
                         isSelected
-                          ? 'border-[#50C6E8]/60 bg-[#50C6E8]/15 font-medium text-[#F5F4FF] shadow-[0_0_18px_-8px_rgba(80,198,232,0.7)]'
-                          : 'border-[#A5A7C4]/15 bg-[#090B1B]/70 text-[#A5A7C4] hover:border-[#A78BFA]/40 hover:text-[#F5F4FF]'
+                          ? 'border-[#62c7d6]/60 bg-[#62c7d6]/15 font-medium text-[#f1e9d8] shadow-[0_0_18px_-8px_rgba(98,_199,_214,0.7)]'
+                          : 'border-[#96a1aa]/15 bg-[#0b0f14]/70 text-[#96a1aa] hover:border-[#e3a64b]/40 hover:text-[#f1e9d8]'
                       }`}
                     >
                       {obj.name}
@@ -537,7 +537,7 @@ export default function CosmicExplorerView({
                 })}
               </div>
 
-              <p className="hidden max-w-md truncate text-[11px] text-[#A5A7C4]/80 lg:block">
+              <p className="hidden max-w-md truncate text-[11px] text-[#96a1aa]/80 lg:block">
                 {activeScene.scaleDisclaimer}
               </p>
             </div>

@@ -28,27 +28,27 @@ function SimulationStageSkeleton({ label }: { label: string }) {
       role="status"
       aria-live="polite"
       aria-label={label}
-      className="abyss-glass-flat relative flex min-h-[380px] w-full flex-col items-center justify-center gap-4 overflow-hidden rounded-[22px] p-6 text-center"
+      className="abyss-glass-flat relative flex min-h-[380px] w-full flex-col items-center justify-center gap-4 overflow-hidden rounded-[4px] p-6 text-center"
     >
       <div
         aria-hidden="true"
         className="abyss-grid-lines pointer-events-none absolute inset-0 opacity-50"
       />
-      <span className="relative flex h-14 w-14 items-center justify-center rounded-2xl border border-[#50C6E8]/25 bg-[#50C6E8]/10 text-[#50C6E8] shadow-[0_0_36px_-8px_rgba(80,198,232,0.55)]">
+      <span className="relative flex h-14 w-14 items-center justify-center rounded-[6px] border border-[#62c7d6]/25 bg-[#62c7d6]/10 text-[#62c7d6] shadow-[0_0_36px_-8px_rgba(98,_199,_214,0.55)]">
         <RefreshCw className="h-5 w-5 animate-spin" aria-hidden="true" />
       </span>
       <div className="relative space-y-1.5">
-        <p className="font-mono text-xs tracking-[0.06em] text-[#F5F4FF]">{label}</p>
-        <p className="font-mono text-[10px] tracking-[0.18em] text-[#A5A7C4] uppercase">
+        <p className="font-mono text-xs tracking-[0.06em] text-[#f1e9d8]">{label}</p>
+        <p className="font-mono text-[10px] tracking-[0.18em] text-[#96a1aa] uppercase">
           Compiling deterministic solver
         </p>
       </div>
       <div className="relative flex w-full max-w-[260px] flex-col gap-2" aria-hidden="true">
-        <div className="h-1.5 w-full animate-pulse overflow-hidden rounded-full bg-[#50C6E8]/10">
-          <div className="h-full w-2/3 animate-pulse rounded-full bg-gradient-to-r from-[#6D4AFF]/70 via-[#A78BFA]/60 to-[#50C6E8]/70" />
+        <div className="h-1.5 w-full animate-pulse overflow-hidden rounded-full bg-[#62c7d6]/10">
+          <div className="h-full w-2/3 animate-pulse rounded-full bg-gradient-to-r from-[#e3a64b]/70 via-[#e3a64b]/60 to-[#62c7d6]/70" />
         </div>
-        <div className="h-1.5 w-4/5 animate-pulse rounded-full bg-[#A5A7C4]/10" />
-        <div className="h-1.5 w-3/5 animate-pulse rounded-full bg-[#A5A7C4]/10" />
+        <div className="h-1.5 w-4/5 animate-pulse rounded-full bg-[#96a1aa]/10" />
+        <div className="h-1.5 w-3/5 animate-pulse rounded-full bg-[#96a1aa]/10" />
       </div>
     </div>
   );
@@ -333,7 +333,7 @@ function ControlSlider({
   children: React.ReactNode;
 }) {
   return (
-    <div className="abyss-neumo-inset rounded-2xl px-3.5 py-3 transition-shadow duration-300 focus-within:shadow-[inset_0_2px_6px_rgba(3,5,14,0.5),0_0_0_1px_rgba(80,198,232,0.22)]">
+    <div className="abyss-neumo-inset rounded-[6px] px-3.5 py-3 transition-shadow duration-300 focus-within:shadow-[inset_0_2px_6px_rgba(5,_8,_11,0.5),0_0_0_1px_rgba(98,_199,_214,0.22)]">
       <div className="flex items-center justify-between gap-3 text-xs">
         <GlassTooltip
           content={tooltip}
@@ -341,27 +341,27 @@ function ControlSlider({
           className="w-[220px] max-w-[calc(100vw-1.5rem)] text-left leading-relaxed whitespace-normal"
         >
           <span className="inline-flex items-center gap-1.5">
-            <label htmlFor={id} className="cursor-help text-[#F5F4FF]">
+            <label htmlFor={id} className="cursor-help text-[#f1e9d8]">
               {label}
             </label>
             <button
               type="button"
               aria-label={`Explain ${label}`}
-              className="inline-flex h-4 w-4 items-center justify-center rounded-full text-[#A5A7C4]/70 transition-colors hover:text-[#50C6E8] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#50C6E8]"
+              className="inline-flex h-4 w-4 items-center justify-center rounded-full text-[#96a1aa]/70 transition-colors hover:text-[#62c7d6] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#62c7d6]"
             >
               <Info className="h-3 w-3" aria-hidden="true" />
             </button>
           </span>
         </GlassTooltip>
-        <span className="shrink-0 font-mono text-[#50C6E8] tabular-nums">
+        <span className="shrink-0 font-mono text-[#62c7d6] tabular-nums">
           <AnimatedValue valueKey={valueKey}>{valueLabel}</AnimatedValue>
         </span>
       </div>
       {children}
       {(minLabel !== undefined || midLabel !== undefined || maxLabel !== undefined) && (
-        <div className="mt-0.5 flex flex-wrap justify-between gap-x-2 font-mono text-[10px] text-[#A5A7C4]/75">
+        <div className="mt-0.5 flex flex-wrap justify-between gap-x-2 font-mono text-[10px] text-[#96a1aa]/75">
           <span>{minLabel}</span>
-          {midLabel !== undefined && <span className="text-[#A5A7C4]/85">{midLabel}</span>}
+          {midLabel !== undefined && <span className="text-[#96a1aa]/85">{midLabel}</span>}
           <span>{maxLabel}</span>
         </div>
       )}
@@ -375,7 +375,7 @@ function MetricCard({
   value,
   unit,
   sub,
-  accent = 'text-[#F5F4FF]',
+  accent = 'text-[#f1e9d8]',
   subClassName,
   mono = true,
   animated = true,
@@ -395,15 +395,15 @@ function MetricCard({
   return (
     <div
       className={cn(
-        'abyss-card group relative overflow-hidden rounded-[20px] p-4 transition-colors duration-300 hover:border-[#50C6E8]/25',
+        'abyss-card group relative overflow-hidden rounded-[4px] p-4 transition-colors duration-300 hover:border-[#62c7d6]/25',
         className
       )}
     >
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#50C6E8]/45 to-transparent opacity-60"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#62c7d6]/45 to-transparent opacity-60"
       />
-      <p className="font-mono text-[10px] leading-snug tracking-[0.08em] text-[#A5A7C4] uppercase">
+      <p className="font-mono text-[10px] leading-snug tracking-[0.08em] text-[#96a1aa] uppercase">
         {label}
       </p>
       <p
@@ -414,12 +414,12 @@ function MetricCard({
         )}
       >
         <AnimatedValue valueKey={animated ? (valueText ?? label) : undefined}>{value}</AnimatedValue>
-        {unit && <span className="ml-1.5 text-xs font-normal text-[#A5A7C4]">{unit}</span>}
+        {unit && <span className="ml-1.5 text-xs font-normal text-[#96a1aa]">{unit}</span>}
       </p>
       {sub && (
         <p
           className={cn(
-            'mt-1 font-mono text-[11px] leading-snug text-[#A5A7C4] tabular-nums',
+            'mt-1 font-mono text-[11px] leading-snug text-[#96a1aa] tabular-nums',
             subClassName
           )}
         >
@@ -445,16 +445,16 @@ class StageErrorBoundary extends React.Component<
       return (
         <div
           role="alert"
-          className="flex min-h-[340px] w-full flex-col items-center justify-center gap-3 rounded-[22px] border border-rose-400/25 bg-[#0B0E20]/80 p-6 text-center"
+          className="flex min-h-[340px] w-full flex-col items-center justify-center gap-3 rounded-[4px] border border-rose-400/25 bg-[#0e141a]/80 p-6 text-center"
         >
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-500/12 text-rose-300">
+          <span className="flex h-12 w-12 items-center justify-center rounded-[6px] bg-rose-500/12 text-rose-300">
             <AlertTriangle className="h-5 w-5" aria-hidden="true" />
           </span>
           <div className="space-y-1">
-            <p className="font-display text-base font-semibold text-[#F5F4FF]">
+            <p className="font-display text-base font-semibold text-[#f1e9d8]">
               {this.props.labTitle} visualization could not load
             </p>
-            <p className="max-w-md text-xs leading-relaxed text-[#A5A7C4]">
+            <p className="max-w-md text-xs leading-relaxed text-[#96a1aa]">
               The deterministic solver is still available. Retry the visualization or switch
               instruments from the catalogue bar.
             </p>
@@ -462,9 +462,9 @@ class StageErrorBoundary extends React.Component<
           <button
             type="button"
             onClick={() => this.setState({ hasError: false })}
-            className="abyss-neumo abyss-neumo-hover inline-flex h-10 items-center gap-2 rounded-xl px-4 text-xs font-medium text-[#F5F4FF]"
+            className="abyss-neumo abyss-neumo-hover inline-flex h-10 items-center gap-2 rounded-[4px] px-4 text-xs font-medium text-[#f1e9d8]"
           >
-            <RefreshCw className="h-3.5 w-3.5 text-[#50C6E8]" aria-hidden="true" />
+            <RefreshCw className="h-3.5 w-3.5 text-[#62c7d6]" aria-hidden="true" />
             <span>Retry Visualization</span>
           </button>
         </div>
@@ -843,15 +843,15 @@ export default function PhysicsLabView({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
-        <div className="abyss-animate-glow absolute top-56 -left-24 h-80 w-80 rounded-full bg-[#6D4AFF]/16 blur-[120px]" />
-        <div className="absolute top-24 right-0 h-72 w-72 rounded-full bg-[#50C6E8]/10 blur-[110px]" />
+        <div className="abyss-animate-glow absolute top-56 -left-24 h-80 w-80 rounded-full bg-[#e3a64b]/16 blur-[120px]" />
+        <div className="absolute top-24 right-0 h-72 w-72 rounded-full bg-[#62c7d6]/10 blur-[110px]" />
       </div>
 
       {/* Observatory Instrument Header & Module Switcher */}
-      <div className="abyss-card relative isolate flex flex-col gap-5 overflow-hidden rounded-[28px] px-5 py-5 sm:px-6">
+      <div className="abyss-card relative isolate flex flex-col gap-5 overflow-hidden rounded-[4px] px-5 py-5 sm:px-6">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -right-16 -z-10 h-56 w-56 rounded-full bg-[#6D4AFF]/14 blur-[90px]"
+          className="pointer-events-none absolute -top-24 -right-16 -z-10 h-56 w-56 rounded-full bg-[#e3a64b]/14 blur-[90px]"
         />
         <div className="relative flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0 max-w-3xl space-y-3">
@@ -859,7 +859,7 @@ export default function PhysicsLabView({
               <button
                 type="button"
                 onClick={onBackToLanding}
-                className="abyss-neumo abyss-neumo-hover inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-[#A5A7C4] transition-colors hover:text-[#F5F4FF]"
+                className="abyss-neumo abyss-neumo-hover inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-[#96a1aa] transition-colors hover:text-[#f1e9d8]"
               >
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>All Physics Lab Simulations</span>
@@ -867,30 +867,30 @@ export default function PhysicsLabView({
             )}
 
             <div>
-              <p className="font-mono text-[11px] tracking-[0.18em] text-[#50C6E8] uppercase">
+              <p className="font-mono text-[11px] tracking-[0.18em] text-[#62c7d6] uppercase">
                 Instrument 0{activeModuleIndex >= 0 ? activeModuleIndex + 1 : 1} / 0
                 {PHYSICS_LAB_MODULES.length} · {activeModuleMeta.difficulty} ·{' '}
                 {activeModuleMeta.subtitle}
               </p>
-              <h1 className="abyss-hero-title mt-2 text-[clamp(1.7rem,3vw,2.4rem)] text-[#F5F4FF]">
+              <h1 className="abyss-hero-title mt-2 text-[clamp(1.7rem,3vw,2.4rem)] text-[#f1e9d8]">
                 {activeModuleMeta.title}
               </h1>
-              <p className="mt-2 max-w-2xl text-xs leading-relaxed text-[#A5A7C4] sm:text-sm">
+              <p className="mt-2 max-w-2xl text-xs leading-relaxed text-[#96a1aa] sm:text-sm">
                 {activeModuleMeta.teaches}
               </p>
             </div>
           </div>
 
-          <div className="abyss-neumo-inset hidden shrink-0 rounded-2xl px-4 py-3 text-right sm:block">
-            <p className="font-mono text-[10px] tracking-[0.16em] text-[#A5A7C4] uppercase">
+          <div className="abyss-neumo-inset hidden shrink-0 rounded-[6px] px-4 py-3 text-right sm:block">
+            <p className="font-mono text-[10px] tracking-[0.16em] text-[#96a1aa] uppercase">
               Active solver
             </p>
-            <p className="mt-1 font-mono text-xs text-[#50C6E8]">{annotation.solver}</p>
-            <p className="mt-1 font-mono text-[10px] text-[#A5A7C4]/75">{annotation.frame}</p>
+            <p className="mt-1 font-mono text-xs text-[#62c7d6]">{annotation.solver}</p>
+            <p className="mt-1 font-mono text-[10px] text-[#96a1aa]/75">{annotation.frame}</p>
           </div>
         </div>
 
-        <div className="relative flex flex-wrap items-center justify-between gap-3 border-t border-[#A5A7C4]/12 pt-4">
+        <div className="relative flex flex-wrap items-center justify-between gap-3 border-t border-[#96a1aa]/12 pt-4">
           <div
             role="group"
             aria-label="Physics Simulation Modules"
@@ -912,7 +912,7 @@ export default function PhysicsLabView({
               );
             })}
           </div>
-          <span className="abyss-pill hidden rounded-full px-3 py-1.5 font-mono text-[10px] text-[#A5A7C4] lg:inline-flex">
+          <span className="abyss-pill hidden rounded-full px-3 py-1.5 font-mono text-[10px] text-[#96a1aa] lg:inline-flex">
             {activeModuleMeta.durationLabel}
           </span>
         </div>
@@ -926,20 +926,20 @@ export default function PhysicsLabView({
             ref={stageShellRef}
             data-stage-shell=""
             data-stage-fullscreen={isFullscreen ? 'true' : 'false'}
-            className="abyss-stage-shell abyss-glass relative isolate scroll-mt-24 rounded-[28px] p-2.5 transition-shadow duration-300 sm:p-3"
+            className="abyss-stage-shell abyss-glass relative isolate scroll-mt-24 rounded-[4px] p-2.5 transition-shadow duration-300 sm:p-3"
           >
             {/* Stage HUD Header */}
             <div className="flex flex-wrap items-center justify-between gap-2 px-2 pt-1 pb-2.5">
               <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
-                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.16em] text-[#7FD8F0] uppercase">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.16em] text-[#8ad6e2] uppercase">
                   <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
                     {isStageRunning && (
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#50C6E8] opacity-60" />
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#62c7d6] opacity-60" />
                     )}
                     <span
                       className={cn(
                         'relative inline-flex h-1.5 w-1.5 rounded-full',
-                        isStageRunning ? 'bg-[#50C6E8]' : 'bg-[#E5A952]'
+                        isStageRunning ? 'bg-[#62c7d6]' : 'bg-[#e3a64b]'
                       )}
                     />
                   </span>
@@ -949,8 +949,8 @@ export default function PhysicsLabView({
                   className={cn(
                     'rounded-full border px-2 py-0.5 font-mono text-[10px] whitespace-nowrap',
                     isPlaybackLab && !isStageRunning
-                      ? 'border-[#E5A952]/35 bg-[#E5A952]/10 text-[#E5A952]'
-                      : 'border-[#50C6E8]/25 bg-[#50C6E8]/08 text-[#7FD8F0]'
+                      ? 'border-[#e3a64b]/35 bg-[#e3a64b]/10 text-[#e3a64b]'
+                      : 'border-[#62c7d6]/25 bg-[#62c7d6]/08 text-[#8ad6e2]'
                   )}
                 >
                   {stageStatusLabel}
@@ -958,7 +958,7 @@ export default function PhysicsLabView({
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="hidden font-mono text-[10px] tracking-[0.12em] text-[#A5A7C4] uppercase sm:inline">
+                <span className="hidden font-mono text-[10px] tracking-[0.12em] text-[#96a1aa] uppercase sm:inline">
                   {annotation.frame}
                 </span>
                 <button
@@ -971,12 +971,12 @@ export default function PhysicsLabView({
                       : 'Enter fullscreen simulation view'
                   }
                   title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen stage'}
-                  className="abyss-neumo abyss-neumo-hover inline-flex h-9 items-center gap-1.5 rounded-xl px-3 text-[11px] font-medium whitespace-nowrap text-[#F5F4FF]"
+                  className="abyss-neumo abyss-neumo-hover inline-flex h-9 items-center gap-1.5 rounded-[4px] px-3 text-[11px] font-medium whitespace-nowrap text-[#f1e9d8]"
                 >
                   {isFullscreen ? (
-                    <Minimize2 className="h-3.5 w-3.5 text-[#50C6E8]" aria-hidden="true" />
+                    <Minimize2 className="h-3.5 w-3.5 text-[#62c7d6]" aria-hidden="true" />
                   ) : (
-                    <Maximize2 className="h-3.5 w-3.5 text-[#50C6E8]" aria-hidden="true" />
+                    <Maximize2 className="h-3.5 w-3.5 text-[#62c7d6]" aria-hidden="true" />
                   )}
                   <span className="hidden sm:inline">
                     {isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
@@ -986,7 +986,7 @@ export default function PhysicsLabView({
             </div>
 
             {/* Interactive Simulation Stage */}
-            <div className="abyss-stage-viewport relative overflow-hidden rounded-[22px]">
+            <div className="abyss-stage-viewport relative overflow-hidden rounded-[4px]">
               <StageErrorBoundary key={activeLabId} labTitle={activeModuleMeta.title}>
                 {activeLabId === 'orbital' && (
                   <OrbitalDynamicsCanvas
@@ -1025,12 +1025,12 @@ export default function PhysicsLabView({
             </div>
 
             {/* Scientific Annotation Footer */}
-            <div className="abyss-stage-annotation flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-2 pt-3 pb-1 text-[11px] leading-snug text-[#A5A7C4]">
+            <div className="abyss-stage-annotation flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-2 pt-3 pb-1 text-[11px] leading-snug text-[#96a1aa]">
               <span className="inline-flex items-center gap-1.5">
-                <Info className="h-3.5 w-3.5 shrink-0 text-[#50C6E8]" aria-hidden="true" />
+                <Info className="h-3.5 w-3.5 shrink-0 text-[#62c7d6]" aria-hidden="true" />
                 <span>{activeModuleMeta.modelSummary}</span>
               </span>
-              <span className="font-mono text-[#7FD8F0]/90">{annotation.formula}</span>
+              <span className="font-mono text-[#8ad6e2]/90">{annotation.formula}</span>
             </div>
           </div>
 
@@ -1041,7 +1041,7 @@ export default function PhysicsLabView({
                 <Activity className="h-3.5 w-3.5" aria-hidden="true" />
                 Deterministic Readouts
               </p>
-              <span className="font-mono text-[10px] tracking-[0.1em] text-[#A5A7C4]/70 uppercase">
+              <span className="font-mono text-[10px] tracking-[0.1em] text-[#96a1aa]/70 uppercase">
                 {activeModuleMeta.difficulty} · live values update from model
               </span>
             </div>
@@ -1056,14 +1056,14 @@ export default function PhysicsLabView({
                   value={liveOrbitalTelemetry.speedKmS.toFixed(2)}
                   unit="km/s"
                   sub={`r = ${liveOrbitalTelemetry.radiusAu.toFixed(3)} AU`}
-                  accent="text-[#50C6E8]"
+                  accent="text-[#62c7d6]"
                   animated={false}
                 />
                 <MetricCard
                   label="Eccentricity (e)"
                   value={orbitalSummary.eccentricity.toFixed(3)}
                   sub={orbitalSummary.regime}
-                  subClassName="text-[#E5A952]"
+                  subClassName="text-[#e3a64b]"
                 />
                 <MetricCard
                   label="Orbital Period (T)"
@@ -1075,8 +1075,8 @@ export default function PhysicsLabView({
                   unit={orbitalSummary.orbitalPeriodYears !== null ? 'yr' : undefined}
                   accent={
                     orbitalSummary.orbitalPeriodYears !== null
-                      ? 'text-[#F5F4FF]'
-                      : 'text-[#E5A952]'
+                      ? 'text-[#f1e9d8]'
+                      : 'text-[#e3a64b]'
                   }
                   mono={orbitalSummary.orbitalPeriodYears !== null}
                   sub={
@@ -1120,14 +1120,14 @@ export default function PhysicsLabView({
                   label="Einstein Radius (θ_E)"
                   value={lensingMetrics.einsteinRadiusArcsec.toFixed(2)}
                   unit="arcsec"
-                  accent="text-[#50C6E8]"
+                  accent="text-[#62c7d6]"
                   sub={`R_E ≈ ${lensingMetrics.einsteinRadiusKpc.toFixed(1)} kpc at 1 Gpc`}
                   animated={!autoSweepSource}
                 />
                 <MetricCard
                   label="Lensing Regime"
                   value={lensingMetrics.regime}
-                  accent="text-[#E5A952]"
+                  accent="text-[#e3a64b]"
                   mono={false}
                   sub={`Alignment u = ${lensingMetrics.normalizedOffsetU.toFixed(2)}`}
                   animated={!autoSweepSource}
@@ -1143,14 +1143,14 @@ export default function PhysicsLabView({
                   label="Primary Image (θ₊)"
                   value={`${lensingMetrics.primaryImageArcsec >= 0 ? '+' : ''}${lensingMetrics.primaryImageArcsec.toFixed(2)}`}
                   unit="arcsec"
-                  accent="text-[#50C6E8]"
+                  accent="text-[#62c7d6]"
                   animated={!autoSweepSource}
                 />
                 <MetricCard
                   label="Secondary Image (θ₋)"
                   value={`${lensingMetrics.secondaryImageArcsec >= 0 ? '+' : ''}${lensingMetrics.secondaryImageArcsec.toFixed(2)}`}
                   unit="arcsec"
-                  accent="text-[#E5A952]"
+                  accent="text-[#e3a64b]"
                   animated={!autoSweepSource}
                 />
                 <MetricCard
@@ -1171,12 +1171,12 @@ export default function PhysicsLabView({
                   label="Schwarzschild Radius (R_s)"
                   value={formatScientific(relativityMetrics.schwarzschildRadiusKm)}
                   unit="km"
-                  accent="text-[#E5A952]"
+                  accent="text-[#e3a64b]"
                 />
                 <MetricCard
                   label="Time Dilation (dτ / dt)"
                   value={relativityMetrics.timeDilationFactor.toFixed(4)}
-                  accent="text-[#50C6E8]"
+                  accent="text-[#62c7d6]"
                   sub={`${(relativityMetrics.properSecondsPerDistantHour / 60).toFixed(1)} min / distant hr`}
                 />
                 <MetricCard
@@ -1215,7 +1215,7 @@ export default function PhysicsLabView({
                   label="Effective Temperature"
                   value={Math.round(stellarMetrics.effectiveTempK).toLocaleString()}
                   unit={`K (${stellarMetrics.spectralClass})`}
-                  accent="text-[#E5A952]"
+                  accent="text-[#e3a64b]"
                 />
                 <MetricCard
                   label="Main-Sequence Lifetime"
@@ -1226,7 +1226,7 @@ export default function PhysicsLabView({
                   label="Planet Equilibrium Temp"
                   value={Math.round(stellarMetrics.planetEquilibriumTempK)}
                   unit="K"
-                  accent="text-[#50C6E8]"
+                  accent="text-[#62c7d6]"
                   sub={`${Math.round(stellarMetrics.planetEquilibriumTempK - 273.15)} °C (bare)`}
                 />
                 <MetricCard
@@ -1242,10 +1242,10 @@ export default function PhysicsLabView({
 
         {/* Side Parameter & Playback Glass Console */}
         <div className="order-2 min-w-0 lg:col-span-4">
-          <div className="abyss-glass relative isolate space-y-5 overflow-visible rounded-[28px] p-5 sm:p-6">
+          <div className="abyss-glass relative isolate space-y-5 overflow-visible rounded-[4px] p-5 sm:p-6">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -top-24 -left-16 -z-10 h-52 w-52 rounded-full bg-[#6D4AFF]/12 blur-[80px]"
+              className="pointer-events-none absolute -top-24 -left-16 -z-10 h-52 w-52 rounded-full bg-[#e3a64b]/12 blur-[80px]"
             />
 
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1253,7 +1253,7 @@ export default function PhysicsLabView({
                 <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
                 Control Console
               </p>
-              <span className="abyss-pill rounded-full px-2.5 py-1 font-mono text-[10px] text-[#A5A7C4]">
+              <span className="abyss-pill rounded-full px-2.5 py-1 font-mono text-[10px] text-[#96a1aa]">
                 {activeModuleMeta.difficulty}
               </span>
             </div>
@@ -1261,18 +1261,18 @@ export default function PhysicsLabView({
             {activeLabId === 'orbital' && (
               <>
                 <div>
-                  <h2 className="font-display text-lg font-semibold tracking-[-0.015em] text-[#F5F4FF]">
+                  <h2 className="font-display text-lg font-semibold tracking-[-0.015em] text-[#f1e9d8]">
                     Orbital Parameters
                   </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-[#A5A7C4]">
+                  <p className="mt-1 text-xs leading-relaxed text-[#96a1aa]">
                     Adjust central star mass, launch velocity, initial distance, and playback
                     speed to observe how Newtonian orbits reshape in real time.
                   </p>
                 </div>
 
                 {/* Quick Presets */}
-                <div className="abyss-neumo-inset rounded-2xl p-3">
-                  <p className="mb-2 font-mono text-[10px] tracking-[0.14em] text-[#A5A7C4] uppercase">
+                <div className="abyss-neumo-inset rounded-[6px] p-3">
+                  <p className="mb-2 font-mono text-[10px] tracking-[0.14em] text-[#96a1aa] uppercase">
                     Quick Presets
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -1287,7 +1287,7 @@ export default function PhysicsLabView({
                           setOrbitalResetSignal((n) => n + 1);
                           onSimulationInteract();
                         }}
-                        className="abyss-neumo abyss-neumo-hover rounded-xl px-2.5 py-1.5 text-[11px] text-[#F5F4FF]"
+                        className="abyss-neumo abyss-neumo-hover rounded-[4px] px-2.5 py-1.5 text-[11px] text-[#f1e9d8]"
                       >
                         {preset.label}
                       </button>
@@ -1321,7 +1321,7 @@ export default function PhysicsLabView({
                         }));
                         onSimulationInteract();
                       }}
-                      className="mt-2 w-full accent-[#6D4AFF]"
+                      className="mt-2 w-full accent-[#e3a64b]"
                     />
                   </ControlSlider>
 
@@ -1348,7 +1348,7 @@ export default function PhysicsLabView({
                         }));
                         onSimulationInteract();
                       }}
-                      className="mt-2 w-full accent-[#6D4AFF]"
+                      className="mt-2 w-full accent-[#e3a64b]"
                     />
                   </ControlSlider>
 
@@ -1375,7 +1375,7 @@ export default function PhysicsLabView({
                         }));
                         onSimulationInteract();
                       }}
-                      className="mt-2 w-full accent-[#6D4AFF]"
+                      className="mt-2 w-full accent-[#e3a64b]"
                     />
                   </ControlSlider>
 
@@ -1400,14 +1400,14 @@ export default function PhysicsLabView({
                           simulationSpeed: Number(e.target.value),
                         }));
                       }}
-                      className="mt-2 w-full accent-[#6D4AFF]"
+                      className="mt-2 w-full accent-[#e3a64b]"
                     />
                   </ControlSlider>
                 </div>
 
                 {/* Playback & Overlay Controls */}
-                <div className="space-y-2.5 border-t border-[#A5A7C4]/14 pt-4">
-                  <p className="font-mono text-[10px] tracking-[0.14em] text-[#A5A7C4] uppercase">
+                <div className="space-y-2.5 border-t border-[#96a1aa]/14 pt-4">
+                  <p className="font-mono text-[10px] tracking-[0.14em] text-[#96a1aa] uppercase">
                     Playback &amp; Overlays
                   </p>
                   <FloatingToolbar
@@ -1417,7 +1417,7 @@ export default function PhysicsLabView({
                     <button
                       type="button"
                       onClick={() => setOrbitalPlaying((p) => !p)}
-                      className="abyss-liquid inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold whitespace-nowrap text-[#F5F4FF] transition-transform duration-200 hover:-translate-y-0.5"
+                      className="abyss-liquid inline-flex min-h-[40px] items-center gap-1.5 rounded-[4px] px-3.5 text-xs font-semibold whitespace-nowrap text-[#f1e9d8] transition-transform duration-200 hover:-translate-y-0.5"
                     >
                       {orbitalPlaying ? (
                         <Pause className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1436,7 +1436,7 @@ export default function PhysicsLabView({
                         setOrbitalResetSignal((n) => n + 1);
                       }}
                       aria-label="Reset orbital simulation"
-                      className="abyss-neumo abyss-neumo-hover inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3 text-xs font-medium whitespace-nowrap text-[#F5F4FF]"
+                      className="abyss-neumo abyss-neumo-hover inline-flex min-h-[40px] items-center gap-1.5 rounded-[4px] px-3 text-xs font-medium whitespace-nowrap text-[#f1e9d8]"
                     >
                       <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Reset</span>
@@ -1450,10 +1450,10 @@ export default function PhysicsLabView({
                       title="Overlay instantaneous velocity and gravitational force vectors"
                       onClick={() => setShowVectors((v) => !v)}
                       className={cn(
-                        'min-h-[36px] rounded-xl border px-3 py-1.5 text-xs font-medium transition-all whitespace-nowrap',
+                        'min-h-[36px] rounded-[4px] border px-3 py-1.5 text-xs font-medium transition-all whitespace-nowrap',
                         showVectors
-                          ? 'border-[#50C6E8]/50 bg-[#50C6E8]/12 text-[#50C6E8] shadow-[inset_0_2px_6px_rgba(3,5,14,0.45)]'
-                          : 'abyss-neumo abyss-neumo-hover text-[#A5A7C4] hover:text-[#F5F4FF]'
+                          ? 'border-[#62c7d6]/50 bg-[#62c7d6]/12 text-[#62c7d6] shadow-[inset_0_2px_6px_rgba(5,_8,_11,0.45)]'
+                          : 'abyss-neumo abyss-neumo-hover text-[#96a1aa] hover:text-[#f1e9d8]'
                       )}
                     >
                       Velocity &amp; Gravity Vectors
@@ -1464,10 +1464,10 @@ export default function PhysicsLabView({
                       title="Show the analytical conic-section prediction alongside the simulated path"
                       onClick={() => setShowPredictedPath((v) => !v)}
                       className={cn(
-                        'min-h-[36px] rounded-xl border px-3 py-1.5 text-xs font-medium transition-all whitespace-nowrap',
+                        'min-h-[36px] rounded-[4px] border px-3 py-1.5 text-xs font-medium transition-all whitespace-nowrap',
                         showPredictedPath
-                          ? 'border-[#A78BFA]/50 bg-[#A78BFA]/12 text-[#A78BFA] shadow-[inset_0_2px_6px_rgba(3,5,14,0.45)]'
-                          : 'abyss-neumo abyss-neumo-hover text-[#A5A7C4] hover:text-[#F5F4FF]'
+                          ? 'border-[#e3a64b]/50 bg-[#e3a64b]/12 text-[#e3a64b] shadow-[inset_0_2px_6px_rgba(5,_8,_11,0.45)]'
+                          : 'abyss-neumo abyss-neumo-hover text-[#96a1aa] hover:text-[#f1e9d8]'
                       )}
                     >
                       Predicted Path
@@ -1480,17 +1480,17 @@ export default function PhysicsLabView({
             {activeLabId === 'lensing' && (
               <>
                 <div>
-                  <h2 className="font-display text-lg font-semibold tracking-[-0.015em] text-[#F5F4FF]">
+                  <h2 className="font-display text-lg font-semibold tracking-[-0.015em] text-[#f1e9d8]">
                     Gravitational Lens Controls
                   </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-[#A5A7C4]">
+                  <p className="mt-1 text-xs leading-relaxed text-[#96a1aa]">
                     Vary central lens mass, background source alignment, and ray bundle
                     density to explore light deflection and Einstein ring formation.
                   </p>
                 </div>
 
-                <div className="abyss-neumo-inset rounded-2xl p-3">
-                  <p className="mb-2 font-mono text-[10px] tracking-[0.14em] text-[#A5A7C4] uppercase">
+                <div className="abyss-neumo-inset rounded-[6px] p-3">
+                  <p className="mb-2 font-mono text-[10px] tracking-[0.14em] text-[#96a1aa] uppercase">
                     Lensing Configurations
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -1504,7 +1504,7 @@ export default function PhysicsLabView({
                           setActiveLensingStepId(null);
                           onSimulationInteract();
                         }}
-                        className="abyss-neumo abyss-neumo-hover rounded-xl px-2.5 py-1.5 text-[11px] text-[#F5F4FF]"
+                        className="abyss-neumo abyss-neumo-hover rounded-[4px] px-2.5 py-1.5 text-[11px] text-[#f1e9d8]"
                       >
                         {preset.label}
                       </button>
@@ -1536,7 +1536,7 @@ export default function PhysicsLabView({
                         }));
                         onSimulationInteract();
                       }}
-                      className="mt-2 w-full accent-[#6D4AFF]"
+                      className="mt-2 w-full accent-[#e3a64b]"
                     />
                   </ControlSlider>
 
@@ -1565,7 +1565,7 @@ export default function PhysicsLabView({
                         }));
                         onSimulationInteract();
                       }}
-                      className="mt-2 w-full accent-[#6D4AFF]"
+                      className="mt-2 w-full accent-[#e3a64b]"
                     />
                   </ControlSlider>
 
@@ -1592,7 +1592,7 @@ export default function PhysicsLabView({
                         }));
                         onSimulationInteract();
                       }}
-                      className="mt-2 w-full accent-[#6D4AFF]"
+                      className="mt-2 w-full accent-[#e3a64b]"
                     />
                   </ControlSlider>
 
@@ -1617,14 +1617,14 @@ export default function PhysicsLabView({
                           rayCount: Number(e.target.value),
                         }));
                       }}
-                      className="mt-2 w-full accent-[#6D4AFF]"
+                      className="mt-2 w-full accent-[#e3a64b]"
                     />
                   </ControlSlider>
                 </div>
 
                 {/* Animation & Overlay Controls */}
-                <div className="space-y-2.5 border-t border-[#A5A7C4]/14 pt-4">
-                  <p className="font-mono text-[10px] tracking-[0.14em] text-[#A5A7C4] uppercase">
+                <div className="space-y-2.5 border-t border-[#96a1aa]/14 pt-4">
+                  <p className="font-mono text-[10px] tracking-[0.14em] text-[#96a1aa] uppercase">
                     Playback &amp; Overlays
                   </p>
                   <FloatingToolbar
@@ -1634,7 +1634,7 @@ export default function PhysicsLabView({
                     <button
                       type="button"
                       onClick={() => setLensingPlaying((p) => !p)}
-                      className="abyss-liquid inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold whitespace-nowrap text-[#F5F4FF] transition-transform duration-200 hover:-translate-y-0.5"
+                      className="abyss-liquid inline-flex min-h-[40px] items-center gap-1.5 rounded-[4px] px-3.5 text-xs font-semibold whitespace-nowrap text-[#f1e9d8] transition-transform duration-200 hover:-translate-y-0.5"
                     >
                       {lensingPlaying ? (
                         <Pause className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1653,7 +1653,7 @@ export default function PhysicsLabView({
                         setLensingPlaying(true);
                       }}
                       aria-label="Reset gravitational lensing parameters"
-                      className="abyss-neumo abyss-neumo-hover inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3 text-xs font-medium whitespace-nowrap text-[#F5F4FF]"
+                      className="abyss-neumo abyss-neumo-hover inline-flex min-h-[40px] items-center gap-1.5 rounded-[4px] px-3 text-xs font-medium whitespace-nowrap text-[#f1e9d8]"
                     >
                       <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Reset</span>
@@ -1670,10 +1670,10 @@ export default function PhysicsLabView({
                         if (!lensingPlaying) setLensingPlaying(true);
                       }}
                       className={cn(
-                        'inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition-all whitespace-nowrap',
+                        'inline-flex min-h-[36px] items-center gap-1.5 rounded-[4px] border px-3 py-1.5 text-xs font-medium transition-all whitespace-nowrap',
                         autoSweepSource
-                          ? 'border-[#50C6E8]/50 bg-[#50C6E8]/12 text-[#50C6E8] shadow-[inset_0_2px_6px_rgba(3,5,14,0.45)]'
-                          : 'abyss-neumo abyss-neumo-hover text-[#A5A7C4] hover:text-[#F5F4FF]'
+                          ? 'border-[#62c7d6]/50 bg-[#62c7d6]/12 text-[#62c7d6] shadow-[inset_0_2px_6px_rgba(5,_8,_11,0.45)]'
+                          : 'abyss-neumo abyss-neumo-hover text-[#96a1aa] hover:text-[#f1e9d8]'
                       )}
                     >
                       <Waves className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1686,10 +1686,10 @@ export default function PhysicsLabView({
                       title="Toggle the apparent sightlines from the observer to the lensed images"
                       onClick={() => setShowApparentLines((v) => !v)}
                       className={cn(
-                        'inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition-all whitespace-nowrap',
+                        'inline-flex min-h-[36px] items-center gap-1.5 rounded-[4px] border px-3 py-1.5 text-xs font-medium transition-all whitespace-nowrap',
                         showApparentLines
-                          ? 'border-[#A78BFA]/50 bg-[#A78BFA]/12 text-[#A78BFA] shadow-[inset_0_2px_6px_rgba(3,5,14,0.45)]'
-                          : 'abyss-neumo abyss-neumo-hover text-[#A5A7C4] hover:text-[#F5F4FF]'
+                          ? 'border-[#e3a64b]/50 bg-[#e3a64b]/12 text-[#e3a64b] shadow-[inset_0_2px_6px_rgba(5,_8,_11,0.45)]'
+                          : 'abyss-neumo abyss-neumo-hover text-[#96a1aa] hover:text-[#f1e9d8]'
                       )}
                     >
                       <Eye className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1703,16 +1703,16 @@ export default function PhysicsLabView({
             {activeLabId === 'relativity' && (
               <>
                 <div>
-                  <h2 className="font-display text-lg font-semibold tracking-[-0.015em] text-[#F5F4FF]">
+                  <h2 className="font-display text-lg font-semibold tracking-[-0.015em] text-[#f1e9d8]">
                     Schwarzschild Metric Controls
                   </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-[#A5A7C4]">
+                  <p className="mt-1 text-xs leading-relaxed text-[#96a1aa]">
                     Vary black hole mass and probe distance to measure relativistic curvature.
                   </p>
                 </div>
 
-                <div className="abyss-neumo-inset rounded-2xl p-3">
-                  <p className="mb-2 font-mono text-[10px] tracking-[0.14em] text-[#A5A7C4] uppercase">
+                <div className="abyss-neumo-inset rounded-[6px] p-3">
+                  <p className="mb-2 font-mono text-[10px] tracking-[0.14em] text-[#96a1aa] uppercase">
                     Observed Black Hole Presets
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -1727,7 +1727,7 @@ export default function PhysicsLabView({
                           });
                           onSimulationInteract();
                         }}
-                        className="abyss-neumo abyss-neumo-hover rounded-xl px-2.5 py-1.5 text-[11px] text-[#F5F4FF]"
+                        className="abyss-neumo abyss-neumo-hover rounded-[4px] px-2.5 py-1.5 text-[11px] text-[#f1e9d8]"
                       >
                         {preset.name}
                       </button>
@@ -1756,7 +1756,7 @@ export default function PhysicsLabView({
                         setRelativityParams((p) => ({ ...p, massSolar: nextM }));
                         onSimulationInteract();
                       }}
-                      className="mt-2 w-full accent-[#6D4AFF]"
+                      className="mt-2 w-full accent-[#e3a64b]"
                     />
                   </ControlSlider>
 
@@ -1770,9 +1770,9 @@ export default function PhysicsLabView({
                     midLabel="ISCO 3.0 R_s"
                     maxLabel="12.00 R_s"
                     footer={
-                      <p className="mt-2 rounded-lg border border-[#A5A7C4]/10 bg-[#090B1B]/55 px-2.5 py-1.5 text-[11px] text-[#A5A7C4]">
+                      <p className="mt-2 rounded-[3px] border border-[#96a1aa]/10 bg-[#0b0f14]/55 px-2.5 py-1.5 text-[11px] text-[#96a1aa]">
                         Regime:{' '}
-                        <span className="font-medium text-[#E5A952]">
+                        <span className="font-medium text-[#e3a64b]">
                           {relativityMetrics.zoneClassification}
                         </span>
                       </p>
@@ -1791,12 +1791,12 @@ export default function PhysicsLabView({
                         }));
                         onSimulationInteract();
                       }}
-                      className="mt-2 w-full accent-[#6D4AFF]"
+                      className="mt-2 w-full accent-[#e3a64b]"
                     />
                   </ControlSlider>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#A5A7C4]/14 pt-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#96a1aa]/14 pt-4">
                   <button
                     type="button"
                     onClick={() => {
@@ -1806,12 +1806,12 @@ export default function PhysicsLabView({
                       });
                     }}
                     aria-label="Reset relativity parameters"
-                    className="abyss-neumo abyss-neumo-hover inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3 text-xs font-medium whitespace-nowrap text-[#F5F4FF]"
+                    className="abyss-neumo abyss-neumo-hover inline-flex min-h-[40px] items-center gap-1.5 rounded-[4px] px-3 text-xs font-medium whitespace-nowrap text-[#f1e9d8]"
                   >
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Reset</span>
                   </button>
-                  <span className="font-mono text-[10px] text-[#A5A7C4]/75">
+                  <span className="font-mono text-[10px] text-[#96a1aa]/75">
                     Non-rotating Schwarzschild metric
                   </span>
                 </div>
@@ -1821,16 +1821,16 @@ export default function PhysicsLabView({
             {activeLabId === 'stellar' && (
               <>
                 <div>
-                  <h2 className="font-display text-lg font-semibold tracking-[-0.015em] text-[#F5F4FF]">
+                  <h2 className="font-display text-lg font-semibold tracking-[-0.015em] text-[#f1e9d8]">
                     Stellar &amp; Planetary Controls
                   </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-[#A5A7C4]">
+                  <p className="mt-1 text-xs leading-relaxed text-[#96a1aa]">
                     Adjust main-sequence star mass, orbital separation, and planetary albedo.
                   </p>
                 </div>
 
-                <div className="abyss-neumo-inset rounded-2xl p-3">
-                  <p className="mb-2 font-mono text-[10px] tracking-[0.14em] text-[#A5A7C4] uppercase">
+                <div className="abyss-neumo-inset rounded-[6px] p-3">
+                  <p className="mb-2 font-mono text-[10px] tracking-[0.14em] text-[#96a1aa] uppercase">
                     Stellar System Presets
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -1842,7 +1842,7 @@ export default function PhysicsLabView({
                           setStellarParams(preset.params);
                           onSimulationInteract();
                         }}
-                        className="abyss-neumo abyss-neumo-hover rounded-xl px-2.5 py-1.5 text-[11px] text-[#F5F4FF]"
+                        className="abyss-neumo abyss-neumo-hover rounded-[4px] px-2.5 py-1.5 text-[11px] text-[#f1e9d8]"
                       >
                         {preset.name}
                       </button>
@@ -1873,7 +1873,7 @@ export default function PhysicsLabView({
                         }));
                         onSimulationInteract();
                       }}
-                      className="mt-2 w-full accent-[#6D4AFF]"
+                      className="mt-2 w-full accent-[#e3a64b]"
                     />
                   </ControlSlider>
 
@@ -1899,7 +1899,7 @@ export default function PhysicsLabView({
                         }));
                         onSimulationInteract();
                       }}
-                      className="mt-2 w-full accent-[#6D4AFF]"
+                      className="mt-2 w-full accent-[#e3a64b]"
                     />
                   </ControlSlider>
 
@@ -1925,24 +1925,24 @@ export default function PhysicsLabView({
                         }));
                         onSimulationInteract();
                       }}
-                      className="mt-2 w-full accent-[#6D4AFF]"
+                      className="mt-2 w-full accent-[#e3a64b]"
                     />
                   </ControlSlider>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#A5A7C4]/14 pt-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#96a1aa]/14 pt-4">
                   <button
                     type="button"
                     onClick={() => {
                       setStellarParams(STELLAR_PRESETS[0].params);
                     }}
                     aria-label="Reset stellar parameters"
-                    className="abyss-neumo abyss-neumo-hover inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3 text-xs font-medium whitespace-nowrap text-[#F5F4FF]"
+                    className="abyss-neumo abyss-neumo-hover inline-flex min-h-[40px] items-center gap-1.5 rounded-[4px] px-3 text-xs font-medium whitespace-nowrap text-[#f1e9d8]"
                   >
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Reset</span>
                   </button>
-                  <span className="font-mono text-[10px] text-[#A5A7C4]/75">
+                  <span className="font-mono text-[10px] text-[#96a1aa]/75">
                     Bare radiative balance · no atmosphere
                   </span>
                 </div>
@@ -1950,16 +1950,16 @@ export default function PhysicsLabView({
             )}
 
             {/* Contextual Companion Action */}
-            <div className="border-t border-[#A5A7C4]/14 pt-4">
+            <div className="border-t border-[#96a1aa]/14 pt-4">
               <button
                 type="button"
                 onClick={handleExplainSimulation}
-                className="abyss-neumo abyss-neumo-hover inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-medium text-[#F5F4FF]"
+                className="abyss-neumo abyss-neumo-hover inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[4px] px-4 py-2.5 text-xs font-medium text-[#f1e9d8]"
               >
-                <MessageSquare className="h-4 w-4 text-[#A78BFA]" aria-hidden="true" />
+                <MessageSquare className="h-4 w-4 text-[#e3a64b]" aria-hidden="true" />
                 <span>Discuss Results with Companion</span>
               </button>
-              <p className="mt-2 text-center text-[11px] leading-relaxed text-[#A5A7C4]">
+              <p className="mt-2 text-center text-[11px] leading-relaxed text-[#96a1aa]">
                 Explains the current deterministic readouts and model assumptions.
               </p>
             </div>

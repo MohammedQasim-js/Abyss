@@ -39,8 +39,8 @@ const LESSON_PREVIEWS = [
 
 function ModuleHeader({ index, label }: { index: string; label: string }) {
   return (
-    <p className="relative inline-flex items-center gap-2.5 font-mono text-[10px] tracking-[0.24em] text-[#50C6E8] uppercase">
-      <span className="text-[#A5A7C4]/60">{index}</span>
+    <p className="relative inline-flex items-center gap-2.5 font-mono text-[10px] tracking-[0.24em] text-[#62c7d6] uppercase">
+      <span className="text-[#96a1aa]/60">{index}</span>
       <span aria-hidden="true" className="h-px w-5 bg-white/20" />
       {label}
     </p>
@@ -50,8 +50,8 @@ function ModuleHeader({ index, label }: { index: string; label: string }) {
 function ModuleLinkHint({ label }: { label: string }) {
   return (
     <div className="relative mt-6 flex items-center justify-between gap-4 border-t border-white/[0.07] pt-5">
-      <span className="text-[14px] font-semibold text-[#F5F4FF]">{label}</span>
-      <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#50C6E8] transition-colors duration-300 group-hover:text-[#A78BFA]">
+      <span className="text-[14px] font-semibold text-[#f1e9d8]">{label}</span>
+      <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#62c7d6] transition-colors duration-300 group-hover:text-[#e3a64b]">
         Open module
         <ArrowUpRight
           className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -73,15 +73,15 @@ export default function ModulesSection() {
     <section
       id="about"
       aria-labelledby="about-title"
-      className="relative overflow-hidden border-t border-white/[0.05] bg-[#060815] py-24 sm:py-32"
+      className="relative overflow-hidden border-t border-white/[0.05] bg-[#080c11] py-24 sm:py-32"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-[-10%] left-[10%] h-[46vh] w-[46vw] rounded-full bg-[radial-gradient(closest-side,rgba(109,74,255,0.16),transparent_70%)]"
+        className="pointer-events-none absolute top-[-10%] left-[10%] h-[46vh] w-[46vw] rounded-full bg-[radial-gradient(closest-side,rgba(227,_166,_75,0.16),transparent_70%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[-12%] bottom-[8%] h-[52vh] w-[52vw] rounded-full bg-[radial-gradient(closest-side,rgba(80,198,232,0.1),transparent_70%)]"
+        className="pointer-events-none absolute right-[-12%] bottom-[8%] h-[52vh] w-[52vw] rounded-full bg-[radial-gradient(closest-side,rgba(98,_199,_214,0.1),transparent_70%)]"
       />
 
       <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
@@ -90,14 +90,14 @@ export default function ModulesSection() {
             <p className="abyss-eyebrow">04 &middot; Introducing Abyss</p>
             <h2
               id="about-title"
-              className="abyss-hero-title mt-5 text-[clamp(2.2rem,5.4vw,4.35rem)] text-[#F5F4FF]"
+              className="abyss-hero-title mt-5 text-[clamp(2.2rem,5.4vw,4.35rem)] text-[#f1e9d8]"
             >
               Don&rsquo;t just read about the universe.{' '}
               <span className="abyss-gradient-text">Explore it.</span>
             </h2>
           </div>
           <div className="lg:col-span-4">
-            <p className="text-sm leading-relaxed text-[#A5A7C4] sm:text-base">
+            <p className="text-sm leading-relaxed text-[#96a1aa] sm:text-base">
               Five connected instruments, one observatory. Each module is designed
               to turn a question into something you can see, test and remember.
             </p>
@@ -109,25 +109,25 @@ export default function ModulesSection() {
           <LandingReveal className="h-full lg:col-span-7 lg:row-span-2">
             <Link
               href="/explorer"
-              className="landing-card group relative flex h-full flex-col overflow-hidden rounded-[28px] p-6 sm:p-8"
+              className="landing-card group relative flex h-full flex-col overflow-hidden rounded-[4px] p-6 sm:p-8"
             >
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-24 -right-20 h-72 w-72 rounded-full bg-[radial-gradient(closest-side,rgba(80,198,232,0.22),transparent_70%)]"
+                className="pointer-events-none absolute -top-24 -right-20 h-72 w-72 rounded-full bg-[radial-gradient(closest-side,rgba(98,_199,_214,0.22),transparent_70%)]"
               />
 
               <ModuleHeader index="01" label="Observatory" />
 
               <div className="relative mt-6">
-                <h3 className="font-display text-[clamp(1.9rem,3.2vw,2.75rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-[#F5F4FF]">
+                <h3 className="font-display text-[clamp(1.9rem,3.2vw,2.75rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-[#f1e9d8]">
                   Cosmic Explorer
                 </h3>
-                <p className="mt-3 max-w-md text-[14.5px] leading-relaxed text-[#A5A7C4] sm:text-[15px]">
+                <p className="mt-3 max-w-md text-[14.5px] leading-relaxed text-[#96a1aa] sm:text-[15px]">
                   Discover celestial objects through an immersive 3D environment.
                 </p>
               </div>
 
-              <div className="relative mt-7 flex flex-1 flex-col overflow-hidden rounded-[22px] border border-white/[0.07] bg-[radial-gradient(120%_120%_at_50%_10%,#181c44_0%,#080b1c_58%,#04060f_100%)]">
+              <div className="relative mt-7 flex flex-1 flex-col overflow-hidden rounded-[4px] border border-white/[0.07] bg-[radial-gradient(120%_120%_at_50%_10%,#17202a_0%,#0a0f14_58%,#05080b_100%)]">
                 <div
                   aria-hidden="true"
                   className="landing-stars absolute inset-0 opacity-25"
@@ -144,7 +144,7 @@ export default function ModulesSection() {
                     rx="250"
                     ry="92"
                     fill="none"
-                    stroke="rgba(165,167,196,0.16)"
+                    stroke="rgba(241, 233, 216,0.16)"
                     strokeWidth="1"
                     transform="rotate(-16 300 175)"
                   />
@@ -154,19 +154,19 @@ export default function ModulesSection() {
                     rx="196"
                     ry="64"
                     fill="none"
-                    stroke="rgba(165,167,196,0.12)"
+                    stroke="rgba(241, 233, 216,0.12)"
                     strokeWidth="1"
                     transform="rotate(18 300 175)"
                   />
-                  <circle cx="480" cy="96" r="2.5" fill="#50C6E8" />
-                  <circle cx="128" cy="244" r="2" fill="#A78BFA" />
+                  <circle cx="480" cy="96" r="2.5" fill="#62c7d6" />
+                  <circle cx="128" cy="244" r="2" fill="#e3a64b" />
                 </svg>
 
                 <div className="relative flex min-h-[260px] flex-1 items-center justify-center px-4 py-8 sm:min-h-[300px]">
                   <div className="relative aspect-square w-[58%] max-w-[260px] min-w-[170px]">
                     <div
                       aria-hidden="true"
-                      className="absolute -inset-8 rounded-full bg-[radial-gradient(closest-side,rgba(80,198,232,0.28),transparent_72%)]"
+                      className="absolute -inset-8 rounded-full bg-[radial-gradient(closest-side,rgba(98,_199,_214,0.28),transparent_72%)]"
                     />
                     <svg
                       viewBox="0 0 200 200"
@@ -178,14 +178,14 @@ export default function ModulesSection() {
                         cy="100"
                         r="97"
                         fill="none"
-                        stroke="rgba(245,244,255,0.2)"
+                        stroke="rgba(241, 233, 216,0.2)"
                         strokeWidth="0.8"
                         strokeDasharray="2 7"
                         className="landing-orbit-ring"
                         style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
                       />
                     </svg>
-                    <div className="absolute inset-0 overflow-hidden rounded-full border border-white/15 shadow-[0_0_60px_-10px_rgba(80,198,232,0.5),inset_0_0_40px_rgba(4,6,15,0.55)]">
+                    <div className="absolute inset-0 overflow-hidden rounded-full border border-white/15 shadow-[0_0_60px_-10px_rgba(98,_199,_214,0.5),inset_0_0_40px_rgba(5,_8,_11,0.55)]">
                       <Image
                         src={earthImg}
                         alt=""
@@ -198,7 +198,7 @@ export default function ModulesSection() {
                       />
                       <div
                         aria-hidden="true"
-                        className="absolute inset-0 rounded-full shadow-[inset_-16px_-14px_36px_rgba(4,6,15,0.55),inset_12px_10px_28px_rgba(80,198,232,0.12)]"
+                        className="absolute inset-0 rounded-full shadow-[inset_-16px_-14px_36px_rgba(5,_8,_11,0.55),inset_12px_10px_28px_rgba(98,_199,_214,0.12)]"
                       />
                     </div>
                     <span aria-hidden="true" className="absolute top-1/2 -left-6 h-px w-4 bg-white/30" />
@@ -209,10 +209,10 @@ export default function ModulesSection() {
                 </div>
 
                 <div className="pointer-events-none absolute inset-x-4 top-4 flex items-center justify-between gap-3">
-                  <span className="rounded-full border border-white/10 bg-[#04060f]/55 px-3 py-1.5 font-mono text-[9px] tracking-[0.22em] text-[#D8D6F5]/85 uppercase backdrop-blur-md">
+                  <span className="rounded-full border border-white/10 bg-[#05080b]/55 px-3 py-1.5 font-mono text-[9px] tracking-[0.22em] text-[#ddd6c6]/85 uppercase backdrop-blur-md">
                     Object &middot; Earth
                   </span>
-                  <span className="hidden rounded-full border border-white/10 bg-[#04060f]/55 px-3 py-1.5 font-mono text-[9px] tracking-[0.22em] text-[#50C6E8]/90 uppercase backdrop-blur-md sm:inline-flex">
+                  <span className="hidden rounded-full border border-white/10 bg-[#05080b]/55 px-3 py-1.5 font-mono text-[9px] tracking-[0.22em] text-[#62c7d6]/90 uppercase backdrop-blur-md sm:inline-flex">
                     Illustrative preview
                   </span>
                 </div>
@@ -226,19 +226,19 @@ export default function ModulesSection() {
           <LandingReveal delay={0.06} className="h-full lg:col-span-5">
             <Link
               href="/physics-lab"
-              className="landing-card group relative flex h-full flex-col overflow-hidden rounded-[28px] p-6 sm:p-8"
+              className="landing-card group relative flex h-full flex-col overflow-hidden rounded-[4px] p-6 sm:p-8"
             >
               <ModuleHeader index="02" label="Simulations" />
 
-              <h3 className="relative mt-5 font-display text-[clamp(1.7rem,2.6vw,2.25rem)] leading-[1.05] font-semibold tracking-[-0.03em] text-[#F5F4FF]">
+              <h3 className="relative mt-5 font-display text-[clamp(1.7rem,2.6vw,2.25rem)] leading-[1.05] font-semibold tracking-[-0.03em] text-[#f1e9d8]">
                 Physics Lab
               </h3>
-              <p className="relative mt-3 text-[14.5px] leading-relaxed text-[#A5A7C4]">
+              <p className="relative mt-3 text-[14.5px] leading-relaxed text-[#96a1aa]">
                 Experiment with astronomical phenomena and see how the underlying
                 science works.
               </p>
 
-              <div className="relative mt-6 overflow-hidden rounded-[20px] border border-white/[0.07] bg-[radial-gradient(120%_120%_at_50%_0%,#131736_0%,#070a1b_65%,#04060f_100%)]">
+              <div className="relative mt-6 overflow-hidden rounded-[4px] border border-white/[0.07] bg-[radial-gradient(120%_120%_at_50%_0%,#11171e_0%,#070b0f_65%,#05080b_100%)]">
                 <div aria-hidden="true" className="abyss-grid-lines absolute inset-0 opacity-70" />
                 <svg
                   viewBox="0 0 320 180"
@@ -249,30 +249,30 @@ export default function ModulesSection() {
                   <defs>
                     <radialGradient id="landing-lab-sun" cx="50%" cy="50%" r="50%">
                       <stop offset="0%" stopColor="#FFE4B8" />
-                      <stop offset="45%" stopColor="#E5A952" />
-                      <stop offset="100%" stopColor="#E5A952" stopOpacity="0" />
+                      <stop offset="45%" stopColor="#e3a64b" />
+                      <stop offset="100%" stopColor="#e3a64b" stopOpacity="0" />
                     </radialGradient>
                   </defs>
-                  <circle cx="160" cy="90" r="82" fill="none" stroke="rgba(165,167,196,0.16)" />
-                  <circle cx="160" cy="90" r="58" fill="none" stroke="rgba(165,167,196,0.14)" />
-                  <circle cx="160" cy="90" r="34" fill="none" stroke="rgba(165,167,196,0.12)" />
+                  <circle cx="160" cy="90" r="82" fill="none" stroke="rgba(241, 233, 216,0.16)" />
+                  <circle cx="160" cy="90" r="58" fill="none" stroke="rgba(241, 233, 216,0.14)" />
+                  <circle cx="160" cy="90" r="34" fill="none" stroke="rgba(241, 233, 216,0.12)" />
                   <circle cx="160" cy="90" r="26" fill="url(#landing-lab-sun)" />
                   <circle cx="160" cy="90" r="6" fill="#FFDCA8" />
                   <g
                     className="landing-orbit-ring"
                     style={{ transformBox: 'view-box', transformOrigin: '160px 90px' }}
                   >
-                    <circle cx="242" cy="90" r="5" fill="#50C6E8" />
+                    <circle cx="242" cy="90" r="5" fill="#62c7d6" />
                   </g>
                   <g
                     className="landing-orbit-ring-reverse"
                     style={{ transformBox: 'view-box', transformOrigin: '160px 90px' }}
                   >
-                    <circle cx="218" cy="90" r="4" fill="#A78BFA" />
+                    <circle cx="218" cy="90" r="4" fill="#e3a64b" />
                   </g>
                 </svg>
-                <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#04060f]/60 px-2.5 py-1 font-mono text-[9px] tracking-[0.2em] text-[#D8D6F5]/80 uppercase">
-                  <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#50C6E8]" />
+                <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#05080b]/60 px-2.5 py-1 font-mono text-[9px] tracking-[0.2em] text-[#ddd6c6]/80 uppercase">
+                  <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#62c7d6]" />
                   Orbital mechanics &middot; Preview
                 </span>
               </div>
@@ -287,18 +287,18 @@ export default function ModulesSection() {
           <LandingReveal delay={0.12} className="h-full lg:col-span-5">
             <Link
               href="/journeys"
-              className="landing-card group relative flex h-full flex-col overflow-hidden rounded-[28px] p-6 sm:p-8"
+              className="landing-card group relative flex h-full flex-col overflow-hidden rounded-[4px] p-6 sm:p-8"
             >
               <ModuleHeader index="03" label="Guided stories" />
 
-              <h3 className="relative mt-5 font-display text-[clamp(1.7rem,2.6vw,2.25rem)] leading-[1.05] font-semibold tracking-[-0.03em] text-[#F5F4FF]">
+              <h3 className="relative mt-5 font-display text-[clamp(1.7rem,2.6vw,2.25rem)] leading-[1.05] font-semibold tracking-[-0.03em] text-[#f1e9d8]">
                 Journey Mode
               </h3>
-              <p className="relative mt-3 text-[14.5px] leading-relaxed text-[#A5A7C4]">
+              <p className="relative mt-3 text-[14.5px] leading-relaxed text-[#96a1aa]">
                 Experience guided, story-driven explorations through space.
               </p>
 
-              <div className="relative mt-6 h-[158px] overflow-hidden rounded-[20px] border border-white/[0.07] bg-[#04060f]">
+              <div className="relative mt-6 h-[158px] overflow-hidden rounded-[4px] border border-white/[0.07] bg-[#05080b]">
                 <Image
                   src={eventHorizonImg}
                   alt=""
@@ -311,18 +311,18 @@ export default function ModulesSection() {
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,6,15,0.25)_0%,rgba(4,6,15,0.05)_45%,rgba(4,6,15,0.88)_100%)]"
+                  className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,_8,_11,0.25)_0%,rgba(5,_8,_11,0.05)_45%,rgba(5,_8,_11,0.88)_100%)]"
                 />
-                <span className="absolute top-3 right-3 rounded-full border border-white/12 bg-[#04060f]/60 px-2.5 py-1 font-mono text-[9px] tracking-[0.2em] text-[#D8D6F5]/85 uppercase backdrop-blur-md">
+                <span className="absolute top-3 right-3 rounded-full border border-white/12 bg-[#05080b]/60 px-2.5 py-1 font-mono text-[9px] tracking-[0.2em] text-[#ddd6c6]/85 uppercase backdrop-blur-md">
                   5 chapters &middot; 14 min
                 </span>
                 <span
                   aria-hidden="true"
-                  className="absolute top-1/2 left-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-[#04060f]/55 text-white shadow-[0_0_36px_-6px_rgba(167,139,250,0.7)] backdrop-blur-md transition-transform duration-300 group-hover:scale-105"
+                  className="absolute top-1/2 left-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-[#05080b]/55 text-white shadow-[0_0_36px_-6px_rgba(227,_166,_75,0.7)] backdrop-blur-md transition-transform duration-300 group-hover:scale-105"
                 >
                   <Play className="ml-0.5 h-4 w-4 fill-white" />
                 </span>
-                <p className="absolute inset-x-4 bottom-3 truncate text-[12px] font-medium text-[#F5F4FF]/90">
+                <p className="absolute inset-x-4 bottom-3 truncate text-[12px] font-medium text-[#f1e9d8]/90">
                   Into the Abyss: A Journey Around a Black Hole
                 </p>
               </div>
@@ -337,24 +337,24 @@ export default function ModulesSection() {
           <LandingReveal delay={0.08} className="h-full lg:col-span-7">
             <Link
               href={AI_SAMPLE_LINK}
-              className="landing-card group relative flex h-full flex-col overflow-hidden rounded-[28px] p-6 sm:p-8"
+              className="landing-card group relative flex h-full flex-col overflow-hidden rounded-[4px] p-6 sm:p-8"
             >
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-[radial-gradient(closest-side,rgba(109,74,255,0.24),transparent_70%)]"
+                className="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-[radial-gradient(closest-side,rgba(227,_166,_75,0.24),transparent_70%)]"
               />
 
               <ModuleHeader index="04" label="Companion" />
 
               <div className="relative mt-5 grid gap-6 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:items-center md:gap-7">
                 <div>
-                  <h3 className="font-display text-[clamp(1.7rem,2.6vw,2.25rem)] leading-[1.05] font-semibold tracking-[-0.03em] text-[#F5F4FF]">
+                  <h3 className="font-display text-[clamp(1.7rem,2.6vw,2.25rem)] leading-[1.05] font-semibold tracking-[-0.03em] text-[#f1e9d8]">
                     Abyss AI
                   </h3>
-                  <p className="mt-3 text-[14.5px] leading-relaxed text-[#A5A7C4]">
+                  <p className="mt-3 text-[14.5px] leading-relaxed text-[#96a1aa]">
                     Ask questions and receive contextual astronomy explanations.
                   </p>
-                  <p className="mt-4 inline-flex items-center gap-2 font-mono text-[9.5px] tracking-[0.2em] text-[#50C6E8]/85 uppercase">
+                  <p className="mt-4 inline-flex items-center gap-2 font-mono text-[9.5px] tracking-[0.2em] text-[#62c7d6]/85 uppercase">
                     <Sparkles className="h-3 w-3" aria-hidden="true" />
                     Opens the live companion in the app
                   </p>
@@ -363,19 +363,19 @@ export default function ModulesSection() {
                 <div className="relative">
                   <div
                     aria-hidden="true"
-                    className="absolute -inset-4 rounded-[26px] bg-[radial-gradient(closest-side,rgba(109,74,255,0.26),transparent_72%)]"
+                    className="absolute -inset-4 rounded-[4px] bg-[radial-gradient(closest-side,rgba(227,_166,_75,0.26),transparent_72%)]"
                   />
-                  <div className="relative rounded-[20px] border border-white/[0.09] bg-[#070a1a]/88 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md">
+                  <div className="relative rounded-[4px] border border-white/[0.09] bg-[#070b0f]/88 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md">
                     <div className="flex justify-end">
-                      <p className="max-w-[92%] rounded-[16px] rounded-br-[6px] border border-[#A78BFA]/25 bg-[#6D4AFF]/25 px-3.5 py-2.5 text-[12.5px] leading-relaxed text-[#F5F4FF]">
+                      <p className="max-w-[92%] rounded-[3px] rounded-br-[6px] border border-[#e3a64b]/25 bg-[#e3a64b]/25 px-3.5 py-2.5 text-[12.5px] leading-relaxed text-[#f1e9d8]">
                         {SAMPLE_AI_QUESTION}
                       </p>
                     </div>
                     <div className="mt-3 flex items-start gap-2.5">
-                      <span className="abyss-liquid mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-[10px] text-white">
+                      <span className="abyss-liquid mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-[3px] text-white">
                         <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                       </span>
-                      <p className="max-w-[86%] rounded-[16px] rounded-tl-[6px] border border-white/[0.08] bg-white/[0.045] px-3.5 py-2.5 text-[12.5px] leading-relaxed text-[#C9CBE0]">
+                      <p className="max-w-[86%] rounded-[3px] rounded-tl-[6px] border border-white/[0.08] bg-white/[0.045] px-3.5 py-2.5 text-[12.5px] leading-relaxed text-[#c9c6b8]">
                         Massive objects curve spacetime. Light follows those curves,
                         so its path bends near a black hole.
                       </p>
@@ -394,14 +394,14 @@ export default function ModulesSection() {
           <LandingReveal delay={0.14} className="h-full lg:col-span-5">
             <Link
               href="/learning"
-              className="landing-card group relative flex h-full flex-col overflow-hidden rounded-[28px] p-6 sm:p-8"
+              className="landing-card group relative flex h-full flex-col overflow-hidden rounded-[4px] p-6 sm:p-8"
             >
               <ModuleHeader index="05" label="Curriculum" />
 
-              <h3 className="relative mt-5 font-display text-[clamp(1.7rem,2.6vw,2.25rem)] leading-[1.05] font-semibold tracking-[-0.03em] text-[#F5F4FF]">
+              <h3 className="relative mt-5 font-display text-[clamp(1.7rem,2.6vw,2.25rem)] leading-[1.05] font-semibold tracking-[-0.03em] text-[#f1e9d8]">
                 Learning Hub
               </h3>
-              <p className="relative mt-3 text-[14.5px] leading-relaxed text-[#A5A7C4]">
+              <p className="relative mt-3 text-[14.5px] leading-relaxed text-[#96a1aa]">
                 Build knowledge through curated lessons and interactive quizzes.
               </p>
 
@@ -411,26 +411,26 @@ export default function ModulesSection() {
                   return (
                     <div
                       key={lesson.title}
-                      className="flex items-center gap-3 rounded-[16px] border border-white/[0.07] bg-white/[0.025] px-3.5 py-3 transition-colors duration-300 group-hover:border-white/[0.12]"
+                      className="flex items-center gap-3 rounded-[3px] border border-white/[0.07] bg-white/[0.025] px-3.5 py-3 transition-colors duration-300 group-hover:border-white/[0.12]"
                     >
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] border border-white/[0.08] bg-[#0d1024] text-[#50C6E8]">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[3px] border border-white/[0.08] bg-[#0f151b] text-[#62c7d6]">
                         <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                       </span>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-[12.5px] font-medium text-[#F5F4FF]">
+                        <p className="truncate text-[12.5px] font-medium text-[#f1e9d8]">
                           {lesson.title}
                         </p>
-                        <p className="mt-0.5 font-mono text-[9px] tracking-[0.2em] text-[#A5A7C4]/65 uppercase">
+                        <p className="mt-0.5 font-mono text-[9px] tracking-[0.2em] text-[#96a1aa]/65 uppercase">
                           {lesson.level} &middot; Lesson + quiz
                         </p>
                       </div>
-                      <span className="shrink-0 rounded-full border border-white/10 bg-white/[0.03] px-2 py-0.5 font-mono text-[8.5px] tracking-[0.16em] text-[#A5A7C4]/70 uppercase">
+                      <span className="shrink-0 rounded-full border border-white/10 bg-white/[0.03] px-2 py-0.5 font-mono text-[8.5px] tracking-[0.16em] text-[#96a1aa]/70 uppercase">
                         Lesson
                       </span>
                     </div>
                   );
                 })}
-                <p className="pt-1 font-mono text-[9px] tracking-[0.2em] text-[#A5A7C4]/55 uppercase">
+                <p className="pt-1 font-mono text-[9px] tracking-[0.2em] text-[#96a1aa]/55 uppercase">
                   Illustrative preview &middot; Curated lessons with interactive
                   quizzes
                 </p>

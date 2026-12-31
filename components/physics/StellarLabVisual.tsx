@@ -44,10 +44,10 @@ export default function StellarLabVisual({ params, metrics }: StellarLabVisualPr
   return (
     <div className="space-y-4">
       {/* Main-Sequence Hertzsprung-Russell Diagram */}
-      <div className="rounded-lg border border-[#A5A7C4]/15 bg-[#090B1B] p-4">
-        <div className="mb-2 flex items-center justify-between text-xs text-[#A5A7C4]">
+      <div className="rounded-[3px] border border-[#96a1aa]/15 bg-[#0b0f14] p-4">
+        <div className="mb-2 flex items-center justify-between text-xs text-[#96a1aa]">
           <span>Hertzsprung–Russell Main-Sequence Locus</span>
-          <span className="font-mono text-[#F5F4FF]">
+          <span className="font-mono text-[#f1e9d8]">
             Class {metrics.spectralClass} · {Math.round(metrics.effectiveTempK).toLocaleString()} K
           </span>
         </div>
@@ -63,8 +63,8 @@ export default function StellarLabVisual({ params, metrics }: StellarLabVisualPr
             const y = mapLumToY(l);
             return (
               <g key={l}>
-                <line x1="56" y1={y} x2="560" y2={y} stroke="rgba(165,167,196,0.1)" />
-                <text x="48" y={y + 3} fill="#A5A7C4" fontSize="9.5" textAnchor="end" fontFamily="monospace">
+                <line x1="56" y1={y} x2="560" y2={y} stroke="rgba(241, 233, 216,0.1)" />
+                <text x="48" y={y + 3} fill="#96a1aa" fontSize="9.5" textAnchor="end" fontFamily="monospace">
                   {l === 1 ? '1 L☉' : l < 1 ? '10⁻³' : '10³'}
                 </text>
               </g>
@@ -75,8 +75,8 @@ export default function StellarLabVisual({ params, metrics }: StellarLabVisualPr
             const x = mapTempToX(t);
             return (
               <g key={t}>
-                <line x1={x} y1="22" x2={x} y2="202" stroke="rgba(165,167,196,0.1)" />
-                <text x={x} y="218" fill="#A5A7C4" fontSize="9.5" textAnchor="middle" fontFamily="monospace">
+                <line x1={x} y1="22" x2={x} y2="202" stroke="rgba(241, 233, 216,0.1)" />
+                <text x={x} y="218" fill="#96a1aa" fontSize="9.5" textAnchor="middle" fontFamily="monospace">
                   {t / 1000}k K
                 </text>
               </g>
@@ -87,7 +87,7 @@ export default function StellarLabVisual({ params, metrics }: StellarLabVisualPr
           <path
             d={`M ${mapTempToX(35000)} ${mapLumToY(120000)} Q ${mapTempToX(8000)} ${mapLumToY(12)} ${mapTempToX(2500)} ${mapLumToY(0.0005)}`}
             fill="none"
-            stroke="rgba(167, 139, 250, 0.25)"
+            stroke="rgba(227, 166, 75, 0.25)"
             strokeWidth="16"
             strokeLinecap="round"
           />
@@ -98,8 +98,8 @@ export default function StellarLabVisual({ params, metrics }: StellarLabVisualPr
             const ry = mapLumToY(rs.l);
             return (
               <g key={rs.label}>
-                <circle cx={rx} cy={ry} r="3" fill="#A5A7C4" />
-                <text x={rx + 7} y={ry + 3} fill="#A5A7C4" fontSize="9.5" fontFamily="monospace">
+                <circle cx={rx} cy={ry} r="3" fill="#96a1aa" />
+                <text x={rx + 7} y={ry + 3} fill="#96a1aa" fontSize="9.5" fontFamily="monospace">
                   {rs.label}
                 </text>
               </g>
@@ -119,24 +119,24 @@ export default function StellarLabVisual({ params, metrics }: StellarLabVisualPr
             cy={starY}
             r="6.5"
             fill={metrics.starColorHex}
-            stroke="#F5F4FF"
+            stroke="#f1e9d8"
             strokeWidth="2"
           />
         </svg>
       </div>
 
       {/* Logarithmic Circumstellar Habitable Zone Strip */}
-      <div className="rounded-lg border border-[#A5A7C4]/15 bg-[#17182B] p-4">
+      <div className="rounded-[3px] border border-[#96a1aa]/15 bg-[#151c24] p-4">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span className="font-medium text-[#F5F4FF]">
+          <span className="font-medium text-[#f1e9d8]">
             Circumstellar Habitable Zone (Log Scale, AU)
           </span>
-          <span className="font-mono text-[#50C6E8] tabular-nums">
+          <span className="font-mono text-[#62c7d6] tabular-nums">
             {metrics.habitableZoneInnerAu.toFixed(3)} – {metrics.habitableZoneOuterAu.toFixed(3)} AU
           </span>
         </div>
 
-        <div className="relative mt-4 h-9 w-full overflow-hidden rounded-lg border border-[#A5A7C4]/15 bg-[#090B1B]">
+        <div className="relative mt-4 h-9 w-full overflow-hidden rounded-[3px] border border-[#96a1aa]/15 bg-[#0b0f14]">
           {/* Too Hot inner zone tint */}
           <div
             className="absolute top-0 bottom-0 left-0 bg-[#D9644A]/20"
@@ -144,7 +144,7 @@ export default function StellarLabVisual({ params, metrics }: StellarLabVisualPr
           />
           {/* Habitable Zone band */}
           <div
-            className="absolute top-0 bottom-0 border-x border-[#50C6E8]/70 bg-[#50C6E8]/25"
+            className="absolute top-0 bottom-0 border-x border-[#62c7d6]/70 bg-[#62c7d6]/25"
             style={{
               left: `${hzStartPct}%`,
               width: `${Math.max(2, hzEndPct - hzStartPct)}%`,
@@ -152,13 +152,13 @@ export default function StellarLabVisual({ params, metrics }: StellarLabVisualPr
           />
           {/* Planet orbital position marker */}
           <div
-            className="absolute top-1 bottom-1 w-1 rounded-full bg-[#F5F4FF] shadow"
+            className="absolute top-1 bottom-1 w-1 rounded-full bg-[#f1e9d8] shadow"
             style={{ left: `calc(${planetPct}% - 2px)` }}
             title={`Test planet at ${params.planetDistanceAu.toFixed(3)} AU`}
           />
         </div>
 
-        <div className="mt-2 flex justify-between font-mono text-[10px] text-[#A5A7C4] tabular-nums">
+        <div className="mt-2 flex justify-between font-mono text-[10px] text-[#96a1aa] tabular-nums">
           <span>0.01 AU</span>
           <span>0.1 AU</span>
           <span>1.0 AU</span>
@@ -166,20 +166,20 @@ export default function StellarLabVisual({ params, metrics }: StellarLabVisualPr
           <span>40 AU</span>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#A5A7C4]/12 pt-2.5 text-xs">
-          <span className="text-[#A5A7C4]">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#96a1aa]/12 pt-2.5 text-xs">
+          <span className="text-[#96a1aa]">
             Test Planet at{' '}
-            <strong className="font-mono text-[#F5F4FF] tabular-nums">
+            <strong className="font-mono text-[#f1e9d8] tabular-nums">
               {params.planetDistanceAu.toFixed(3)} AU
             </strong>
           </span>
           <span
             className={`font-medium ${
               metrics.planetZoneStatus === 'Conservative Habitable Zone'
-                ? 'text-[#50C6E8]'
+                ? 'text-[#62c7d6]'
                 : metrics.planetZoneStatus.startsWith('Too Hot')
-                  ? 'text-[#E5A952]'
-                  : 'text-[#A78BFA]'
+                  ? 'text-[#e3a64b]'
+                  : 'text-[#e3a64b]'
             }`}
           >
             {metrics.planetZoneStatus}

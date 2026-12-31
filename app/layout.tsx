@@ -37,12 +37,12 @@ export default function RootLayout({
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fragment+Mono&family=Libre+Caslon+Display&display=swap"
         />
       </head>
       <body
         suppressHydrationWarning
-        className="min-h-screen bg-[#090B1B] font-sans text-[#F5F4FF] antialiased selection:bg-[#6D4AFF]/40 selection:text-[#F5F4FF]"
+        className="min-h-screen bg-[#0b0f14] font-sans text-[#f1e9d8] antialiased selection:bg-[#e3a64b]/35 selection:text-[#f1e9d8]"
       >
         {children}
       </body>

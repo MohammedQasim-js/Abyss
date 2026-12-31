@@ -85,37 +85,37 @@ export default function ResetPasswordView({
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
         <div className="abyss-grid-lines absolute inset-0 opacity-50" />
-        <div className="abyss-animate-glow absolute top-0 left-1/2 h-72 w-[480px] max-w-full -translate-x-1/2 rounded-full bg-[#6D4AFF]/20 blur-[110px]" />
-        <div className="absolute right-0 bottom-8 h-48 w-48 rounded-full bg-[#50C6E8]/10 blur-[90px]" />
+        <div className="abyss-animate-glow absolute top-0 left-1/2 h-72 w-[480px] max-w-full -translate-x-1/2 rounded-full bg-[#e3a64b]/20 blur-[110px]" />
+        <div className="absolute right-0 bottom-8 h-48 w-48 rounded-full bg-[#62c7d6]/10 blur-[90px]" />
       </div>
 
       <div className="mb-7 text-center">
-        <span className="abyss-liquid mx-auto flex h-12 w-12 items-center justify-center rounded-[16px] text-white">
+        <span className="abyss-liquid mx-auto flex h-12 w-12 items-center justify-center rounded-[3px] text-white">
           <KeyRound className="h-5 w-5" aria-hidden="true" />
         </span>
         <p className="abyss-eyebrow mt-4">Account Recovery · Secure Reset</p>
-        <h1 className="abyss-hero-title mt-3 text-[clamp(1.75rem,4.5vw,2.5rem)] text-[#F5F4FF]">
+        <h1 className="abyss-hero-title mt-3 text-[clamp(1.75rem,4.5vw,2.5rem)] text-[#f1e9d8]">
           Set a <span className="abyss-gradient-text">New Password</span>
         </h1>
-        <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#A5A7C4]">
+        <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#96a1aa]">
           Complete your ABYSS account password recovery.
         </p>
       </div>
 
       <Card
         variant="elevated"
-        className="abyss-border-glow relative overflow-hidden rounded-[28px] p-6 sm:p-8"
+        className="abyss-border-glow relative overflow-hidden rounded-[4px] p-6 sm:p-8"
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-20 -right-16 h-52 w-52 rounded-full bg-[#6D4AFF]/20 blur-[90px]"
+          className="pointer-events-none absolute -top-20 -right-16 h-52 w-52 rounded-full bg-[#e3a64b]/20 blur-[90px]"
         />
         <div className="relative space-y-4">
           {queryErrorMessage && !success && (
             <div
               role="alert"
               data-testid="reset-password-error-alert"
-              className="flex items-start gap-2 rounded-2xl border border-rose-400/35 bg-rose-500/10 p-3.5 text-xs leading-relaxed text-rose-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+              className="flex items-start gap-2 rounded-[6px] border border-rose-400/35 bg-rose-500/10 p-3.5 text-xs leading-relaxed text-rose-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
             >
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" />
               <span>{queryErrorMessage}</span>
@@ -123,11 +123,11 @@ export default function ResetPasswordView({
           )}
 
           {!supabaseConfigured ? (
-            <p className="rounded-2xl border border-[#E5A952]/30 bg-[#E5A952]/[0.07] p-4 text-sm leading-relaxed text-[#F5F4FF]">
+            <p className="rounded-[6px] border border-[#e3a64b]/30 bg-[#e3a64b]/[0.07] p-4 text-sm leading-relaxed text-[#f1e9d8]">
               Supabase authentication is not configured in this environment yet.
             </p>
           ) : queryErrorMessage ? (
-            <div className="space-y-4 text-sm leading-relaxed text-[#A5A7C4]">
+            <div className="space-y-4 text-sm leading-relaxed text-[#96a1aa]">
               <p>
                 This recovery link could not be used. Request a new password reset link
                 from your email address.
@@ -137,7 +137,7 @@ export default function ResetPasswordView({
               </ButtonLink>
             </div>
           ) : !user ? (
-            <div className="space-y-4 text-sm leading-relaxed text-[#A5A7C4]">
+            <div className="space-y-4 text-sm leading-relaxed text-[#96a1aa]">
               <p>
                 Open the password recovery link sent to your email address to verify your
                 recovery session before choosing a new password. If your link expired or was
@@ -152,7 +152,7 @@ export default function ResetPasswordView({
               {error && (
                 <div
                   role="alert"
-                  className="flex items-start gap-2 rounded-2xl border border-rose-400/35 bg-rose-500/10 p-3.5 text-xs leading-relaxed text-rose-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+                  className="flex items-start gap-2 rounded-[6px] border border-rose-400/35 bg-rose-500/10 p-3.5 text-xs leading-relaxed text-rose-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
                 >
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" />
                   <span>{error}</span>
@@ -161,9 +161,9 @@ export default function ResetPasswordView({
               {success && (
                 <div
                   role="status"
-                  className="flex items-start gap-2 rounded-2xl border border-[#50C6E8]/35 bg-[#50C6E8]/10 p-3.5 text-xs leading-relaxed text-[#F5F4FF] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+                  className="flex items-start gap-2 rounded-[6px] border border-[#62c7d6]/35 bg-[#62c7d6]/10 p-3.5 text-xs leading-relaxed text-[#f1e9d8] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
                 >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#50C6E8]" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#62c7d6]" />
                   <span>{success}</span>
                 </div>
               )}

@@ -216,7 +216,7 @@ export default function AbyssApp() {
   return (
     <div
       data-active-module={activeModule}
-      className="flex min-h-screen flex-col bg-[#090B1B] text-[#F5F4FF]"
+      className="flex min-h-screen flex-col bg-[#0b0f14] text-[#f1e9d8]"
     >
       <AbyssHeader
         activeModule={activeModule}
@@ -303,11 +303,11 @@ export default function AbyssApp() {
 
       {/* Quiet Editorial Observatory Footer (hidden on full-bleed Explorer viewport to preserve 100vh immersion) */}
       {activeModule !== 'explorer' && (
-        <footer className="mt-12 border-t border-[#A5A7C4]/12 bg-[#090B1B] py-6">
-          <div className="mx-auto flex max-w-[1360px] flex-col items-start justify-between gap-2 px-4 text-xs text-[#A5A7C4] sm:flex-row sm:items-center sm:px-6 lg:px-8">
-            <p className="font-display font-semibold tracking-[0.14em] text-[#F5F4FF]">
+        <footer className="mt-12 border-t border-[#96a1aa]/12 bg-[#0b0f14] py-6">
+          <div className="mx-auto flex max-w-[1360px] flex-col items-start justify-between gap-2 px-4 text-xs text-[#96a1aa] sm:flex-row sm:items-center sm:px-6 lg:px-8">
+            <p className="font-display font-semibold tracking-[0.14em] text-[#f1e9d8]">
               ABYSS
-              <span className="ml-3 font-sans font-normal tracking-normal text-[#A5A7C4]">
+              <span className="ml-3 font-sans font-normal tracking-normal text-[#96a1aa]">
                 Learn the depths of the Universe.
               </span>
             </p>
@@ -323,9 +323,9 @@ export default function AbyssApp() {
         <div
           role="dialog"
           aria-label="ABYSS AI Learning Companion Drawer"
-          className="fixed inset-0 z-50 flex justify-end bg-[#090B1B]/70"
+          className="fixed inset-0 z-50 flex justify-end bg-[#0b0f14]/70"
         >
-          <div className="h-full w-full max-w-md border-l border-[#A5A7C4]/20 shadow-2xl">
+          <div className="h-full w-full max-w-md border-l border-[#96a1aa]/20 shadow-2xl">
             <CompanionPanel
               mode="drawer"
               context={companionContext}

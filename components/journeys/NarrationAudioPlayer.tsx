@@ -124,7 +124,7 @@ function NarrationAudioPlayerInstance({
       data-testid="narration-audio-player"
       data-status={status}
       data-stage-id={stageId}
-      className="abyss-neumo-inset mt-4 rounded-2xl p-3 sm:p-4"
+      className="abyss-neumo-inset mt-4 rounded-[6px] p-3 sm:p-4"
     >
       <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
         <div className="flex shrink-0 items-center gap-1.5">
@@ -136,9 +136,9 @@ function NarrationAudioPlayerInstance({
             disabled={playDisabled}
             aria-label={playLabel}
             className={cn(
-              'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#F5F4FF] transition-all duration-200 disabled:pointer-events-none disabled:opacity-45',
+              'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#f1e9d8] transition-all duration-200 disabled:pointer-events-none disabled:opacity-45',
               playing
-                ? 'border border-[#50C6E8]/50 bg-[#50C6E8]/15 text-[#50C6E8] shadow-[inset_0_2px_6px_rgba(3,5,14,0.45)]'
+                ? 'border border-[#62c7d6]/50 bg-[#62c7d6]/15 text-[#62c7d6] shadow-[inset_0_2px_6px_rgba(5,_8,_11,0.45)]'
                 : 'abyss-liquid hover:-translate-y-0.5'
             )}
           >
@@ -159,7 +159,7 @@ function NarrationAudioPlayerInstance({
             disabled={restartDisabled}
             aria-label="Restart narration from beginning"
             title="Restart from beginning"
-            className="abyss-neumo abyss-neumo-hover inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#A5A7C4] hover:text-[#F5F4FF]"
+            className="abyss-neumo abyss-neumo-hover inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#96a1aa] hover:text-[#f1e9d8]"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
@@ -176,14 +176,14 @@ function NarrationAudioPlayerInstance({
                 status === 'error'
                   ? 'text-rose-200'
                   : playing
-                    ? 'text-[#7FD8F0]'
-                    : 'text-[#C9CBE0]'
+                    ? 'text-[#8ad6e2]'
+                    : 'text-[#c9c6b8]'
               )}
             >
               {status === 'error' ? (
                 <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               ) : status === 'completed' ? (
-                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#50C6E8]" aria-hidden="true" />
+                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#62c7d6]" aria-hidden="true" />
               ) : playing ? (
                 <Volume2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               ) : null}
@@ -191,7 +191,7 @@ function NarrationAudioPlayerInstance({
             </div>
 
             <span
-              className="shrink-0 font-mono text-[10.5px] text-[#A5A7C4] tabular-nums"
+              className="shrink-0 font-mono text-[10.5px] text-[#96a1aa] tabular-nums"
               aria-hidden="true"
             >
               {formatPlaybackTime(currentTime)} / {formatPlaybackTime(duration)}
@@ -213,9 +213,9 @@ function NarrationAudioPlayerInstance({
         </div>
       </div>
 
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-[#A5A7C4]/10 pt-2">
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-[#96a1aa]/10 pt-2">
         <div className="flex min-w-0 items-center gap-2">
-          <Volume2 className="h-3.5 w-3.5 shrink-0 text-[#A5A7C4]" aria-hidden="true" />
+          <Volume2 className="h-3.5 w-3.5 shrink-0 text-[#96a1aa]" aria-hidden="true" />
           <label htmlFor={volumeId} className="sr-only">
             Narration volume
           </label>
@@ -231,7 +231,7 @@ function NarrationAudioPlayerInstance({
             className="w-20 sm:w-24"
           />
           <span
-            className="w-8 font-mono text-[10px] text-[#A5A7C4] tabular-nums"
+            className="w-8 font-mono text-[10px] text-[#96a1aa] tabular-nums"
             aria-hidden="true"
           >
             {Math.round(volume * 100)}%
@@ -241,7 +241,7 @@ function NarrationAudioPlayerInstance({
         <div className="flex items-center gap-1.5">
           <label
             htmlFor={speedId}
-            className="font-mono text-[10px] tracking-[0.08em] text-[#A5A7C4] uppercase"
+            className="font-mono text-[10px] tracking-[0.08em] text-[#96a1aa] uppercase"
           >
             Speed
           </label>
@@ -249,10 +249,10 @@ function NarrationAudioPlayerInstance({
             id={speedId}
             value={playbackRate}
             onChange={(event) => setPlaybackRate(Number(event.target.value))}
-            className="abyss-field h-7 cursor-pointer rounded-lg px-2 text-[11px] text-[#F5F4FF]"
+            className="abyss-field h-7 cursor-pointer rounded-[3px] px-2 text-[11px] text-[#f1e9d8]"
           >
             {SPEED_OPTIONS.map((rate) => (
-              <option key={rate} value={rate} className="bg-[#101329] text-[#F5F4FF]">
+              <option key={rate} value={rate} className="bg-[#11171e] text-[#f1e9d8]">
                 {rate}×
               </option>
             ))}

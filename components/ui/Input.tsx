@@ -24,7 +24,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="text-xs font-medium tracking-[0.01em] text-[#F5F4FF]"
+            className="text-xs font-medium tracking-[0.02em] text-[#f1e9d8]"
           >
             {label}
           </label>
@@ -36,18 +36,18 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           aria-errormessage={error ? messageId : undefined}
           aria-describedby={describedBy}
           className={cn(
-            'abyss-field h-11 w-full rounded-xl px-3.5 text-sm text-[#F5F4FF] placeholder:text-[#A5A7C4]/75',
-            'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#50C6E8]',
+            'abyss-field h-11 w-full rounded-[3px] px-3.5 text-sm text-[#f1e9d8] placeholder:text-[#96a1aa]',
+            'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#62c7d6]',
             'disabled:cursor-not-allowed disabled:opacity-45',
-            error && '!border-rose-400/65',
+            error && '!border-[#e0797b]/65',
             className
           )}
           {...props}
         />
         {error ? (
-          <p id={messageId} className="text-xs text-rose-300">{error}</p>
+          <p id={messageId} className="text-xs text-[#f2b7b6]">{error}</p>
         ) : helperText ? (
-          <p id={messageId} className="text-xs leading-relaxed text-[#A5A7C4]">{helperText}</p>
+          <p id={messageId} className="text-xs leading-relaxed text-[#96a1aa]">{helperText}</p>
         ) : null}
       </div>
     );
@@ -79,7 +79,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
         {label && (
           <label
             htmlFor={selectId}
-            className="text-xs font-medium tracking-[0.01em] text-[#F5F4FF]"
+            className="text-xs font-medium tracking-[0.02em] text-[#f1e9d8]"
           >
             {label}
           </label>
@@ -89,21 +89,21 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
           id={selectId}
           aria-describedby={describedBy}
           className={cn(
-            'abyss-field h-11 w-full cursor-pointer rounded-xl px-3 text-sm text-[#F5F4FF]',
-            'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#50C6E8]',
+            'abyss-field h-11 w-full cursor-pointer rounded-[3px] px-3 text-sm text-[#f1e9d8]',
+            'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#62c7d6]',
             'disabled:cursor-not-allowed disabled:opacity-45',
             className
           )}
           {...props}
         >
           {options.map((opt) => (
-            <option key={opt.value} value={opt.value} className="bg-[#101329] text-[#F5F4FF]">
+            <option key={opt.value} value={opt.value} className="bg-[#11171e] text-[#f1e9d8]">
               {opt.label}
             </option>
           ))}
         </select>
         {helperText && (
-          <p id={helperId} className="text-xs leading-relaxed text-[#A5A7C4]">
+          <p id={helperId} className="text-xs leading-relaxed text-[#96a1aa]">
             {helperText}
           </p>
         )}
@@ -176,24 +176,24 @@ export const Range = React.forwardRef<HTMLInputElement, RangeProps>(
         {(label || valueLabel) && (
           <div className="flex items-center justify-between gap-3 text-xs">
             {label && (
-              <label htmlFor={rangeId} className="font-medium text-[#F5F4FF]">
+              <label htmlFor={rangeId} className="font-medium text-[#f1e9d8]">
                 {label}
               </label>
             )}
             {valueLabel !== undefined && (
-              <span className="font-mono text-[#50C6E8] tabular-nums">{valueLabel}</span>
+              <span className="font-mono text-[#62c7d6] tabular-nums">{valueLabel}</span>
             )}
           </div>
         )}
         {control}
         {(minLabel || maxLabel) && (
-          <div className="mt-0.5 flex justify-between font-mono text-[10px] text-[#A5A7C4]/75">
+          <div className="mt-0.5 flex justify-between font-mono text-[10px] text-[#96a1aa]/75">
             <span>{minLabel}</span>
             <span>{maxLabel}</span>
           </div>
         )}
         {helperText && (
-          <p id={helperId} className="mt-1 text-xs leading-relaxed text-[#A5A7C4]">
+          <p id={helperId} className="mt-1 text-xs leading-relaxed text-[#96a1aa]">
             {helperText}
           </p>
         )}
@@ -318,11 +318,11 @@ export function Switch({
   return (
     <div className="flex items-start justify-between gap-4">
       <div className="min-w-0">
-        <label htmlFor={id} className="block cursor-pointer text-sm font-medium text-[#F5F4FF]">
+        <label htmlFor={id} className="block cursor-pointer text-sm font-medium text-[#f1e9d8]">
           {label}
         </label>
         {description && (
-          <p className="mt-0.5 text-xs leading-relaxed text-[#A5A7C4]">{description}</p>
+          <p className="mt-0.5 text-xs leading-relaxed text-[#96a1aa]">{description}</p>
         )}
       </div>
       <button

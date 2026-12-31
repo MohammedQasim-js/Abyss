@@ -61,7 +61,7 @@ const Celestial3DViewer = dynamic(
       <div
         role="status"
         aria-label="Loading 3D preview"
-        className="flex h-full w-full items-center justify-center bg-[#060714] p-6 font-mono text-[11px] tracking-[0.08em] text-[#A5A7C4]"
+        className="flex h-full w-full items-center justify-center bg-[#070a0e] p-6 font-mono text-[11px] tracking-[0.08em] text-[#96a1aa]"
       >
         Initializing 3D preview...
       </div>
@@ -113,16 +113,16 @@ function SectionHeading({
   actionLabel?: string;
 }) {
   return (
-    <Reveal className="flex flex-wrap items-end justify-between gap-4 border-b border-[#A5A7C4]/12 pb-5">
+    <Reveal className="flex flex-wrap items-end justify-between gap-4 border-b border-[#96a1aa]/12 pb-5">
       <div className="max-w-2xl">
         <p className="abyss-eyebrow">{eyebrow}</p>
         <h2
           id={headingId}
-          className="mt-2.5 font-display text-[clamp(1.55rem,2.5vw,2.1rem)] leading-[1.1] font-semibold tracking-[-0.025em] text-[#F5F4FF]"
+          className="mt-2.5 font-display text-[clamp(1.55rem,2.5vw,2.1rem)] leading-[1.1] font-semibold tracking-[-0.025em] text-[#f1e9d8]"
         >
           {title}
         </h2>
-        <p className="mt-2.5 text-sm leading-relaxed text-[#A5A7C4]">
+        <p className="mt-2.5 text-sm leading-relaxed text-[#96a1aa]">
           {description}
         </p>
       </div>
@@ -130,7 +130,7 @@ function SectionHeading({
       {actionHref && actionLabel && (
         <Link
           href={actionHref}
-          className="abyss-pill group inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium text-[#C4B5FD] transition-colors hover:border-[#A78BFA]/45 hover:text-white"
+          className="abyss-pill group inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium text-[#e8be7e] transition-colors hover:border-[#e3a64b]/45 hover:text-white"
         >
           <span>{actionLabel}</span>
           <ArrowUpRight
@@ -157,17 +157,17 @@ function EmptyBlock({
   actionLabel: string;
 }) {
   return (
-    <div className="flex flex-col items-start gap-2 rounded-[18px] border border-dashed border-[#A5A7C4]/16 bg-[#090B1B]/35 px-4 py-5">
-      <span className="abyss-neumo flex h-9 w-9 items-center justify-center rounded-xl text-[#50C6E8]">
+    <div className="flex flex-col items-start gap-2 rounded-[4px] border border-dashed border-[#96a1aa]/16 bg-[#0b0f14]/35 px-4 py-5">
+      <span className="abyss-neumo flex h-9 w-9 items-center justify-center rounded-[4px] text-[#62c7d6]">
         {icon}
       </span>
-      <p className="mt-1 font-display text-sm font-semibold text-[#F5F4FF]">
+      <p className="mt-1 font-display text-sm font-semibold text-[#f1e9d8]">
         {title}
       </p>
-      <p className="text-xs leading-relaxed text-[#A5A7C4]">{description}</p>
+      <p className="text-xs leading-relaxed text-[#96a1aa]">{description}</p>
       <Link
         href={href}
-        className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-[#7FD8F0] transition-colors hover:text-[#F5F4FF]"
+        className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-[#8ad6e2] transition-colors hover:text-[#f1e9d8]"
       >
         <span>{actionLabel}</span>
         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -465,7 +465,7 @@ export default function OverviewDashboard() {
       {/* 1. Personal Observatory Hero */}
       <section
         aria-label="Your personal observatory"
-        className="abyss-border-glow relative isolate overflow-hidden rounded-[32px] bg-[#070A1A] shadow-[0_46px_120px_-52px_rgba(1,3,10,0.97)]"
+        className="abyss-border-glow relative isolate overflow-hidden rounded-[4px] bg-[#070b0f] shadow-[0_46px_120px_-52px_rgba(5,_8,_11,0.97)]"
       >
         <Image
           src={HERO_NEBULA_IMAGE}
@@ -479,15 +479,15 @@ export default function OverviewDashboard() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#050713] via-[#050713]/86 to-[#050713]/25"
+          className="absolute inset-0 bg-gradient-to-r from-[#070a0e] via-[#070a0e]/86 to-[#070a0e]/25"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#050713] via-transparent to-[#050713]/30"
+          className="absolute inset-0 bg-gradient-to-t from-[#070a0e] via-transparent to-[#070a0e]/30"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(65%_75%_at_12%_42%,rgba(109,74,255,0.2),transparent_66%)]"
+          className="absolute inset-0 bg-[radial-gradient(65%_75%_at_12%_42%,rgba(227,_166,_75,0.2),transparent_66%)]"
         />
 
         {/* Astronomical coordinate hairlines */}
@@ -502,7 +502,7 @@ export default function OverviewDashboard() {
             cy="300"
             r="210"
             fill="none"
-            stroke="#A5A7C4"
+            stroke="#96a1aa"
             strokeOpacity="0.28"
             strokeWidth="0.75"
             strokeDasharray="3 8"
@@ -512,7 +512,7 @@ export default function OverviewDashboard() {
             cy="300"
             r="335"
             fill="none"
-            stroke="#50C6E8"
+            stroke="#62c7d6"
             strokeOpacity="0.2"
             strokeWidth="0.75"
           />
@@ -521,7 +521,7 @@ export default function OverviewDashboard() {
             cy="300"
             r="455"
             fill="none"
-            stroke="#A78BFA"
+            stroke="#e3a64b"
             strokeOpacity="0.13"
             strokeWidth="0.75"
             strokeDasharray="2 11"
@@ -531,7 +531,7 @@ export default function OverviewDashboard() {
             y1="536"
             x2="1200"
             y2="536"
-            stroke="#A5A7C4"
+            stroke="#96a1aa"
             strokeOpacity="0.09"
             strokeWidth="0.75"
           />
@@ -540,7 +540,7 @@ export default function OverviewDashboard() {
             y1="0"
             x2="52"
             y2="620"
-            stroke="#A5A7C4"
+            stroke="#96a1aa"
             strokeOpacity="0.06"
             strokeWidth="0.75"
           />
@@ -548,23 +548,23 @@ export default function OverviewDashboard() {
 
         <div
           aria-hidden="true"
-          className="abyss-animate-glow pointer-events-none absolute -left-24 top-1/4 h-80 w-80 rounded-full bg-[#6D4AFF]/25 blur-[120px]"
+          className="abyss-animate-glow pointer-events-none absolute -left-24 top-1/4 h-80 w-80 rounded-full bg-[#e3a64b]/25 blur-[120px]"
         />
 
         <div className="relative z-10 grid grid-cols-1 gap-10 px-5 py-9 sm:px-9 sm:py-12 lg:min-h-[600px] lg:grid-cols-12 lg:items-center lg:gap-8 lg:px-12 lg:py-14">
           <div className="flex min-w-0 flex-col justify-center lg:col-span-7">
             <Reveal className="flex flex-wrap items-center gap-2.5">
-              <span className="abyss-pill inline-flex items-center gap-2.5 rounded-full px-3.5 py-2 font-mono text-[11px] tracking-[0.16em] text-[#7FD8F0] uppercase">
+              <span className="abyss-pill inline-flex items-center gap-2.5 rounded-full px-3.5 py-2 font-mono text-[11px] tracking-[0.16em] text-[#8ad6e2] uppercase">
                 <span className="relative flex h-1.5 w-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#50C6E8] opacity-60" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#50C6E8]" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#62c7d6] opacity-60" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#62c7d6]" />
                 </span>
                 Digital Observatory
               </span>
               {dateLabel && (
-                <span className="abyss-pill inline-flex items-center gap-2 rounded-full px-3.5 py-2 font-mono text-[11px] text-[#C9CBE0]">
+                <span className="abyss-pill inline-flex items-center gap-2 rounded-full px-3.5 py-2 font-mono text-[11px] text-[#c9c6b8]">
                   <CalendarDays
-                    className="h-3 w-3 text-[#A78BFA]"
+                    className="h-3 w-3 text-[#e3a64b]"
                     aria-hidden="true"
                   />
                   {dateLabel}
@@ -573,7 +573,7 @@ export default function OverviewDashboard() {
             </Reveal>
 
             <Reveal delay={0.06}>
-              <h1 className="abyss-hero-title mt-6 text-[clamp(2.75rem,5.7vw,4.9rem)] text-[#F5F4FF]">
+              <h1 className="abyss-hero-title mt-6 text-[clamp(2.75rem,5.7vw,4.9rem)] text-[#f1e9d8]">
                 {greetingName ? (
                   <>
                     <span className="block">Welcome back,</span>
@@ -593,7 +593,7 @@ export default function OverviewDashboard() {
             </Reveal>
 
             <Reveal delay={0.12}>
-              <p className="mt-5 max-w-xl text-sm leading-relaxed text-[#C9CBE0] sm:text-[15px]">
+              <p className="mt-5 max-w-xl text-sm leading-relaxed text-[#c9c6b8] sm:text-[15px]">
                 {greetingName
                   ? `Your personal observatory is ready. Pick up from ${continueObject.name}, revisit your journeys, or explore ${ALL_DOSSIER_OBJECTS.length} curated celestial dossiers.`
                   : `Explore ${ALL_DOSSIER_OBJECTS.length} curated celestial dossiers, guided journeys, and deterministic physics simulations from one personal observatory.`}
@@ -607,7 +607,7 @@ export default function OverviewDashboard() {
               <Magnetic>
                 <Link
                   href={`/explorer/${continueObject.slug}`}
-                  className="abyss-liquid group inline-flex h-12 items-center justify-center gap-2.5 rounded-xl px-6 text-sm font-semibold text-white transition-transform duration-200 hover:-translate-y-0.5"
+                  className="abyss-liquid group inline-flex h-12 items-center justify-center gap-2.5 rounded-[4px] px-6 text-sm font-semibold text-white transition-transform duration-200 hover:-translate-y-0.5"
                 >
                   <Orbit className="h-4 w-4" aria-hidden="true" />
                   <span>Continue Exploring</span>
@@ -620,10 +620,10 @@ export default function OverviewDashboard() {
 
               <Link
                 href="/explorer"
-                className="abyss-glass group inline-flex h-12 items-center justify-center gap-2 rounded-xl px-5 text-sm font-medium text-[#F5F4FF] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#A78BFA]/50"
+                className="abyss-glass group inline-flex h-12 items-center justify-center gap-2 rounded-[4px] px-5 text-sm font-medium text-[#f1e9d8] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#e3a64b]/50"
               >
                 <Compass
-                  className="h-4 w-4 text-[#50C6E8]"
+                  className="h-4 w-4 text-[#62c7d6]"
                   aria-hidden="true"
                 />
                 <span>Explore Catalog</span>
@@ -632,10 +632,10 @@ export default function OverviewDashboard() {
               <button
                 type="button"
                 onClick={() => openCompanion(overviewCompanionContext)}
-                className="abyss-neumo abyss-neumo-hover inline-flex h-12 items-center justify-center gap-2 rounded-xl px-5 text-sm font-medium text-[#F5F4FF]"
+                className="abyss-neumo abyss-neumo-hover inline-flex h-12 items-center justify-center gap-2 rounded-[4px] px-5 text-sm font-medium text-[#f1e9d8]"
               >
                 <MessageSquare
-                  className="h-4 w-4 text-[#A78BFA]"
+                  className="h-4 w-4 text-[#e3a64b]"
                   aria-hidden="true"
                 />
                 <span>Ask Abyss AI</span>
@@ -644,16 +644,16 @@ export default function OverviewDashboard() {
 
             <Reveal
               delay={0.24}
-              className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-[#A5A7C4]"
+              className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-[#96a1aa]"
             >
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2
-                  className="h-3.5 w-3.5 text-[#50C6E8]"
+                  className="h-3.5 w-3.5 text-[#62c7d6]"
                   aria-hidden="true"
                 />
                 Last explored: {continueObject.name}
               </span>
-              <span aria-hidden="true" className="text-[#A5A7C4]/35">
+              <span aria-hidden="true" className="text-[#96a1aa]/35">
                 ·
               </span>
               <span>
@@ -665,21 +665,21 @@ export default function OverviewDashboard() {
           </div>
 
           <Reveal delay={0.14} className="min-w-0 lg:col-span-5">
-            <div className="abyss-glass-strong relative w-full overflow-hidden rounded-[28px] p-4 sm:p-5">
+            <div className="abyss-glass-strong relative w-full overflow-hidden rounded-[4px] p-4 sm:p-5">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-20 -right-16 h-56 w-56 rounded-full bg-[#6D4AFF]/25 blur-[80px]"
+                className="pointer-events-none absolute -top-20 -right-16 h-56 w-56 rounded-full bg-[#e3a64b]/25 blur-[80px]"
               />
               <div className="relative flex items-center justify-between gap-3">
                 <div>
                   <p className="abyss-eyebrow">Current Focus</p>
-                  <p className="mt-1.5 font-display text-base font-semibold text-[#F5F4FF]">
+                  <p className="mt-1.5 font-display text-base font-semibold text-[#f1e9d8]">
                     Continue Exploring
                   </p>
                 </div>
                 <Link
                   href="/explorer"
-                  className="abyss-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-medium text-[#C4B5FD] transition-colors hover:text-white"
+                  className="abyss-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-medium text-[#e8be7e] transition-colors hover:text-white"
                 >
                   <span>Catalog</span>
                   <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -688,7 +688,7 @@ export default function OverviewDashboard() {
 
               <Link
                 href={`/explorer/${continueObject.slug}`}
-                className="group relative mt-4 block overflow-hidden rounded-[20px] border border-white/10 bg-[#090B1B]"
+                className="group relative mt-4 block overflow-hidden rounded-[4px] border border-white/10 bg-[#0b0f14]"
               >
                 <div className="relative aspect-[16/9] w-full overflow-hidden">
                   <Image
@@ -699,25 +699,25 @@ export default function OverviewDashboard() {
                     referrerPolicy="no-referrer"
                     className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#050713] via-[#050713]/25 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#070a0e] via-[#070a0e]/25 to-transparent" />
                   <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-2 p-3">
-                    <span className="rounded-full border border-white/12 bg-[#070A1A]/70 px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] text-[#7FD8F0] uppercase">
+                    <span className="rounded-full border border-white/12 bg-[#070b0f]/70 px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] text-[#8ad6e2] uppercase">
                       {continueObject.category}
                     </span>
-                    <span className="rounded-full border border-white/12 bg-[#070A1A]/70 px-2.5 py-1 font-mono text-[10px] text-[#C9CBE0]">
+                    <span className="rounded-full border border-white/12 bg-[#070b0f]/70 px-2.5 py-1 font-mono text-[10px] text-[#c9c6b8]">
                       {continueObject.catalogDesignation}
                     </span>
                   </div>
                   <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
                     <div className="min-w-0">
-                      <p className="truncate font-display text-xl font-semibold tracking-[-0.02em] text-[#F5F4FF]">
+                      <p className="truncate font-display text-xl font-semibold tracking-[-0.02em] text-[#f1e9d8]">
                         {continueObject.name}
                       </p>
-                      <p className="mt-0.5 truncate text-xs text-[#C9CBE0]">
+                      <p className="mt-0.5 truncate text-xs text-[#c9c6b8]">
                         {continueObject.classification}
                       </p>
                     </div>
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#070A1A]/70 text-[#F5F4FF] transition-colors group-hover:border-[#50C6E8]/50 group-hover:text-[#7FD8F0]">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#070b0f]/70 text-[#f1e9d8] transition-colors group-hover:border-[#62c7d6]/50 group-hover:text-[#8ad6e2]">
                       <ArrowRight
                         className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
                         aria-hidden="true"
@@ -729,34 +729,34 @@ export default function OverviewDashboard() {
 
               <div className="relative mt-4">
                 <div className="flex items-center justify-between text-[11px]">
-                  <span className="text-[#A5A7C4]">Observatory mastery</span>
-                  <span className="font-mono text-[#7FD8F0] tabular-nums">
+                  <span className="text-[#96a1aa]">Observatory mastery</span>
+                  <span className="font-mono text-[#8ad6e2] tabular-nums">
                     {masteryPercent}%
                   </span>
                 </div>
-                <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#090B1B] shadow-[inset_0_1px_2px_rgba(0,0,0,0.65)]">
+                <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#0b0f14] shadow-[inset_0_1px_2px_rgba(0,0,0,0.65)]">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#6D4AFF] via-[#A78BFA] to-[#50C6E8] shadow-[0_0_12px_rgba(109,74,255,0.55)] transition-all duration-500"
+                    className="h-full rounded-full bg-gradient-to-r from-[#e3a64b] via-[#e3a64b] to-[#62c7d6] shadow-[0_0_12px_rgba(227,_166,_75,0.55)] transition-all duration-500"
                     style={{ width: `${masteryPercent}%` }}
                   />
                 </div>
               </div>
 
               <div className="relative mt-4 grid grid-cols-2 gap-2.5 text-xs">
-                <div className="abyss-neumo-inset rounded-xl px-3 py-2.5">
-                  <p className="text-[10px] text-[#A5A7C4]">Objects explored</p>
-                  <p className="mt-1 font-mono text-sm font-semibold text-[#F5F4FF] tabular-nums">
+                <div className="abyss-neumo-inset rounded-[4px] px-3 py-2.5">
+                  <p className="text-[10px] text-[#96a1aa]">Objects explored</p>
+                  <p className="mt-1 font-mono text-sm font-semibold text-[#f1e9d8] tabular-nums">
                     {progress.exploredObjectIds.length}
-                    <span className="ml-1 text-[10px] font-normal text-[#A5A7C4]">
+                    <span className="ml-1 text-[10px] font-normal text-[#96a1aa]">
                       / {CELESTIAL_OBJECTS.length}
                     </span>
                   </p>
                 </div>
-                <div className="abyss-neumo-inset rounded-xl px-3 py-2.5">
-                  <p className="text-[10px] text-[#A5A7C4]">Lessons completed</p>
-                  <p className="mt-1 font-mono text-sm font-semibold text-[#F5F4FF] tabular-nums">
+                <div className="abyss-neumo-inset rounded-[4px] px-3 py-2.5">
+                  <p className="text-[10px] text-[#96a1aa]">Lessons completed</p>
+                  <p className="mt-1 font-mono text-sm font-semibold text-[#f1e9d8] tabular-nums">
                     {progress.completedLessonIds.length}
-                    <span className="ml-1 text-[10px] font-normal text-[#A5A7C4]">
+                    <span className="ml-1 text-[10px] font-normal text-[#96a1aa]">
                       / {ASTRONOMY_LESSONS.length}
                     </span>
                   </p>
@@ -781,19 +781,19 @@ export default function OverviewDashboard() {
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
           {/* Recently explored objects */}
           <Reveal className="h-full lg:col-span-5">
-            <Card className="relative flex h-full flex-col overflow-hidden rounded-[28px] p-5 sm:p-6">
+            <Card className="relative flex h-full flex-col overflow-hidden rounded-[4px] p-5 sm:p-6">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-24 -right-16 h-56 w-56 rounded-full bg-[#50C6E8]/10 blur-[80px]"
+                className="pointer-events-none absolute -top-24 -right-16 h-56 w-56 rounded-full bg-[#62c7d6]/10 blur-[80px]"
               />
               <div className="relative flex items-start justify-between gap-3">
                 <div>
                   <p className="abyss-eyebrow">Recently Explored</p>
-                  <h3 className="mt-2 font-display text-xl font-semibold tracking-[-0.02em] text-[#F5F4FF]">
+                  <h3 className="mt-2 font-display text-xl font-semibold tracking-[-0.02em] text-[#f1e9d8]">
                     Celestial Objects
                   </h3>
                 </div>
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[#50C6E8]/25 bg-[#50C6E8]/10 text-[#50C6E8]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[6px] border border-[#62c7d6]/25 bg-[#62c7d6]/10 text-[#62c7d6]">
                   <History className="h-4 w-4" aria-hidden="true" />
                 </span>
               </div>
@@ -804,9 +804,9 @@ export default function OverviewDashboard() {
                     <Link
                       key={obj.slug}
                       href={`/explorer/${obj.slug}`}
-                      className="group flex items-center gap-3 rounded-[18px] border border-transparent px-2 py-2 transition-colors duration-200 hover:border-[#A5A7C4]/12 hover:bg-[#0B0E21]/70"
+                      className="group flex items-center gap-3 rounded-[4px] border border-transparent px-2 py-2 transition-colors duration-200 hover:border-[#96a1aa]/12 hover:bg-[#0e141a]/70"
                     >
-                      <div className="relative h-14 w-16 shrink-0 overflow-hidden rounded-[14px] border border-white/10 bg-[#090B1B]">
+                      <div className="relative h-14 w-16 shrink-0 overflow-hidden rounded-[3px] border border-white/10 bg-[#0b0f14]">
                         <Image
                           src={EXPLORER_OBJECT_IMAGES[obj.imageKey]}
                           alt={obj.imageAlt}
@@ -817,21 +817,21 @@ export default function OverviewDashboard() {
                         />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate font-mono text-[10px] tracking-[0.1em] text-[#7FD8F0] uppercase">
+                        <p className="truncate font-mono text-[10px] tracking-[0.1em] text-[#8ad6e2] uppercase">
                           {obj.category}
-                          <span className="text-[#A5A7C4]/60">
+                          <span className="text-[#96a1aa]/60">
                             {' '}
                             · {obj.catalogDesignation}
                           </span>
                         </p>
-                        <p className="mt-0.5 truncate font-display text-sm font-semibold text-[#F5F4FF] transition-colors group-hover:text-[#C4B5FD]">
+                        <p className="mt-0.5 truncate font-display text-sm font-semibold text-[#f1e9d8] transition-colors group-hover:text-[#e8be7e]">
                           {obj.name}
                         </p>
-                        <p className="truncate text-[11px] text-[#A5A7C4]">
+                        <p className="truncate text-[11px] text-[#96a1aa]">
                           {obj.classification}
                         </p>
                       </div>
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-[#090B1B]/60 text-[#A5A7C4] transition-colors group-hover:border-[#50C6E8]/40 group-hover:text-[#7FD8F0]">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-[#0b0f14]/60 text-[#96a1aa] transition-colors group-hover:border-[#62c7d6]/40 group-hover:text-[#8ad6e2]">
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </span>
                     </Link>
@@ -851,7 +851,7 @@ export default function OverviewDashboard() {
 
               <Link
                 href="/explorer"
-                className="relative mt-4 inline-flex items-center gap-1.5 border-t border-[#A5A7C4]/10 pt-4 text-xs font-medium text-[#7FD8F0] transition-colors hover:text-[#F5F4FF]"
+                className="relative mt-4 inline-flex items-center gap-1.5 border-t border-[#96a1aa]/10 pt-4 text-xs font-medium text-[#8ad6e2] transition-colors hover:text-[#f1e9d8]"
               >
                 <span>Explore more objects</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -861,19 +861,19 @@ export default function OverviewDashboard() {
 
           {/* Recently opened journeys */}
           <Reveal delay={0.06} className="h-full lg:col-span-4">
-            <Card className="relative flex h-full flex-col overflow-hidden rounded-[28px] p-5 sm:p-6">
+            <Card className="relative flex h-full flex-col overflow-hidden rounded-[4px] p-5 sm:p-6">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-24 -right-16 h-56 w-56 rounded-full bg-[#6D4AFF]/14 blur-[80px]"
+                className="pointer-events-none absolute -top-24 -right-16 h-56 w-56 rounded-full bg-[#e3a64b]/14 blur-[80px]"
               />
               <div className="relative flex items-start justify-between gap-3">
                 <div>
                   <p className="abyss-eyebrow">Journeys In Motion</p>
-                  <h3 className="mt-2 font-display text-xl font-semibold tracking-[-0.02em] text-[#F5F4FF]">
+                  <h3 className="mt-2 font-display text-xl font-semibold tracking-[-0.02em] text-[#f1e9d8]">
                     Recently Opened
                   </h3>
                 </div>
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[#A78BFA]/25 bg-[#6D4AFF]/12 text-[#A78BFA]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[6px] border border-[#e3a64b]/25 bg-[#e3a64b]/12 text-[#e3a64b]">
                   <Route className="h-4 w-4" aria-hidden="true" />
                 </span>
               </div>
@@ -894,11 +894,11 @@ export default function OverviewDashboard() {
                       <Link
                         key={journey.id}
                         href={`/journeys/${journey.id}`}
-                        className="group block rounded-[18px] border border-white/8 bg-[#090B1B]/45 p-3.5 transition-all duration-300 hover:border-[#A78BFA]/35 hover:bg-[#101329]/70"
+                        className="group block rounded-[4px] border border-white/8 bg-[#0b0f14]/45 p-3.5 transition-all duration-300 hover:border-[#e3a64b]/35 hover:bg-[#11171e]/70"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0">
-                            <p className="font-mono text-[10px] tracking-[0.1em] text-[#A78BFA] uppercase">
+                            <p className="font-mono text-[10px] tracking-[0.1em] text-[#e3a64b] uppercase">
                               {complete
                                 ? 'Journey complete'
                                 : state?.paused
@@ -906,41 +906,41 @@ export default function OverviewDashboard() {
                                   : 'In progress'}{' '}
                               · {journey.difficulty}
                             </p>
-                            <p className="mt-1 line-clamp-2 font-display text-sm font-semibold text-[#F5F4FF] transition-colors group-hover:text-[#C4B5FD]">
+                            <p className="mt-1 line-clamp-2 font-display text-sm font-semibold text-[#f1e9d8] transition-colors group-hover:text-[#e8be7e]">
                               {journey.title}
                             </p>
                           </div>
-                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/10 text-[#A5A7C4] transition-colors group-hover:border-[#50C6E8]/40 group-hover:text-[#7FD8F0]">
+                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/10 text-[#96a1aa] transition-colors group-hover:border-[#62c7d6]/40 group-hover:text-[#8ad6e2]">
                             <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                           </span>
                         </div>
 
                         <div className="mt-3 flex items-center justify-between gap-3 text-[11px]">
-                          <span className="truncate text-[#A5A7C4]">
+                          <span className="truncate text-[#96a1aa]">
                             {complete
                               ? 'Expedition complete'
                               : `Chapter ${Math.min(currentIndex + 1, total)}${currentChapter ? `: ${currentChapter.title}` : ''}`}
                           </span>
-                          <span className="shrink-0 font-mono text-[#7FD8F0] tabular-nums">
+                          <span className="shrink-0 font-mono text-[#8ad6e2] tabular-nums">
                             {done}/{total}
                           </span>
                         </div>
 
-                        <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#04060F] shadow-[inset_0_1px_2px_rgba(0,0,0,0.65)]">
+                        <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#05080b] shadow-[inset_0_1px_2px_rgba(0,0,0,0.65)]">
                           <div
-                            className="h-full rounded-full bg-gradient-to-r from-[#6D4AFF] via-[#A78BFA] to-[#50C6E8]"
+                            className="h-full rounded-full bg-gradient-to-r from-[#e3a64b] via-[#e3a64b] to-[#62c7d6]"
                             style={{ width: `${percent}%` }}
                           />
                         </div>
 
-                        <span className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-medium text-[#F5F4FF]">
+                        <span className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-medium text-[#f1e9d8]">
                           {complete
                             ? 'Review journey'
                             : state
                               ? 'Resume journey'
                               : 'Continue journey'}
                           <ArrowRight
-                            className="h-3 w-3 text-[#A78BFA] transition-transform duration-300 group-hover:translate-x-0.5"
+                            className="h-3 w-3 text-[#e3a64b] transition-transform duration-300 group-hover:translate-x-0.5"
                             aria-hidden="true"
                           />
                         </span>
@@ -962,7 +962,7 @@ export default function OverviewDashboard() {
 
               <Link
                 href="/journeys"
-                className="relative mt-4 inline-flex items-center gap-1.5 border-t border-[#A5A7C4]/10 pt-4 text-xs font-medium text-[#C4B5FD] transition-colors hover:text-[#F5F4FF]"
+                className="relative mt-4 inline-flex items-center gap-1.5 border-t border-[#96a1aa]/10 pt-4 text-xs font-medium text-[#e8be7e] transition-colors hover:text-[#f1e9d8]"
               >
                 <span>All guided journeys</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -972,19 +972,19 @@ export default function OverviewDashboard() {
 
           {/* In-progress lessons */}
           <Reveal delay={0.12} className="h-full lg:col-span-3">
-            <Card className="relative flex h-full flex-col overflow-hidden rounded-[28px] p-5 sm:p-6">
+            <Card className="relative flex h-full flex-col overflow-hidden rounded-[4px] p-5 sm:p-6">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-24 -right-16 h-56 w-56 rounded-full bg-[#E5A952]/10 blur-[80px]"
+                className="pointer-events-none absolute -top-24 -right-16 h-56 w-56 rounded-full bg-[#e3a64b]/10 blur-[80px]"
               />
               <div className="relative flex items-start justify-between gap-3">
                 <div>
                   <p className="abyss-eyebrow">Study Shelf</p>
-                  <h3 className="mt-2 font-display text-xl font-semibold tracking-[-0.02em] text-[#F5F4FF]">
+                  <h3 className="mt-2 font-display text-xl font-semibold tracking-[-0.02em] text-[#f1e9d8]">
                     In Progress
                   </h3>
                 </div>
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[#E5A952]/25 bg-[#E5A952]/10 text-[#E5A952]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[6px] border border-[#e3a64b]/25 bg-[#e3a64b]/10 text-[#e3a64b]">
                   <BookOpen className="h-4 w-4" aria-hidden="true" />
                 </span>
               </div>
@@ -995,30 +995,30 @@ export default function OverviewDashboard() {
                     <Link
                       key={lesson.id}
                       href={`/learning/${lesson.id}`}
-                      className="group block rounded-[16px] border border-white/8 bg-[#090B1B]/45 p-3.5 transition-all duration-300 hover:border-[#50C6E8]/35 hover:bg-[#101329]/70"
+                      className="group block rounded-[3px] border border-white/8 bg-[#0b0f14]/45 p-3.5 transition-all duration-300 hover:border-[#62c7d6]/35 hover:bg-[#11171e]/70"
                     >
-                      <div className="flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.06em] text-[#7FD8F0]">
+                      <div className="flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.06em] text-[#8ad6e2]">
                         <span className="truncate">{lesson.category}</span>
-                        <span className="shrink-0 text-[#A5A7C4]">
+                        <span className="shrink-0 text-[#96a1aa]">
                           {lesson.readMinutes} min
                         </span>
                       </div>
-                      <p className="mt-1 line-clamp-2 font-display text-sm font-semibold text-[#F5F4FF] transition-colors group-hover:text-[#C4B5FD]">
+                      <p className="mt-1 line-clamp-2 font-display text-sm font-semibold text-[#f1e9d8] transition-colors group-hover:text-[#e8be7e]">
                         {lesson.title}
                       </p>
                       <div className="mt-2.5 flex items-center justify-between gap-2 text-[11px]">
-                        <span className="inline-flex items-center gap-1.5 text-[#A5A7C4]">
+                        <span className="inline-flex items-center gap-1.5 text-[#96a1aa]">
                           <Circle
-                            className="h-2.5 w-2.5 text-[#E5A952]"
+                            className="h-2.5 w-2.5 text-[#e3a64b]"
                             fill="currentColor"
                             aria-hidden="true"
                           />
                           In progress
                         </span>
-                        <span className="inline-flex items-center gap-1 font-medium text-[#F5F4FF]">
+                        <span className="inline-flex items-center gap-1 font-medium text-[#f1e9d8]">
                           Resume
                           <ArrowRight
-                            className="h-3 w-3 text-[#50C6E8] transition-transform duration-300 group-hover:translate-x-0.5"
+                            className="h-3 w-3 text-[#62c7d6] transition-transform duration-300 group-hover:translate-x-0.5"
                             aria-hidden="true"
                           />
                         </span>
@@ -1031,19 +1031,19 @@ export default function OverviewDashboard() {
                   {suggestedLesson ? (
                     <Link
                       href={`/learning/${suggestedLesson.id}`}
-                      className="group block rounded-[18px] border border-dashed border-[#A5A7C4]/16 bg-[#090B1B]/35 px-4 py-4 transition-colors hover:border-[#50C6E8]/35"
+                      className="group block rounded-[4px] border border-dashed border-[#96a1aa]/16 bg-[#0b0f14]/35 px-4 py-4 transition-colors hover:border-[#62c7d6]/35"
                     >
-                      <p className="font-mono text-[10px] tracking-[0.14em] text-[#E5A952] uppercase">
+                      <p className="font-mono text-[10px] tracking-[0.14em] text-[#e3a64b] uppercase">
                         Suggested next
                       </p>
-                      <p className="mt-1.5 font-display text-sm font-semibold text-[#F5F4FF] transition-colors group-hover:text-[#C4B5FD]">
+                      <p className="mt-1.5 font-display text-sm font-semibold text-[#f1e9d8] transition-colors group-hover:text-[#e8be7e]">
                         {suggestedLesson.title}
                       </p>
-                      <p className="mt-1.5 text-[11px] leading-relaxed text-[#A5A7C4]">
+                      <p className="mt-1.5 text-[11px] leading-relaxed text-[#96a1aa]">
                         {suggestedLesson.readMinutes} min · {suggestedLesson.difficulty} ·{' '}
                         {suggestedLesson.category}
                       </p>
-                      <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-[#7FD8F0] transition-colors group-hover:text-[#F5F4FF]">
+                      <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-[#8ad6e2] transition-colors group-hover:text-[#f1e9d8]">
                         <Play className="h-3 w-3" aria-hidden="true" />
                         Start lesson
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1063,7 +1063,7 @@ export default function OverviewDashboard() {
 
               <Link
                 href="/learning"
-                className="relative mt-4 inline-flex items-center gap-1.5 border-t border-[#A5A7C4]/10 pt-4 text-xs font-medium text-[#F0C377] transition-colors hover:text-[#F5F4FF]"
+                className="relative mt-4 inline-flex items-center gap-1.5 border-t border-[#96a1aa]/10 pt-4 text-xs font-medium text-[#e9c48c] transition-colors hover:text-[#f1e9d8]"
               >
                 <span>Open Learning Hub</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1084,9 +1084,9 @@ export default function OverviewDashboard() {
           actionLabel="Open Cosmic Explorer"
         />
 
-        <div className="abyss-border-glow relative grid overflow-hidden rounded-[30px] border border-white/10 bg-[#080B1B] shadow-[0_40px_100px_-48px_rgba(1,3,10,0.97)] lg:grid-cols-12">
+        <div className="abyss-border-glow relative grid overflow-hidden rounded-[4px] border border-white/10 bg-[#0a0f14] shadow-[0_40px_100px_-48px_rgba(5,_8,_11,0.97)] lg:grid-cols-12">
           {/* Immersive image / 3D preview — kept outside motion wrappers so fallback fullscreen can cover the viewport */}
-          <div className="relative min-h-[320px] bg-[#04060F] sm:min-h-[400px] lg:col-span-7 lg:min-h-[540px]">
+          <div className="relative min-h-[320px] bg-[#05080b] sm:min-h-[400px] lg:col-span-7 lg:min-h-[540px]">
             {featuredMode === '3d' ? (
               <div className="absolute inset-0">
                 <Celestial3DViewer
@@ -1109,12 +1109,12 @@ export default function OverviewDashboard() {
                   referrerPolicy="no-referrer"
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#04060F] via-transparent to-[#04060F]/35" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#05080b] via-transparent to-[#05080b]/35" />
                 <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-between gap-2 p-4 sm:p-5">
-                  <span className="rounded-full border border-white/12 bg-[#070A1A]/70 px-3 py-1 font-mono text-[10px] tracking-[0.12em] text-[#C9CBE0] backdrop-blur-sm">
+                  <span className="rounded-full border border-white/12 bg-[#070b0f]/70 px-3 py-1 font-mono text-[10px] tracking-[0.12em] text-[#c9c6b8] backdrop-blur-sm">
                     Observatory image
                   </span>
-                  <span className="rounded-full border border-white/12 bg-[#070A1A]/70 px-3 py-1 font-mono text-[10px] text-[#7FD8F0] backdrop-blur-sm">
+                  <span className="rounded-full border border-white/12 bg-[#070b0f]/70 px-3 py-1 font-mono text-[10px] text-[#8ad6e2] backdrop-blur-sm">
                     {featuredTarget.region}
                   </span>
                 </div>
@@ -1125,7 +1125,7 @@ export default function OverviewDashboard() {
             <div
               role="group"
               aria-label="Featured object preview mode"
-              className="absolute top-4 left-4 z-20 inline-flex items-center rounded-xl border border-white/14 bg-[#070A1A]/88 p-1 shadow-[0_12px_30px_-16px_rgba(0,0,0,0.9)]"
+              className="absolute top-4 left-4 z-20 inline-flex items-center rounded-[4px] border border-white/14 bg-[#070b0f]/88 p-1 shadow-[0_12px_30px_-16px_rgba(0,0,0,0.9)]"
             >
               <button
                 type="button"
@@ -1133,8 +1133,8 @@ export default function OverviewDashboard() {
                 aria-pressed={featuredMode === 'image'}
                 className={
                   featuredMode === 'image'
-                    ? 'rounded-lg bg-[#6D4AFF] px-2.5 py-1.5 text-[11px] font-semibold text-white'
-                    : 'rounded-lg px-2.5 py-1.5 text-[11px] font-medium text-[#A5A7C4] transition-colors hover:text-[#F5F4FF]'
+                    ? 'rounded-[3px] bg-[#e3a64b] px-2.5 py-1.5 text-[11px] font-semibold text-white'
+                    : 'rounded-[3px] px-2.5 py-1.5 text-[11px] font-medium text-[#96a1aa] transition-colors hover:text-[#f1e9d8]'
                 }
               >
                 Image
@@ -1145,8 +1145,8 @@ export default function OverviewDashboard() {
                 aria-pressed={featuredMode === '3d'}
                 className={
                   featuredMode === '3d'
-                    ? 'rounded-lg bg-[#6D4AFF] px-2.5 py-1.5 text-[11px] font-semibold text-white'
-                    : 'rounded-lg px-2.5 py-1.5 text-[11px] font-medium text-[#A5A7C4] transition-colors hover:text-[#F5F4FF]'
+                    ? 'rounded-[3px] bg-[#e3a64b] px-2.5 py-1.5 text-[11px] font-semibold text-white'
+                    : 'rounded-[3px] px-2.5 py-1.5 text-[11px] font-medium text-[#96a1aa] transition-colors hover:text-[#f1e9d8]'
                 }
               >
                 3D Stage
@@ -1155,7 +1155,7 @@ export default function OverviewDashboard() {
 
             {featuredMode === 'image' && (
               <div className="absolute top-4 right-4 z-10 flex flex-col items-end gap-2">
-                <span className="rounded-full border border-white/12 bg-[#070A1A]/70 px-3 py-1 font-mono text-[10px] tracking-[0.12em] text-[#7FD8F0] uppercase backdrop-blur-sm">
+                <span className="rounded-full border border-white/12 bg-[#070b0f]/70 px-3 py-1 font-mono text-[10px] tracking-[0.12em] text-[#8ad6e2] uppercase backdrop-blur-sm">
                   {featuredTarget.category}
                 </span>
               </div>
@@ -1166,41 +1166,41 @@ export default function OverviewDashboard() {
           <div className="relative flex flex-col justify-between gap-8 p-6 sm:p-8 lg:col-span-5 lg:p-9">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -top-24 -right-16 h-64 w-64 rounded-full bg-[#6D4AFF]/16 blur-[90px]"
+              className="pointer-events-none absolute -top-24 -right-16 h-64 w-64 rounded-full bg-[#e3a64b]/16 blur-[90px]"
             />
             <div className="relative">
               <div className="flex flex-wrap items-center gap-2">
                 <p className="abyss-eyebrow">Featured Target</p>
-                <span className="text-[#A5A7C4]/35" aria-hidden="true">
+                <span className="text-[#96a1aa]/35" aria-hidden="true">
                   ·
                 </span>
-                <span className="font-mono text-[11px] text-[#C9CBE0]">
+                <span className="font-mono text-[11px] text-[#c9c6b8]">
                   {featuredTarget.catalogDesignation}
                 </span>
               </div>
 
-              <h3 className="mt-3 font-display text-[clamp(2rem,3vw,2.75rem)] leading-[1.05] font-semibold tracking-[-0.03em] text-[#F5F4FF]">
+              <h3 className="mt-3 font-display text-[clamp(2rem,3vw,2.75rem)] leading-[1.05] font-semibold tracking-[-0.03em] text-[#f1e9d8]">
                 {featuredTarget.name}
               </h3>
-              <p className="mt-2 text-sm font-medium text-[#C4B5FD]">
+              <p className="mt-2 text-sm font-medium text-[#e8be7e]">
                 {featuredTarget.classification}
               </p>
-              <p className="mt-4 text-sm leading-relaxed text-[#A5A7C4] sm:text-[15px]">
+              <p className="mt-4 text-sm leading-relaxed text-[#96a1aa] sm:text-[15px]">
                 {featuredTarget.shortDescription}
               </p>
 
-              <dl className="mt-6 grid grid-cols-2 gap-x-5 gap-y-4 border-t border-[#A5A7C4]/10 pt-5">
+              <dl className="mt-6 grid grid-cols-2 gap-x-5 gap-y-4 border-t border-[#96a1aa]/10 pt-5">
                 {featuredTarget.keyFacts.slice(0, 4).map((fact) => (
                   <div key={fact.label} className="min-w-0">
-                    <dt className="text-[11px] text-[#A5A7C4]">{fact.label}</dt>
-                    <dd className="mt-1 font-mono text-sm font-semibold text-[#F5F4FF] tabular-nums">
+                    <dt className="text-[11px] text-[#96a1aa]">{fact.label}</dt>
+                    <dd className="mt-1 font-mono text-sm font-semibold text-[#f1e9d8] tabular-nums">
                       {fact.value}
                     </dd>
                     <dd
                       className={
                         fact.dataKind === 'observed'
-                          ? 'mt-0.5 font-mono text-[9px] tracking-[0.08em] text-[#7FD8F0] uppercase'
-                          : 'mt-0.5 font-mono text-[9px] tracking-[0.08em] text-[#C4B5FD] uppercase'
+                          ? 'mt-0.5 font-mono text-[9px] tracking-[0.08em] text-[#8ad6e2] uppercase'
+                          : 'mt-0.5 font-mono text-[9px] tracking-[0.08em] text-[#e8be7e] uppercase'
                       }
                     >
                       {fact.dataKind === 'observed'
@@ -1216,7 +1216,7 @@ export default function OverviewDashboard() {
               <div className="flex flex-wrap items-center gap-3">
                 <Link
                   href={`/explorer/${featuredTarget.slug}`}
-                  className="abyss-liquid group inline-flex h-11 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold text-white transition-transform duration-200 hover:-translate-y-0.5"
+                  className="abyss-liquid group inline-flex h-11 items-center justify-center gap-2 rounded-[4px] px-5 text-sm font-semibold text-white transition-transform duration-200 hover:-translate-y-0.5"
                 >
                   <span>Explore {featuredTarget.name}</span>
                   <ArrowRight
@@ -1229,14 +1229,14 @@ export default function OverviewDashboard() {
                   size="md"
                   onClick={() => openCompanion(overviewCompanionContext)}
                 >
-                  <Sparkles className="h-4 w-4 text-[#A78BFA]" aria-hidden="true" />
+                  <Sparkles className="h-4 w-4 text-[#e3a64b]" aria-hidden="true" />
                   <span>Ask Abyss AI</span>
                 </Button>
               </div>
 
               {moreFeaturedTargets.length > 0 && (
                 <div className="mt-6">
-                  <p className="font-mono text-[10px] tracking-[0.14em] text-[#A5A7C4]/75 uppercase">
+                  <p className="font-mono text-[10px] tracking-[0.14em] text-[#96a1aa]/75 uppercase">
                     More highlights
                   </p>
                   <div className="mt-2.5 flex flex-wrap gap-2">
@@ -1244,9 +1244,9 @@ export default function OverviewDashboard() {
                       <Link
                         key={target.slug}
                         href={`/explorer/${target.slug}`}
-                        className="abyss-pill group inline-flex items-center gap-2 rounded-full py-1 pr-3 pl-1.5 text-[11px] font-medium text-[#E4E2F5] transition-colors hover:border-[#A78BFA]/45 hover:text-white"
+                        className="abyss-pill group inline-flex items-center gap-2 rounded-full py-1 pr-3 pl-1.5 text-[11px] font-medium text-[#e4ddce] transition-colors hover:border-[#e3a64b]/45 hover:text-white"
                       >
-                        <span className="relative h-6 w-6 shrink-0 overflow-hidden rounded-full border border-white/10 bg-[#090B1B]">
+                        <span className="relative h-6 w-6 shrink-0 overflow-hidden rounded-full border border-white/10 bg-[#0b0f14]">
                           <Image
                             src={EXPLORER_OBJECT_IMAGES[target.imageKey]}
                             alt=""
@@ -1259,7 +1259,7 @@ export default function OverviewDashboard() {
                         </span>
                         {target.name}
                         <ArrowUpRight
-                          className="h-3 w-3 text-[#A78BFA]"
+                          className="h-3 w-3 text-[#e3a64b]"
                           aria-hidden="true"
                         />
                       </Link>
@@ -1288,7 +1288,7 @@ export default function OverviewDashboard() {
               <StaggerItem key={item.href} className="h-full">
                 <Link
                   href={item.href}
-                  className="abyss-card abyss-card-hover group relative isolate flex h-full min-h-[220px] flex-col justify-between overflow-hidden rounded-[26px] p-5 sm:p-6"
+                  className="abyss-card abyss-card-hover group relative isolate flex h-full min-h-[220px] flex-col justify-between overflow-hidden rounded-[4px] p-5 sm:p-6"
                 >
                   <Image
                     src={item.image}
@@ -1301,36 +1301,36 @@ export default function OverviewDashboard() {
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#080B1B] via-[#080B1B]/78 to-[#080B1B]/35"
+                    className="absolute inset-0 bg-gradient-to-t from-[#0a0f14] via-[#0a0f14]/78 to-[#0a0f14]/35"
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute -bottom-20 -left-10 h-48 w-48 rounded-full bg-[#6D4AFF]/22 blur-[70px] transition-opacity duration-500 group-hover:opacity-100 sm:opacity-60"
+                    className="pointer-events-none absolute -bottom-20 -left-10 h-48 w-48 rounded-full bg-[#e3a64b]/22 blur-[70px] transition-opacity duration-500 group-hover:opacity-100 sm:opacity-60"
                   />
 
                   <div className="relative flex items-start justify-between gap-3">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/14 bg-[#070A1A]/70 text-[#7FD8F0] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-[6px] border border-white/14 bg-[#070b0f]/70 text-[#8ad6e2] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
-                    <span className="rounded-full border border-white/12 bg-[#070A1A]/60 px-2.5 py-1 font-mono text-[10px] tracking-[0.06em] text-[#C9CBE0]">
+                    <span className="rounded-full border border-white/12 bg-[#070b0f]/60 px-2.5 py-1 font-mono text-[10px] tracking-[0.06em] text-[#c9c6b8]">
                       {item.meta}
                     </span>
                   </div>
 
                   <div className="relative mt-8">
-                    <p className="font-mono text-[10px] tracking-[0.16em] text-[#A78BFA] uppercase">
+                    <p className="font-mono text-[10px] tracking-[0.16em] text-[#e3a64b] uppercase">
                       {item.eyebrow}
                     </p>
-                    <h3 className="mt-1.5 font-display text-xl font-semibold tracking-[-0.02em] text-[#F5F4FF]">
+                    <h3 className="mt-1.5 font-display text-xl font-semibold tracking-[-0.02em] text-[#f1e9d8]">
                       {item.title}
                     </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#B9BBD4]">
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#b8b4a6]">
                       {item.description}
                     </p>
-                    <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-[#F5F4FF] transition-colors group-hover:text-[#7FD8F0]">
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-[#f1e9d8] transition-colors group-hover:text-[#8ad6e2]">
                       Open
                       <ArrowRight
-                        className="h-3.5 w-3.5 text-[#A78BFA] transition-transform duration-300 group-hover:translate-x-0.5"
+                        className="h-3.5 w-3.5 text-[#e3a64b] transition-transform duration-300 group-hover:translate-x-0.5"
                         aria-hidden="true"
                       />
                     </span>
@@ -1356,21 +1356,21 @@ export default function OverviewDashboard() {
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
           {/* Mastery + activity summary */}
           <Reveal className="h-full lg:col-span-5">
-            <Card className="relative flex h-full flex-col overflow-hidden rounded-[28px] p-6 sm:p-7">
+            <Card className="relative flex h-full flex-col overflow-hidden rounded-[4px] p-6 sm:p-7">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-24 -right-16 h-64 w-64 rounded-full bg-[#6D4AFF]/16 blur-[90px]"
+                className="pointer-events-none absolute -top-24 -right-16 h-64 w-64 rounded-full bg-[#e3a64b]/16 blur-[90px]"
               />
               <div className="relative flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <p className="abyss-eyebrow">Activity Summary</p>
-                  <h3 className="mt-2 font-display text-xl font-semibold tracking-[-0.02em] text-[#F5F4FF]">
+                  <h3 className="mt-2 font-display text-xl font-semibold tracking-[-0.02em] text-[#f1e9d8]">
                     Observatory Mastery
                   </h3>
                 </div>
                 <Link
                   href="/progress"
-                  className="abyss-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-medium text-[#C4B5FD] transition-colors hover:text-white"
+                  className="abyss-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-medium text-[#e8be7e] transition-colors hover:text-white"
                 >
                   <span>Details</span>
                   <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -1389,7 +1389,7 @@ export default function OverviewDashboard() {
                       cy="60"
                       r="50"
                       fill="none"
-                      stroke="rgba(165,167,196,0.12)"
+                      stroke="rgba(241, 233, 216,0.12)"
                       strokeWidth="8"
                     />
                     <circle
@@ -1413,28 +1413,28 @@ export default function OverviewDashboard() {
                         x2="100%"
                         y2="100%"
                       >
-                        <stop offset="0%" stopColor="#6D4AFF" />
-                        <stop offset="55%" stopColor="#A78BFA" />
-                        <stop offset="100%" stopColor="#50C6E8" />
+                        <stop offset="0%" stopColor="#e3a64b" />
+                        <stop offset="55%" stopColor="#e3a64b" />
+                        <stop offset="100%" stopColor="#62c7d6" />
                       </linearGradient>
                     </defs>
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <span className="font-display text-2xl font-bold text-[#F5F4FF] tabular-nums">
+                    <span className="font-display text-2xl font-bold text-[#f1e9d8] tabular-nums">
                       {masteryPercent}%
                     </span>
-                    <span className="mt-0.5 font-mono text-[9px] tracking-[0.14em] text-[#A5A7C4] uppercase">
+                    <span className="mt-0.5 font-mono text-[9px] tracking-[0.14em] text-[#96a1aa] uppercase">
                       Overall
                     </span>
                   </div>
                 </div>
 
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-[#F5F4FF]">
+                  <p className="text-sm font-medium text-[#f1e9d8]">
                     {progress.completedJourneyIds.length} of {COSMIC_JOURNEYS.length}{' '}
                     journeys completed
                   </p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#A5A7C4]">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#96a1aa]">
                     Weighted across explored objects, completed chapters, finished
                     lessons, and simulations run.
                   </p>
@@ -1442,36 +1442,36 @@ export default function OverviewDashboard() {
               </div>
 
               <div className="relative mt-6 grid grid-cols-2 gap-3">
-                <div className="abyss-neumo-inset rounded-2xl px-4 py-3.5">
-                  <p className="text-[11px] text-[#A5A7C4]">Objects Explored</p>
-                  <p className="mt-1 font-mono text-xl font-semibold text-[#F5F4FF] tabular-nums">
+                <div className="abyss-neumo-inset rounded-[6px] px-4 py-3.5">
+                  <p className="text-[11px] text-[#96a1aa]">Objects Explored</p>
+                  <p className="mt-1 font-mono text-xl font-semibold text-[#f1e9d8] tabular-nums">
                     {progress.exploredObjectIds.length}
-                    <span className="ml-1 text-xs font-normal text-[#A5A7C4]">
+                    <span className="ml-1 text-xs font-normal text-[#96a1aa]">
                       / {CELESTIAL_OBJECTS.length}
                     </span>
                   </p>
                 </div>
-                <div className="abyss-neumo-inset rounded-2xl px-4 py-3.5">
-                  <p className="text-[11px] text-[#A5A7C4]">Chapters Done</p>
-                  <p className="mt-1 font-mono text-xl font-semibold text-[#F5F4FF] tabular-nums">
+                <div className="abyss-neumo-inset rounded-[6px] px-4 py-3.5">
+                  <p className="text-[11px] text-[#96a1aa]">Chapters Done</p>
+                  <p className="mt-1 font-mono text-xl font-semibold text-[#f1e9d8] tabular-nums">
                     {progress.completedChapterIds.length}
-                    <span className="ml-1 text-xs font-normal text-[#A5A7C4]">
+                    <span className="ml-1 text-xs font-normal text-[#96a1aa]">
                       / {totalChapters}
                     </span>
                   </p>
                 </div>
-                <div className="abyss-neumo-inset rounded-2xl px-4 py-3.5">
-                  <p className="text-[11px] text-[#A5A7C4]">Lessons Read</p>
-                  <p className="mt-1 font-mono text-xl font-semibold text-[#F5F4FF] tabular-nums">
+                <div className="abyss-neumo-inset rounded-[6px] px-4 py-3.5">
+                  <p className="text-[11px] text-[#96a1aa]">Lessons Read</p>
+                  <p className="mt-1 font-mono text-xl font-semibold text-[#f1e9d8] tabular-nums">
                     {progress.completedLessonIds.length}
-                    <span className="ml-1 text-xs font-normal text-[#A5A7C4]">
+                    <span className="ml-1 text-xs font-normal text-[#96a1aa]">
                       / {ASTRONOMY_LESSONS.length}
                     </span>
                   </p>
                 </div>
-                <div className="abyss-neumo-inset rounded-2xl px-4 py-3.5">
-                  <p className="text-[11px] text-[#A5A7C4]">Simulations Run</p>
-                  <p className="mt-1 font-mono text-xl font-semibold text-[#F5F4FF] tabular-nums">
+                <div className="abyss-neumo-inset rounded-[6px] px-4 py-3.5">
+                  <p className="text-[11px] text-[#96a1aa]">Simulations Run</p>
+                  <p className="mt-1 font-mono text-xl font-semibold text-[#f1e9d8] tabular-nums">
                     {progress.simulationsRunCount}
                   </p>
                 </div>
@@ -1480,20 +1480,20 @@ export default function OverviewDashboard() {
               <div
                 className={
                   hydrated
-                    ? 'relative mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-[#A5A7C4]/10 pt-4 text-[11px] text-[#A5A7C4]'
-                    : 'relative mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-[#A5A7C4]/10 pt-4 text-[11px] text-[#A5A7C4]/70'
+                    ? 'relative mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-[#96a1aa]/10 pt-4 text-[11px] text-[#96a1aa]'
+                    : 'relative mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-[#96a1aa]/10 pt-4 text-[11px] text-[#96a1aa]/70'
                 }
               >
                 <span className="inline-flex items-center gap-1.5">
                   <Bookmark
-                    className="h-3.5 w-3.5 text-[#E5A952]"
+                    className="h-3.5 w-3.5 text-[#e3a64b]"
                     aria-hidden="true"
                   />
                   {progress.bookmarkedObjectIds.length} saved bookmarks
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <History
-                    className="h-3.5 w-3.5 text-[#50C6E8]"
+                    className="h-3.5 w-3.5 text-[#62c7d6]"
                     aria-hidden="true"
                   />
                   Last active in{' '}
@@ -1506,21 +1506,21 @@ export default function OverviewDashboard() {
           <div className="flex flex-col gap-5 lg:col-span-7 lg:gap-6">
             {/* Journey progress */}
             <Reveal delay={0.06}>
-              <Card className="relative overflow-hidden rounded-[28px] p-6 sm:p-7">
+              <Card className="relative overflow-hidden rounded-[4px] p-6 sm:p-7">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-24 -right-16 h-56 w-56 rounded-full bg-[#50C6E8]/10 blur-[80px]"
+                  className="pointer-events-none absolute -top-24 -right-16 h-56 w-56 rounded-full bg-[#62c7d6]/10 blur-[80px]"
                 />
                 <div className="relative flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="abyss-eyebrow">Journey Progress</p>
-                    <h3 className="mt-2 font-display text-xl font-semibold tracking-[-0.02em] text-[#F5F4FF]">
+                    <h3 className="mt-2 font-display text-xl font-semibold tracking-[-0.02em] text-[#f1e9d8]">
                       Guided Expeditions
                     </h3>
                   </div>
                   <Link
                     href="/journeys"
-                    className="abyss-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-medium text-[#C4B5FD] transition-colors hover:text-white"
+                    className="abyss-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-medium text-[#e8be7e] transition-colors hover:text-white"
                   >
                     <span>All journeys</span>
                     <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -1533,28 +1533,28 @@ export default function OverviewDashboard() {
                       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs">
                         <Link
                           href={`/journeys/${snapshot.journey.id}`}
-                          className="group inline-flex min-w-0 items-center gap-2 font-medium text-[#F5F4FF] transition-colors hover:text-[#C4B5FD]"
+                          className="group inline-flex min-w-0 items-center gap-2 font-medium text-[#f1e9d8] transition-colors hover:text-[#e8be7e]"
                         >
                           <span className="truncate">
                             {snapshot.journey.title}
                           </span>
                           <ArrowUpRight
-                            className="h-3 w-3 shrink-0 text-[#A78BFA] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                            className="h-3 w-3 shrink-0 text-[#e3a64b] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                             aria-hidden="true"
                           />
                         </Link>
-                        <span className="shrink-0 font-mono text-[11px] text-[#7FD8F0] tabular-nums">
+                        <span className="shrink-0 font-mono text-[11px] text-[#8ad6e2] tabular-nums">
                           {snapshot.done} / {snapshot.total} chapters
                         </span>
                       </div>
                       <div className="mt-2 flex items-center gap-3">
-                        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#04060F] shadow-[inset_0_1px_2px_rgba(0,0,0,0.65)]">
+                        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#05080b] shadow-[inset_0_1px_2px_rgba(0,0,0,0.65)]">
                           <div
-                            className="h-full rounded-full bg-gradient-to-r from-[#6D4AFF] via-[#A78BFA] to-[#50C6E8]"
+                            className="h-full rounded-full bg-gradient-to-r from-[#e3a64b] via-[#e3a64b] to-[#62c7d6]"
                             style={{ width: `${snapshot.percent}%` }}
                           />
                         </div>
-                        <span className="w-20 shrink-0 text-right font-mono text-[10px] text-[#A5A7C4] tabular-nums">
+                        <span className="w-20 shrink-0 text-right font-mono text-[10px] text-[#96a1aa] tabular-nums">
                           {snapshot.complete
                             ? 'Complete'
                             : snapshot.percent > 0
@@ -1572,20 +1572,20 @@ export default function OverviewDashboard() {
             <Reveal delay={0.12} className="flex-1">
               <Card
                 variant="elevated"
-                className="relative flex h-full flex-col justify-between overflow-hidden rounded-[28px] p-6 sm:p-7"
+                className="relative flex h-full flex-col justify-between overflow-hidden rounded-[4px] p-6 sm:p-7"
               >
                 <div
                   aria-hidden="true"
-                  className="abyss-animate-glow pointer-events-none absolute -right-20 -bottom-24 h-64 w-64 rounded-full bg-[#6D4AFF]/22 blur-[90px]"
+                  className="abyss-animate-glow pointer-events-none absolute -right-20 -bottom-24 h-64 w-64 rounded-full bg-[#e3a64b]/22 blur-[90px]"
                 />
                 <div className="relative flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="abyss-eyebrow">Quiz Performance</p>
-                    <h3 className="mt-2 font-display text-xl font-semibold tracking-[-0.02em] text-[#F5F4FF]">
+                    <h3 className="mt-2 font-display text-xl font-semibold tracking-[-0.02em] text-[#f1e9d8]">
                       Knowledge Checks
                     </h3>
                   </div>
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[#E5A952]/25 bg-[#E5A952]/10 text-[#E5A952]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[6px] border border-[#e3a64b]/25 bg-[#e3a64b]/10 text-[#e3a64b]">
                     <BarChart3 className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </div>
@@ -1594,30 +1594,30 @@ export default function OverviewDashboard() {
                   <div className="relative mt-5">
                     <div className="flex flex-wrap items-end justify-between gap-4">
                       <div>
-                        <p className="font-display text-4xl font-bold tracking-[-0.03em] text-[#F5F4FF] tabular-nums">
+                        <p className="font-display text-4xl font-bold tracking-[-0.03em] text-[#f1e9d8] tabular-nums">
                           {quizSummary.bestAccuracy ?? 0}
-                          <span className="ml-0.5 text-lg font-semibold text-[#A78BFA]">
+                          <span className="ml-0.5 text-lg font-semibold text-[#e3a64b]">
                             %
                           </span>
                         </p>
-                        <p className="mt-1 font-mono text-[10px] tracking-[0.12em] text-[#A5A7C4] uppercase">
+                        <p className="mt-1 font-mono text-[10px] tracking-[0.12em] text-[#96a1aa] uppercase">
                           Best-score accuracy
                         </p>
                       </div>
                       <div className="flex gap-3">
-                        <div className="abyss-neumo-inset rounded-xl px-3 py-2 text-right">
-                          <p className="font-mono text-sm font-semibold text-[#F5F4FF] tabular-nums">
+                        <div className="abyss-neumo-inset rounded-[4px] px-3 py-2 text-right">
+                          <p className="font-mono text-sm font-semibold text-[#f1e9d8] tabular-nums">
                             {quizSummary.attemptsTotal}
                           </p>
-                          <p className="mt-0.5 text-[10px] text-[#A5A7C4]">
+                          <p className="mt-0.5 text-[10px] text-[#96a1aa]">
                             Attempts
                           </p>
                         </div>
-                        <div className="abyss-neumo-inset rounded-xl px-3 py-2 text-right">
-                          <p className="font-mono text-sm font-semibold text-[#F5F4FF] tabular-nums">
+                        <div className="abyss-neumo-inset rounded-[4px] px-3 py-2 text-right">
+                          <p className="font-mono text-sm font-semibold text-[#f1e9d8] tabular-nums">
                             {quizSummary.recordsCount}
                           </p>
-                          <p className="mt-0.5 text-[10px] text-[#A5A7C4]">
+                          <p className="mt-0.5 text-[10px] text-[#96a1aa]">
                             Quizzes
                           </p>
                         </div>
@@ -1625,15 +1625,15 @@ export default function OverviewDashboard() {
                     </div>
 
                     {quizSummary.latest && (
-                      <div className="mt-5 rounded-2xl border border-white/8 bg-[#090B1B]/50 px-4 py-3">
-                        <p className="font-mono text-[10px] tracking-[0.12em] text-[#A5A7C4] uppercase">
+                      <div className="mt-5 rounded-[6px] border border-white/8 bg-[#0b0f14]/50 px-4 py-3">
+                        <p className="font-mono text-[10px] tracking-[0.12em] text-[#96a1aa] uppercase">
                           Latest result
                         </p>
                         <div className="mt-1.5 flex items-center justify-between gap-3">
-                          <span className="truncate text-xs text-[#E4E2F5]">
+                          <span className="truncate text-xs text-[#e4ddce]">
                             {quizSummary.latest.title}
                           </span>
-                          <span className="shrink-0 font-mono text-xs font-semibold text-[#F5F4FF] tabular-nums">
+                          <span className="shrink-0 font-mono text-xs font-semibold text-[#f1e9d8] tabular-nums">
                             {quizSummary.latest.score}/
                             {quizSummary.latest.total}
                           </span>
@@ -1642,31 +1642,31 @@ export default function OverviewDashboard() {
                     )}
                   </div>
                 ) : (
-                  <div className="relative mt-5 flex flex-1 flex-col items-start justify-center gap-2 rounded-2xl border border-dashed border-[#A5A7C4]/16 bg-[#090B1B]/35 px-4 py-5">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-[#090B1B]/60 text-[#E5A952]">
+                  <div className="relative mt-5 flex flex-1 flex-col items-start justify-center gap-2 rounded-[6px] border border-dashed border-[#96a1aa]/16 bg-[#0b0f14]/35 px-4 py-5">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-[4px] border border-white/10 bg-[#0b0f14]/60 text-[#e3a64b]">
                       <FlaskConical className="h-4 w-4" aria-hidden="true" />
                     </span>
-                    <p className="font-display text-sm font-semibold text-[#F5F4FF]">
+                    <p className="font-display text-sm font-semibold text-[#f1e9d8]">
                       No quizzes recorded yet
                     </p>
-                    <p className="text-xs leading-relaxed text-[#A5A7C4]">
+                    <p className="text-xs leading-relaxed text-[#96a1aa]">
                       Complete a lesson or journey to record your first knowledge
                       check.
                     </p>
                   </div>
                 )}
 
-                <div className="relative mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#A5A7C4]/10 pt-4 text-xs">
+                <div className="relative mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#96a1aa]/10 pt-4 text-xs">
                   <Link
                     href="/learning"
-                    className="inline-flex items-center gap-1.5 font-medium text-[#7FD8F0] transition-colors hover:text-[#F5F4FF]"
+                    className="inline-flex items-center gap-1.5 font-medium text-[#8ad6e2] transition-colors hover:text-[#f1e9d8]"
                   >
                     <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Open Learning Hub</span>
                   </Link>
                   <Link
                     href="/progress"
-                    className="inline-flex items-center gap-1.5 font-medium text-[#A5A7C4] transition-colors hover:text-[#F5F4FF]"
+                    className="inline-flex items-center gap-1.5 font-medium text-[#96a1aa] transition-colors hover:text-[#f1e9d8]"
                   >
                     <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Review activity history</span>
@@ -1682,23 +1682,23 @@ export default function OverviewDashboard() {
       <Reveal>
         <section
           aria-label="Abyss AI learning companion"
-          className="abyss-border-glow relative isolate overflow-hidden rounded-[28px] border border-white/10 bg-[#0B0E21]/70 p-6 sm:p-8"
+          className="abyss-border-glow relative isolate overflow-hidden rounded-[4px] border border-white/10 bg-[#0e141a]/70 p-6 sm:p-8"
         >
           <div
             aria-hidden="true"
-            className="abyss-animate-glow pointer-events-none absolute -right-16 -bottom-24 h-64 w-64 rounded-full bg-[#6D4AFF]/22 blur-[90px]"
+            className="abyss-animate-glow pointer-events-none absolute -right-16 -bottom-24 h-64 w-64 rounded-full bg-[#e3a64b]/22 blur-[90px]"
           />
           <div className="relative flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
             <div className="flex items-start gap-4">
-              <span className="abyss-liquid flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-white">
+              <span className="abyss-liquid flex h-11 w-11 shrink-0 items-center justify-center rounded-[6px] text-white">
                 <Sparkles className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
                 <p className="abyss-eyebrow">AI Learning Companion</p>
-                <h2 className="mt-2 font-display text-xl font-semibold tracking-[-0.02em] text-[#F5F4FF]">
+                <h2 className="mt-2 font-display text-xl font-semibold tracking-[-0.02em] text-[#f1e9d8]">
                   Ask about {featuredTarget.name} or anything you discover
                 </h2>
-                <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-[#A5A7C4]">
+                <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-[#96a1aa]">
                   Context-aware explanations grounded in real astrophysics
                   references and your current observatory focus.
                 </p>
@@ -1714,13 +1714,13 @@ export default function OverviewDashboard() {
                       featuredTarget.suggestedQuestions[0]
                     )
                   }
-                  className="group inline-flex max-w-full items-center gap-2 rounded-full border border-white/10 bg-[#090B1B]/55 px-4 py-2.5 text-left text-xs text-[#E4E2F5] transition-colors hover:border-[#A78BFA]/40 hover:text-white"
+                  className="group inline-flex max-w-full items-center gap-2 rounded-full border border-white/10 bg-[#0b0f14]/55 px-4 py-2.5 text-left text-xs text-[#e4ddce] transition-colors hover:border-[#e3a64b]/40 hover:text-white"
                 >
                   <span className="line-clamp-1">
                     {featuredTarget.suggestedQuestions[0]}
                   </span>
                   <ArrowRight
-                    className="h-3.5 w-3.5 shrink-0 text-[#A78BFA] transition-transform duration-300 group-hover:translate-x-0.5"
+                    className="h-3.5 w-3.5 shrink-0 text-[#e3a64b] transition-transform duration-300 group-hover:translate-x-0.5"
                     aria-hidden="true"
                   />
                 </button>

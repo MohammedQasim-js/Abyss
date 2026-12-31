@@ -7,12 +7,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Menu, Orbit, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useLandingReducedMotion } from '@/components/landing/landing-motion';
-import {
-  AmbientLiquid,
-  Button,
-  GlassNavigation,
-  GlassPanel,
-} from '@/components/ui';
+import { Button } from '@/components/ui';
 import { useDialogFocus } from '@/components/ui/useDialogFocus';
 
 const NAV_LINKS = [
@@ -46,19 +41,19 @@ export default function LandingHeader() {
 
   const brand = (
     <>
-      <span className="abyss-liquid relative flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] text-white">
+      <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-[3px] border border-[#e3a64b]/55 bg-[#e3a64b]/10 text-[#e3a64b]">
         <Orbit className="h-[18px] w-[18px]" aria-hidden="true" />
         <span
           aria-hidden="true"
-          className="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-[#50C6E8] shadow-[0_0_10px_2px_rgba(80,198,232,0.65)]"
+          className="absolute -top-1 -right-1 h-2 w-2 rounded-full border border-[#0b0f14] bg-[#62c7d6]"
         />
       </span>
       <span className="flex flex-col">
-        <span className="font-display text-[16px] leading-none font-bold tracking-[0.28em] text-[#F5F4FF]">
-          ABYSS
+        <span className="font-display text-[27px] leading-none tracking-[0.01em] text-[#f1e9d8]">
+          Abyss
         </span>
-        <span className="mt-1.5 font-mono text-[8.5px] leading-none tracking-[0.26em] text-[#A5A7C4]/75 uppercase">
-          Digital Observatory
+        <span className="mt-1.5 font-mono text-[8.5px] leading-none tracking-[0.18em] text-[#62c7d6] uppercase">
+          Interactive Observatory
         </span>
       </span>
     </>
@@ -69,23 +64,23 @@ export default function LandingHeader() {
       <header className="fixed inset-x-0 top-0 z-50">
         <div
           className={cn(
-            'border-b transition-[background-color,border-color,backdrop-filter] duration-500',
+            'border-b transition-[background-color,border-color] duration-300',
             scrolled
-              ? 'border-white/[0.08] bg-[#050714]/72 shadow-[0_24px_60px_-36px_rgba(0,0,0,0.95)] backdrop-blur-2xl'
+              ? 'border-[#f1e9d8]/12 bg-[#0b0f14]/90 backdrop-blur-md'
               : 'border-transparent bg-transparent'
           )}
         >
           <div
             className={cn(
-              'mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-4 px-5 transition-[height] duration-500 sm:px-8 lg:px-12',
-              scrolled && 'lg:h-[66px]'
+              'mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-4 px-5 transition-[height] duration-300 sm:px-8 lg:px-12',
+              scrolled && 'lg:h-[64px]'
             )}
           >
             {isLanding ? (
               <a
                 href="#top"
                 aria-label="ABYSS — back to top"
-                className="group flex shrink-0 items-center gap-3 whitespace-nowrap text-[#F5F4FF]"
+                className="flex shrink-0 items-center gap-3 whitespace-nowrap text-[#f1e9d8]"
               >
                 {brand}
               </a>
@@ -93,21 +88,21 @@ export default function LandingHeader() {
               <Link
                 href="/"
                 aria-label="ABYSS Home"
-                className="group flex shrink-0 items-center gap-3 whitespace-nowrap text-[#F5F4FF]"
+                className="flex shrink-0 items-center gap-3 whitespace-nowrap text-[#f1e9d8]"
               >
                 {brand}
               </Link>
             )}
 
-            <GlassNavigation
-              as="nav"
-              variant="pill"
-              aria-label="Primary"
-              className="hidden items-center gap-0.5 p-1.5 lg:inline-flex"
-            >
+            <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
               {NAV_LINKS.map((item) => {
-                const className =
-                  'rounded-full px-4 py-2 text-[13px] font-medium text-[#C9CBE0] transition-colors duration-200 hover:bg-white/[0.07] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#50C6E8]';
+                const active = !('hash' in item) && pathname.startsWith(item.href);
+                const className = cn(
+                  'border-b-2 px-3 py-2 text-[13px] font-medium transition-colors duration-150',
+                  active
+                    ? 'border-[#e3a64b] text-[#f1e9d8]'
+                    : 'border-transparent text-[#c9c6b8] hover:border-[#f1e9d8]/25 hover:text-[#f1e9d8]'
+                );
                 if ('hash' in item) {
                   return isLanding ? (
                     <a key={item.label} href={item.hash} className={className}>
@@ -120,21 +115,29 @@ export default function LandingHeader() {
                   );
                 }
                 return (
-                  <Link key={item.label} href={item.href} className={className}>
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    aria-current={active ? 'page' : undefined}
+                    className={className}
+                  >
                     {item.label}
                   </Link>
                 );
               })}
-            </GlassNavigation>
+            </nav>
 
             <div className="flex shrink-0 items-center gap-2.5">
+              <span className="hidden font-mono text-[10px] tracking-[0.12em] text-[#96a1aa] uppercase xl:inline">
+                Open Atlas · 14 Objects
+              </span>
               <Link
                 href="/app"
-                className="abyss-liquid group hidden h-10 items-center gap-2 rounded-full px-5 text-[13px] font-semibold text-white transition-transform duration-300 hover:-translate-y-0.5 sm:inline-flex"
+                className="abyss-liquid group hidden h-10 items-center gap-2 rounded-[3px] px-5 text-[13px] font-semibold transition-transform duration-200 hover:-translate-y-px sm:inline-flex"
               >
                 <span>Enter Abyss</span>
                 <ArrowUpRight
-                  className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden="true"
                 />
               </Link>
@@ -147,7 +150,7 @@ export default function LandingHeader() {
                 aria-label="Open navigation menu"
                 aria-expanded={menuOpen}
                 aria-controls="landing-mobile-menu"
-                className="h-10 w-10 rounded-full border-white/12 bg-white/[0.05] text-[#F5F4FF] backdrop-blur-md hover:border-[#A78BFA]/45 hover:bg-white/[0.09] lg:hidden"
+                className="h-10 w-10 border-[#f1e9d8]/18 bg-transparent text-[#f1e9d8] hover:border-[#e3a64b]/50 lg:hidden"
               >
                 <Menu className="h-[18px] w-[18px]" aria-hidden="true" />
               </Button>
@@ -168,66 +171,49 @@ export default function LandingHeader() {
             initial={reduced ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={reduced ? undefined : { opacity: 0 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-[60] flex flex-col bg-[#04060F]/94 outline-none backdrop-blur-2xl lg:hidden"
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-0 z-[60] flex flex-col bg-[#05080b]/97 outline-none lg:hidden"
           >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 landing-stars opacity-40"
-            />
-            <AmbientLiquid variant="panel" className="opacity-70" />
-
-            <div className="relative flex h-[72px] shrink-0 items-center justify-between px-5 sm:px-8">
-              <span className="flex items-center gap-3 text-[#F5F4FF]">{brand}</span>
+            <div className="relative flex h-[72px] shrink-0 items-center justify-between border-b border-[#f1e9d8]/10 px-5 sm:px-8">
+              <span className="flex items-center gap-3 text-[#f1e9d8]">{brand}</span>
               <Button
                 type="button"
                 variant="outline"
                 size="icon"
                 onClick={() => setMenuOpen(false)}
                 aria-label="Close navigation menu"
-                className="h-10 w-10 rounded-full border-white/12 bg-white/[0.06] text-[#F5F4FF] hover:border-[#A78BFA]/45"
+                className="h-10 w-10 border-[#f1e9d8]/18 bg-transparent text-[#f1e9d8] hover:border-[#e3a64b]/50"
               >
                 <X className="h-[18px] w-[18px]" aria-hidden="true" />
               </Button>
             </div>
 
-            <GlassPanel
-              variant="subtle"
-              className="relative flex-1 overflow-y-auto px-5 py-4 sm:px-8"
-            >
-              <nav aria-label="Mobile primary" className="flex h-full flex-col justify-center gap-1">
-                {NAV_LINKS.map((item, index) => {
-                const className =
-                  'group flex items-baseline justify-between gap-4 border-b border-white/[0.07] py-5 font-display text-[clamp(1.9rem,7vw,2.75rem)] font-semibold tracking-[-0.03em] text-[#F5F4FF] transition-colors hover:text-[#C4B5FD]';
-                const content = (
-                  <>
-                    <span>{item.label}</span>
-                    <span className="font-mono text-[11px] font-normal tracking-[0.2em] text-[#50C6E8]/80">
-                      0{index + 1}
-                    </span>
-                  </>
-                );
-                if ('hash' in item) {
-                  return isLanding ? (
-                    <a
-                      key={item.label}
-                      href={item.hash}
-                      onClick={() => setMenuOpen(false)}
-                      className={className}
-                    >
-                      {content}
-                    </a>
-                  ) : (
-                    <Link
-                      key={item.label}
-                      href={item.href}
-                      onClick={() => setMenuOpen(false)}
-                      className={className}
-                    >
-                      {content}
-                    </Link>
-                  );
-                }
+            <div className="relative flex flex-1 flex-col overflow-y-auto px-5 py-4 sm:px-8">
+              <nav aria-label="Mobile primary" className="flex flex-1 flex-col justify-center">
+                {NAV_LINKS.map((item) => {
+                  const className =
+                    'flex items-baseline justify-between gap-4 border-b border-[#f1e9d8]/10 py-5 font-display text-[clamp(1.9rem,7vw,2.65rem)] leading-none text-[#f1e9d8] transition-colors hover:text-[#e3a64b]';
+                  if ('hash' in item) {
+                    return isLanding ? (
+                      <a
+                        key={item.label}
+                        href={item.hash}
+                        onClick={() => setMenuOpen(false)}
+                        className={className}
+                      >
+                        <span>{item.label}</span>
+                      </a>
+                    ) : (
+                      <Link
+                        key={item.label}
+                        href={item.href}
+                        onClick={() => setMenuOpen(false)}
+                        className={className}
+                      >
+                        <span>{item.label}</span>
+                      </Link>
+                    );
+                  }
                   return (
                     <Link
                       key={item.label}
@@ -235,25 +221,25 @@ export default function LandingHeader() {
                       onClick={() => setMenuOpen(false)}
                       className={className}
                     >
-                      {content}
+                      <span>{item.label}</span>
                     </Link>
                   );
                 })}
-                </nav>
-            </GlassPanel>
+              </nav>
 
-            <div className="relative shrink-0 space-y-3 px-5 pt-6 pb-10 sm:px-8">
-              <Link
-                href="/app"
-                onClick={() => setMenuOpen(false)}
-                className="abyss-liquid flex h-13 min-h-[52px] w-full items-center justify-center gap-2 rounded-full text-sm font-semibold text-white"
-              >
-                <span>Enter Abyss</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <p className="text-center text-[11px] tracking-wide text-[#A5A7C4]">
-                Free to explore · No account required
-              </p>
+              <div className="mt-8 space-y-3 pb-10">
+                <Link
+                  href="/app"
+                  onClick={() => setMenuOpen(false)}
+                  className="abyss-liquid flex h-[52px] w-full items-center justify-center gap-2 rounded-[3px] text-sm font-semibold"
+                >
+                  <span>Enter Abyss</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <p className="text-center font-mono text-[10px] tracking-[0.1em] text-[#96a1aa] uppercase">
+                  Free to explore · No account required
+                </p>
+              </div>
             </div>
           </motion.div>
         )}

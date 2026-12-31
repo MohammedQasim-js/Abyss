@@ -115,16 +115,16 @@ export function GlassModal({
           maxWidthClassName
         )}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[#A5A7C4]/12 px-6 py-5">
+        <div className="flex items-start justify-between gap-4 border-b border-[#f1e9d8]/10 px-6 py-5">
           <div className="min-w-0">
             <h2
               id={titleId}
-              className="font-display text-lg font-semibold tracking-tight text-[#F5F4FF]"
+              className="font-display text-xl font-normal tracking-[-0.01em] text-[#f1e9d8]"
             >
               {title}
             </h2>
             {description && (
-              <p id={descId} className="mt-1 text-xs leading-relaxed text-[#A5A7C4]">
+              <p id={descId} className="mt-1 text-xs leading-relaxed text-[#96a1aa]">
                 {description}
               </p>
             )}
@@ -135,7 +135,7 @@ export function GlassModal({
             size="icon"
             onClick={onClose}
             aria-label={`Close ${title}`}
-            className="h-9 w-9 shrink-0 rounded-xl text-[#A5A7C4] hover:text-[#F5F4FF]"
+            className="h-9 w-9 shrink-0 rounded-[4px] text-[#96a1aa] hover:text-[#f1e9d8]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </Button>
@@ -144,7 +144,7 @@ export function GlassModal({
         <div className="flex-1 overflow-y-auto px-6 py-5">{children}</div>
 
         {footer && (
-          <div className="flex flex-wrap items-center justify-end gap-2.5 border-t border-[#A5A7C4]/12 bg-[#090B1B]/55 px-6 py-4">
+          <div className="flex flex-wrap items-center justify-end gap-2.5 border-t border-[#96a1aa]/12 bg-[#0b0f14]/55 px-6 py-4">
             {footer}
           </div>
         )}

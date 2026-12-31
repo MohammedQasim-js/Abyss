@@ -53,7 +53,7 @@ export default function ProblemSection() {
     <section
       id="problem"
       aria-labelledby="problem-title"
-      className="relative overflow-hidden border-t border-white/[0.05] bg-[#04060f] py-24 sm:py-32"
+      className="relative overflow-hidden border-t border-white/[0.05] bg-[#05080b] py-24 sm:py-32"
     >
       <div
         aria-hidden="true"
@@ -61,11 +61,11 @@ export default function ProblemSection() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-[-18%] right-[-8%] h-[55vh] w-[55vw] rounded-full bg-[radial-gradient(closest-side,rgba(109,74,255,0.2),transparent_70%)]"
+        className="pointer-events-none absolute top-[-18%] right-[-8%] h-[55vh] w-[55vw] rounded-full bg-[radial-gradient(closest-side,rgba(227,_166,_75,0.2),transparent_70%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-[-20%] left-[-10%] h-[48vh] w-[48vw] rounded-full bg-[radial-gradient(closest-side,rgba(80,198,232,0.09),transparent_70%)]"
+        className="pointer-events-none absolute bottom-[-20%] left-[-10%] h-[48vh] w-[48vw] rounded-full bg-[radial-gradient(closest-side,rgba(98,_199,_214,0.09),transparent_70%)]"
       />
 
       <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
@@ -75,22 +75,22 @@ export default function ProblemSection() {
               <p className="abyss-eyebrow">03 &middot; The problem</p>
               <h2
                 id="problem-title"
-                className="abyss-hero-title mt-5 text-[clamp(2.15rem,4.8vw,3.9rem)] text-[#F5F4FF]"
+                className="abyss-hero-title mt-5 text-[clamp(2.15rem,4.8vw,3.9rem)] text-[#f1e9d8]"
               >
                 Space is fascinating.
-                <span className="mt-2 block text-[#A5A7C4]">
+                <span className="mt-2 block text-[#96a1aa]">
                   Understanding it shouldn&rsquo;t feel{' '}
                   <span className="abyss-gradient-text">distant.</span>
                 </span>
               </h2>
-              <p className="mt-6 max-w-md text-[15px] leading-relaxed text-[#A5A7C4] sm:text-base">
+              <p className="mt-6 max-w-md text-[15px] leading-relaxed text-[#96a1aa] sm:text-base">
                 The universe is already extraordinary. What makes it feel remote is
                 the gap between the wonder and the way we usually learn about it.
               </p>
 
               <div className="mt-8 hidden items-center gap-3 lg:flex" aria-hidden="true">
-                <span className="h-px w-14 bg-gradient-to-r from-[#6D4AFF] to-transparent" />
-                <span className="font-mono text-[10px] tracking-[0.24em] text-[#50C6E8] uppercase">
+                <span className="h-px w-14 bg-gradient-to-r from-[#e3a64b] to-transparent" />
+                <span className="font-mono text-[10px] tracking-[0.24em] text-[#62c7d6] uppercase">
                   Four friction points
                 </span>
               </div>
@@ -104,19 +104,19 @@ export default function ProblemSection() {
                 return (
                   <li key={challenge.title}>
                     <LandingReveal delay={index * 0.06} className="h-full">
-                      <article className="group flex h-full flex-col rounded-[24px] border border-white/[0.07] bg-white/[0.025] p-6 backdrop-blur-md transition-colors duration-400 hover:border-[#A78BFA]/30 hover:bg-white/[0.04] sm:p-7">
+                      <article className="group flex h-full flex-col rounded-[4px] border border-white/[0.07] bg-white/[0.025] p-6 backdrop-blur-md transition-colors duration-400 hover:border-[#e3a64b]/30 hover:bg-white/[0.04] sm:p-7">
                         <div className="flex items-center justify-between gap-4">
-                          <span className="inline-flex h-10 w-10 items-center justify-center rounded-[14px] border border-white/[0.08] bg-[#0d1024]/85 text-[#A78BFA] transition-colors duration-300 group-hover:border-[#A78BFA]/35 group-hover:text-[#C4B5FD]">
+                          <span className="inline-flex h-10 w-10 items-center justify-center rounded-[3px] border border-white/[0.08] bg-[#0f151b]/85 text-[#e3a64b] transition-colors duration-300 group-hover:border-[#e3a64b]/35 group-hover:text-[#e8be7e]">
                             <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
                           </span>
-                          <span className="font-mono text-[10px] tracking-[0.22em] text-[#A5A7C4]/55">
+                          <span className="font-mono text-[10px] tracking-[0.22em] text-[#96a1aa]/55">
                             0{index + 1}
                           </span>
                         </div>
-                        <h3 className="mt-6 font-display text-[17px] leading-snug font-semibold tracking-[-0.015em] text-[#F5F4FF] sm:text-[19px]">
+                        <h3 className="mt-6 font-display text-[17px] leading-snug font-semibold tracking-[-0.015em] text-[#f1e9d8] sm:text-[19px]">
                           {challenge.title}
                         </h3>
-                        <p className="mt-2.5 text-[13.5px] leading-relaxed text-[#A5A7C4]">
+                        <p className="mt-2.5 text-[13.5px] leading-relaxed text-[#96a1aa]">
                           {challenge.detail}
                         </p>
                       </article>
@@ -131,14 +131,14 @@ export default function ProblemSection() {
         <LandingReveal className="mt-14 flex items-center gap-4 sm:mt-20 sm:gap-6">
           <span
             aria-hidden="true"
-            className="h-px flex-1 bg-gradient-to-r from-transparent via-[#6D4AFF]/35 to-[#50C6E8]/35"
+            className="h-px flex-1 bg-gradient-to-r from-transparent via-[#e3a64b]/35 to-[#62c7d6]/35"
           />
-          <p className="max-w-md text-center font-mono text-[10px] leading-relaxed tracking-[0.22em] text-[#A5A7C4] uppercase">
+          <p className="max-w-md text-center font-mono text-[10px] leading-relaxed tracking-[0.22em] text-[#96a1aa] uppercase">
             That is the gap Abyss is built to close.
           </p>
           <span
             aria-hidden="true"
-            className="h-px flex-1 bg-gradient-to-l from-transparent via-[#6D4AFF]/35 to-[#50C6E8]/35"
+            className="h-px flex-1 bg-gradient-to-l from-transparent via-[#e3a64b]/35 to-[#62c7d6]/35"
           />
         </LandingReveal>
       </div>

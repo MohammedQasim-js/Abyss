@@ -144,29 +144,29 @@ export default function AuthView({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
         >
-          <div className="abyss-animate-glow absolute top-0 left-1/2 h-72 w-[460px] max-w-full -translate-x-1/2 rounded-full bg-[#6D4AFF]/20 blur-[110px]" />
-          <div className="absolute right-0 bottom-6 h-48 w-48 rounded-full bg-[#50C6E8]/10 blur-[90px]" />
+          <div className="abyss-animate-glow absolute top-0 left-1/2 h-72 w-[460px] max-w-full -translate-x-1/2 rounded-full bg-[#e3a64b]/20 blur-[110px]" />
+          <div className="absolute right-0 bottom-6 h-48 w-48 rounded-full bg-[#62c7d6]/10 blur-[90px]" />
         </div>
 
         <Card
           variant="elevated"
-          className="abyss-border-glow relative overflow-hidden rounded-[28px] p-6 sm:p-8"
+          className="abyss-border-glow relative overflow-hidden rounded-[4px] p-6 sm:p-8"
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-20 -right-16 h-56 w-56 rounded-full bg-[#6D4AFF]/20 blur-[90px]"
+            className="pointer-events-none absolute -top-20 -right-16 h-56 w-56 rounded-full bg-[#e3a64b]/20 blur-[90px]"
           />
           <div className="relative space-y-5">
             <div className="flex items-center gap-4">
-              <span className="abyss-liquid flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-white">
+              <span className="abyss-liquid flex h-12 w-12 shrink-0 items-center justify-center rounded-[6px] text-white">
                 <ShieldCheck className="h-5 w-5" aria-hidden="true" />
               </span>
               <div className="min-w-0">
                 <p className="abyss-eyebrow">Authenticated Session</p>
-                <h1 className="mt-1.5 font-display text-xl font-semibold tracking-tight text-[#F5F4FF]">
+                <h1 className="mt-1.5 font-display text-xl font-semibold tracking-tight text-[#f1e9d8]">
                   Signed In to ABYSS
                 </h1>
-                <p className="mt-0.5 truncate font-mono text-[11px] text-[#50C6E8]">
+                <p className="mt-0.5 truncate font-mono text-[11px] text-[#62c7d6]">
                   {user.email}
                 </p>
               </div>
@@ -176,14 +176,14 @@ export default function AuthView({
               <div
                 role="alert"
                 data-testid="auth-error-alert"
-                className="flex items-start gap-2.5 rounded-2xl border border-rose-400/35 bg-rose-500/10 p-3.5 text-xs leading-relaxed text-rose-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md"
+                className="flex items-start gap-2.5 rounded-[6px] border border-rose-400/35 bg-rose-500/10 p-3.5 text-xs leading-relaxed text-rose-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md"
               >
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" aria-hidden="true" />
                 <span>{errorMessage}</span>
               </div>
             )}
 
-            <p className="text-sm leading-relaxed text-[#A5A7C4]">
+            <p className="text-sm leading-relaxed text-[#96a1aa]">
               Your observatory progress, completed lessons, guided journeys, quiz history, and
               preferences sync securely across devices.
             </p>
@@ -211,23 +211,23 @@ export default function AuthView({
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
         <div className="abyss-grid-lines absolute inset-0 opacity-60" />
-        <div className="abyss-animate-glow absolute top-0 left-1/2 h-80 w-[540px] max-w-full -translate-x-1/2 rounded-full bg-[#6D4AFF]/22 blur-[110px]" />
-        <div className="absolute right-0 bottom-10 h-56 w-56 rounded-full bg-[#50C6E8]/12 blur-[90px]" />
+        <div className="abyss-animate-glow absolute top-0 left-1/2 h-80 w-[540px] max-w-full -translate-x-1/2 rounded-full bg-[#e3a64b]/22 blur-[110px]" />
+        <div className="absolute right-0 bottom-10 h-56 w-56 rounded-full bg-[#62c7d6]/12 blur-[90px]" />
       </div>
 
       <div className="mb-8 text-center">
         <Reveal>
-          <span className="abyss-liquid mx-auto flex h-14 w-14 items-center justify-center rounded-[18px] text-white">
+          <span className="abyss-liquid mx-auto flex h-14 w-14 items-center justify-center rounded-[4px] text-white">
             <Orbit className="h-6 w-6" aria-hidden="true" />
           </span>
         </Reveal>
         <Reveal delay={0.06}>
           <p className="abyss-eyebrow mt-5">ABYSS Digital Observatory · Member Access</p>
-          <h1 className="abyss-hero-title mt-3 text-[clamp(2rem,5vw,3.25rem)] text-[#F5F4FF]">
+          <h1 className="abyss-hero-title mt-3 text-[clamp(2rem,5vw,3.25rem)] text-[#f1e9d8]">
             ABYSS Observatory{' '}
             <span className="abyss-gradient-text block pb-1">Account</span>
           </h1>
-          <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-[#A5A7C4] sm:text-[15px]">
+          <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-[#96a1aa] sm:text-[15px]">
             Sign in to sync completed lessons, guided journeys, quiz scores, bookmarks, and saved
             Abyss AI conversations across devices.
           </p>
@@ -237,27 +237,27 @@ export default function AuthView({
       {!supabaseConfigured && (
         <div
           data-testid="supabase-unconfigured-notice"
-          className="mb-6 rounded-2xl border border-[#E5A952]/30 bg-[#E5A952]/[0.07] p-4 text-xs leading-relaxed text-[#F5F4FF] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md"
+          className="mb-6 rounded-[6px] border border-[#e3a64b]/30 bg-[#e3a64b]/[0.07] p-4 text-xs leading-relaxed text-[#f1e9d8] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md"
         >
           <div className="flex items-start gap-2.5">
             <KeyRound
-              className="mt-0.5 h-4 w-4 shrink-0 text-[#E5A952]"
+              className="mt-0.5 h-4 w-4 shrink-0 text-[#e3a64b]"
               aria-hidden="true"
             />
             <div className="space-y-1">
-              <p className="font-semibold text-[#F5F4FF]">
+              <p className="font-semibold text-[#f1e9d8]">
                 Supabase Cloud Auth Not Connected Yet
               </p>
-              <p className="text-[#A5A7C4]">
-                Set <code className="font-mono text-[#E5A952]">NEXT_PUBLIC_SUPABASE_URL</code>,{' '}
-                <code className="font-mono text-[#E5A952]">NEXT_PUBLIC_SUPABASE_ANON_KEY</code>,
+              <p className="text-[#96a1aa]">
+                Set <code className="font-mono text-[#e3a64b]">NEXT_PUBLIC_SUPABASE_URL</code>,{' '}
+                <code className="font-mono text-[#e3a64b]">NEXT_PUBLIC_SUPABASE_ANON_KEY</code>,
                 and server-only{' '}
-                <code className="font-mono text-[#E5A952]">SUPABASE_SERVICE_ROLE_KEY</code> in your
+                <code className="font-mono text-[#e3a64b]">SUPABASE_SERVICE_ROLE_KEY</code> in your
                 environment and apply the SQL migrations in{' '}
-                <code className="font-mono text-[#50C6E8]">supabase/migrations/</code> to enable
+                <code className="font-mono text-[#62c7d6]">supabase/migrations/</code> to enable
                 live cloud accounts.
               </p>
-              <p className="text-[#A5A7C4]">
+              <p className="text-[#96a1aa]">
                 You can continue exploring all modules right now as a guest with local browser
                 persistence.
               </p>
@@ -268,11 +268,11 @@ export default function AuthView({
 
       <Card
         variant="elevated"
-        className="abyss-border-glow relative overflow-hidden rounded-[28px] p-6 sm:p-8"
+        className="abyss-border-glow relative overflow-hidden rounded-[4px] p-6 sm:p-8"
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -left-20 h-56 w-56 rounded-full bg-[#6D4AFF]/20 blur-[90px]"
+          className="pointer-events-none absolute -top-24 -left-20 h-56 w-56 rounded-full bg-[#e3a64b]/20 blur-[90px]"
         />
         <div className="relative">
         <Tabs
@@ -299,7 +299,7 @@ export default function AuthView({
             <div
               role="alert"
               data-testid="auth-error-alert"
-              className="mt-4 flex items-start gap-2.5 rounded-2xl border border-rose-400/35 bg-rose-500/10 p-3.5 text-xs leading-relaxed text-rose-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md"
+              className="mt-4 flex items-start gap-2.5 rounded-[6px] border border-rose-400/35 bg-rose-500/10 p-3.5 text-xs leading-relaxed text-rose-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md"
             >
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" aria-hidden="true" />
               <span>{errorMessage}</span>
@@ -310,9 +310,9 @@ export default function AuthView({
             <div
               role="status"
               data-testid="auth-success-alert"
-              className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#50C6E8]/35 bg-[#50C6E8]/10 p-3.5 text-xs leading-relaxed text-[#F5F4FF] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md"
+              className="mt-4 flex items-start gap-2.5 rounded-[6px] border border-[#62c7d6]/35 bg-[#62c7d6]/10 p-3.5 text-xs leading-relaxed text-[#f1e9d8] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md"
             >
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#50C6E8]" aria-hidden="true" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#62c7d6]" aria-hidden="true" />
               <span>{successMessage}</span>
             </div>
           )}
@@ -416,11 +416,11 @@ export default function AuthView({
           </TabsContent>
         </Tabs>
 
-        <div className="mt-7 flex flex-wrap items-center justify-between gap-2.5 border-t border-[#A5A7C4]/12 pt-5 text-xs text-[#A5A7C4]">
+        <div className="mt-7 flex flex-wrap items-center justify-between gap-2.5 border-t border-[#96a1aa]/12 pt-5 text-xs text-[#96a1aa]">
           <span>No account required to explore ABYSS.</span>
           <Link
             href="/app"
-            className="abyss-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-[#7FD8F0] transition-colors hover:border-[#50C6E8]/45 hover:text-[#F5F4FF]"
+            className="abyss-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-[#8ad6e2] transition-colors hover:border-[#62c7d6]/45 hover:text-[#f1e9d8]"
           >
             <span>Continue exploring as guest</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

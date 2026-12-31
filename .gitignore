@@ -5,3 +5,17 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Local tooling and agent config
+.opencode/
+.agents/
+opencode.json
+skills-lock.json
+
+# Impeccable local runtime artifacts (DESIGN.md and design.json remain tracked)
+.impeccable/mocks/
+.impeccable/reference/
+.impeccable/review/
+.impeccable/questions/
+.impeccable/decision-payload.json
+.impeccable/serve-question-schema.json

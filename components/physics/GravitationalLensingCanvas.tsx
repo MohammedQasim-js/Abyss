@@ -123,7 +123,7 @@ export default function GravitationalLensingCanvas({
       }
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = '#070916';
+      ctx.fillStyle = '#090d12';
       ctx.fillRect(0, 0, width, height);
 
       const padX = 48;
@@ -139,7 +139,7 @@ export default function GravitationalLensingCanvas({
       const centerY = height / 2;
 
       // Subtle background starfield dots (deterministic)
-      ctx.fillStyle = 'rgba(245, 244, 255, 0.28)';
+      ctx.fillStyle = 'rgba(241, 233, 216, 0.28)';
       for (let i = 0; i < 42; i++) {
         const sx = ((i * 97.3) % 100) / 100 * width;
         const sy = ((i * 53.7 + 19) % 100) / 100 * height;
@@ -148,7 +148,7 @@ export default function GravitationalLensingCanvas({
 
       // Vertical reference planes (Source, Lens, Observer)
       ctx.save();
-      ctx.strokeStyle = 'rgba(165, 167, 196, 0.14)';
+      ctx.strokeStyle = 'rgba(241, 233, 216, 0.14)';
       ctx.lineWidth = 1;
       ctx.setLineDash([4, 4]);
       for (const nx of [-1, 0, 1]) {
@@ -166,7 +166,7 @@ export default function GravitationalLensingCanvas({
       ctx.restore();
 
       // Plane labels along top
-      ctx.fillStyle = '#A5A7C4';
+      ctx.fillStyle = '#96a1aa';
       ctx.font = '10px var(--font-mono, monospace)';
       ctx.fillText('Source Plane', padX - 14, 16);
       ctx.fillText('Lens Mass (M)', lensX - 38, 16);
@@ -182,9 +182,9 @@ export default function GravitationalLensingCanvas({
         centerY,
         Math.max(40, einsteinPx * 1.8)
       );
-      wellGlow.addColorStop(0, 'rgba(109, 74, 255, 0.34)');
-      wellGlow.addColorStop(0.5, 'rgba(80, 198, 232, 0.1)');
-      wellGlow.addColorStop(1, 'rgba(9, 11, 27, 0)');
+      wellGlow.addColorStop(0, 'rgba(227, 166, 75, 0.34)');
+      wellGlow.addColorStop(0.5, 'rgba(98, 199, 214, 0.1)');
+      wellGlow.addColorStop(1, 'rgba(11, 15, 20, 0)');
       ctx.fillStyle = wellGlow;
       ctx.beginPath();
       ctx.arc(lensX, centerY, Math.max(40, einsteinPx * 1.8), 0, Math.PI * 2);
@@ -192,13 +192,13 @@ export default function GravitationalLensingCanvas({
 
       // Dashed Einstein radius indicator at lens plane
       ctx.save();
-      ctx.strokeStyle = 'rgba(167, 139, 250, 0.45)';
+      ctx.strokeStyle = 'rgba(227, 166, 75, 0.45)';
       ctx.lineWidth = 1;
       ctx.setLineDash([3, 3]);
       ctx.beginPath();
       ctx.arc(lensX, centerY, einsteinPx, 0, Math.PI * 2);
       ctx.stroke();
-      ctx.fillStyle = '#A78BFA';
+      ctx.fillStyle = '#e3a64b';
       ctx.font = '10px var(--font-mono, monospace)';
       ctx.fillText(`θ_E = ${metrics.einsteinRadiusArcsec.toFixed(2)}"`, lensX + 8, centerY - einsteinPx - 5);
       ctx.restore();
@@ -207,7 +207,7 @@ export default function GravitationalLensingCanvas({
       for (const ray of rayPaths) {
         if (ray.kind !== 'ambient-field') continue;
         ctx.save();
-        ctx.strokeStyle = 'rgba(167, 139, 250, 0.28)';
+        ctx.strokeStyle = 'rgba(227, 166, 75, 0.28)';
         ctx.lineWidth = 1.25;
         ctx.beginPath();
         ray.points.forEach((pt, idx) => {
@@ -227,8 +227,8 @@ export default function GravitationalLensingCanvas({
           ctx.save();
           ctx.strokeStyle =
             ray.kind === 'primary-image'
-              ? 'rgba(80, 198, 232, 0.28)'
-              : 'rgba(229, 169, 82, 0.26)';
+              ? 'rgba(98, 199, 214, 0.28)'
+              : 'rgba(227, 166, 75, 0.26)';
           ctx.lineWidth = 1.1;
           ctx.setLineDash([5, 5]);
           ctx.beginPath();
@@ -244,7 +244,7 @@ export default function GravitationalLensingCanvas({
       for (const ray of rayPaths) {
         if (ray.kind === 'ambient-field') continue;
         const isPrimary = ray.kind === 'primary-image';
-        const strokeColor = isPrimary ? '#50C6E8' : '#E5A952';
+        const strokeColor = isPrimary ? '#62c7d6' : '#e3a64b';
 
         ctx.save();
         ctx.strokeStyle = strokeColor;
@@ -271,7 +271,7 @@ export default function GravitationalLensingCanvas({
           const py = toY(
             ray.points[i0].y * (1 - frac) + ray.points[i1].y * frac
           );
-          ctx.fillStyle = '#F5F4FF';
+          ctx.fillStyle = '#f1e9d8';
           ctx.beginPath();
           ctx.arc(px, py, 3.2, 0, Math.PI * 2);
           ctx.fill();
@@ -286,14 +286,14 @@ export default function GravitationalLensingCanvas({
       );
       const lensGrad = ctx.createRadialGradient(lensX, centerY, 1, lensX, centerY, lensRadiusPx * 1.9);
       lensGrad.addColorStop(0, '#FFF1D6');
-      lensGrad.addColorStop(0.45, '#A78BFA');
-      lensGrad.addColorStop(1, 'rgba(109, 74, 255, 0)');
+      lensGrad.addColorStop(0.45, '#e3a64b');
+      lensGrad.addColorStop(1, 'rgba(227, 166, 75, 0)');
       ctx.fillStyle = lensGrad;
       ctx.beginPath();
       ctx.arc(lensX, centerY, lensRadiusPx * 1.9, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = '#F5F4FF';
+      ctx.fillStyle = '#f1e9d8';
       ctx.beginPath();
       ctx.arc(lensX, centerY, lensRadiusPx * 0.55, 0, Math.PI * 2);
       ctx.fill();
@@ -303,32 +303,32 @@ export default function GravitationalLensingCanvas({
       const srcY = toY(clampedParams.sourceOffsetArcsec);
       const srcGlow = ctx.createRadialGradient(srcX, srcY, 1, srcX, srcY, 15);
       srcGlow.addColorStop(0, 'rgba(130, 232, 255, 0.95)');
-      srcGlow.addColorStop(1, 'rgba(80, 198, 232, 0)');
+      srcGlow.addColorStop(1, 'rgba(98, 199, 214, 0)');
       ctx.fillStyle = srcGlow;
       ctx.beginPath();
       ctx.arc(srcX, srcY, 15, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = '#F5F4FF';
+      ctx.fillStyle = '#f1e9d8';
       ctx.beginPath();
       ctx.arc(srcX, srcY, 5, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = '#50C6E8';
+      ctx.fillStyle = '#62c7d6';
       ctx.font = '600 10px var(--font-mono, monospace)';
       ctx.fillText(`β=${clampedParams.sourceOffsetArcsec.toFixed(2)}"`, srcX - 18, srcY - 12);
 
       // Observer / Telescope marker at (+1, 0)
       const obsX = toX(1);
       ctx.save();
-      ctx.fillStyle = '#17182B';
-      ctx.strokeStyle = '#50C6E8';
+      ctx.fillStyle = '#151c24';
+      ctx.strokeStyle = '#62c7d6';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.arc(obsX, centerY, 8, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
-      ctx.fillStyle = '#50C6E8';
+      ctx.fillStyle = '#62c7d6';
       ctx.beginPath();
       ctx.arc(obsX, centerY, 3, 0, Math.PI * 2);
       ctx.fill();
@@ -394,7 +394,7 @@ export default function GravitationalLensingCanvas({
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    ctx.fillStyle = '#070916';
+    ctx.fillStyle = '#090d12';
     ctx.fillRect(0, 0, width, height);
 
     const cx = width / 2;
@@ -404,7 +404,7 @@ export default function GravitationalLensingCanvas({
 
     // Reticle circles
     ctx.save();
-    ctx.strokeStyle = 'rgba(165, 167, 196, 0.12)';
+    ctx.strokeStyle = 'rgba(241, 233, 216, 0.12)';
     ctx.lineWidth = 1;
     const ringStep = maxRadiusArcsec > 6 ? 2 : 1;
     for (let a = ringStep; a <= maxRadiusArcsec; a += ringStep) {
@@ -423,7 +423,7 @@ export default function GravitationalLensingCanvas({
     // Dashed Einstein Radius circle
     const eRadiusPx = metrics.einsteinRadiusArcsec * pxPerArcsec;
     ctx.save();
-    ctx.strokeStyle = 'rgba(167, 139, 250, 0.45)';
+    ctx.strokeStyle = 'rgba(227, 166, 75, 0.45)';
     ctx.lineWidth = 1.2;
     ctx.setLineDash([4, 4]);
     ctx.beginPath();
@@ -434,7 +434,7 @@ export default function GravitationalLensingCanvas({
     // True (unlensed) source position marker (faint dotted circle)
     const unlensedY = cy - clampedParams.sourceOffsetArcsec * pxPerArcsec;
     ctx.save();
-    ctx.strokeStyle = 'rgba(165, 167, 196, 0.55)';
+    ctx.strokeStyle = 'rgba(241, 233, 216, 0.55)';
     ctx.setLineDash([2, 2]);
     ctx.lineWidth = 1.2;
     ctx.beginPath();
@@ -448,15 +448,15 @@ export default function GravitationalLensingCanvas({
       const thicknessPx = Math.max(3.5, arc.radialThicknessArcsec * pxPerArcsec * 1.15);
       const color =
         arc.kind === 'ring'
-          ? `rgba(80, 198, 232, ${arc.brightness.toFixed(2)})`
+          ? `rgba(98, 199, 214, ${arc.brightness.toFixed(2)})`
           : arc.kind === 'primary-arc'
-            ? `rgba(80, 198, 232, ${arc.brightness.toFixed(2)})`
-            : `rgba(229, 169, 82, ${arc.brightness.toFixed(2)})`;
+            ? `rgba(98, 199, 214, ${arc.brightness.toFixed(2)})`
+            : `rgba(227, 166, 75, ${arc.brightness.toFixed(2)})`;
 
       ctx.save();
       ctx.lineCap = 'round';
       ctx.shadowBlur = 12;
-      ctx.shadowColor = arc.kind === 'secondary-arc' ? '#E5A952' : '#50C6E8';
+      ctx.shadowColor = arc.kind === 'secondary-arc' ? '#e3a64b' : '#62c7d6';
       ctx.strokeStyle = color;
       ctx.lineWidth = thicknessPx;
       ctx.beginPath();
@@ -475,7 +475,7 @@ export default function GravitationalLensingCanvas({
 
       // Inner bright core line
       ctx.shadowBlur = 0;
-      ctx.strokeStyle = 'rgba(245, 244, 255, 0.78)';
+      ctx.strokeStyle = 'rgba(241, 233, 216, 0.78)';
       ctx.lineWidth = Math.max(1.5, thicknessPx * 0.35);
       ctx.beginPath();
       if (arc.kind === 'ring') {
@@ -496,15 +496,15 @@ export default function GravitationalLensingCanvas({
     // Foreground Lens Galaxy at center
     const coreGrad = ctx.createRadialGradient(cx, cy, 1, cx, cy, 14);
     coreGrad.addColorStop(0, '#FFF0D0');
-    coreGrad.addColorStop(0.5, 'rgba(167, 139, 250, 0.65)');
-    coreGrad.addColorStop(1, 'rgba(109, 74, 255, 0)');
+    coreGrad.addColorStop(0.5, 'rgba(227, 166, 75, 0.65)');
+    coreGrad.addColorStop(1, 'rgba(227, 166, 75, 0)');
     ctx.fillStyle = coreGrad;
     ctx.beginPath();
     ctx.arc(cx, cy, 14, 0, Math.PI * 2);
     ctx.fill();
 
     // Footer caption inside sky-plane
-    ctx.fillStyle = '#A5A7C4';
+    ctx.fillStyle = '#96a1aa';
     ctx.font = '10px var(--font-mono, monospace)';
     ctx.fillText('Dotted = True source · Glow = Lensed view', 12, height - 10);
   }, [clampedParams, metrics, skyArcs, skyResizeTick]);
@@ -513,35 +513,35 @@ export default function GravitationalLensingCanvas({
     <div
       data-testid="gravitational-lensing-canvas"
       data-regime={metrics.regime}
-      className="overflow-hidden rounded-xl border border-[#A5A7C4]/16 bg-[#070916]"
+      className="overflow-hidden rounded-[4px] border border-[#96a1aa]/16 bg-[#090d12]"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#A5A7C4]/12 bg-[#0D1023] px-4 py-2.5 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#96a1aa]/12 bg-[#0f151b] px-4 py-2.5 text-xs">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span className="font-medium text-[#F5F4FF]">
+          <span className="font-medium text-[#f1e9d8]">
             Light Deflection &amp; Sky-Plane Instrument
           </span>
-          <span aria-hidden="true" className="text-[#A5A7C4]/45">
+          <span aria-hidden="true" className="text-[#96a1aa]/45">
             ·
           </span>
-          <span className="font-mono text-[#50C6E8]">{metrics.regime}</span>
+          <span className="font-mono text-[#62c7d6]">{metrics.regime}</span>
         </div>
-        <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] text-[#A5A7C4]">
+        <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] text-[#96a1aa]">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-[#50C6E8]" aria-hidden="true" />
+            <span className="h-2 w-2 rounded-full bg-[#62c7d6]" aria-hidden="true" />
             Primary ray (θ₊)
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-[#E5A952]" aria-hidden="true" />
+            <span className="h-2 w-2 rounded-full bg-[#e3a64b]" aria-hidden="true" />
             Secondary ray (θ₋)
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-0.5 w-3 bg-[#A78BFA]" aria-hidden="true" />
+            <span className="h-0.5 w-3 bg-[#e3a64b]" aria-hidden="true" />
             Field rays
           </span>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 divide-y divide-[#A5A7C4]/12 md:grid-cols-12 md:divide-x md:divide-y-0">
+      <div className="grid grid-cols-1 divide-y divide-[#96a1aa]/12 md:grid-cols-12 md:divide-x md:divide-y-0">
         <div className="md:col-span-7">
           <canvas
             ref={benchCanvasRef}
@@ -550,9 +550,9 @@ export default function GravitationalLensingCanvas({
           />
         </div>
         <div className="flex flex-col md:col-span-5">
-          <div className="flex items-center justify-between border-b border-[#A5A7C4]/10 bg-[#0A0D1E] px-3.5 py-2 text-[11px]">
-            <span className="font-medium text-[#F5F4FF]">Telescope Sky View</span>
-            <span className="font-mono text-[#A78BFA]">
+          <div className="flex items-center justify-between border-b border-[#96a1aa]/10 bg-[#0f151b] px-3.5 py-2 text-[11px]">
+            <span className="font-medium text-[#f1e9d8]">Telescope Sky View</span>
+            <span className="font-mono text-[#e3a64b]">
               u = {metrics.normalizedOffsetU.toFixed(2)}
             </span>
           </div>

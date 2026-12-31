@@ -102,7 +102,7 @@ function ScaleStage({ stage, order }: { stage: ScaleStageData; order: number }) 
           reversed ? 'lg:order-2 lg:col-span-7' : 'lg:col-span-7'
         )}
       >
-        <div className="group relative aspect-[16/10] overflow-hidden rounded-[26px] border border-white/[0.09] bg-[#080b1c] shadow-[0_30px_80px_-46px_rgba(0,0,0,0.95)] sm:aspect-[16/9]">
+        <div className="group relative aspect-[16/10] overflow-hidden rounded-[4px] border border-white/[0.09] bg-[#0a0f14] shadow-[0_30px_80px_-46px_rgba(0,0,0,0.95)] sm:aspect-[16/9]">
           <motion.div className="absolute inset-[-9%]" style={{ y }}>
             <Image
               src={stage.image}
@@ -116,20 +116,20 @@ function ScaleStage({ stage, order }: { stage: ScaleStageData; order: number }) 
           </motion.div>
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#04060f]/85 via-[#04060f]/10 to-transparent"
+            className="absolute inset-0 bg-gradient-to-t from-[#05080b]/85 via-[#05080b]/10 to-transparent"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-[radial-gradient(85%_75%_at_50%_45%,transparent_45%,rgba(4,6,15,0.45)_100%)]"
+            className="absolute inset-0 bg-[radial-gradient(85%_75%_at_50%_45%,transparent_45%,rgba(5,_8,_11,0.45)_100%)]"
           />
 
-          <div className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full border border-white/12 bg-[#04060f]/55 px-3 py-1.5 font-mono text-[10px] tracking-[0.22em] text-[#F5F4FF]/90 uppercase backdrop-blur-md sm:top-5 sm:left-5">
-            <span className="text-[#50C6E8]">{stage.index}</span>
+          <div className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full border border-white/12 bg-[#05080b]/55 px-3 py-1.5 font-mono text-[10px] tracking-[0.22em] text-[#f1e9d8]/90 uppercase backdrop-blur-md sm:top-5 sm:left-5">
+            <span className="text-[#62c7d6]">{stage.index}</span>
             <span aria-hidden="true" className="h-3 w-px bg-white/20" />
             {stage.kicker}
           </div>
 
-          <p className="absolute inset-x-4 bottom-4 font-mono text-[9.5px] tracking-[0.2em] text-[#E6E4FF]/85 uppercase sm:inset-x-5 sm:bottom-5 sm:text-[10px]">
+          <p className="absolute inset-x-4 bottom-4 font-mono text-[9.5px] tracking-[0.2em] text-[#e6dfd0]/85 uppercase sm:inset-x-5 sm:bottom-5 sm:text-[10px]">
             {stage.caption}
           </p>
         </div>
@@ -143,31 +143,31 @@ function ScaleStage({ stage, order }: { stage: ScaleStageData; order: number }) 
         )}
       >
         <div className="flex items-center gap-3">
-          <span className="font-mono text-[11px] tracking-[0.24em] text-[#50C6E8] uppercase">
+          <span className="font-mono text-[11px] tracking-[0.24em] text-[#62c7d6] uppercase">
             {stage.index}
           </span>
           <span
             aria-hidden="true"
-            className="h-px w-10 bg-gradient-to-r from-[#50C6E8]/60 to-transparent"
+            className="h-px w-10 bg-gradient-to-r from-[#62c7d6]/60 to-transparent"
           />
-          <span className="font-mono text-[10px] tracking-[0.22em] text-[#A5A7C4]/70 uppercase">
+          <span className="font-mono text-[10px] tracking-[0.22em] text-[#96a1aa]/70 uppercase">
             {stage.kicker}
           </span>
         </div>
 
         <h3
           id={`scale-stage-${stage.index}`}
-          className="mt-4 font-display text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-[#F5F4FF]"
+          className="mt-4 font-display text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-[#f1e9d8]"
         >
           {stage.title}
         </h3>
 
-        <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#A5A7C4] sm:text-base">
+        <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#96a1aa] sm:text-base">
           {stage.body}
         </p>
 
-        <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-2 text-[11px] font-medium tracking-[0.02em] text-[#C9CBE0]">
-          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#A78BFA]" />
+        <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-2 text-[11px] font-medium tracking-[0.02em] text-[#c9c6b8]">
+          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#e3a64b]" />
           {stage.essence}
         </p>
       </LandingReveal>
@@ -186,15 +186,15 @@ export default function ScaleSection() {
     <section
       id="scale"
       aria-labelledby="scale-title"
-      className="relative overflow-hidden border-t border-white/[0.05] bg-[#050712] py-24 sm:py-32"
+      className="relative overflow-hidden border-t border-white/[0.05] bg-[#070a0e] py-24 sm:py-32"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-[-12%] left-[-10%] h-[60vh] w-[60vw] rounded-full bg-[radial-gradient(closest-side,rgba(109,74,255,0.18),transparent_70%)]"
+        className="pointer-events-none absolute top-[-12%] left-[-10%] h-[60vh] w-[60vw] rounded-full bg-[radial-gradient(closest-side,rgba(227,_166,_75,0.18),transparent_70%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[-12%] bottom-[-8%] h-[55vh] w-[55vw] rounded-full bg-[radial-gradient(closest-side,rgba(80,198,232,0.1),transparent_70%)]"
+        className="pointer-events-none absolute right-[-12%] bottom-[-8%] h-[55vh] w-[55vw] rounded-full bg-[radial-gradient(closest-side,rgba(98,_199,_214,0.1),transparent_70%)]"
       />
       <div
         aria-hidden="true"
@@ -207,7 +207,7 @@ export default function ScaleSection() {
             <p className="abyss-eyebrow">02 &middot; The scale of the cosmos</p>
             <h2
               id="scale-title"
-              className="abyss-hero-title mt-5 text-[clamp(2.05rem,5.2vw,4.15rem)] text-[#F5F4FF]"
+              className="abyss-hero-title mt-5 text-[clamp(2.05rem,5.2vw,4.15rem)] text-[#f1e9d8]"
             >
               From the world beneath your feet to the edge of the observable
               universe,{' '}
@@ -217,12 +217,12 @@ export default function ScaleSection() {
             </h2>
           </div>
           <div className="lg:col-span-4">
-            <p className="text-sm leading-relaxed text-[#A5A7C4] sm:text-base">
+            <p className="text-sm leading-relaxed text-[#96a1aa] sm:text-base">
               Scroll down through six scales of the cosmos. Treat this as a visual
               journey rather than a physically scale-accurate simulation — each
               frame moves at its own depth.
             </p>
-            <p className="mt-4 font-mono text-[10px] tracking-[0.22em] text-[#50C6E8]/80 uppercase">
+            <p className="mt-4 font-mono text-[10px] tracking-[0.22em] text-[#62c7d6]/80 uppercase">
               Earth &rarr; Solar System &rarr; Stars &rarr; Nebulae &rarr; Galaxies
               &rarr; Deep space
             </p>
@@ -235,7 +235,7 @@ export default function ScaleSection() {
           ))}
         </ol>
 
-        <p className="mt-16 border-t border-white/[0.06] pt-6 font-mono text-[10px] leading-relaxed tracking-[0.18em] text-[#A5A7C4]/60 uppercase sm:mt-20">
+        <p className="mt-16 border-t border-white/[0.06] pt-6 font-mono text-[10px] leading-relaxed tracking-[0.18em] text-[#96a1aa]/60 uppercase sm:mt-20">
           Visual note &middot; Sizes, distances and colors are illustrative and not
           drawn to a common scale.
         </p>

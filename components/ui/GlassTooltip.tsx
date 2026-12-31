@@ -121,7 +121,7 @@ export function GlassTooltip({
           id={tooltipId}
           role="tooltip"
           className={cn(
-            'abyss-glass-tooltip pointer-events-none absolute z-50 animate-in rounded-lg px-2.5 py-1.5 text-[11px] font-medium whitespace-nowrap text-[#F5F4FF] fade-in-0 zoom-in-95 duration-150',
+            'abyss-glass-tooltip pointer-events-none absolute z-50 animate-in rounded-[3px] px-2.5 py-1.5 text-[11px] font-medium whitespace-nowrap text-[#f1e9d8] fade-in-0 zoom-in-95 duration-150',
             POSITION_CLASSES[side],
             className
           )}

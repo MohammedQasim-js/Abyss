@@ -83,7 +83,7 @@ export default function OrbitalLabCanvas({
       ctx.scale(dpr, dpr);
 
       // Background obsidian grid
-      ctx.fillStyle = '#090B1B';
+      ctx.fillStyle = '#0b0f14';
       ctx.fillRect(0, 0, width, height);
 
       // Subtle polar coordinate rings
@@ -95,7 +95,7 @@ export default function OrbitalLabCanvas({
       const cy = height * 0.5;
 
       // Reference axes & faint concentric distance rings
-      ctx.strokeStyle = 'rgba(165, 167, 196, 0.08)';
+      ctx.strokeStyle = 'rgba(241, 233, 216, 0.08)';
       ctx.lineWidth = 1;
       for (let rIdx = 1; rIdx <= 3; rIdx++) {
         ctx.beginPath();
@@ -134,8 +134,8 @@ export default function OrbitalLabCanvas({
           ctx.stroke();
         };
 
-        paintWedge(periWedge.points, 'rgba(109, 74, 255, 0.14)', 'rgba(167, 139, 250, 0.35)');
-        paintWedge(curWedge.points, 'rgba(80, 198, 232, 0.16)', 'rgba(80, 198, 232, 0.45)');
+        paintWedge(periWedge.points, 'rgba(227, 166, 75, 0.14)', 'rgba(227, 166, 75, 0.35)');
+        paintWedge(curWedge.points, 'rgba(98, 199, 214, 0.16)', 'rgba(98, 199, 214, 0.45)');
       }
 
       // Full Keplerian Orbit Ellipse
@@ -147,7 +147,7 @@ export default function OrbitalLabCanvas({
         else ctx.lineTo(px.x, px.y);
       });
       ctx.closePath();
-      ctx.strokeStyle = 'rgba(165, 167, 196, 0.45)';
+      ctx.strokeStyle = 'rgba(241, 233, 216, 0.45)';
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
@@ -155,7 +155,7 @@ export default function OrbitalLabCanvas({
       const periPx = toPx(curParams.semiMajorAxisAu * (1 - curParams.eccentricity), 0);
       const aphPx = toPx(-curParams.semiMajorAxisAu * (1 + curParams.eccentricity), 0);
 
-      ctx.fillStyle = 'rgba(165, 167, 196, 0.7)';
+      ctx.fillStyle = 'rgba(241, 233, 216, 0.7)';
       ctx.font = '11px ui-monospace, SFMono-Regular, monospace';
       ctx.fillText('Perihelion', Math.min(width - 74, periPx.x + 8), periPx.y - 8);
       ctx.fillText('Aphelion', Math.max(12, aphPx.x - 56), aphPx.y - 8);
@@ -164,8 +164,8 @@ export default function OrbitalLabCanvas({
       const starRadiusPx = Math.min(18, Math.max(7, 8 + Math.cbrt(curParams.starMassSolar) * 4));
       const starGrad = ctx.createRadialGradient(cx, cy, 1, cx, cy, starRadiusPx * 2.4);
       starGrad.addColorStop(0, '#FFF2C8');
-      starGrad.addColorStop(0.45, '#E5A952');
-      starGrad.addColorStop(1, 'rgba(229, 169, 82, 0)');
+      starGrad.addColorStop(0.45, '#e3a64b');
+      starGrad.addColorStop(1, 'rgba(227, 166, 75, 0)');
       ctx.fillStyle = starGrad;
       ctx.beginPath();
       ctx.arc(cx, cy, starRadiusPx * 2.4, 0, Math.PI * 2);
@@ -186,7 +186,7 @@ export default function OrbitalLabCanvas({
       ctx.beginPath();
       ctx.moveTo(cx, cy);
       ctx.lineTo(pPx.x, pPx.y);
-      ctx.strokeStyle = 'rgba(80, 198, 232, 0.35)';
+      ctx.strokeStyle = 'rgba(98, 199, 214, 0.35)';
       ctx.setLineDash([4, 4]);
       ctx.stroke();
       ctx.setLineDash([]);
@@ -202,16 +202,16 @@ export default function OrbitalLabCanvas({
       ctx.beginPath();
       ctx.moveTo(pPx.x, pPx.y);
       ctx.lineTo(ax, ay);
-      ctx.strokeStyle = '#50C6E8';
+      ctx.strokeStyle = '#62c7d6';
       ctx.lineWidth = 2;
       ctx.stroke();
 
       // Planet Body
-      ctx.fillStyle = '#50C6E8';
+      ctx.fillStyle = '#62c7d6';
       ctx.beginPath();
       ctx.arc(pPx.x, pPx.y, 6, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = '#F5F4FF';
+      ctx.strokeStyle = '#f1e9d8';
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
@@ -255,7 +255,7 @@ export default function OrbitalLabCanvas({
     <canvas
       ref={canvasRef}
       data-testid="orbital-lab-canvas"
-      className="h-[340px] w-full rounded-lg border border-[#A5A7C4]/15 bg-[#090B1B] sm:h-[400px]"
+      className="h-[340px] w-full rounded-[3px] border border-[#96a1aa]/15 bg-[#0b0f14] sm:h-[400px]"
     />
   );
 }

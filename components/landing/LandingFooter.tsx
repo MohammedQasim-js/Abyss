@@ -33,46 +33,37 @@ export default function LandingFooter({ landing = false }: LandingFooterProps) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/[0.06] bg-[#04060f]">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-[-35%] left-[-10%] h-[60vh] w-[55vw] rounded-full bg-[radial-gradient(closest-side,rgba(109,74,255,0.14),transparent_70%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="landing-stars pointer-events-none absolute inset-0 opacity-[0.1]"
-      />
-
+    <footer className="relative overflow-hidden border-t border-[#f1e9d8]/10 bg-[#080c10]">
       <div className="relative mx-auto max-w-[1280px] px-5 pt-16 pb-10 sm:px-8 sm:pt-20 lg:px-12">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
             <Link
               href="/"
               aria-label="ABYSS — home"
-              className="inline-flex items-center gap-3 whitespace-nowrap text-[#F5F4FF]"
+              className="inline-flex items-center gap-3 whitespace-nowrap text-[#f1e9d8]"
             >
-              <span className="abyss-liquid relative flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] text-white">
+              <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-[3px] border border-[#e3a64b]/55 bg-[#e3a64b]/10 text-[#e3a64b]">
                 <Orbit className="h-5 w-5" aria-hidden="true" />
                 <span
                   aria-hidden="true"
-                  className="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-[#50C6E8] shadow-[0_0_10px_2px_rgba(80,198,232,0.65)]"
+                  className="absolute -top-1 -right-1 h-2 w-2 rounded-full border border-[#080c10] bg-[#62c7d6]"
                 />
               </span>
               <span className="flex flex-col">
-                <span className="font-display text-[18px] leading-none font-bold tracking-[0.28em] text-[#F5F4FF]">
-                  ABYSS
+                <span className="font-display text-[27px] leading-none text-[#f1e9d8]">
+                  Abyss
                 </span>
-                <span className="mt-1.5 font-mono text-[8.5px] leading-none tracking-[0.26em] text-[#A5A7C4]/75 uppercase">
-                  Digital Observatory
+                <span className="mt-1.5 font-mono text-[8.5px] leading-none tracking-[0.18em] text-[#62c7d6] uppercase">
+                  Interactive Observatory
                 </span>
               </span>
             </Link>
 
-            <p className="mt-6 font-display text-[clamp(1.35rem,2.4vw,1.75rem)] leading-tight font-semibold tracking-[-0.025em] text-[#F5F4FF]">
+            <p className="mt-6 max-w-md font-display text-[clamp(1.5rem,2.4vw,1.95rem)] leading-tight text-[#f1e9d8]">
               Learn the depths of the{' '}
-              <span className="abyss-gradient-text">Universe.</span>
+              <span className="text-[#e3a64b]">Universe.</span>
             </p>
-            <p className="mt-3 max-w-sm text-[14px] leading-relaxed text-[#A5A7C4]">
+            <p className="mt-3 max-w-sm text-[14px] leading-relaxed text-[#96a1aa]">
               An interactive digital observatory where curiosity becomes
               exploration — through 3D discovery, physics simulations, guided
               journeys and structured lessons.
@@ -81,7 +72,7 @@ export default function LandingFooter({ landing = false }: LandingFooterProps) {
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
             <div>
-              <p className="font-mono text-[10px] tracking-[0.24em] text-[#50C6E8]/85 uppercase">
+              <p className="font-mono text-[10px] tracking-[0.18em] text-[#62c7d6] uppercase">
                 Modules
               </p>
               <ul className="mt-5 space-y-3">
@@ -89,7 +80,7 @@ export default function LandingFooter({ landing = false }: LandingFooterProps) {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-[14px] text-[#C9CBE0] transition-colors duration-200 hover:text-[#F5F4FF]"
+                      className="text-[14px] text-[#c9c6b8] transition-colors duration-150 hover:text-[#f1e9d8]"
                     >
                       {link.label}
                     </Link>
@@ -99,7 +90,7 @@ export default function LandingFooter({ landing = false }: LandingFooterProps) {
             </div>
 
             <div>
-              <p className="font-mono text-[10px] tracking-[0.24em] text-[#50C6E8]/85 uppercase">
+              <p className="font-mono text-[10px] tracking-[0.18em] text-[#62c7d6] uppercase">
                 Observatory
               </p>
               <ul className="mt-5 space-y-3">
@@ -107,7 +98,7 @@ export default function LandingFooter({ landing = false }: LandingFooterProps) {
                   <li key={`${link.label}-${link.href}`}>
                     <Link
                       href={link.href}
-                      className="text-[14px] text-[#C9CBE0] transition-colors duration-200 hover:text-[#F5F4FF]"
+                      className="text-[14px] text-[#c9c6b8] transition-colors duration-150 hover:text-[#f1e9d8]"
                     >
                       {link.label}
                     </Link>
@@ -117,14 +108,14 @@ export default function LandingFooter({ landing = false }: LandingFooterProps) {
                   {landing ? (
                     <a
                       href="#about"
-                      className="text-[14px] text-[#C9CBE0] transition-colors duration-200 hover:text-[#F5F4FF]"
+                      className="text-[14px] text-[#c9c6b8] transition-colors duration-150 hover:text-[#f1e9d8]"
                     >
                       About
                     </a>
                   ) : (
                     <Link
                       href="/#about"
-                      className="text-[14px] text-[#C9CBE0] transition-colors duration-200 hover:text-[#F5F4FF]"
+                      className="text-[14px] text-[#c9c6b8] transition-colors duration-150 hover:text-[#f1e9d8]"
                     >
                       About
                     </Link>
@@ -134,7 +125,7 @@ export default function LandingFooter({ landing = false }: LandingFooterProps) {
             </div>
 
             <div>
-              <p className="font-mono text-[10px] tracking-[0.24em] text-[#50C6E8]/85 uppercase">
+              <p className="font-mono text-[10px] tracking-[0.18em] text-[#62c7d6] uppercase">
                 Legal
               </p>
               <ul className="mt-5 space-y-3">
@@ -142,7 +133,7 @@ export default function LandingFooter({ landing = false }: LandingFooterProps) {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-[14px] text-[#C9CBE0] transition-colors duration-200 hover:text-[#F5F4FF]"
+                      className="text-[14px] text-[#c9c6b8] transition-colors duration-150 hover:text-[#f1e9d8]"
                     >
                       {link.label}
                     </Link>
@@ -153,19 +144,19 @@ export default function LandingFooter({ landing = false }: LandingFooterProps) {
           </div>
         </div>
 
-        <div className="mt-14 grid gap-8 border-t border-white/[0.07] pt-8 lg:grid-cols-12 lg:gap-10">
+        <div className="mt-14 grid gap-8 border-t border-[#f1e9d8]/10 pt-8 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-8">
-            <p className="font-mono text-[9.5px] tracking-[0.22em] text-[#A5A7C4]/65 uppercase">
+            <p className="font-mono text-[10px] tracking-[0.18em] text-[#96a1aa] uppercase">
               Scientific sources &amp; attribution
             </p>
-            <p className="mt-3 max-w-3xl text-[12.5px] leading-relaxed text-[#A5A7C4]/85">
+            <p className="mt-3 max-w-3xl text-[12.5px] leading-relaxed text-[#96a1aa]">
               ABYSS draws on publicly documented astronomy references and data
               from NASA, NASA/JPL Solar System Dynamics, the NASA Exoplanet
               Archive (Caltech/IPAC), the NASA Image &amp; Video Library, and IAU
               nominal constants. Individual lessons, journeys and simulations
               cite their specific sources in-app.
             </p>
-            <p className="mt-2.5 max-w-3xl text-[12.5px] leading-relaxed text-[#A5A7C4]/65">
+            <p className="mt-2.5 max-w-3xl text-[12.5px] leading-relaxed text-[#96a1aa]">
               Visualizations, renderings and simulations are educational
               illustrations. Sizes, distances, colors and timings are not to
               scale unless explicitly stated.
@@ -173,10 +164,10 @@ export default function LandingFooter({ landing = false }: LandingFooterProps) {
           </div>
 
           <div className="flex flex-col gap-2 lg:col-span-4 lg:items-end lg:text-right">
-            <p className="font-mono text-[10px] tracking-[0.16em] text-[#A5A7C4]/65 uppercase">
+            <p className="font-mono text-[10px] tracking-[0.14em] text-[#96a1aa] uppercase">
               &copy; {year} ABYSS Observatory
             </p>
-            <p className="text-[12px] text-[#A5A7C4]/55">
+            <p className="text-[12px] text-[#96a1aa]">
               Built for curious minds, everywhere.
             </p>
           </div>

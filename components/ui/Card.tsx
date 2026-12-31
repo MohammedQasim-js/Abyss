@@ -16,7 +16,7 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
  */
 export const Card = React.forwardRef<HTMLDivElement, CardProps>(
   ({ className, variant = 'default', ...props }, ref) => {
-    const rounded = 'rounded-[var(--abyss-radius-2xl)]';
+    const rounded = 'rounded-[var(--abyss-radius-lg)]';
 
     if (variant === 'elevated') {
       return (
@@ -65,7 +65,7 @@ export const CardTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <h3
     ref={ref}
-    className={cn('font-display text-lg font-semibold tracking-tight text-[#F5F4FF]', className)}
+    className={cn('font-display text-xl font-normal tracking-[-0.01em] text-[#f1e9d8]', className)}
     {...props}
   />
 ));
@@ -77,7 +77,7 @@ export const CardDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <p
     ref={ref}
-    className={cn('text-sm leading-relaxed text-[#A5A7C4]', className)}
+    className={cn('text-sm leading-relaxed text-[#96a1aa]', className)}
     {...props}
   />
 ));
@@ -98,7 +98,7 @@ export const CardFooter = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      'flex items-center justify-between gap-3 border-t border-[#A5A7C4]/12 px-5 py-4 sm:px-6',
+      'flex items-center justify-between gap-3 border-t border-[#f1e9d8]/10 px-5 py-4 sm:px-6',
       className
     )}
     {...props}

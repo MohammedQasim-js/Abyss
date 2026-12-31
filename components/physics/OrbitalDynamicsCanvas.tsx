@@ -221,7 +221,7 @@ export default function OrbitalDynamicsCanvas({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       // Background
-      ctx.fillStyle = '#070916';
+      ctx.fillStyle = '#090d12';
       ctx.fillRect(0, 0, width, height);
 
       // Center star slightly offset when orbit stretches asymmetrically along -X
@@ -243,7 +243,7 @@ export default function OrbitalDynamicsCanvas({
       // Polar coordinate reference grid (concentric AU circles)
       const stepAu = extentAu <= 2.2 ? 0.5 : extentAu <= 5.0 ? 1.0 : 2.0;
       ctx.save();
-      ctx.strokeStyle = 'rgba(165, 167, 196, 0.1)';
+      ctx.strokeStyle = 'rgba(241, 233, 216, 0.1)';
       ctx.lineWidth = 1;
       for (let rAu = stepAu; rAu <= extentAu * 1.6; rAu += stepAu) {
         ctx.beginPath();
@@ -253,14 +253,14 @@ export default function OrbitalDynamicsCanvas({
         // Subtle AU label along right horizontal axis
         const labelX = toX(rAu) + 4;
         if (labelX < width - 38) {
-          ctx.fillStyle = 'rgba(165, 167, 196, 0.45)';
+          ctx.fillStyle = 'rgba(241, 233, 216, 0.45)';
           ctx.font = '10px var(--font-mono, monospace)';
           ctx.fillText(`${rAu.toFixed(stepAu < 1 ? 1 : 0)} AU`, labelX, cy - 4);
         }
       }
 
       // Crosshair axes
-      ctx.strokeStyle = 'rgba(165, 167, 196, 0.08)';
+      ctx.strokeStyle = 'rgba(241, 233, 216, 0.08)';
       ctx.beginPath();
       ctx.moveTo(0, cy);
       ctx.lineTo(width, cy);
@@ -274,8 +274,8 @@ export default function OrbitalDynamicsCanvas({
         ctx.save();
         ctx.strokeStyle =
           summary.regime === 'Escape (Hyperbolic)'
-            ? 'rgba(229, 169, 82, 0.42)'
-            : 'rgba(167, 139, 250, 0.35)';
+            ? 'rgba(227, 166, 75, 0.42)'
+            : 'rgba(227, 166, 75, 0.35)';
         ctx.lineWidth = 1.5;
         ctx.setLineDash([5, 5]);
         ctx.beginPath();
@@ -298,7 +298,7 @@ export default function OrbitalDynamicsCanvas({
                 Math.floor(predictedPath.length * 0.65),
                 Math.floor(predictedPath.length * 0.88),
               ];
-        ctx.fillStyle = 'rgba(167, 139, 250, 0.65)';
+        ctx.fillStyle = 'rgba(227, 166, 75, 0.65)';
         for (const idx of arrowIndices) {
           const p0 = predictedPath[idx];
           const p1 = predictedPath[Math.min(predictedPath.length - 1, idx + 2)];
@@ -324,7 +324,7 @@ export default function OrbitalDynamicsCanvas({
         ctx.save();
         for (let i = 1; i < trail.length; i++) {
           const alpha = 0.12 + (i / trail.length) * 0.78;
-          ctx.strokeStyle = `rgba(80, 198, 232, ${alpha.toFixed(3)})`;
+          ctx.strokeStyle = `rgba(98, 199, 214, ${alpha.toFixed(3)})`;
           ctx.lineWidth = 2.2;
           ctx.beginPath();
           ctx.moveTo(toX(trail[i - 1].xAu), toY(trail[i - 1].yAu));
@@ -340,7 +340,7 @@ export default function OrbitalDynamicsCanvas({
       const bodyY = toY(st.yAu);
 
       ctx.save();
-      ctx.strokeStyle = 'rgba(165, 167, 196, 0.28)';
+      ctx.strokeStyle = 'rgba(241, 233, 216, 0.28)';
       ctx.lineWidth = 1;
       ctx.setLineDash([3, 3]);
       ctx.beginPath();
@@ -352,12 +352,12 @@ export default function OrbitalDynamicsCanvas({
       // Launch reference marker (r0, 0)
       const launchX = toX(clampedParams.initialDistanceAu);
       ctx.save();
-      ctx.strokeStyle = 'rgba(245, 244, 255, 0.35)';
+      ctx.strokeStyle = 'rgba(241, 233, 216, 0.35)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.arc(launchX, cy, 4, 0, Math.PI * 2);
       ctx.stroke();
-      ctx.fillStyle = 'rgba(165, 167, 196, 0.7)';
+      ctx.fillStyle = 'rgba(241, 233, 216, 0.7)';
       ctx.font = '10px var(--font-mono, monospace)';
       ctx.fillText('r₀', launchX + 6, cy + 12);
       ctx.restore();
@@ -366,8 +366,8 @@ export default function OrbitalDynamicsCanvas({
       const starRadiusPx = Math.min(22, Math.max(10, 11 + Math.sqrt(clampedParams.centralMassSolar) * 4.5));
       const glow = ctx.createRadialGradient(cx, cy, starRadiusPx * 0.2, cx, cy, starRadiusPx * 3.1);
       glow.addColorStop(0, 'rgba(255, 238, 178, 0.98)');
-      glow.addColorStop(0.35, 'rgba(229, 169, 82, 0.45)');
-      glow.addColorStop(1, 'rgba(229, 169, 82, 0)');
+      glow.addColorStop(0.35, 'rgba(227, 166, 75, 0.45)');
+      glow.addColorStop(1, 'rgba(227, 166, 75, 0)');
       ctx.fillStyle = glow;
       ctx.beginPath();
       ctx.arc(cx, cy, starRadiusPx * 3.1, 0, Math.PI * 2);
@@ -378,7 +378,7 @@ export default function OrbitalDynamicsCanvas({
       ctx.arc(cx, cy, starRadiusPx, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = '#F5F4FF';
+      ctx.fillStyle = '#f1e9d8';
       ctx.font = '600 10px var(--font-mono, monospace)';
       ctx.fillText(`${clampedParams.centralMassSolar.toFixed(2)} M☉`, cx - 22, cy + starRadiusPx + 14);
 
@@ -395,7 +395,7 @@ export default function OrbitalDynamicsCanvas({
           bodyY,
           bodyX + vDirX * vMagPx,
           bodyY + vDirY * vMagPx,
-          '#50C6E8',
+          '#62c7d6',
           'v'
         );
 
@@ -410,7 +410,7 @@ export default function OrbitalDynamicsCanvas({
           bodyY,
           bodyX + aDirX * aLenPx,
           bodyY + aDirY * aLenPx,
-          '#E5A952',
+          '#e3a64b',
           'Fg'
         );
       }
@@ -418,15 +418,15 @@ export default function OrbitalDynamicsCanvas({
       // Orbiting Body
       ctx.save();
       const bodyGlow = ctx.createRadialGradient(bodyX, bodyY, 2, bodyX, bodyY, 16);
-      bodyGlow.addColorStop(0, 'rgba(80, 198, 232, 0.75)');
-      bodyGlow.addColorStop(1, 'rgba(80, 198, 232, 0)');
+      bodyGlow.addColorStop(0, 'rgba(98, 199, 214, 0.75)');
+      bodyGlow.addColorStop(1, 'rgba(98, 199, 214, 0)');
       ctx.fillStyle = bodyGlow;
       ctx.beginPath();
       ctx.arc(bodyX, bodyY, 16, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = st.impacted ? '#FB7185' : '#F5F4FF';
-      ctx.strokeStyle = '#50C6E8';
+      ctx.fillStyle = st.impacted ? '#FB7185' : '#f1e9d8';
+      ctx.strokeStyle = '#62c7d6';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.arc(bodyX, bodyY, 6.5, 0, Math.PI * 2);
@@ -475,27 +475,27 @@ export default function OrbitalDynamicsCanvas({
     <div
       data-testid="orbital-dynamics-canvas"
       data-regime={summary.regime}
-      className="relative overflow-hidden rounded-xl border border-[#A5A7C4]/16 bg-[#070916]"
+      className="relative overflow-hidden rounded-[4px] border border-[#96a1aa]/16 bg-[#090d12]"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#A5A7C4]/12 bg-[#0D1023] px-4 py-2.5 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#96a1aa]/12 bg-[#0f151b] px-4 py-2.5 text-xs">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span className="font-medium text-[#F5F4FF]">Newtonian Two-Body Plane</span>
-          <span aria-hidden="true" className="text-[#A5A7C4]/45">
+          <span className="font-medium text-[#f1e9d8]">Newtonian Two-Body Plane</span>
+          <span aria-hidden="true" className="text-[#96a1aa]/45">
             ·
           </span>
-          <span className="font-mono text-[#50C6E8]">{summary.regime}</span>
+          <span className="font-mono text-[#62c7d6]">{summary.regime}</span>
         </div>
-        <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] text-[#A5A7C4]">
+        <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] text-[#96a1aa]">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-[#50C6E8]" aria-hidden="true" />
+            <span className="h-2 w-2 rounded-full bg-[#62c7d6]" aria-hidden="true" />
             Velocity (v)
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-[#E5A952]" aria-hidden="true" />
+            <span className="h-2 w-2 rounded-full bg-[#e3a64b]" aria-hidden="true" />
             Gravity (Fg)
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-0.5 w-3 bg-[#A78BFA]" aria-hidden="true" />
+            <span className="h-0.5 w-3 bg-[#e3a64b]" aria-hidden="true" />
             Predicted path
           </span>
         </div>

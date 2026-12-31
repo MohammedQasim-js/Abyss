@@ -60,7 +60,7 @@ export const GlassCard = React.forwardRef<HTMLDivElement, GlassCardProps>(
     <div
       ref={ref}
       className={cn(
-        'relative rounded-[var(--abyss-radius-2xl)]',
+        'relative rounded-[var(--abyss-radius-lg)]',
         CARD_VARIANT_CLASSES[variant],
         interactive && 'abyss-glass-card-interactive',
         className

@@ -20,18 +20,18 @@ export function NasaSourceModeBadge({ mode }: { mode: NasaDataSourceMode }) {
     mode === 'live'
       ? {
           label: 'Live NASA Feed',
-          tone: 'border-[#50C6E8]/35 bg-[#50C6E8]/12 text-[#7FD8F0] shadow-[0_0_16px_-8px_rgba(80,198,232,0.7),inset_0_1px_0_rgba(255,255,255,0.07)]',
+          tone: 'border-[#62c7d6]/35 bg-[#62c7d6]/12 text-[#8ad6e2] shadow-[0_0_16px_-8px_rgba(98,_199,_214,0.7),inset_0_1px_0_rgba(255,255,255,0.07)]',
           icon: <CheckCircle2 className="h-3 w-3" aria-hidden="true" />,
         }
       : mode === 'cached'
         ? {
             label: 'Cached NASA Feed',
-            tone: 'border-[#A78BFA]/35 bg-[#A78BFA]/12 text-[#C4B5FD] shadow-[0_0_16px_-8px_rgba(167,139,250,0.65),inset_0_1px_0_rgba(255,255,255,0.07)]',
+            tone: 'border-[#e3a64b]/35 bg-[#e3a64b]/12 text-[#e8be7e] shadow-[0_0_16px_-8px_rgba(227,_166,_75,0.65),inset_0_1px_0_rgba(255,255,255,0.07)]',
             icon: <Clock className="h-3 w-3" aria-hidden="true" />,
           }
         : {
             label: 'Curated Fallback Snapshot',
-            tone: 'border-[#E5A952]/35 bg-[#E5A952]/12 text-[#F0C377] shadow-[0_0_16px_-8px_rgba(229,169,82,0.55),inset_0_1px_0_rgba(255,255,255,0.06)]',
+            tone: 'border-[#e3a64b]/35 bg-[#e3a64b]/12 text-[#e9c48c] shadow-[0_0_16px_-8px_rgba(227,_166,_75,0.55),inset_0_1px_0_rgba(255,255,255,0.06)]',
             icon: <Sparkles className="h-3 w-3" aria-hidden="true" />,
           };
 
@@ -57,10 +57,10 @@ export function VisualBasisBadge({
 }) {
   const tone =
     basis === 'observed'
-      ? 'border-[#50C6E8]/35 bg-[#50C6E8]/12 text-[#7FD8F0] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
+      ? 'border-[#62c7d6]/35 bg-[#62c7d6]/12 text-[#8ad6e2] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
       : basis === 'artistic'
-        ? 'border-[#E5A952]/35 bg-[#E5A952]/12 text-[#F0C377] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
-        : 'border-[#A78BFA]/35 bg-[#A78BFA]/12 text-[#C4B5FD] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]';
+        ? 'border-[#e3a64b]/35 bg-[#e3a64b]/12 text-[#e9c48c] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
+        : 'border-[#e3a64b]/35 bg-[#e3a64b]/12 text-[#e8be7e] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]';
 
   const label =
     customLabel ??

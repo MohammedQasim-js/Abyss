@@ -5,7 +5,7 @@ import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
 const LINK_CLASS =
-  'text-[#50C6E8] underline decoration-[#50C6E8]/40 underline-offset-2 transition-colors hover:text-[#7FD8F0]';
+  'text-[#62c7d6] underline decoration-[#62c7d6]/40 underline-offset-2 transition-colors hover:text-[#8ad6e2]';
 
 function safeHttpHref(href: unknown): string | undefined {
   if (typeof href !== 'string') return undefined;

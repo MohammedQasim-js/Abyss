@@ -38,11 +38,11 @@ export const metadata: Metadata = {
  */
 export default function LandingPage() {
   return (
-    <div className="relative z-10 min-h-screen overflow-x-clip bg-[#04060f] text-[#F5F4FF]">
+    <div className="relative z-10 min-h-screen overflow-x-clip bg-[#05080b] text-[#f1e9d8]">
       <AmbientLiquid variant="page" className="-z-10 opacity-50" />
       <a
         href="#main-content"
-        className="sr-only rounded-full bg-[#6D4AFF] px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100]"
+        className="sr-only rounded-full bg-[#e3a64b] px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100]"
       >
         Skip to content
       </a>

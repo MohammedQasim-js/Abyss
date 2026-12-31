@@ -54,15 +54,15 @@ export default function CompanionSection() {
     <section
       id="companion"
       aria-labelledby="companion-title"
-      className="relative overflow-hidden border-t border-white/[0.05] bg-[#060815] py-24 sm:py-32"
+      className="relative overflow-hidden border-t border-white/[0.05] bg-[#080c11] py-24 sm:py-32"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-[-10%] left-[-12%] h-[58vh] w-[58vw] rounded-full bg-[radial-gradient(closest-side,rgba(109,74,255,0.22),transparent_70%)]"
+        className="pointer-events-none absolute top-[-10%] left-[-12%] h-[58vh] w-[58vw] rounded-full bg-[radial-gradient(closest-side,rgba(227,_166,_75,0.22),transparent_70%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[-10%] bottom-[-14%] h-[56vh] w-[56vw] rounded-full bg-[radial-gradient(closest-side,rgba(80,198,232,0.11),transparent_70%)]"
+        className="pointer-events-none absolute right-[-10%] bottom-[-14%] h-[56vh] w-[56vw] rounded-full bg-[radial-gradient(closest-side,rgba(98,_199,_214,0.11),transparent_70%)]"
       />
       <div
         aria-hidden="true"
@@ -77,12 +77,12 @@ export default function CompanionSection() {
               <p className="abyss-eyebrow">06 &middot; Meet your learning companion</p>
               <h2
                 id="companion-title"
-                className="abyss-hero-title mt-5 text-[clamp(2.2rem,5.2vw,4.1rem)] text-[#F5F4FF]"
+                className="abyss-hero-title mt-5 text-[clamp(2.2rem,5.2vw,4.1rem)] text-[#f1e9d8]"
               >
                 Every great discovery begins with a{' '}
                 <span className="abyss-gradient-text">question.</span>
               </h2>
-              <p className="mt-6 max-w-lg text-[15px] leading-relaxed text-[#A5A7C4] sm:text-base">
+              <p className="mt-6 max-w-lg text-[15px] leading-relaxed text-[#96a1aa] sm:text-base">
                 Abyss AI is a learning companion built into the observatory — a
                 place to ask why, unpack a concept, and connect the answer back to
                 what you are exploring.
@@ -96,14 +96,14 @@ export default function CompanionSection() {
                   <li key={trait.title}>
                     <LandingReveal delay={0.06 + index * 0.06}>
                       <div className="flex gap-4">
-                        <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] border border-white/[0.08] bg-[#0d1024]/85 text-[#A78BFA]">
+                        <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[3px] border border-white/[0.08] bg-[#0f151b]/85 text-[#e3a64b]">
                           <Icon className="h-4 w-4" aria-hidden="true" />
                         </span>
                         <div>
-                          <h3 className="text-[14.5px] font-semibold text-[#F5F4FF]">
+                          <h3 className="text-[14.5px] font-semibold text-[#f1e9d8]">
                             {trait.title}
                           </h3>
-                          <p className="mt-1 max-w-md text-[13.5px] leading-relaxed text-[#A5A7C4]">
+                          <p className="mt-1 max-w-md text-[13.5px] leading-relaxed text-[#96a1aa]">
                             {trait.detail}
                           </p>
                         </div>
@@ -118,7 +118,7 @@ export default function CompanionSection() {
               <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <Link
                   href="/app?companion=open"
-                  className="abyss-liquid group inline-flex h-[50px] items-center justify-center gap-2.5 rounded-full px-6 text-[14.5px] font-semibold text-white"
+                  className="abyss-liquid group inline-flex h-[50px] items-center justify-center gap-2.5 rounded-[3px] px-6 text-[14.5px] font-semibold text-white"
                 >
                   <Sparkles className="h-4 w-4" aria-hidden="true" />
                   Ask Abyss AI
@@ -127,7 +127,7 @@ export default function CompanionSection() {
                     aria-hidden="true"
                   />
                 </Link>
-                <p className="max-w-xs text-[12.5px] leading-relaxed text-[#A5A7C4]/80">
+                <p className="max-w-xs text-[12.5px] leading-relaxed text-[#96a1aa]/80">
                   Opens the live companion drawer inside the app.
                 </p>
               </div>
@@ -139,35 +139,35 @@ export default function CompanionSection() {
             <div className="relative mx-auto w-full max-w-[600px] lg:mr-0">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-8 rounded-[44px] bg-[radial-gradient(closest-side,rgba(109,74,255,0.28),transparent_72%)]"
+                className="pointer-events-none absolute -inset-8 rounded-[4px] bg-[radial-gradient(closest-side,rgba(227,_166,_75,0.28),transparent_72%)]"
               />
 
-              <div className="relative overflow-hidden rounded-[32px] border border-white/[0.11] bg-white/[0.035] p-2.5 shadow-[0_40px_100px_-40px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.09)] backdrop-blur-2xl sm:p-3.5">
+              <div className="relative overflow-hidden rounded-[4px] border border-white/[0.11] bg-white/[0.035] p-2.5 shadow-[0_40px_100px_-40px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.09)] backdrop-blur-2xl sm:p-3.5">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-24 -right-16 h-56 w-56 rounded-full bg-[radial-gradient(closest-side,rgba(80,198,232,0.22),transparent_70%)]"
+                  className="pointer-events-none absolute -top-24 -right-16 h-56 w-56 rounded-full bg-[radial-gradient(closest-side,rgba(98,_199,_214,0.22),transparent_70%)]"
                 />
 
-                <div className="relative rounded-[24px] border border-white/[0.07] bg-[#070a1a]/70">
+                <div className="relative rounded-[4px] border border-white/[0.07] bg-[#070b0f]/70">
                   {/* Window header */}
                   <div className="flex items-center justify-between gap-4 border-b border-white/[0.07] px-4 py-3.5 sm:px-5">
                     <div className="flex items-center gap-3">
-                      <span className="abyss-liquid flex h-9 w-9 items-center justify-center rounded-[12px] text-white">
+                      <span className="abyss-liquid flex h-9 w-9 items-center justify-center rounded-[3px] text-white">
                         <Sparkles className="h-4 w-4" aria-hidden="true" />
                       </span>
                       <div>
-                        <p className="font-display text-[13.5px] leading-none font-semibold tracking-[-0.01em] text-[#F5F4FF]">
+                        <p className="font-display text-[13.5px] leading-none font-semibold tracking-[-0.01em] text-[#f1e9d8]">
                           Abyss AI
                         </p>
-                        <p className="mt-1.5 font-mono text-[8.5px] tracking-[0.2em] text-[#A5A7C4]/70 uppercase">
+                        <p className="mt-1.5 font-mono text-[8.5px] tracking-[0.2em] text-[#96a1aa]/70 uppercase">
                           Learning companion
                         </p>
                       </div>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#50C6E8]/25 bg-[#50C6E8]/[0.07] px-2.5 py-1 font-mono text-[8.5px] tracking-[0.2em] text-[#9CDDF0] uppercase">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#62c7d6]/25 bg-[#62c7d6]/[0.07] px-2.5 py-1 font-mono text-[8.5px] tracking-[0.2em] text-[#9ad8e4] uppercase">
                       <span
                         aria-hidden="true"
-                        className="h-1.5 w-1.5 rounded-full bg-[#50C6E8] shadow-[0_0_8px_1px_rgba(80,198,232,0.6)]"
+                        className="h-1.5 w-1.5 rounded-full bg-[#62c7d6] shadow-[0_0_8px_1px_rgba(98,_199,_214,0.6)]"
                       />
                       Visual preview
                     </span>
@@ -176,28 +176,28 @@ export default function CompanionSection() {
                   {/* Conversation */}
                   <div className="space-y-5 px-4 py-5 sm:px-5 sm:py-6">
                     <div className="flex items-start gap-3">
-                      <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/[0.06] font-mono text-[10px] font-semibold text-[#F5F4FF]">
+                      <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/[0.06] font-mono text-[10px] font-semibold text-[#f1e9d8]">
                         L
                       </span>
                       <div className="min-w-0">
-                        <p className="font-mono text-[9px] tracking-[0.2em] text-[#A5A7C4]/70 uppercase">
+                        <p className="font-mono text-[9px] tracking-[0.2em] text-[#96a1aa]/70 uppercase">
                           Learner
                         </p>
-                        <div className="mt-2 inline-block rounded-[18px] rounded-tl-[6px] border border-white/[0.08] bg-white/[0.055] px-4 py-3 text-[14px] leading-relaxed text-[#F5F4FF]">
+                        <div className="mt-2 inline-block rounded-[4px] rounded-tl-[6px] border border-white/[0.08] bg-white/[0.055] px-4 py-3 text-[14px] leading-relaxed text-[#f1e9d8]">
                           {LEARNER_QUESTION}
                         </div>
                       </div>
                     </div>
 
                     <div className="flex items-start gap-3">
-                      <span className="abyss-liquid mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[11px] text-white">
+                      <span className="abyss-liquid mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[3px] text-white">
                         <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                       </span>
                       <div className="min-w-0">
-                        <p className="font-mono text-[9px] tracking-[0.2em] text-[#A78BFA] uppercase">
+                        <p className="font-mono text-[9px] tracking-[0.2em] text-[#e3a64b] uppercase">
                           Abyss AI
                         </p>
-                        <div className="mt-2 rounded-[18px] rounded-tl-[6px] border border-[#A78BFA]/20 bg-[linear-gradient(135deg,rgba(109,74,255,0.16),rgba(80,198,232,0.06))] px-4 py-3.5 text-[14px] leading-relaxed text-[#E7E5FF]">
+                        <div className="mt-2 rounded-[4px] rounded-tl-[6px] border border-[#e3a64b]/20 bg-[linear-gradient(135deg,rgba(227,_166,_75,0.16),rgba(98,_199,_214,0.06))] px-4 py-3.5 text-[14px] leading-relaxed text-[#e7e0d1]">
                           {ABYSS_ANSWER}
                         </div>
                       </div>
@@ -206,7 +206,7 @@ export default function CompanionSection() {
 
                   {/* Suggested follow-ups */}
                   <div className="border-t border-white/[0.07] px-4 py-4 sm:px-5 sm:py-5">
-                    <p className="font-mono text-[9px] tracking-[0.22em] text-[#A5A7C4]/65 uppercase">
+                    <p className="font-mono text-[9px] tracking-[0.22em] text-[#96a1aa]/65 uppercase">
                       Suggested follow-ups
                     </p>
                     <div className="mt-3 flex flex-col gap-2">
@@ -214,17 +214,17 @@ export default function CompanionSection() {
                         <Link
                           key={question}
                           href={companionPromptHref(question)}
-                          className="group flex items-center justify-between gap-3 rounded-[14px] border border-white/[0.07] bg-white/[0.025] px-3.5 py-2.5 text-[13px] font-medium text-[#C9CBE0] transition-colors duration-300 hover:border-[#A78BFA]/35 hover:bg-white/[0.05] hover:text-[#F5F4FF]"
+                          className="group flex items-center justify-between gap-3 rounded-[3px] border border-white/[0.07] bg-white/[0.025] px-3.5 py-2.5 text-[13px] font-medium text-[#c9c6b8] transition-colors duration-300 hover:border-[#e3a64b]/35 hover:bg-white/[0.05] hover:text-[#f1e9d8]"
                         >
                           <span>{question}</span>
                           <ArrowUpRight
-                            className="h-3.5 w-3.5 shrink-0 text-[#50C6E8] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                            className="h-3.5 w-3.5 shrink-0 text-[#62c7d6] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                             aria-hidden="true"
                           />
                         </Link>
                       ))}
                     </div>
-                    <p className="mt-4 font-mono text-[9px] leading-relaxed tracking-[0.16em] text-[#A5A7C4]/55 uppercase">
+                    <p className="mt-4 font-mono text-[9px] leading-relaxed tracking-[0.16em] text-[#96a1aa]/55 uppercase">
                       Static preview &middot; Follow-ups open the real companion in
                       the app
                     </p>

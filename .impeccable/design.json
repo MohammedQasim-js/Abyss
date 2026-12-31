@@ -1,0 +1,548 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "title": "Design System: Abyss Observatory Atlas",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Deep Ink",
+        "canonical": "#0B0F14",
+        "tonalRamp": [
+          "#05080B",
+          "#0B0F14",
+          "#151C24",
+          "#1B242E",
+          "#2A3540",
+          "#4A565F",
+          "#8A949D",
+          "#DDE2E6"
+        ]
+      },
+      "ink-deep": {
+        "role": "neutral",
+        "displayName": "Void",
+        "canonical": "#05080B",
+        "tonalRamp": [
+          "#020406",
+          "#05080B",
+          "#0E141A",
+          "#171F27",
+          "#27313C",
+          "#48525C",
+          "#87919A",
+          "#DCE1E5"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Inset Ink",
+        "canonical": "#0E141A",
+        "tonalRamp": [
+          "#04070A",
+          "#0E141A",
+          "#151C24",
+          "#1F2A34",
+          "#303C47",
+          "#515D67",
+          "#8E98A0",
+          "#E0E4E7"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Graphite Plate",
+        "canonical": "#151C24",
+        "tonalRamp": [
+          "#070A0E",
+          "#10161C",
+          "#151C24",
+          "#1B242E",
+          "#2C3945",
+          "#4E5B66",
+          "#8B96A0",
+          "#DFE3E7"
+        ]
+      },
+      "panel-raised": {
+        "role": "neutral",
+        "displayName": "Raised Graphite",
+        "canonical": "#1B242E",
+        "tonalRamp": [
+          "#090C10",
+          "#121920",
+          "#1B242E",
+          "#232E39",
+          "#34424F",
+          "#576571",
+          "#939DA6",
+          "#E3E7EA"
+        ]
+      },
+      "panel-hover": {
+        "role": "neutral",
+        "displayName": "Hover Graphite",
+        "canonical": "#222D38",
+        "tonalRamp": [
+          "#0B0E12",
+          "#171F27",
+          "#222D38",
+          "#2B3844",
+          "#3D4D5B",
+          "#60707D",
+          "#9AA4AD",
+          "#E6EAED"
+        ]
+      },
+      "ivory": {
+        "role": "neutral",
+        "displayName": "Warm Ivory",
+        "canonical": "#F1E9D8",
+        "tonalRamp": [
+          "#2A261E",
+          "#4A4335",
+          "#776D58",
+          "#A69A80",
+          "#CEC3AC",
+          "#F1E9D8",
+          "#F7F2E8",
+          "#FCFAF5"
+        ]
+      },
+      "ivory-soft": {
+        "role": "neutral",
+        "displayName": "Ivory Soft",
+        "canonical": "#C9C6B8",
+        "tonalRamp": [
+          "#282722",
+          "#46443B",
+          "#69665A",
+          "#8E8A7B",
+          "#AFAB9C",
+          "#C9C6B8",
+          "#DAD7CB",
+          "#EDEBE3"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Slate",
+        "canonical": "#96A1AA",
+        "tonalRamp": [
+          "#1F2428",
+          "#363E44",
+          "#535D65",
+          "#717D86",
+          "#87939C",
+          "#96A1AA",
+          "#B4BDC4",
+          "#D7DDE1"
+        ]
+      },
+      "subtle": {
+        "role": "neutral",
+        "displayName": "Subtle Slate",
+        "canonical": "#7C8892",
+        "tonalRamp": [
+          "#1A1F23",
+          "#2E353A",
+          "#474F56",
+          "#5F6A73",
+          "#6F7B86",
+          "#7C8892",
+          "#9DA7AF",
+          "#C8CFD4"
+        ]
+      },
+      "amber": {
+        "role": "primary",
+        "displayName": "Observatory Amber",
+        "canonical": "#E3A64B",
+        "tonalRamp": [
+          "#2B1D08",
+          "#55390F",
+          "#8A5D1C",
+          "#B98230",
+          "#D4953F",
+          "#E3A64B",
+          "#EFC07A",
+          "#F9E0B8"
+        ]
+      },
+      "amber-hover": {
+        "role": "primary",
+        "displayName": "Amber Hover",
+        "canonical": "#EFB65F",
+        "tonalRamp": [
+          "#2D1F0A",
+          "#5A3D12",
+          "#916320",
+          "#C08A38",
+          "#DDA048",
+          "#EFB65F",
+          "#F4CA87",
+          "#FBE6C3"
+        ]
+      },
+      "amber-soft": {
+        "role": "primary",
+        "displayName": "Amber Ink",
+        "canonical": "#E8BE7E",
+        "tonalRamp": [
+          "#2B2113",
+          "#544124",
+          "#82653A",
+          "#AE8750",
+          "#D0A66A",
+          "#E8BE7E",
+          "#EFCF9D",
+          "#F8E8CE"
+        ]
+      },
+      "cyan": {
+        "role": "secondary",
+        "displayName": "Instrument Cyan",
+        "canonical": "#62C7D6",
+        "tonalRamp": [
+          "#0A2327",
+          "#12444B",
+          "#1E6B75",
+          "#2F96A4",
+          "#48B4C3",
+          "#62C7D6",
+          "#8EDAE4",
+          "#C9F0F5"
+        ]
+      },
+      "cyan-soft": {
+        "role": "secondary",
+        "displayName": "Cyan Signal",
+        "canonical": "#8AD6E2",
+        "tonalRamp": [
+          "#0D2428",
+          "#174850",
+          "#28727D",
+          "#3C9EAD",
+          "#62BDCC",
+          "#8AD6E2",
+          "#B2E5ED",
+          "#DEF5F8"
+        ]
+      },
+      "success": {
+        "role": "tertiary",
+        "displayName": "Confirm Green",
+        "canonical": "#7FC8A4",
+        "tonalRamp": [
+          "#0E2219",
+          "#1B4331",
+          "#2F6A4E",
+          "#48916D",
+          "#66B18D",
+          "#7FC8A4",
+          "#A9DCC2",
+          "#D9F1E4"
+        ]
+      },
+      "danger": {
+        "role": "tertiary",
+        "displayName": "Alert Rose",
+        "canonical": "#E0797B",
+        "tonalRamp": [
+          "#2C1213",
+          "#552325",
+          "#853A3C",
+          "#B45456",
+          "#CE686A",
+          "#E0797B",
+          "#EDA6A7",
+          "#F8D9D9"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Warm Hairline",
+        "canonical": "rgba(241, 233, 216, 0.16)",
+        "tonalRamp": [
+          "#1D1C19",
+          "#302E29",
+          "#48453D",
+          "#666257",
+          "#8A8477",
+          "#B5AD9E",
+          "#D8D1C4",
+          "#F1E9D8"
+        ]
+      },
+      "line-subtle": {
+        "role": "neutral",
+        "displayName": "Subtle Hairline",
+        "canonical": "rgba(241, 233, 216, 0.08)",
+        "tonalRamp": [
+          "#111311",
+          "#1F1F1C",
+          "#32302B",
+          "#4B4841",
+          "#6A655B",
+          "#928C7F",
+          "#BDB6A8",
+          "#E7E0D3"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Landing and legal hero titles only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page section titles and marketing section headers."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and modal titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Primary reading copy and interface paragraphs."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Secondary descriptions, captions and compact card copy."
+      },
+      "label": {
+        "displayName": "Label Mono",
+        "purpose": "Eyebrows, instrument tags, coordinates and status text."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Button and tab labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "xs",
+        "value": "0 1px 2px rgba(3, 5, 8, 0.5)",
+        "purpose": "Tight control rest and inset elevation."
+      },
+      {
+        "name": "sm",
+        "value": "0 4px 12px -6px rgba(3, 5, 8, 0.7)",
+        "purpose": "Default plate and card separation."
+      },
+      {
+        "name": "md",
+        "value": "0 10px 28px -18px rgba(3, 5, 8, 0.85)",
+        "purpose": "Hover lift and floating toolbars."
+      },
+      {
+        "name": "lg",
+        "value": "0 20px 48px -28px rgba(3, 5, 8, 0.9)",
+        "purpose": "Popovers, drawers and raised panels."
+      },
+      {
+        "name": "xl",
+        "value": "0 30px 80px -32px rgba(2, 4, 6, 0.95)",
+        "purpose": "Modal sheets and full drawers."
+      },
+      {
+        "name": "focus",
+        "value": "0 0 0 2px #0B0F14, 0 0 0 4px #62C7D6",
+        "purpose": "Keyboard focus ring on controls."
+      }
+    ],
+    "motion": [
+      {
+        "name": "duration-instant",
+        "value": "100ms",
+        "purpose": "Color feedback on pressed controls."
+      },
+      {
+        "name": "duration-fast",
+        "value": "150ms",
+        "purpose": "Hover, focus and button state transitions."
+      },
+      {
+        "name": "duration-base",
+        "value": "220ms",
+        "purpose": "Plate lift and card transitions."
+      },
+      {
+        "name": "duration-slow",
+        "value": "320ms",
+        "purpose": "Drawer and disclosure transitions."
+      },
+      {
+        "name": "duration-page",
+        "value": "260ms",
+        "purpose": "Route content arrival fade and 4px rise."
+      },
+      {
+        "name": "duration-ambient",
+        "value": "24s",
+        "purpose": "Slow instrument sweeps and orbital loops; disabled under reduced motion."
+      },
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.2, 0, 0, 1)",
+        "purpose": "Default state changes."
+      },
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Entrances, lifts and reveals."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "Reversible toggles and tabs."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "2xl",
+        "value": "1536px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single amber-filled action per view; ink label on amber.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Continue Exploring</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 20px; border: 1px solid transparent; border-radius: 3px; font-family: Archivo, system-ui, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; transition: background-color 150ms cubic-bezier(0.2,0,0,1), border-color 150ms cubic-bezier(0.2,0,0,1), transform 150ms cubic-bezier(0.16,1,0.3,1); } .ds-btn:focus-visible { outline: 2px solid #62C7D6; outline-offset: 2px; } .ds-btn-primary { background: #E3A64B; color: #0B0F14; border-color: #E3A64B; } .ds-btn-primary:hover { background: #EFB65F; border-color: #EFB65F; } .ds-btn-primary:active { transform: translateY(1px); filter: brightness(0.95); } .ds-btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Raised graphite action paired with the primary button.",
+      "html": "<button class=\"ds-btn ds-btn-secondary\">Explore Catalog</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 20px; border: 1px solid transparent; border-radius: 3px; font-family: Archivo, system-ui, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; transition: background-color 150ms cubic-bezier(0.2,0,0,1), border-color 150ms cubic-bezier(0.2,0,0,1), transform 150ms cubic-bezier(0.16,1,0.3,1); } .ds-btn:focus-visible { outline: 2px solid #62C7D6; outline-offset: 2px; } .ds-btn-secondary { background: #1B242E; color: #F1E9D8; border-color: rgba(241,233,216,0.16); } .ds-btn-secondary:hover { background: #222D38; border-color: rgba(241,233,216,0.32); } .ds-btn-secondary:active { transform: translateY(1px); background: #0E141A; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Transparent hairline action for secondary navigation and dismissal.",
+      "html": "<button class=\"ds-btn ds-btn-outline\">Discover Abyss</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 20px; border: 1px solid transparent; border-radius: 3px; font-family: Archivo, system-ui, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; transition: background-color 150ms cubic-bezier(0.2,0,0,1), border-color 150ms cubic-bezier(0.2,0,0,1), transform 150ms cubic-bezier(0.16,1,0.3,1); } .ds-btn:focus-visible { outline: 2px solid #62C7D6; outline-offset: 2px; } .ds-btn-outline { background: transparent; color: #F1E9D8; border-color: rgba(241,233,216,0.24); } .ds-btn-outline:hover { border-color: rgba(227,166,75,0.6); background: rgba(227,166,75,0.08); } .ds-btn-outline:active { transform: translateY(1px); background: rgba(227,166,75,0.12); }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Quiet text-weight action for icon buttons and tertiary controls.",
+      "html": "<button class=\"ds-btn ds-btn-ghost\">Dismiss</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 20px; border: 1px solid transparent; border-radius: 3px; font-family: Archivo, system-ui, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; transition: background-color 150ms cubic-bezier(0.2,0,0,1), color 150ms cubic-bezier(0.2,0,0,1), transform 150ms cubic-bezier(0.16,1,0.3,1); } .ds-btn:focus-visible { outline: 2px solid #62C7D6; outline-offset: 2px; } .ds-btn-ghost { background: transparent; color: #96A1AA; } .ds-btn-ghost:hover { color: #F1E9D8; background: rgba(241,233,216,0.06); } .ds-btn-ghost:active { transform: translateY(1px); background: rgba(241,233,216,0.09); }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Inset ink field with hairline border and amber focus halo.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Email Address</span><input class=\"ds-input\" type=\"email\" placeholder=\"observer@example.com\"></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 8px; font-family: Archivo, system-ui, sans-serif; } .ds-field-label { font-size: 12px; font-weight: 500; letter-spacing: 0.02em; color: #F1E9D8; } .ds-input { height: 44px; width: 100%; box-sizing: border-box; padding: 0 14px; border-radius: 3px; border: 1px solid rgba(241,233,216,0.16); background: #0E141A; color: #F1E9D8; font-family: Archivo, system-ui, sans-serif; font-size: 14px; box-shadow: inset 0 1px 0 rgba(5,8,11,0.4); transition: border-color 150ms cubic-bezier(0.2,0,0,1), box-shadow 150ms ease-out; } .ds-input::placeholder { color: #96A1AA; } .ds-input:hover { border-color: rgba(241,233,216,0.28); } .ds-input:focus { outline: 2px solid #62C7D6; outline-offset: 2px; border-color: #E3A64B; box-shadow: 0 0 0 3px rgba(227,166,75,0.16); }"
+    },
+    {
+      "name": "Graphite Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Flat graphite plate with 1px warm hairline and 6px radius.",
+      "html": "<article class=\"ds-card\"><p class=\"ds-eyebrow\">Observatory Instrument Rack</p><h3 class=\"ds-card-title\">Select a simulation deck</h3><p class=\"ds-card-copy\">Four deterministic instruments with explicit units and assumptions.</p></article>",
+      "css": ".ds-card { box-sizing: border-box; max-width: 340px; padding: 24px; border-radius: 6px; border: 1px solid rgba(241,233,216,0.16); background: linear-gradient(180deg, #151C24 0%, #111820 100%); box-shadow: 0 4px 12px -6px rgba(3,5,8,0.7); color: #F1E9D8; } .ds-eyebrow { margin: 0; font-family: \"Fragment Mono\", ui-monospace, monospace; font-size: 11px; line-height: 1; letter-spacing: 0.16em; text-transform: uppercase; color: #62C7D6; } .ds-card-title { margin: 10px 0 0; font-family: \"Libre Caslon Display\", Georgia, serif; font-weight: 400; font-size: 24px; line-height: 1.1; letter-spacing: -0.01em; } .ds-card-copy { margin: 10px 0 0; font-family: Archivo, system-ui, sans-serif; font-size: 13px; line-height: 1.6; color: #96A1AA; }"
+    },
+    {
+      "name": "Underline Tab",
+      "kind": "nav",
+      "refersTo": "tab-active",
+      "description": "Editorial underline tab row used for in-page section switching.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">Sign In</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Create Account</button></div>",
+      "css": ".ds-tabs { display: flex; align-items: center; gap: 4px; border-bottom: 1px solid rgba(241,233,216,0.16); font-family: Archivo, system-ui, sans-serif; } .ds-tab { margin-bottom: -1px; padding: 10px 14px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: #96A1AA; font-size: 12px; font-weight: 500; letter-spacing: 0.01em; cursor: pointer; transition: color 150ms ease, border-color 150ms ease; } .ds-tab:hover { color: #F1E9D8; border-bottom-color: rgba(241,233,216,0.25); } .ds-tab[aria-selected=\"true\"] { color: #F1E9D8; border-bottom-color: #E3A64B; } .ds-tab:focus-visible { outline: 2px solid #62C7D6; outline-offset: 2px; }"
+    },
+    {
+      "name": "Technical Badge",
+      "kind": "chip",
+      "refersTo": "badge-technical",
+      "description": "Mono uppercase status chip for data and live instrument signals.",
+      "html": "<span class=\"ds-badge\"><span class=\"ds-badge-dot\"></span>4 Online</span>",
+      "css": ".ds-badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 2px; border: 1px solid rgba(98,199,214,0.35); background: rgba(98,199,214,0.10); color: #8AD6E2; font-family: \"Fragment Mono\", ui-monospace, monospace; font-size: 10px; line-height: 1.4; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; } .ds-badge-dot { width: 5px; height: 5px; border-radius: 999px; background: #62C7D6; }"
+    },
+    {
+      "name": "Sidebar Navigation",
+      "kind": "nav",
+      "refersTo": "button-ghost",
+      "description": "Numbered observatory index with amber active rule and cyan index numbers.",
+      "html": "<nav class=\"ds-sidebar\"><a class=\"ds-nav-item ds-nav-active\"><span class=\"ds-nav-index\">00</span><span class=\"ds-nav-label\">Overview</span></a><a class=\"ds-nav-item\"><span class=\"ds-nav-index\">01</span><span class=\"ds-nav-label\">Cosmic Explorer</span></a></nav>",
+      "css": ".ds-sidebar { display: flex; flex-direction: column; gap: 2px; width: 240px; padding: 16px 12px; box-sizing: border-box; background: #0D1319; border-right: 1px solid rgba(241,233,216,0.16); font-family: Archivo, system-ui, sans-serif; } .ds-nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid transparent; border-radius: 3px; color: #96A1AA; font-size: 13px; font-weight: 500; text-decoration: none; transition: background-color 150ms ease, color 150ms ease; } .ds-nav-index { font-family: \"Fragment Mono\", ui-monospace, monospace; font-size: 10px; letter-spacing: 0.12em; color: #62C7D6; } .ds-nav-item:hover { color: #F1E9D8; background: rgba(241,233,216,0.04); } .ds-nav-item:focus-visible { outline: 2px solid #62C7D6; outline-offset: 2px; } .ds-nav-active { color: #F1E9D8; background: rgba(227,166,75,0.10); border-color: rgba(227,166,75,0.35); } .ds-nav-active .ds-nav-index { color: #E3A64B; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Observatory Atlas",
+    "overview": "Abyss is a scientific editorial star atlas. Pages read like plates in a printed observatory volume: deep ink and graphite surfaces, warm ivory serif display type, hairline rules, small uppercase monospace coordinates and specimen labels, and generous negative space around real astronomical imagery. Amber is reserved for the single primary action or live focus of a view; cyan is the instrument signal used for data, links and interactive feedback.",
+    "keyCharacteristics": [
+      "Deep ink canvas (#0B0F14) with static coordinate grid and restrained amber/cyan radial washes.",
+      "Libre Caslon Display (single weight 400) for editorial headings and the Abyss wordmark; Archivo for all interface and body copy; Fragment Mono for labels, coordinates and readouts.",
+      "Flat graphite plates with 1px warm hairlines and 3–6px radii; pills only for status dots, avatars and legacy tags.",
+      "Amber fill means primary action; cyan means data or interactive focus. Neither is used as decoration.",
+      "Navigation is an indexed sidebar with numbered destinations, an amber active rule, and a docked mobile bottom bar."
+    ],
+    "rules": [
+      {
+        "name": "The One Amber Rule",
+        "body": "A view has one amber-filled primary action; everything else is secondary, outline or ghost. Amber text and rules may repeat, but solid amber fills do not compete.",
+        "section": "colors"
+      },
+      {
+        "name": "The Signal Not Decoration Rule",
+        "body": "Cyan never appears as ambient glow or gradient decoration; it appears only where there is data, interaction or focus to communicate.",
+        "section": "colors"
+      },
+      {
+        "name": "The Plate Not Glass Rule",
+        "body": "Surfaces are opaque graphite plates with 1px warm hairlines; blur is reserved for the fixed landing header and modal overlay backdrop (4px). No animated purple nebula or floating blobs.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use #0B0F14 canvas, #151C24 plates, #F1E9D8 text, #E3A64B amber and #62C7D6 cyan as the complete core palette.",
+      "Do keep Libre Caslon Display at weight 400, clamp headings to 4.5rem max and body copy to 68–72ch.",
+      "Do use 3px radius controls, 6px radius plates and 2px radius badges; reserve rounded-full for dots, avatars and pill tags.",
+      "Do preserve a 2px cyan :focus-visible outline (2px offset) and 45% opacity disabled states on every interactive control.",
+      "Do show coordinates, stage indices and section labels in Fragment Mono uppercase with 0.14–0.18em tracking.",
+      "Do respect both prefers-reduced-motion and html[data-reduced-motion=\"true\"] by disabling transforms, ambient loops and route slides."
+    ],
+    "donts": [
+      "Don't introduce violet, indigo or neon gradient fills, animated purple nebula backdrops, glass-blur stacks or glow halos.",
+      "Don't use rounded-2xl/rounded-xl-scale radii (anything above 8px) on cards, inputs or buttons.",
+      "Don't fill two competing amber buttons in the same view or use amber/cyan as decoration without state meaning.",
+      "Don't set font-display with bold or semibold weight; the display face has only a 400 cut.",
+      "Don't wrap every section in a card or nest cards inside cards; use hairlines and section spacing instead.",
+      "Don't add new routes, destinations or theme switchers as part of visual restyling."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "7ebd74dbdcd80f607bc32fccc3c1536287e8408c44e2c2f1258014d9da69c73c"
+  }
+}

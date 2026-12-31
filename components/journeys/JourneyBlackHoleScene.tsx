@@ -122,9 +122,9 @@ function drawScene(
   // Deep-space backdrop
   ctx.clearRect(0, 0, w, h);
   const bg = ctx.createLinearGradient(0, 0, 0, h);
-  bg.addColorStop(0, '#04060F');
-  bg.addColorStop(0.52, '#070A1B');
-  bg.addColorStop(1, '#080A18');
+  bg.addColorStop(0, '#05080b');
+  bg.addColorStop(0.52, '#070b0f');
+  bg.addColorStop(1, '#0b0f14');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, w, h);
 
@@ -137,9 +137,9 @@ function drawScene(
     cy - h * 0.2,
     minDim * 1.05
   );
-  nebA.addColorStop(0, `rgba(109, 74, 255, ${0.25 + Math.sin(time * 0.12) * 0.02})`);
-  nebA.addColorStop(0.45, 'rgba(109, 74, 255, 0.09)');
-  nebA.addColorStop(1, 'rgba(109, 74, 255, 0)');
+  nebA.addColorStop(0, `rgba(227, 166, 75, ${0.25 + Math.sin(time * 0.12) * 0.02})`);
+  nebA.addColorStop(0.45, 'rgba(227, 166, 75, 0.09)');
+  nebA.addColorStop(1, 'rgba(227, 166, 75, 0)');
   ctx.fillStyle = nebA;
   ctx.fillRect(0, 0, w, h);
 
@@ -151,16 +151,16 @@ function drawScene(
     cy + h * 0.14,
     minDim * 0.9
   );
-  nebB.addColorStop(0, 'rgba(80, 198, 232, 0.17)');
-  nebB.addColorStop(0.5, 'rgba(80, 198, 232, 0.055)');
-  nebB.addColorStop(1, 'rgba(80, 198, 232, 0)');
+  nebB.addColorStop(0, 'rgba(98, 199, 214, 0.17)');
+  nebB.addColorStop(0.5, 'rgba(98, 199, 214, 0.055)');
+  nebB.addColorStop(1, 'rgba(98, 199, 214, 0)');
   ctx.fillStyle = nebB;
   ctx.fillRect(0, 0, w, h);
 
   // Warm glow pooled around the accretion disk
   const warmPool = ctx.createRadialGradient(cx, cy, rs * 0.7, cx, cy, rs * 4.2);
-  warmPool.addColorStop(0, `rgba(229, 169, 82, ${0.14 + cur.disk * 0.1})`);
-  warmPool.addColorStop(0.4, `rgba(167, 139, 250, ${0.08 + cur.lens * 0.05})`);
+  warmPool.addColorStop(0, `rgba(227, 166, 75, ${0.14 + cur.disk * 0.1})`);
+  warmPool.addColorStop(0.4, `rgba(227, 166, 75, ${0.08 + cur.lens * 0.05})`);
   warmPool.addColorStop(1, 'rgba(5, 7, 17, 0)');
   ctx.fillStyle = warmPool;
   ctx.fillRect(0, 0, w, h);
@@ -173,7 +173,7 @@ function drawScene(
     const twinkle = 0.55 + 0.45 * Math.sin(time * star.speed + star.phase);
     const radius = star.r * (0.7 + star.depth * 0.5);
     ctx.globalAlpha = (0.22 + star.depth * 0.52) * twinkle;
-    ctx.fillStyle = star.warm ? '#F0C377' : '#DCE6FF';
+    ctx.fillStyle = star.warm ? '#e9c48c' : '#d9d2c4';
     ctx.beginPath();
     ctx.arc(sx, sy, radius, 0, Math.PI * 2);
     ctx.fill();
@@ -211,7 +211,7 @@ function drawScene(
   diskPool.addColorStop(0, `rgba(255, 206, 138, ${0.28 * cur.disk})`);
   diskPool.addColorStop(0.34, `rgba(240, 170, 92, ${0.15 * cur.disk})`);
   diskPool.addColorStop(0.68, `rgba(124, 92, 255, ${0.09 * cur.disk})`);
-  diskPool.addColorStop(1, 'rgba(109, 74, 255, 0)');
+  diskPool.addColorStop(1, 'rgba(227, 166, 75, 0)');
   ctx.fillStyle = diskPool;
   ctx.beginPath();
   ctx.arc(0, 0, rs * 3.05, 0, Math.PI * 2);
@@ -226,9 +226,9 @@ function drawScene(
     hue: string;
     peak: number;
   }> = [
-    { scale: 2.62, width: 0.5, alpha: 0.1, hue: '109, 74, 255', peak: 0.62 },
+    { scale: 2.62, width: 0.5, alpha: 0.1, hue: '227, 166, 75', peak: 0.62 },
     { scale: 2.24, width: 0.38, alpha: 0.18, hue: '196, 130, 255', peak: 0.6 },
-    { scale: 2.02, width: 0.34, alpha: 0.26, hue: '229, 169, 82', peak: 0.67 },
+    { scale: 2.02, width: 0.34, alpha: 0.26, hue: '227, 166, 75', peak: 0.67 },
     { scale: 1.78, width: 0.24, alpha: 0.4, hue: '247, 203, 126', peak: 0.69 },
     { scale: 1.58, width: 0.16, alpha: 0.52, hue: '255, 240, 208', peak: 0.7 },
   ];
@@ -272,11 +272,11 @@ function drawScene(
     const topRy = rs * (1.36 + cur.lens * 0.12);
 
     const topGrad = ctx.createLinearGradient(-topRx, 0, topRx, 0);
-    topGrad.addColorStop(0, 'rgba(229, 169, 82, 0)');
+    topGrad.addColorStop(0, 'rgba(227, 166, 75, 0)');
     topGrad.addColorStop(0.24, `rgba(240, 190, 118, ${0.16 * cur.lens})`);
     topGrad.addColorStop(0.52, `rgba(255, 230, 176, ${0.34 + cur.lens * 0.42})`);
     topGrad.addColorStop(0.78, `rgba(240, 190, 118, ${0.16 * cur.lens})`);
-    topGrad.addColorStop(1, 'rgba(229, 169, 82, 0)');
+    topGrad.addColorStop(1, 'rgba(227, 166, 75, 0)');
     // Soft halo + crisp core of the lensed upper arch
     strokeEllipseArc(ctx, topRx, topRy, Math.PI * 1.07, Math.PI * 1.93, topGrad, Math.max(3, rs * 0.2));
     ctx.globalAlpha = 0.35;
@@ -288,9 +288,9 @@ function drawScene(
     const botRx = rs * 1.16;
     const botRy = rs * (1.48 + cur.lens * 0.14);
     const botGrad = ctx.createLinearGradient(-botRx, 0, botRx, 0);
-    botGrad.addColorStop(0, 'rgba(124, 105, 255, 0)');
-    botGrad.addColorStop(0.5, `rgba(167, 139, 250, ${0.2 + cur.lens * 0.32})`);
-    botGrad.addColorStop(1, 'rgba(124, 105, 255, 0)');
+    botGrad.addColorStop(0, 'rgba(227, 166, 75, 0)');
+    botGrad.addColorStop(0.5, `rgba(227, 166, 75, ${0.2 + cur.lens * 0.32})`);
+    botGrad.addColorStop(1, 'rgba(227, 166, 75, 0)');
     strokeEllipseArc(ctx, botRx, botRy, Math.PI * 0.12, Math.PI * 0.88, botGrad, Math.max(1.2, rs * 0.07));
   }
   ctx.restore();
@@ -298,8 +298,8 @@ function drawScene(
   // Event horizon shadow
   const shadow = ctx.createRadialGradient(cx, cy, rs * 0.2, cx, cy, rs);
   shadow.addColorStop(0, '#000000');
-  shadow.addColorStop(0.8, '#010208');
-  shadow.addColorStop(1, '#050711');
+  shadow.addColorStop(0.8, '#04070a');
+  shadow.addColorStop(1, '#070b0f');
   ctx.fillStyle = shadow;
   ctx.beginPath();
   ctx.arc(cx, cy, rs, 0, Math.PI * 2);
@@ -318,7 +318,7 @@ function drawScene(
   ctx.beginPath();
   ctx.arc(cx, cy, rs * 1.018, 0, Math.PI * 2);
   ctx.stroke();
-  ctx.strokeStyle = `rgba(167, 139, 250, ${ringAlpha * 0.35})`;
+  ctx.strokeStyle = `rgba(227, 166, 75, ${ringAlpha * 0.35})`;
   ctx.lineWidth = Math.max(1, rs * 0.016);
   ctx.beginPath();
   ctx.arc(cx, cy, rs * 0.972, 0, Math.PI * 2);
@@ -338,7 +338,7 @@ function drawScene(
     hue: string;
     glow: boolean;
   }> = [
-    { scale: 2.18, squash: 0.235, width: 0.18, alpha: 0.16, hue: '229, 169, 82', glow: true },
+    { scale: 2.18, squash: 0.235, width: 0.18, alpha: 0.16, hue: '227, 166, 75', glow: true },
     { scale: 1.98, squash: 0.245, width: 0.2, alpha: 0.42, hue: '240, 186, 110', glow: false },
     { scale: 1.8, squash: 0.238, width: 0.11, alpha: 0.56, hue: '255, 238, 204', glow: false },
   ];
@@ -426,8 +426,8 @@ function drawScene(
       const alpha = (1 - phase) * (1 - phase) * 0.42 * cur.pulse;
       ctx.strokeStyle =
         k % 2 === 0
-          ? `rgba(80, 198, 232, ${alpha})`
-          : `rgba(167, 139, 250, ${alpha * 0.75})`;
+          ? `rgba(98, 199, 214, ${alpha})`
+          : `rgba(227, 166, 75, ${alpha * 0.75})`;
       ctx.lineWidth = Math.max(1, (1 - phase) * 2.2);
       ctx.beginPath();
       ctx.arc(cx, cy, radius, 0, Math.PI * 2);
@@ -437,9 +437,9 @@ function drawScene(
 
   // Subtle vignette to blend into the surrounding glass chrome
   const vignette = ctx.createRadialGradient(cx, cy, minDim * 0.35, cx, cy, Math.max(w, h) * 0.74);
-  vignette.addColorStop(0, 'rgba(4, 6, 15, 0)');
-  vignette.addColorStop(0.72, 'rgba(4, 6, 15, 0.22)');
-  vignette.addColorStop(1, 'rgba(4, 6, 15, 0.74)');
+  vignette.addColorStop(0, 'rgba(5, 8, 11, 0)');
+  vignette.addColorStop(0.72, 'rgba(5, 8, 11, 0.22)');
+  vignette.addColorStop(1, 'rgba(5, 8, 11, 0.74)');
   ctx.fillStyle = vignette;
   ctx.fillRect(0, 0, w, h);
 }
@@ -600,7 +600,7 @@ export default function JourneyBlackHoleScene({
       data-stage-index={stageIndex}
       data-stage-count={stageCount}
       data-motion={reduced ? 'reduced' : 'full'}
-      className={cn('absolute inset-0 overflow-hidden bg-[#050711]', className)}
+      className={cn('absolute inset-0 overflow-hidden bg-[#070b0f]', className)}
     >
       {/* Fallback cover image (visible while the canvas is unsupported) */}
       <Image

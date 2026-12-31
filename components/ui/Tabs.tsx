@@ -36,7 +36,7 @@ export function TabsList({ className, label, ...props }: TabsListProps) {
     <div
       role="tablist"
       aria-label={label}
-      className={cn('abyss-segmented max-w-full', className)}
+      className={cn('abyss-tabs max-w-full', className)}
       {...props}
     />
   );
@@ -102,10 +102,7 @@ export function TabsTrigger({
       aria-controls={`${ctx.baseId}-panel-${value}`}
       onClick={() => ctx.onValueChange(value)}
       onKeyDown={handleKeyDown}
-      className={cn(
-        'abyss-segmented-item px-3.5 py-1.5 text-xs',
-        className
-      )}
+      className={cn('abyss-tab', className)}
       {...props}
     >
       {children}

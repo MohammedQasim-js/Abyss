@@ -60,13 +60,13 @@ function detectSoftwareWebGL(gl: WebGLRenderingContext | WebGL2RenderingContext)
 }
 
 const HUD_PANEL_CLASS =
-  'rounded-xl border border-white/12 bg-[#070A1A]/78 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.92),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md';
+  'rounded-[4px] border border-white/12 bg-[#070b0f]/78 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.92),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md';
 
 const HUD_BUTTON_CLASS =
-  'inline-flex h-7 items-center gap-1 rounded-lg px-2 text-[11px] font-medium text-[#F5F4FF] transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]/70 whitespace-nowrap shrink-0';
+  'inline-flex h-7 items-center gap-1 rounded-[3px] px-2 text-[11px] font-medium text-[#f1e9d8] transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e3a64b]/70 whitespace-nowrap shrink-0';
 
 const CAMERA_BUTTON_CLASS =
-  'rounded-lg px-2.5 py-1 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]/70 whitespace-nowrap shrink-0';
+  'rounded-[3px] px-2.5 py-1 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e3a64b]/70 whitespace-nowrap shrink-0';
 
 export default function Celestial3DViewer({
   preset,
@@ -254,7 +254,7 @@ export default function Celestial3DViewer({
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#070916');
+    scene.background = new THREE.Color('#090d12');
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
@@ -489,10 +489,10 @@ export default function Celestial3DViewer({
       data-preset={preset}
       data-fullscreen={isFullscreen ? 'true' : 'false'}
       className={cn(
-        'relative isolate overflow-hidden border border-[#A5A7C4]/18 bg-[#070916] shadow-[0_30px_80px_-42px_rgba(1,3,10,0.97),0_0_64px_-36px_rgba(109,74,255,0.5)]',
+        'relative isolate overflow-hidden border border-[#96a1aa]/18 bg-[#090d12] shadow-[0_30px_80px_-42px_rgba(5,_8,_11,0.97),0_0_64px_-36px_rgba(227,_166,_75,0.5)]',
         fallbackFullscreen
           ? 'fixed inset-0 z-50 h-screen w-screen rounded-none border-0'
-          : cn('rounded-2xl', heightClassName),
+          : cn('rounded-[6px]', heightClassName),
         className
       )}
     >
@@ -506,43 +506,43 @@ export default function Celestial3DViewer({
       {/* Cinematic atmospheric framing over the canvas */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(120%_92%_at_50%_46%,transparent_50%,rgba(3,5,14,0.58)_100%)]"
+        className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(120%_92%_at_50%_46%,transparent_50%,rgba(5,_8,_11,0.58)_100%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-24 bg-gradient-to-b from-[#04060F]/60 via-[#04060F]/18 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-24 bg-gradient-to-b from-[#05080b]/60 via-[#05080b]/18 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-32 bg-gradient-to-t from-[#04060F]/72 via-[#04060F]/25 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-32 bg-gradient-to-t from-[#05080b]/72 via-[#05080b]/25 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-2 z-10 rounded-[18px] ring-1 ring-white/5"
+        className="pointer-events-none absolute inset-2 z-10 rounded-[4px] ring-1 ring-white/5"
       />
 
       {/* Instrument viewport corner brackets */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-3 z-10 hidden sm:block">
-        <span className="absolute top-0 left-0 h-4 w-4 rounded-tl-[4px] border-t border-l border-[#50C6E8]/45" />
-        <span className="absolute top-0 right-0 h-4 w-4 rounded-tr-[4px] border-t border-r border-[#50C6E8]/45" />
-        <span className="absolute bottom-0 left-0 h-4 w-4 rounded-bl-[4px] border-b border-l border-[#A78BFA]/45" />
-        <span className="absolute right-0 bottom-0 h-4 w-4 rounded-br-[4px] border-r border-b border-[#A78BFA]/45" />
+        <span className="absolute top-0 left-0 h-4 w-4 rounded-tl-[4px] border-t border-l border-[#62c7d6]/45" />
+        <span className="absolute top-0 right-0 h-4 w-4 rounded-tr-[4px] border-t border-r border-[#62c7d6]/45" />
+        <span className="absolute bottom-0 left-0 h-4 w-4 rounded-bl-[4px] border-b border-l border-[#e3a64b]/45" />
+        <span className="absolute right-0 bottom-0 h-4 w-4 rounded-br-[4px] border-r border-b border-[#e3a64b]/45" />
       </div>
 
       {/* WebGL fallback */}
       {webglError && (
         <div
           role="alert"
-          className="absolute inset-0 z-30 flex items-center justify-center bg-[#090B1B]/96 p-6 text-center"
+          className="absolute inset-0 z-30 flex items-center justify-center bg-[#0b0f14]/96 p-6 text-center"
         >
           <div className="flex max-w-md flex-col items-center gap-3">
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#E5A952]/25 bg-[#E5A952]/10 text-[#E5A952]">
+            <span className="flex h-12 w-12 items-center justify-center rounded-[6px] border border-[#e3a64b]/25 bg-[#e3a64b]/10 text-[#e3a64b]">
               <Box className="h-5 w-5" aria-hidden="true" />
             </span>
-            <p className="font-display text-sm font-semibold tracking-[-0.01em] text-[#F5F4FF]">
+            <p className="font-display text-sm font-semibold tracking-[-0.01em] text-[#f1e9d8]">
               3D observatory stage unavailable
             </p>
-            <p className="text-sm leading-relaxed text-[#A5A7C4]">{webglError}</p>
+            <p className="text-sm leading-relaxed text-[#96a1aa]">{webglError}</p>
           </div>
         </div>
       )}
@@ -552,23 +552,23 @@ export default function Celestial3DViewer({
         <div
           role="status"
           aria-live="polite"
-          className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center gap-3 bg-[#04060F]/78 p-6 backdrop-blur-[2px]"
+          className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center gap-3 bg-[#05080b]/78 p-6 backdrop-blur-[2px]"
         >
-          <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl border border-white/12 bg-[#070A1A]/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+          <span className="relative flex h-12 w-12 items-center justify-center rounded-[6px] border border-white/12 bg-[#070b0f]/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
             <span
               aria-hidden="true"
-              className="absolute inset-0 animate-ping rounded-2xl bg-[#6D4AFF]/20"
+              className="absolute inset-0 animate-ping rounded-[6px] bg-[#e3a64b]/20"
             />
-            <Loader2 className="h-5 w-5 animate-spin text-[#50C6E8]" aria-hidden="true" />
+            <Loader2 className="h-5 w-5 animate-spin text-[#62c7d6]" aria-hidden="true" />
           </span>
-          <p className="font-mono text-[11px] tracking-[0.14em] text-[#C9CBE0] uppercase">
+          <p className="font-mono text-[11px] tracking-[0.14em] text-[#c9c6b8] uppercase">
             Initializing 3D Stage
           </p>
           <span
             aria-hidden="true"
-            className="block h-1 w-36 overflow-hidden rounded-full bg-[#090B1B]"
+            className="block h-1 w-36 overflow-hidden rounded-full bg-[#0b0f14]"
           >
-            <span className="block h-full w-1/2 animate-pulse rounded-full bg-gradient-to-r from-[#6D4AFF] via-[#A78BFA] to-[#50C6E8]" />
+            <span className="block h-full w-1/2 animate-pulse rounded-full bg-gradient-to-r from-[#e3a64b] via-[#e3a64b] to-[#62c7d6]" />
           </span>
         </div>
       )}
@@ -582,14 +582,14 @@ export default function Celestial3DViewer({
       >
         {!hideTitleOverlay && (
           <div className={cn('pointer-events-auto min-w-0 max-w-[70%] px-3 py-2 sm:max-w-[55%]', HUD_PANEL_CLASS)}>
-            <p className="font-mono text-[9px] tracking-[0.14em] text-[#7FD8F0] uppercase">
+            <p className="font-mono text-[9px] tracking-[0.14em] text-[#8ad6e2] uppercase">
               3D Observatory Stage
             </p>
-            <p className="mt-0.5 truncate font-display text-sm leading-tight font-semibold text-[#F5F4FF]">
+            <p className="mt-0.5 truncate font-display text-sm leading-tight font-semibold text-[#f1e9d8]">
               {title}
             </p>
             {subtitle && (
-              <p className="mt-0.5 truncate font-mono text-[10px] text-[#50C6E8]">{subtitle}</p>
+              <p className="mt-0.5 truncate font-mono text-[10px] text-[#62c7d6]">{subtitle}</p>
             )}
           </div>
         )}
@@ -601,9 +601,9 @@ export default function Celestial3DViewer({
               onClick={handleCycleCameraView}
               aria-label={`Camera angle: ${CAMERA_VIEW_LABELS[activeView]}. Switch camera view`}
               title={`Camera: ${CAMERA_VIEW_LABELS[activeView]} (tap to switch)`}
-              className={cn('inline-flex h-9 items-center gap-1.5 px-2.5 text-[11px] font-medium text-[#F5F4FF] transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]/70 sm:hidden', HUD_PANEL_CLASS)}
+              className={cn('inline-flex h-9 items-center gap-1.5 px-2.5 text-[11px] font-medium text-[#f1e9d8] transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e3a64b]/70 sm:hidden', HUD_PANEL_CLASS)}
             >
-              <ScanEye className="h-4 w-4 text-[#50C6E8]" aria-hidden="true" />
+              <ScanEye className="h-4 w-4 text-[#62c7d6]" aria-hidden="true" />
               <span>{CAMERA_VIEW_LABELS[activeView]}</span>
             </button>
           )}
@@ -631,9 +631,9 @@ export default function Celestial3DViewer({
               className={cn(HUD_BUTTON_CLASS, reducedMotion && 'cursor-not-allowed opacity-55')}
             >
               {isPlaying && !reducedMotion ? (
-                <Pause className="h-3.5 w-3.5 text-[#50C6E8]" aria-hidden="true" />
+                <Pause className="h-3.5 w-3.5 text-[#62c7d6]" aria-hidden="true" />
               ) : (
-                <Play className="h-3.5 w-3.5 text-[#50C6E8]" aria-hidden="true" />
+                <Play className="h-3.5 w-3.5 text-[#62c7d6]" aria-hidden="true" />
               )}
               <span className="hidden md:inline">
                 {reducedMotion ? 'Reduced' : isPlaying ? 'Pause' : 'Play'}
@@ -649,7 +649,7 @@ export default function Celestial3DViewer({
               title="Reset camera to overview"
               className={HUD_BUTTON_CLASS}
             >
-              <RotateCcw className="h-3.5 w-3.5 text-[#A78BFA]" aria-hidden="true" />
+              <RotateCcw className="h-3.5 w-3.5 text-[#e3a64b]" aria-hidden="true" />
               <span className="hidden md:inline">Reset</span>
             </button>
 
@@ -663,9 +663,9 @@ export default function Celestial3DViewer({
               className={HUD_BUTTON_CLASS}
             >
               {isFullscreen ? (
-                <Minimize2 className="h-3.5 w-3.5 text-[#7FD8F0]" aria-hidden="true" />
+                <Minimize2 className="h-3.5 w-3.5 text-[#8ad6e2]" aria-hidden="true" />
               ) : (
-                <Maximize2 className="h-3.5 w-3.5 text-[#7FD8F0]" aria-hidden="true" />
+                <Maximize2 className="h-3.5 w-3.5 text-[#8ad6e2]" aria-hidden="true" />
               )}
               <span className="hidden md:inline">{isFullscreen ? 'Exit' : 'Fullscreen'}</span>
             </button>
@@ -694,8 +694,8 @@ export default function Celestial3DViewer({
                 className={cn(
                   CAMERA_BUTTON_CLASS,
                   activeView === view
-                    ? 'bg-[#6D4AFF] text-[#F5F4FF] shadow-[0_0_18px_-4px_rgba(109,74,255,0.85)]'
-                    : 'text-[#A5A7C4] hover:bg-white/10 hover:text-[#F5F4FF]'
+                    ? 'bg-[#e3a64b] text-[#f1e9d8] shadow-[0_0_18px_-4px_rgba(227,_166,_75,0.85)]'
+                    : 'text-[#96a1aa] hover:bg-white/10 hover:text-[#f1e9d8]'
                 )}
               >
                 {CAMERA_VIEW_LABELS[view]}
@@ -705,23 +705,23 @@ export default function Celestial3DViewer({
         )}
 
         <div className="flex flex-wrap items-end justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5A952]/30 bg-[#070A1A]/80 px-2.5 py-1 text-[10px] text-[#E5A952] shadow-[0_12px_28px_-18px_rgba(0,0,0,0.9)] backdrop-blur-md">
+          <span className="inline-flex items-center gap-1.5 rounded-[3px] border border-[#e3a64b]/30 bg-[#070b0f]/80 px-2.5 py-1 text-[10px] text-[#e3a64b] shadow-[0_12px_28px_-18px_rgba(0,0,0,0.9)] backdrop-blur-md">
             <span
               aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full bg-[#E5A952] shadow-[0_0_8px_rgba(229,169,82,0.8)]"
+              className="h-1.5 w-1.5 rounded-full bg-[#e3a64b] shadow-[0_0_8px_rgba(227,_166,_75,0.8)]"
             />
             {illustrativeLabel}
           </span>
-          <span className="hidden items-center gap-1.5 rounded-lg border border-white/10 bg-[#070A1A]/72 px-2.5 py-1 font-mono text-[10px] text-[#A5A7C4] shadow-[0_12px_28px_-18px_rgba(0,0,0,0.9)] backdrop-blur-md sm:inline-flex">
-            <span className="text-[#7FD8F0]">Drag</span> orbit
+          <span className="hidden items-center gap-1.5 rounded-[3px] border border-white/10 bg-[#070b0f]/72 px-2.5 py-1 font-mono text-[10px] text-[#96a1aa] shadow-[0_12px_28px_-18px_rgba(0,0,0,0.9)] backdrop-blur-md sm:inline-flex">
+            <span className="text-[#8ad6e2]">Drag</span> orbit
             <span aria-hidden="true" className="text-white/20">
               ·
             </span>
-            <span className="text-[#7FD8F0]">Scroll</span> zoom
+            <span className="text-[#8ad6e2]">Scroll</span> zoom
             <span aria-hidden="true" className="text-white/20">
               ·
             </span>
-            <span className="text-[#7FD8F0]">Right-drag</span> pan
+            <span className="text-[#8ad6e2]">Right-drag</span> pan
           </span>
         </div>
       </div>

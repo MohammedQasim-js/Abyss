@@ -136,8 +136,8 @@ export default function CosmicCanvas({
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#090B1B');
-    scene.fog = new THREE.FogExp2('#090B1B', 0.0022);
+    scene.background = new THREE.Color('#0b0f14');
+    scene.fog = new THREE.FogExp2('#0b0f14', 0.0022);
 
     // Mandatory studio PBR environment map via RoomEnvironment + PMREMGenerator
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
@@ -535,7 +535,7 @@ export default function CosmicCanvas({
   }, [resetCameraTrigger]);
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#090B1B]">
+    <div className="relative h-full w-full overflow-hidden bg-[#0b0f14]">
       <div
         ref={mountRef}
         data-testid="cosmic-webgl-canvas"
@@ -545,13 +545,13 @@ export default function CosmicCanvas({
       {contextError && (
         <div
           role="alert"
-          className="absolute inset-0 flex items-center justify-center bg-[#090B1B]/95 p-6 text-center"
+          className="absolute inset-0 flex items-center justify-center bg-[#0b0f14]/95 p-6 text-center"
         >
-          <div className="max-w-md border border-[#A5A7C4]/20 bg-[#17182B] p-6 rounded-xl">
-            <p className="font-display text-lg font-semibold text-[#F5F4FF]">
+          <div className="max-w-md border border-[#96a1aa]/20 bg-[#151c24] p-6 rounded-[4px]">
+            <p className="font-display text-lg font-semibold text-[#f1e9d8]">
               3D Observatory Fallback
             </p>
-            <p className="mt-2 text-sm text-[#A5A7C4]">{contextError}</p>
+            <p className="mt-2 text-sm text-[#96a1aa]">{contextError}</p>
           </div>
         </div>
       )}

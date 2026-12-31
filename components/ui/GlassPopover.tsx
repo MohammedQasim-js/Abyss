@@ -125,7 +125,7 @@ export function GlassPopover({
           role="dialog"
           aria-label={label}
           className={cn(
-            'abyss-glass-popover absolute z-50 min-w-[12rem] p-3 text-sm text-[#F5F4FF]',
+            'abyss-glass-popover absolute z-50 min-w-[12rem] p-3 text-sm text-[#f1e9d8]',
             'animate-in fade-in-0 zoom-in-95 duration-150',
             POSITION_CLASSES[side][align],
             className

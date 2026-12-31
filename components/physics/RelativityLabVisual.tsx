@@ -57,10 +57,10 @@ export default function RelativityLabVisual({
   return (
     <div ref={rootRef} className="space-y-4">
       {/* Spacetime Potential & Characteristic Radii Diagram */}
-      <div className="rounded-lg border border-[#A5A7C4]/15 bg-[#090B1B] p-4">
-        <div className="mb-2 flex items-center justify-between text-xs text-[#A5A7C4]">
+      <div className="rounded-[3px] border border-[#96a1aa]/15 bg-[#0b0f14] p-4">
+        <div className="mb-2 flex items-center justify-between text-xs text-[#96a1aa]">
           <span>Schwarzschild Radial Potential Profile</span>
-          <span className="font-mono text-[#50C6E8] tabular-nums">
+          <span className="font-mono text-[#62c7d6] tabular-nums">
             r = {params.observerDistanceRs.toFixed(2)} R_s
           </span>
         </div>
@@ -72,15 +72,15 @@ export default function RelativityLabVisual({
           className="h-auto w-full"
         >
           {/* Event Horizon Shaded Interior */}
-          <rect x="20" y="20" width="90" height="225" fill="#04050D" />
-          <line x1="110" y1="20" x2="110" y2="245" stroke="#E5A952" strokeWidth="2" />
-          <text x="64" y="128" fill="#A5A7C4" fontSize="10" textAnchor="middle" fontFamily="monospace">
+          <rect x="20" y="20" width="90" height="225" fill="#05080b" />
+          <line x1="110" y1="20" x2="110" y2="245" stroke="#e3a64b" strokeWidth="2" />
+          <text x="64" y="128" fill="#96a1aa" fontSize="10" textAnchor="middle" fontFamily="monospace">
             Event
           </text>
-          <text x="64" y="142" fill="#A5A7C4" fontSize="10" textAnchor="middle" fontFamily="monospace">
+          <text x="64" y="142" fill="#96a1aa" fontSize="10" textAnchor="middle" fontFamily="monospace">
             Horizon
           </text>
-          <text x="64" y="158" fill="#E5A952" fontSize="10" textAnchor="middle" fontFamily="monospace">
+          <text x="64" y="158" fill="#e3a64b" fontSize="10" textAnchor="middle" fontFamily="monospace">
             1.0 R_s
           </text>
 
@@ -90,14 +90,14 @@ export default function RelativityLabVisual({
             y1="26"
             x2={photonX}
             y2="242"
-            stroke="#A78BFA"
+            stroke="#e3a64b"
             strokeWidth="1"
             strokeDasharray="4 4"
           />
           <text
             x={photonX + 4}
             y="38"
-            fill="#A78BFA"
+            fill="#e3a64b"
             fontSize="10"
             fontFamily="monospace"
           >
@@ -110,11 +110,11 @@ export default function RelativityLabVisual({
             y1="46"
             x2={iscoX}
             y2="242"
-            stroke="#50C6E8"
+            stroke="#62c7d6"
             strokeWidth="1"
             strokeDasharray="4 4"
           />
-          <text x={iscoX + 5} y="58" fill="#50C6E8" fontSize="10" fontFamily="monospace">
+          <text x={iscoX + 5} y="58" fill="#62c7d6" fontSize="10" fontFamily="monospace">
             ISCO (3.0 R_s)
           </text>
 
@@ -124,10 +124,10 @@ export default function RelativityLabVisual({
             y1="68"
             x2="570"
             y2="68"
-            stroke="rgba(165,167,196,0.18)"
+            stroke="rgba(241, 233, 216,0.18)"
             strokeWidth="1"
           />
-          <text x="568" y="62" fill="#A5A7C4" fontSize="9.5" textAnchor="end" fontFamily="monospace">
+          <text x="568" y="62" fill="#96a1aa" fontSize="9.5" textAnchor="end" fontFamily="monospace">
             Flat Spacetime (r → ∞)
           </text>
 
@@ -135,7 +135,7 @@ export default function RelativityLabVisual({
           <path
             d={curvePath}
             fill="none"
-            stroke="#6D4AFF"
+            stroke="#e3a64b"
             strokeWidth="2.5"
           />
 
@@ -145,14 +145,14 @@ export default function RelativityLabVisual({
             y1="68"
             x2={probeX}
             y2={probeY}
-            stroke="rgba(80, 198, 232, 0.45)"
+            stroke="rgba(98, 199, 214, 0.45)"
             strokeWidth="1.2"
           />
-          <circle cx={probeX} cy={probeY} r="7" fill="#50C6E8" stroke="#F5F4FF" strokeWidth="2" />
+          <circle cx={probeX} cy={probeY} r="7" fill="#62c7d6" stroke="#f1e9d8" strokeWidth="2" />
           <text
             x={Math.min(545, probeX + 12)}
             y={Math.max(85, probeY - 6)}
-            fill="#F5F4FF"
+            fill="#f1e9d8"
             fontSize="11"
             fontFamily="monospace"
           >
@@ -163,33 +163,33 @@ export default function RelativityLabVisual({
 
       {/* Twin-Clock Synchronization Readout */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="rounded-lg border border-[#A5A7C4]/15 bg-[#17182B] p-4">
-          <p className="text-xs text-[#A5A7C4]">Distant Observer Clock (r → ∞)</p>
-          <p className="mt-1 font-mono text-2xl font-semibold text-[#F5F4FF] tabular-nums">
+        <div className="rounded-[3px] border border-[#96a1aa]/15 bg-[#151c24] p-4">
+          <p className="text-xs text-[#96a1aa]">Distant Observer Clock (r → ∞)</p>
+          <p className="mt-1 font-mono text-2xl font-semibold text-[#f1e9d8] tabular-nums">
             {distantSeconds.toFixed(1)}
-            <span className="ml-1.5 text-xs font-normal text-[#A5A7C4]">s elapsed</span>
+            <span className="ml-1.5 text-xs font-normal text-[#96a1aa]">s elapsed</span>
           </p>
-          <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#090B1B]">
+          <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#0b0f14]">
             <div
-              className="h-full bg-[#A78BFA]"
+              className="h-full bg-[#e3a64b]"
               style={{ width: `${(distantSeconds / 60) * 100}%` }}
             />
           </div>
         </div>
 
-        <div className="rounded-lg border border-[#50C6E8]/25 bg-[#17182B] p-4">
-          <p className="text-xs text-[#A5A7C4]">
+        <div className="rounded-[3px] border border-[#62c7d6]/25 bg-[#151c24] p-4">
+          <p className="text-xs text-[#96a1aa]">
             Hovering Probe Clock ({params.observerDistanceRs.toFixed(2)} R_s)
           </p>
-          <p className="mt-1 font-mono text-2xl font-semibold text-[#50C6E8] tabular-nums">
+          <p className="mt-1 font-mono text-2xl font-semibold text-[#62c7d6] tabular-nums">
             {probeSeconds.toFixed(1)}
-            <span className="ml-1.5 text-xs font-normal text-[#A5A7C4]">
+            <span className="ml-1.5 text-xs font-normal text-[#96a1aa]">
               s ({(metrics.timeDilationFactor * 100).toFixed(1)}% rate)
             </span>
           </p>
-          <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#090B1B]">
+          <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#0b0f14]">
             <div
-              className="h-full bg-[#50C6E8]"
+              className="h-full bg-[#62c7d6]"
               style={{ width: `${(probeSeconds / 60) * 100}%` }}
             />
           </div>
