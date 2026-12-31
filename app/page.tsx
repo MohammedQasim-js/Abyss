@@ -4,45 +4,46 @@ import LandingFooter from '@/components/landing/LandingFooter';
 import HeroSection from '@/components/landing/HeroSection';
 import ScaleSection from '@/components/landing/ScaleSection';
 import ProblemSection from '@/components/landing/ProblemSection';
-import ModulesSection from '@/components/landing/ModulesSection';
+import LearningApproachSection from '@/components/landing/LearningApproachSection';
+import CosmicExplorerSection from '@/components/landing/CosmicExplorerSection';
+import PhysicsLabSection from '@/components/landing/PhysicsLabSection';
 import BlackHoleSection from '@/components/landing/BlackHoleSection';
 import CompanionSection from '@/components/landing/CompanionSection';
+import LearningPathSection from '@/components/landing/LearningPathSection';
 import InvitationSection from '@/components/landing/InvitationSection';
-import { AmbientLiquid, LiquidDivider } from '@/components/ui';
 import { PageTransition } from '@/components/motion/PageTransition';
 
 export const metadata: Metadata = {
   title: 'ABYSS — Learn the depths of the Universe',
   description:
-    'An interactive universe where curiosity becomes exploration. Explore celestial objects in 3D, run astrophysics simulations, follow guided journeys, and learn with an AI companion.',
+    'An interactive observatory where curiosity becomes exploration. Explore celestial objects in 3D, test astrophysics in simulations, follow guided journeys, and learn with a companion that stays in context.',
   openGraph: {
     title: 'ABYSS — Learn the depths of the Universe',
     description:
-      'An interactive universe where curiosity becomes exploration. Explore, experiment and understand the cosmos with ABYSS.',
+      'An interactive observatory where curiosity becomes exploration. Explore, experiment and understand the cosmos with ABYSS.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'ABYSS — Learn the depths of the Universe',
     description:
-      'An interactive universe where curiosity becomes exploration. Explore, experiment and understand the cosmos with ABYSS.',
+      'An interactive observatory where curiosity becomes exploration. Explore, experiment and understand the cosmos with ABYSS.',
   },
 };
 
 /**
  * Public landing page at "/".
  *
- * The interactive observatory dashboard now lives at "/app" (see
+ * The interactive observatory dashboard lives at "/app" (see
  * app/(app)/app/page.tsx). This marketing route sits outside the app shell and
- * provider tree so it renders as a fast, self-contained storytelling page.
+ * provider tree so it renders as a self-contained editorial storytelling page.
  */
 export default function LandingPage() {
   return (
     <div className="relative z-10 min-h-screen overflow-x-clip bg-[#05080b] text-[#f1e9d8]">
-      <AmbientLiquid variant="page" className="-z-10 opacity-50" />
       <a
         href="#main-content"
-        className="sr-only rounded-full bg-[#e3a64b] px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100]"
+        className="fixed top-4 left-4 z-[100] -translate-y-[calc(100%+1.5rem)] rounded-[3px] bg-[#e3a64b] px-4 py-2 text-sm font-semibold text-[#0b0f14] focus:translate-y-0"
       >
         Skip to content
       </a>
@@ -52,17 +53,14 @@ export default function LandingPage() {
       <PageTransition className="relative">
         <main id="main-content">
           <HeroSection />
-          <LiquidDivider className="mx-auto max-w-[1280px] opacity-70" />
           <ScaleSection />
-          <LiquidDivider className="mx-auto max-w-[1280px] opacity-70" />
           <ProblemSection />
-          <LiquidDivider className="mx-auto max-w-[1280px] opacity-70" />
-          <ModulesSection />
-          <LiquidDivider className="mx-auto max-w-[1280px] opacity-70" />
+          <LearningApproachSection />
+          <CosmicExplorerSection />
+          <PhysicsLabSection />
           <BlackHoleSection />
-          <LiquidDivider className="mx-auto max-w-[1280px] opacity-70" />
           <CompanionSection />
-          <LiquidDivider className="mx-auto max-w-[1280px] opacity-70" />
+          <LearningPathSection />
           <InvitationSection />
         </main>
       </PageTransition>

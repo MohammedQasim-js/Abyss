@@ -1120,12 +1120,209 @@ html[data-reduced-motion="true"] *::after {
   }
 }
 
+/* ==========================================================================
+   Observatory Atlas — application plates, instrument controls, editorial rules
+   ========================================================================== */
+@layer components {
+  .atlas-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--abyss-text-muted);
+  }
+
+  .atlas-panel {
+    background: #0d1318;
+    border: 1px solid rgba(241, 233, 216, 0.13);
+    border-radius: 3px;
+  }
+
+  .atlas-panel-soft {
+    background: rgba(13, 19, 24, 0.55);
+    border: 1px solid rgba(241, 233, 216, 0.1);
+    border-radius: 3px;
+  }
+
+  .atlas-frame {
+    position: relative;
+    overflow: hidden;
+    background: #070b0f;
+    border: 1px solid rgba(241, 233, 216, 0.16);
+    border-radius: 3px;
+  }
+
+  .atlas-rule {
+    border-color: rgba(241, 233, 216, 0.12);
+  }
+
+  .atlas-cta {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid var(--abyss-primary);
+    border-radius: 2px;
+    background: var(--abyss-primary);
+    padding: 0 1.1rem;
+    color: #0b0f14;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition:
+      background-color var(--abyss-duration-fast) var(--abyss-ease-standard),
+      border-color var(--abyss-duration-fast) var(--abyss-ease-standard),
+      color var(--abyss-duration-fast) var(--abyss-ease-standard);
+  }
+
+  .atlas-cta:hover {
+    background: var(--abyss-primary-hover);
+    border-color: var(--abyss-primary-hover);
+    color: #05080b;
+  }
+
+  .atlas-cta-outline {
+    border-color: rgba(241, 233, 216, 0.22);
+    background: transparent;
+    color: var(--abyss-text);
+  }
+
+  .atlas-cta-outline:hover {
+    border-color: rgba(227, 166, 75, 0.6);
+    background: rgba(227, 166, 75, 0.08);
+    color: var(--abyss-text);
+  }
+
+  .atlas-cta-quiet {
+    border-color: transparent;
+    background: transparent;
+    color: var(--abyss-text);
+  }
+
+  .atlas-cta-quiet:hover {
+    border-color: rgba(241, 233, 216, 0.18);
+    background: rgba(241, 233, 216, 0.06);
+    color: var(--abyss-text);
+  }
+
+  .atlas-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 36px;
+    border: 1px solid rgba(241, 233, 216, 0.14);
+    border-radius: 2px;
+    padding: 0 0.75rem;
+    color: var(--abyss-text-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition:
+      color var(--abyss-duration-fast) var(--abyss-ease-standard),
+      background-color var(--abyss-duration-fast) var(--abyss-ease-standard),
+      border-color var(--abyss-duration-fast) var(--abyss-ease-standard);
+  }
+
+  .atlas-chip:hover {
+    color: var(--abyss-text);
+    border-color: rgba(241, 233, 216, 0.3);
+    background: rgba(241, 233, 216, 0.05);
+  }
+
+  .atlas-chip[aria-pressed="true"] {
+    border-color: var(--abyss-primary);
+    background: var(--abyss-primary);
+    color: #0b0f14;
+  }
+
+  .atlas-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 34px;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    padding: 0 0.7rem;
+    color: var(--abyss-text-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition:
+      color var(--abyss-duration-fast) var(--abyss-ease-standard),
+      background-color var(--abyss-duration-fast) var(--abyss-ease-standard),
+      border-color var(--abyss-duration-fast) var(--abyss-ease-standard);
+  }
+
+  .atlas-tab:hover {
+    color: var(--abyss-text);
+    background: rgba(241, 233, 216, 0.06);
+  }
+
+  .atlas-tab[aria-pressed="true"] {
+    border-color: rgba(227, 166, 75, 0.55);
+    background: rgba(227, 166, 75, 0.14);
+    color: #f1e9d8;
+  }
+
+  .atlas-progress {
+    height: 3px;
+    overflow: hidden;
+    background: rgba(241, 233, 216, 0.12);
+  }
+
+  .atlas-progress > span {
+    display: block;
+    height: 100%;
+    background: var(--abyss-primary);
+  }
+
+  .atlas-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #8ad6e2;
+    transition: color var(--abyss-duration-fast) var(--abyss-ease-standard);
+  }
+
+  .atlas-link:hover {
+    color: var(--abyss-text);
+  }
+
+  .atlas-index {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    color: var(--abyss-primary);
+  }
+
+  .atlas-figure {
+    position: relative;
+    overflow: hidden;
+    background: #070b0f;
+  }
+
+  .atlas-figure img {
+    transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .group:hover .atlas-figure img {
+    transform: scale(1.04);
+  }
+}
+
 /* Hover lift is decorative: remove under reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .abyss-card-hover:hover,
   .abyss-glass-card-interactive:hover,
-  .abyss-glass-card-interactive:focus-visible,
-  .landing-card:hover {
+  .abyss-glass-card-interactive:focus-visible {
     transform: none;
   }
 
@@ -1138,8 +1335,7 @@ html[data-reduced-motion="true"] *::after {
 }
 
 html[data-reduced-motion="true"] .abyss-card-hover:hover,
-html[data-reduced-motion="true"] .abyss-glass-card-interactive:hover,
-html[data-reduced-motion="true"] .landing-card:hover {
+html[data-reduced-motion="true"] .abyss-glass-card-interactive:hover {
   transform: none;
 }
 
@@ -1182,58 +1378,24 @@ html[data-reduced-motion="true"] .abyss-page-enter {
   }
 }
 
-@keyframes landing-twinkle {
-  0%,
-  100% {
-    opacity: 0.5;
-  }
-  50% {
-    opacity: 0.85;
-  }
-}
-
-@keyframes landing-scroll-cue {
-  0% {
-    transform: scaleY(0);
-    transform-origin: top;
-    opacity: 0;
-  }
-  35% {
-    transform: scaleY(1);
-    transform-origin: top;
-    opacity: 1;
-  }
-  65% {
-    transform: scaleY(1);
-    transform-origin: bottom;
-    opacity: 1;
-  }
-  100% {
-    transform: scaleY(0);
-    transform-origin: bottom;
-    opacity: 0;
-  }
-}
-
 @layer components {
   .landing-stars {
     background-image:
       radial-gradient(1.2px 1.2px at 22px 34px, rgba(241, 233, 216, 0.75), transparent 60%),
-      radial-gradient(1px 1px at 140px 90px, rgba(98, 199, 214, 0.6), transparent 60%),
+      radial-gradient(1px 1px at 140px 90px, rgba(227, 166, 75, 0.55), transparent 60%),
       radial-gradient(1.4px 1.4px at 250px 40px, rgba(241, 233, 216, 0.65), transparent 60%),
       radial-gradient(1px 1px at 320px 180px, rgba(227, 166, 75, 0.6), transparent 60%),
       radial-gradient(1px 1px at 90px 230px, rgba(241, 233, 216, 0.45), transparent 60%),
       radial-gradient(1.2px 1.2px at 400px 110px, rgba(241, 233, 216, 0.55), transparent 60%),
-      radial-gradient(1px 1px at 200px 280px, rgba(98, 199, 214, 0.45), transparent 60%),
+      radial-gradient(1px 1px at 200px 280px, rgba(241, 233, 216, 0.4), transparent 60%),
       radial-gradient(1px 1px at 460px 260px, rgba(241, 233, 216, 0.4), transparent 60%);
     background-size: 480px 320px;
-    animation: landing-twinkle 12s ease-in-out infinite;
   }
 
   .landing-stars-fine {
     background-image:
       radial-gradient(0.9px 0.9px at 40px 60px, rgba(241, 233, 216, 0.5), transparent 60%),
-      radial-gradient(0.8px 0.8px at 180px 20px, rgba(98, 199, 214, 0.4), transparent 60%),
+      radial-gradient(0.8px 0.8px at 180px 20px, rgba(241, 233, 216, 0.4), transparent 60%),
       radial-gradient(0.9px 0.9px at 300px 140px, rgba(241, 233, 216, 0.4), transparent 60%),
       radial-gradient(0.8px 0.8px at 110px 200px, rgba(227, 166, 75, 0.4), transparent 60%),
       radial-gradient(0.9px 0.9px at 420px 90px, rgba(241, 233, 216, 0.35), transparent 60%);
@@ -1250,11 +1412,6 @@ html[data-reduced-motion="true"] .abyss-page-enter {
     animation: landing-orbit-spin 160s linear infinite reverse;
   }
 
-  .landing-scroll-cue {
-    transform-origin: top;
-    animation: landing-scroll-cue 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-  }
-
   .landing-vignette {
     background:
       radial-gradient(110% 85% at 70% 45%, transparent 40%, rgba(5, 8, 11, 0.72) 100%),
@@ -1268,24 +1425,6 @@ html[data-reduced-motion="true"] .abyss-page-enter {
       rgba(5, 8, 11, 0.82) 72%,
       #05080b 100%
     );
-  }
-
-  /* Module plates on the public landing page */
-  .landing-card {
-    background: linear-gradient(180deg, #151c24 0%, #111820 100%);
-    border: 1px solid var(--abyss-border);
-    border-radius: var(--abyss-radius-lg);
-    box-shadow: var(--abyss-shadow-sm);
-    transition:
-      transform var(--abyss-duration-base) var(--abyss-ease-out),
-      border-color var(--abyss-duration-fast) var(--abyss-ease-standard),
-      box-shadow var(--abyss-duration-base) var(--abyss-ease-out);
-  }
-
-  .landing-card:hover {
-    transform: translateY(-2px);
-    border-color: rgba(227, 166, 75, 0.5);
-    box-shadow: var(--abyss-shadow-md);
   }
 
   /* Editorial display wordmark */
@@ -1379,18 +1518,14 @@ html[data-reduced-motion="true"] .abyss-page-enter {
     scroll-behavior: auto;
   }
 
-  .landing-stars,
   .landing-orbit-ring,
-  .landing-orbit-ring-reverse,
-  .landing-scroll-cue {
+  .landing-orbit-ring-reverse {
     animation: none;
   }
 }
 
-html[data-reduced-motion="true"] .landing-stars,
 html[data-reduced-motion="true"] .landing-orbit-ring,
-html[data-reduced-motion="true"] .landing-orbit-ring-reverse,
-html[data-reduced-motion="true"] .landing-scroll-cue {
+html[data-reduced-motion="true"] .landing-orbit-ring-reverse {
   animation: none;
 }
 

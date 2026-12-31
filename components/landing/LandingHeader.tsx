@@ -52,7 +52,7 @@ export default function LandingHeader() {
         <span className="font-display text-[27px] leading-none tracking-[0.01em] text-[#f1e9d8]">
           Abyss
         </span>
-        <span className="mt-1.5 font-mono text-[8.5px] leading-none tracking-[0.18em] text-[#62c7d6] uppercase">
+        <span className="mt-1.5 font-mono text-[11px] leading-none tracking-[0.18em] text-[#62c7d6] uppercase">
           Interactive Observatory
         </span>
       </span>
@@ -66,7 +66,7 @@ export default function LandingHeader() {
           className={cn(
             'border-b transition-[background-color,border-color] duration-300',
             scrolled
-              ? 'border-[#f1e9d8]/12 bg-[#0b0f14]/90 backdrop-blur-md'
+              ? 'border-[#f1e9d8]/12 bg-[#0b0f14]'
               : 'border-transparent bg-transparent'
           )}
         >
@@ -128,7 +128,7 @@ export default function LandingHeader() {
             </nav>
 
             <div className="flex shrink-0 items-center gap-2.5">
-              <span className="hidden font-mono text-[10px] tracking-[0.12em] text-[#96a1aa] uppercase xl:inline">
+              <span className="hidden font-mono text-[11px] tracking-[0.12em] text-[#96a1aa] uppercase xl:inline">
                 Open Atlas · 14 Objects
               </span>
               <Link
@@ -236,7 +236,7 @@ export default function LandingHeader() {
                   <span>Enter Abyss</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
-                <p className="text-center font-mono text-[10px] tracking-[0.1em] text-[#96a1aa] uppercase">
+                <p className="text-center font-mono text-[11px] tracking-[0.1em] text-[#96a1aa] uppercase">
                   Free to explore · No account required
                 </p>
               </div>

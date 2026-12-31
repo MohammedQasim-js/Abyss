@@ -53,7 +53,7 @@ export default function LandingFooter({ landing = false }: LandingFooterProps) {
                 <span className="font-display text-[27px] leading-none text-[#f1e9d8]">
                   Abyss
                 </span>
-                <span className="mt-1.5 font-mono text-[8.5px] leading-none tracking-[0.18em] text-[#62c7d6] uppercase">
+                <span className="mt-1.5 font-mono text-[11px] leading-none tracking-[0.18em] text-[#62c7d6] uppercase">
                   Interactive Observatory
                 </span>
               </span>
@@ -72,7 +72,7 @@ export default function LandingFooter({ landing = false }: LandingFooterProps) {
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
             <div>
-              <p className="font-mono text-[10px] tracking-[0.18em] text-[#62c7d6] uppercase">
+              <p className="font-mono text-[11px] tracking-[0.18em] text-[#62c7d6] uppercase">
                 Modules
               </p>
               <ul className="mt-5 space-y-3">
@@ -90,7 +90,7 @@ export default function LandingFooter({ landing = false }: LandingFooterProps) {
             </div>
 
             <div>
-              <p className="font-mono text-[10px] tracking-[0.18em] text-[#62c7d6] uppercase">
+              <p className="font-mono text-[11px] tracking-[0.18em] text-[#62c7d6] uppercase">
                 Observatory
               </p>
               <ul className="mt-5 space-y-3">
@@ -125,7 +125,7 @@ export default function LandingFooter({ landing = false }: LandingFooterProps) {
             </div>
 
             <div>
-              <p className="font-mono text-[10px] tracking-[0.18em] text-[#62c7d6] uppercase">
+              <p className="font-mono text-[11px] tracking-[0.18em] text-[#62c7d6] uppercase">
                 Legal
               </p>
               <ul className="mt-5 space-y-3">
@@ -146,17 +146,17 @@ export default function LandingFooter({ landing = false }: LandingFooterProps) {
 
         <div className="mt-14 grid gap-8 border-t border-[#f1e9d8]/10 pt-8 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-8">
-            <p className="font-mono text-[10px] tracking-[0.18em] text-[#96a1aa] uppercase">
+            <p className="font-mono text-[11px] tracking-[0.18em] text-[#96a1aa] uppercase">
               Scientific sources &amp; attribution
             </p>
-            <p className="mt-3 max-w-3xl text-[12.5px] leading-relaxed text-[#96a1aa]">
+            <p className="mt-3 max-w-[68ch] text-[12.5px] leading-relaxed text-[#96a1aa]">
               ABYSS draws on publicly documented astronomy references and data
               from NASA, NASA/JPL Solar System Dynamics, the NASA Exoplanet
               Archive (Caltech/IPAC), the NASA Image &amp; Video Library, and IAU
               nominal constants. Individual lessons, journeys and simulations
               cite their specific sources in-app.
             </p>
-            <p className="mt-2.5 max-w-3xl text-[12.5px] leading-relaxed text-[#96a1aa]">
+            <p className="mt-2.5 max-w-[68ch] text-[12.5px] leading-relaxed text-[#96a1aa]">
               Visualizations, renderings and simulations are educational
               illustrations. Sizes, distances, colors and timings are not to
               scale unless explicitly stated.
@@ -164,7 +164,7 @@ export default function LandingFooter({ landing = false }: LandingFooterProps) {
           </div>
 
           <div className="flex flex-col gap-2 lg:col-span-4 lg:items-end lg:text-right">
-            <p className="font-mono text-[10px] tracking-[0.14em] text-[#96a1aa] uppercase">
+            <p className="font-mono text-[11px] tracking-[0.14em] text-[#96a1aa] uppercase">
               &copy; {year} ABYSS Observatory
             </p>
             <p className="text-[12px] text-[#96a1aa]">

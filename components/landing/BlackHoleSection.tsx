@@ -12,10 +12,7 @@ import {
 import { ArrowRight, ArrowUpRight, FlaskConical } from 'lucide-react';
 import eventHorizonImg from '@/src/assets/images/journey_event_horizon_1797083635566.jpg';
 import { cn } from '@/lib/utils';
-import {
-  Magnetic,
-  useLandingReducedMotion,
-} from '@/components/landing/landing-motion';
+import { useLandingReducedMotion } from '@/components/landing/landing-motion';
 
 type StageId = 'black-hole' | 'lensing' | 'light' | 'time' | 'horizon';
 
@@ -112,8 +109,8 @@ function TimeDilationOverlay({ reduced }: { reduced: boolean }) {
         x="150"
         y="198"
         textAnchor="middle"
-        fill="rgba(201, 198, 184,0.85)"
-        fontSize="10"
+        fill="rgba(201, 198, 184,0.9)"
+        fontSize="11"
         fontFamily="var(--font-mono), monospace"
         letterSpacing="1.6"
       >
@@ -155,8 +152,8 @@ function TimeDilationOverlay({ reduced }: { reduced: boolean }) {
         x="650"
         y="198"
         textAnchor="middle"
-        fill="rgba(201, 198, 184,0.85)"
-        fontSize="10"
+        fill="rgba(201, 198, 184,0.9)"
+        fontSize="11"
         fontFamily="var(--font-mono), monospace"
         letterSpacing="1.6"
       >
@@ -382,33 +379,27 @@ export default function BlackHoleSection() {
     <section
       id="science"
       aria-labelledby="science-title"
-      className="relative overflow-x-clip border-t border-white/[0.05] bg-[#05080b] py-24 sm:py-32"
+      className="relative overflow-x-clip border-t border-[#f1e9d8]/10 bg-[#0b0f14] py-24 sm:py-32"
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute top-[-10%] right-[-10%] h-[58vh] w-[58vw] rounded-full bg-[radial-gradient(closest-side,rgba(227,_166,_75,0.18),transparent_70%)]" />
-        <div className="absolute bottom-[-12%] left-[-10%] h-[52vh] w-[52vw] rounded-full bg-[radial-gradient(closest-side,rgba(98,_199,_214,0.1),transparent_70%)]" />
-        <div className="landing-stars absolute inset-0 opacity-[0.14]" />
-      </div>
-
       <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
           <div className="lg:col-span-8">
-            <p className="abyss-eyebrow">05 &middot; Experience the science</p>
+            <p className="abyss-eyebrow">06 &middot; Experience the Journey</p>
             <h2
               id="science-title"
               className="abyss-hero-title mt-5 text-[clamp(2.15rem,5.4vw,4.3rem)] text-[#f1e9d8]"
             >
               What happens when you approach a{' '}
-              <span className="abyss-gradient-text">black hole?</span>
+              <span className="text-[#e3a64b]">black hole?</span>
             </h2>
           </div>
           <div className="lg:col-span-4">
             <p className="text-sm leading-relaxed text-[#96a1aa] sm:text-base">
               Scroll through five stages of the descent. The illustration responds
-              as you go — a visual guide to the physics, not a numerical
+              as you go &mdash; a visual guide to the physics, not a numerical
               simulation.
             </p>
-            <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 font-mono text-[9.5px] tracking-[0.2em] text-[#c9c6b8]/85 uppercase">
+            <p className="mt-4 inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] text-[#c9c6b8]/85 uppercase">
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#62c7d6]" />
               Illustrative visualization
             </p>
@@ -417,8 +408,8 @@ export default function BlackHoleSection() {
 
         <div className="mt-12 grid gap-7 sm:mt-16 lg:grid-cols-[minmax(0,1.06fr)_minmax(0,0.94fr)] lg:gap-12">
           {/* Sticky visual stage */}
-          <div className="sticky top-[84px] z-20 self-start bg-[#05080b] pb-3 lg:top-[96px] lg:pb-0">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[4px] border border-white/[0.09] bg-[#05080b] shadow-[0_36px_90px_-46px_rgba(0,0,0,0.98),0_0_70px_-34px_rgba(227,_166,_75,0.5)] sm:rounded-[4px] lg:aspect-[4/3] xl:aspect-[16/11]">
+          <div className="sticky top-[84px] z-20 self-start bg-[#0b0f14] pb-3 lg:top-[96px] lg:pb-0">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[4px] border border-[#f1e9d8]/12 bg-[#05080b] shadow-[var(--abyss-shadow-lg)] lg:aspect-[4/3] xl:aspect-[16/11]">
               <Image
                 src={eventHorizonImg}
                 alt="Illustrative rendering of a black hole: a dark shadow surrounded by a glowing, lensed accretion disk in warm gold and cool blue"
@@ -462,12 +453,12 @@ export default function BlackHoleSection() {
               />
 
               <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-3 sm:inset-x-5 sm:top-5">
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-[#05080b]/62 px-3 py-1.5 font-mono text-[9.5px] tracking-[0.2em] text-[#f1e9d8]/90 uppercase backdrop-blur-md">
-                  <span className="text-[#62c7d6]">{activeStep.index}</span>
-                  <span aria-hidden="true" className="h-3 w-px bg-white/20" />
+                <span className="inline-flex items-center gap-2 rounded-[2px] border border-[#f1e9d8]/15 bg-[#05080b]/85 px-2.5 py-1.5 font-mono text-[11px] tracking-[0.18em] text-[#f1e9d8]/90 uppercase">
+                  <span className="text-[#8ad6e2]">{activeStep.index}</span>
+                  <span aria-hidden="true" className="h-3 w-px bg-[#f1e9d8]/20" />
                   {activeStep.visualLabel}
                 </span>
-                <span className="hidden rounded-full border border-white/12 bg-[#05080b]/62 px-3 py-1.5 font-mono text-[9.5px] tracking-[0.2em] text-[#ddd6c6]/80 uppercase backdrop-blur-md sm:inline-flex">
+                <span className="hidden rounded-[2px] border border-[#f1e9d8]/15 bg-[#05080b]/85 px-2.5 py-1.5 font-mono text-[11px] tracking-[0.18em] text-[#c9c6b8] uppercase sm:inline-flex">
                   Fig. {activeStep.index}
                 </span>
               </div>
@@ -484,7 +475,7 @@ export default function BlackHoleSection() {
                         'h-1 rounded-full transition-all duration-500',
                         index === active
                           ? 'w-6 bg-[#62c7d6]'
-                          : 'w-1.5 bg-white/25'
+                          : 'w-1.5 bg-[#f1e9d8]/25'
                       )}
                     />
                   ))}
@@ -492,9 +483,9 @@ export default function BlackHoleSection() {
               </div>
             </div>
 
-            <div className="mt-3 flex items-center justify-between gap-4 px-1 font-mono text-[9px] tracking-[0.2em] text-[#96a1aa]/65 uppercase">
+            <div className="mt-3 flex items-center justify-between gap-4 px-1 font-mono text-[11px] tracking-[0.2em] text-[#8d98a1] uppercase">
               <span>Scroll to continue the descent</span>
-              <span className="tabular-nums text-[#62c7d6]/80">
+              <span className="text-[#62c7d6] tabular-nums">
                 {active + 1} / {STEPS.length}
               </span>
             </div>
@@ -520,13 +511,13 @@ export default function BlackHoleSection() {
                     type="button"
                     onClick={() => goToStep(index)}
                     aria-current={isActive ? 'step' : undefined}
-                    className="group w-full cursor-pointer rounded-[4px] border border-transparent px-4 py-5 text-left transition-[opacity,border-color,background-color] duration-500 hover:border-white/[0.07] hover:bg-white/[0.02] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e3a64b] sm:px-5 sm:py-6"
+                    className="group w-full cursor-pointer rounded-[4px] border border-transparent px-4 py-5 text-left transition-[opacity,border-color,background-color] duration-300 hover:border-[#f1e9d8]/10 hover:bg-[#151c24]/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#62c7d6] sm:px-5 sm:py-6"
                   >
                     <div className="flex items-center gap-3">
                       <span
                         className={cn(
                           'font-mono text-[11px] tracking-[0.24em] transition-colors duration-500',
-                          isActive ? 'text-[#62c7d6]' : 'text-[#96a1aa]/45'
+                          isActive ? 'text-[#62c7d6]' : 'text-[#8d98a1]'
                         )}
                       >
                         {step.index}
@@ -535,15 +526,13 @@ export default function BlackHoleSection() {
                         aria-hidden="true"
                         className={cn(
                           'h-px transition-all duration-500',
-                          isActive
-                            ? 'w-12 bg-gradient-to-r from-[#62c7d6] to-[#e3a64b]'
-                            : 'w-6 bg-white/12'
+                          isActive ? 'w-12 bg-[#e3a64b]/70' : 'w-6 bg-[#f1e9d8]/15'
                         )}
                       />
                       <span
                         className={cn(
-                          'font-mono text-[9.5px] tracking-[0.22em] uppercase transition-colors duration-500',
-                          isActive ? 'text-[#e3a64b]' : 'text-[#96a1aa]/40'
+                          'font-mono text-[11px] tracking-[0.22em] uppercase transition-colors duration-500',
+                          isActive ? 'text-[#e3a64b]' : 'text-[#8d98a1]'
                         )}
                       >
                         Stage {index + 1}
@@ -552,8 +541,8 @@ export default function BlackHoleSection() {
 
                     <h3
                       className={cn(
-                        'mt-4 font-display text-[clamp(1.6rem,3vw,2.5rem)] leading-[1.05] font-semibold tracking-[-0.03em] transition-colors duration-500',
-                        isActive ? 'text-[#f1e9d8]' : 'text-[#f1e9d8]/45'
+                        'mt-4 font-display text-[clamp(1.6rem,3vw,2.5rem)] leading-[1.05] tracking-[-0.02em] transition-colors duration-500',
+                        isActive ? 'text-[#f1e9d8]' : 'text-[#b8b2a3]'
                       )}
                     >
                       {step.title}
@@ -562,7 +551,7 @@ export default function BlackHoleSection() {
                     <p
                       className={cn(
                         'mt-3 max-w-lg text-[14.5px] leading-relaxed transition-colors duration-500 sm:text-[15.5px]',
-                        isActive ? 'text-[#96a1aa]' : 'text-[#96a1aa]/45'
+                        isActive ? 'text-[#96a1aa]' : 'text-[#8d98a1]'
                       )}
                     >
                       {step.body}
@@ -570,10 +559,10 @@ export default function BlackHoleSection() {
 
                     <span
                       className={cn(
-                        'mt-5 inline-flex items-center gap-2 font-mono text-[9.5px] tracking-[0.2em] uppercase transition-opacity duration-500',
+                        'mt-5 inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] uppercase transition-opacity duration-500',
                         isActive
-                          ? 'text-[#62c7d6]/85 opacity-100'
-                          : 'text-[#96a1aa]/50 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'
+                          ? 'text-[#62c7d6] opacity-100'
+                          : 'text-[#62c7d6] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'
                       )}
                     >
                       View this stage
@@ -587,12 +576,12 @@ export default function BlackHoleSection() {
         </div>
 
         {/* Journey CTA */}
-        <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-[4px] border border-white/[0.08] bg-white/[0.025] p-6 backdrop-blur-md sm:mt-16 sm:p-8 lg:flex-row lg:items-center lg:gap-10">
+        <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-[4px] border border-[#f1e9d8]/12 bg-[#151c24] p-6 sm:mt-16 sm:p-8 lg:flex-row lg:items-center lg:gap-10">
           <div>
-            <p className="font-mono text-[10px] tracking-[0.24em] text-[#62c7d6] uppercase">
-              Go deeper
+            <p className="font-mono text-[11px] tracking-[0.22em] text-[#62c7d6] uppercase">
+              Signature journey &middot; Into the Abyss
             </p>
-            <p className="mt-2.5 font-display text-[clamp(1.35rem,2.5vw,1.9rem)] leading-tight font-semibold tracking-[-0.025em] text-[#f1e9d8]">
+            <p className="mt-2.5 font-display text-[clamp(1.35rem,2.5vw,1.9rem)] leading-tight tracking-[-0.01em] text-[#f1e9d8]">
               Step aboard the relativistic observatory.
             </p>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#96a1aa]">
@@ -601,26 +590,24 @@ export default function BlackHoleSection() {
             </p>
           </div>
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:shrink-0">
-            <Magnetic strength={6}>
-              <Link
-                href="/journeys/into-the-abyss"
-                className="abyss-liquid group inline-flex h-[52px] w-full items-center justify-center gap-2.5 rounded-[3px] px-7 text-[15px] font-semibold text-white sm:w-auto"
-              >
-                Start the Black Hole Journey
-                <ArrowUpRight
-                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  aria-hidden="true"
-                />
-              </Link>
-            </Magnetic>
+            <Link
+              href="/journeys/into-the-abyss"
+              className="abyss-liquid group inline-flex h-[52px] w-full items-center justify-center gap-2.5 rounded-[3px] px-7 text-[15px] font-semibold sm:w-auto"
+            >
+              Start the Black Hole Journey
+              <ArrowUpRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </Link>
             <Link
               href="/physics-lab?lab=relativity"
-              className="group inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-[13px] font-medium text-[#c9c6b8] transition-colors duration-300 hover:text-[#f1e9d8]"
+              className="group inline-flex items-center justify-center gap-2 rounded-[3px] px-4 py-2 text-[13px] font-medium text-[#c9c6b8] transition-colors duration-200 hover:text-[#f1e9d8]"
             >
               <FlaskConical className="h-3.5 w-3.5 text-[#e3a64b]" aria-hidden="true" />
               Or experiment in the Relativity Lab
               <ArrowRight
-                className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5"
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
             </Link>

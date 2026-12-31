@@ -20,25 +20,25 @@ export function NasaSourceModeBadge({ mode }: { mode: NasaDataSourceMode }) {
     mode === 'live'
       ? {
           label: 'Live NASA Feed',
-          tone: 'border-[#62c7d6]/35 bg-[#62c7d6]/12 text-[#8ad6e2] shadow-[0_0_16px_-8px_rgba(98,_199,_214,0.7),inset_0_1px_0_rgba(255,255,255,0.07)]',
+          tone: 'border-[#62c7d6]/35 bg-[#62c7d6]/10 text-[#8ad6e2]',
           icon: <CheckCircle2 className="h-3 w-3" aria-hidden="true" />,
         }
       : mode === 'cached'
         ? {
             label: 'Cached NASA Feed',
-            tone: 'border-[#e3a64b]/35 bg-[#e3a64b]/12 text-[#e8be7e] shadow-[0_0_16px_-8px_rgba(227,_166,_75,0.65),inset_0_1px_0_rgba(255,255,255,0.07)]',
+            tone: 'border-[#e3a64b]/35 bg-[#e3a64b]/10 text-[#e8be7e]',
             icon: <Clock className="h-3 w-3" aria-hidden="true" />,
           }
         : {
             label: 'Curated Fallback Snapshot',
-            tone: 'border-[#e3a64b]/35 bg-[#e3a64b]/12 text-[#e9c48c] shadow-[0_0_16px_-8px_rgba(227,_166,_75,0.55),inset_0_1px_0_rgba(255,255,255,0.06)]',
+            tone: 'border-[#e3a64b]/35 bg-[#e3a64b]/10 text-[#e9c48c]',
             icon: <Sparkles className="h-3 w-3" aria-hidden="true" />,
           };
 
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium tracking-[0.04em] whitespace-nowrap',
+        'inline-flex items-center gap-1.5 rounded-[2px] border px-2 py-0.5 font-mono text-xs font-medium tracking-[0.02em] whitespace-nowrap',
         meta.tone
       )}
     >
@@ -57,10 +57,10 @@ export function VisualBasisBadge({
 }) {
   const tone =
     basis === 'observed'
-      ? 'border-[#62c7d6]/35 bg-[#62c7d6]/12 text-[#8ad6e2] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
+      ? 'border-[#62c7d6]/35 bg-[#62c7d6]/10 text-[#8ad6e2]'
       : basis === 'artistic'
-        ? 'border-[#e3a64b]/35 bg-[#e3a64b]/12 text-[#e9c48c] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
-        : 'border-[#e3a64b]/35 bg-[#e3a64b]/12 text-[#e8be7e] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]';
+        ? 'border-[#e3a64b]/35 bg-[#e3a64b]/10 text-[#e9c48c]'
+        : 'border-[#e3a64b]/35 bg-[#e3a64b]/10 text-[#e8be7e]';
 
   const label =
     customLabel ??
@@ -73,7 +73,7 @@ export function VisualBasisBadge({
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium leading-relaxed tracking-[0.03em]',
+        'inline-flex items-center rounded-[2px] border px-2 py-0.5 font-mono text-xs font-medium leading-relaxed tracking-[0.03em]',
         tone
       )}
     >

@@ -240,7 +240,7 @@ export default function AbyssShell({ children }: { children: React.ReactNode }) 
                 <span className="font-display text-[25px] leading-none tracking-[0.01em] text-[#f1e9d8]">
                   Abyss
                 </span>
-                <span className="mt-1.5 font-mono text-[8.5px] leading-none tracking-[0.18em] text-[#62c7d6] uppercase">
+                <span className="mt-1.5 font-mono text-[11px] leading-none tracking-[0.08em] text-[#62c7d6] uppercase">
                   Interactive Observatory
                 </span>
               </span>
@@ -265,7 +265,7 @@ export default function AbyssShell({ children }: { children: React.ReactNode }) 
         {/* Navigation Links */}
         <nav aria-label="Main Navigation" className="flex min-h-0 flex-1 flex-col overflow-y-auto px-3 py-4">
           {!collapsed && (
-            <p className="px-2 pb-3 font-mono text-[10px] tracking-[0.18em] text-[#96a1aa] uppercase">
+            <p className="px-2 pb-3 font-mono text-[11px] tracking-[0.08em] text-[#96a1aa] uppercase">
               Observatory Index
             </p>
           )}
@@ -377,7 +377,7 @@ export default function AbyssShell({ children }: { children: React.ReactNode }) 
                 )}
               />
             ) : (
-              <div className="flex items-center justify-between gap-2 font-mono text-[9.5px] tracking-[0.14em] text-[#96a1aa] uppercase">
+              <div className="flex items-center justify-between gap-2 font-mono text-[11px] tracking-[0.08em] text-[#96a1aa] uppercase">
                 <span>Open Atlas</span>
                 <span className={user ? 'text-[#62c7d6]' : 'text-[#e3a64b]'}>
                   {user ? 'Synced' : 'Local'}
@@ -426,20 +426,20 @@ export default function AbyssShell({ children }: { children: React.ReactNode }) 
             <nav aria-label="Breadcrumb" className="hidden min-w-0 items-center gap-2.5 lg:flex">
               <Link
                 href="/app"
-                className="font-mono text-[10px] tracking-[0.16em] text-[#96a1aa] uppercase transition-colors hover:text-[#f1e9d8]"
+                className="font-mono text-[11px] tracking-[0.1em] text-[#96a1aa] uppercase transition-colors hover:text-[#f1e9d8]"
               >
                 Atlas
               </Link>
-              <span aria-hidden="true" className="font-mono text-[10px] text-[#96a1aa]/50">
+              <span aria-hidden="true" className="font-mono text-[11px] text-[#96a1aa]/50">
                 /
               </span>
               <span className="font-display text-[19px] leading-none whitespace-nowrap text-[#f1e9d8]">
                 {headerSectionLabel}
               </span>
-              <span aria-hidden="true" className="font-mono text-[10px] text-[#96a1aa]/50">
+              <span aria-hidden="true" className="font-mono text-[11px] text-[#96a1aa]/50">
                 /
               </span>
-              <span className="truncate font-mono text-[10px] tracking-[0.12em] text-[#96a1aa] uppercase">
+              <span className="truncate font-mono text-[11px] tracking-[0.08em] text-[#96a1aa] uppercase">
                 {headerSectionSubtitle}
               </span>
             </nav>
@@ -575,7 +575,7 @@ export default function AbyssShell({ children }: { children: React.ReactNode }) 
               href={item.href}
               aria-current={active ? 'page' : undefined}
               className={cn(
-                'relative flex min-w-0 flex-col items-center justify-center gap-1 px-1 text-[9.5px] font-medium tracking-[0.06em] uppercase transition-colors',
+                'relative flex min-w-0 flex-col items-center justify-center gap-1 px-1 text-[11px] font-medium tracking-[0.06em] uppercase transition-colors',
                 active ? 'text-[#f1e9d8]' : 'text-[#96a1aa] hover:text-[#f1e9d8]'
               )}
             >
@@ -597,7 +597,7 @@ export default function AbyssShell({ children }: { children: React.ReactNode }) 
           type="button"
           onClick={() => setMobileMenuOpen(true)}
           aria-label="More navigation sections"
-          className="relative flex min-w-0 flex-col items-center justify-center gap-1 px-1 text-[9.5px] font-medium tracking-[0.06em] text-[#96a1aa] uppercase transition-colors hover:text-[#f1e9d8]"
+          className="relative flex min-w-0 flex-col items-center justify-center gap-1 px-1 text-[11px] font-medium tracking-[0.06em] text-[#96a1aa] uppercase transition-colors hover:text-[#f1e9d8]"
         >
           <Menu className="h-[18px] w-[18px]" aria-hidden="true" />
           <span>More</span>
@@ -631,7 +631,7 @@ export default function AbyssShell({ children }: { children: React.ReactNode }) 
                 <BrandMark className="h-8 w-8" />
                 <span className="flex flex-col">
                   <span className="font-display text-[22px] leading-none">Abyss</span>
-                  <span className="mt-1 font-mono text-[8px] leading-none tracking-[0.16em] text-[#62c7d6] uppercase">
+                  <span className="mt-1 font-mono text-[11px] leading-none tracking-[0.1em] text-[#62c7d6] uppercase">
                     Interactive Observatory
                   </span>
                 </span>
@@ -649,7 +649,7 @@ export default function AbyssShell({ children }: { children: React.ReactNode }) 
             </div>
 
             <nav aria-label="All Sections" className="flex-1 overflow-y-auto px-3 py-4">
-              <p className="px-2 pb-3 font-mono text-[10px] tracking-[0.18em] text-[#96a1aa] uppercase">
+              <p className="px-2 pb-3 font-mono text-[11px] tracking-[0.08em] text-[#96a1aa] uppercase">
                 Observatory Index
               </p>
               <ul className="space-y-0.5">
