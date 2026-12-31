@@ -53,60 +53,34 @@ export default function SimulationLearningGuide({
     {
       key: 'seeing',
       icon: Compass,
-      accentText: 'text-[#62c7d6]',
-      accentBg: 'bg-[#62c7d6]/12',
-      glow: 'bg-[#62c7d6]/10',
-      border: 'border-[#62c7d6]/25',
       title: 'What am I seeing?',
-      content: (
-        <p className="relative mt-3 text-xs leading-relaxed text-[#96a1aa] sm:text-sm">
-          {learning.whatSeeing}
-        </p>
-      ),
+      content: <p className="mt-2.5 text-sm leading-relaxed text-[#c9c6b8]">{learning.whatSeeing}</p>,
     },
     {
       key: 'change',
       icon: HelpCircle,
-      accentText: 'text-[#e3a64b]',
-      accentBg: 'bg-[#e3a64b]/12',
-      glow: 'bg-[#e3a64b]/14',
-      border: 'border-[#e3a64b]/25',
       title: 'What happens if I change this?',
       content: (
-        <p className="relative mt-3 text-xs leading-relaxed text-[#96a1aa] sm:text-sm">
-          {learning.whatIfChange}
-        </p>
+        <p className="mt-2.5 text-sm leading-relaxed text-[#c9c6b8]">{learning.whatIfChange}</p>
       ),
     },
     {
       key: 'why',
       icon: BookOpen,
-      accentText: 'text-[#e3a64b]',
-      accentBg: 'bg-[#e3a64b]/12',
-      glow: 'bg-[#e3a64b]/10',
-      border: 'border-[#e3a64b]/25',
       title: 'Why does it happen?',
-      content: (
-        <p className="relative mt-3 text-xs leading-relaxed text-[#96a1aa] sm:text-sm">
-          {learning.whyHappens}
-        </p>
-      ),
+      content: <p className="mt-2.5 text-sm leading-relaxed text-[#c9c6b8]">{learning.whyHappens}</p>,
     },
     {
       key: 'learn',
       icon: Lightbulb,
-      accentText: 'text-[#62c7d6]',
-      accentBg: 'bg-[#62c7d6]/12',
-      glow: 'bg-[#e3a64b]/14',
-      border: 'border-[#62c7d6]/25',
       title: 'What should I learn from this?',
       content: (
-        <ul className="relative mt-3 space-y-2 text-xs leading-relaxed text-[#96a1aa] sm:text-sm">
+        <ul className="mt-2.5 space-y-2 text-sm leading-relaxed text-[#c9c6b8]">
           {learning.whatLearn.map((takeaway) => (
             <li key={takeaway} className="flex items-start gap-2.5">
               <span
                 aria-hidden="true"
-                className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#62c7d6] shadow-[0_0_8px_rgba(98,_199,_214,0.7)]"
+                className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#62c7d6]"
               />
               <span>{takeaway}</span>
             </li>
@@ -117,42 +91,33 @@ export default function SimulationLearningGuide({
   ] as const;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       {/* Optional Guided Experiment */}
       {guidedSteps && guidedSteps.length > 0 && onApplyStep && (
-        <section
-          aria-labelledby="guided-experiment-heading"
-          className="abyss-glass relative overflow-hidden rounded-[4px]"
-        >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-24 -right-16 h-56 w-56 rounded-full bg-[#e3a64b]/14 blur-[90px]"
-          />
-          <div className="relative flex flex-wrap items-center justify-between gap-3 border-b border-[#96a1aa]/12 px-5 py-4 sm:px-6">
-            <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] bg-[#62c7d6]/12 text-[#62c7d6] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
-                <FlaskConical className="h-4 w-4" aria-hidden="true" />
-              </span>
+        <section aria-labelledby="guided-experiment-heading" className="atlas-panel overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#f1e9d8]/12 px-5 py-4 sm:px-6">
+            <div className="flex items-start gap-3">
+              <FlaskConical className="mt-1 h-4 w-4 shrink-0 text-[#e3a64b]" aria-hidden="true" />
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <h2
                     id="guided-experiment-heading"
-                    className="font-display text-base font-semibold tracking-[-0.015em] text-[#f1e9d8]"
+                    className="font-display text-xl font-normal tracking-[-0.01em] text-[#f1e9d8]"
                   >
                     Guided Experiment
                   </h2>
-                  <span className="abyss-pill rounded-full px-2 py-0.5 font-mono text-[10px] text-[#8ad6e2]">
+                  <span className="font-mono text-[11px] text-[#96a1aa]">
                     {guidedSteps.length} steps
                   </span>
                   {activeStep && (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-[#e3a64b]/35 bg-[#e3a64b]/12 px-2 py-0.5 font-mono text-[10px] text-[#e8be7e]">
+                    <span className="inline-flex items-center gap-1 border border-[#e3a64b]/40 px-2 py-0.5 font-mono text-[11px] text-[#e3a64b]">
                       <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
                       Step 0{activeStep.stepNumber} active
                     </span>
                   )}
                 </div>
-                <p className="mt-0.5 text-xs text-[#96a1aa]">
-                  Optional step-by-step parameter sequence—apply any step to test how the
+                <p className="mt-1 text-xs leading-relaxed text-[#96a1aa]">
+                  Optional step-by-step parameter sequence — apply any step to test how the
                   physics responds.
                 </p>
               </div>
@@ -163,7 +128,7 @@ export default function SimulationLearningGuide({
               onClick={() => setGuidedOpen((v) => !v)}
               aria-expanded={guidedOpen}
               aria-controls="guided-experiment-steps"
-              className="abyss-neumo abyss-neumo-hover inline-flex shrink-0 items-center gap-1.5 rounded-[4px] px-3 py-1.5 text-xs font-medium whitespace-nowrap text-[#f1e9d8]"
+              className="atlas-chip !min-h-9"
             >
               <span>{guidedOpen ? 'Hide Steps' : 'Show Steps'}</span>
               {guidedOpen ? (
@@ -177,7 +142,7 @@ export default function SimulationLearningGuide({
           {guidedOpen && (
             <div
               id="guided-experiment-steps"
-              className="relative grid grid-cols-1 gap-4 p-5 sm:p-6 md:grid-cols-2"
+              className="grid grid-cols-1 gap-px bg-[#f1e9d8]/10 md:grid-cols-2"
             >
               {guidedSteps.map((step) => {
                 const isActive = activeStepId === step.id;
@@ -185,48 +150,39 @@ export default function SimulationLearningGuide({
                   <div
                     key={step.id}
                     className={cn(
-                      'relative flex flex-col justify-between overflow-hidden rounded-[4px] border p-4 transition-all duration-300 sm:p-5',
-                      isActive
-                        ? 'border-[#e3a64b]/45 bg-[#e3a64b]/12 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_18px_40px_-24px_rgba(227,_166,_75,0.7)]'
-                        : 'abyss-neumo-inset border-[#96a1aa]/10'
+                      'flex flex-col justify-between gap-4 p-5 transition-colors sm:p-6',
+                      isActive ? 'bg-[#151c22]' : 'bg-[#0d1318]'
                     )}
                   >
-                    {isActive && (
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute -top-16 -right-12 h-36 w-36 rounded-full bg-[#e3a64b]/20 blur-[50px]"
-                      />
-                    )}
-                    <div className="relative">
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="flex items-center gap-2.5">
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-baseline gap-2.5">
                           <span
                             className={cn(
-                              'font-mono text-2xl leading-none font-semibold tabular-nums',
-                              isActive ? 'text-[#e8be7e]' : 'text-[#62c7d6]/80'
+                              'font-mono text-xl leading-none font-semibold tabular-nums',
+                              isActive ? 'text-[#e3a64b]' : 'text-[#8ad6e2]'
                             )}
                           >
                             0{step.stepNumber}
                           </span>
-                          <span className="font-mono text-[10px] tracking-[0.16em] text-[#96a1aa] uppercase">
+                          <span className="atlas-kicker">
                             Step {step.stepNumber} of {guidedSteps.length}
-                            {isActive ? ' · Active Configuration' : ''}
                           </span>
                         </div>
                         {isActive && (
-                          <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#62c7d6]/35 bg-[#62c7d6]/12 px-2 py-0.5 font-mono text-[10px] text-[#8ad6e2]">
+                          <span className="inline-flex items-center gap-1 border border-[#8ad6e2]/40 px-2 py-0.5 font-mono text-[11px] text-[#8ad6e2]">
                             <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
                             Applied
                           </span>
                         )}
                       </div>
-                      <h3 className="mt-2.5 font-display text-base font-semibold tracking-[-0.01em] text-[#f1e9d8]">
+                      <h3 className="mt-2.5 font-display text-lg font-normal tracking-[-0.01em] text-[#f1e9d8]">
                         {step.title}
                       </h3>
-                      <p className="mt-2 text-xs leading-relaxed text-[#f1e9d8]/85">
+                      <p className="mt-2 text-sm leading-relaxed text-[#c9c6b8]">
                         {step.instruction}
                       </p>
-                      <div className="mt-3 flex items-start gap-2 rounded-[4px] border border-[#e3a64b]/18 bg-[#e3a64b]/[0.06] px-3 py-2.5">
+                      <div className="mt-3 flex items-start gap-2 border-l-2 border-[#e3a64b]/60 bg-[#070b0f] px-3 py-2.5">
                         <Eye
                           className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#e3a64b]"
                           aria-hidden="true"
@@ -242,10 +198,10 @@ export default function SimulationLearningGuide({
                       type="button"
                       onClick={() => onApplyStep(step.id)}
                       className={cn(
-                        'relative mt-4 inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-[4px] px-3 py-2 text-xs font-medium whitespace-nowrap transition-all duration-200',
+                        'inline-flex min-h-11 w-full items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium whitespace-nowrap transition-colors',
                         isActive
-                          ? 'abyss-liquid text-[#f1e9d8]'
-                          : 'abyss-neumo abyss-neumo-hover text-[#f1e9d8]'
+                          ? 'atlas-cta atlas-cta-outline'
+                          : 'atlas-cta atlas-cta-outline'
                       )}
                     >
                       {isActive ? (
@@ -267,13 +223,13 @@ export default function SimulationLearningGuide({
 
       {/* Four-Part Scientific Learning Experience */}
       <section aria-label="Simulation learning guide" className="space-y-4">
-        <div className="flex flex-wrap items-end justify-between gap-3 px-1">
+        <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="abyss-eyebrow flex items-center gap-2">
+            <p className="atlas-kicker flex items-center gap-2 !text-[#8ad6e2]">
               <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
               Scientific Learning Guide
             </p>
-            <h2 className="mt-2 font-display text-[clamp(1.25rem,2vw,1.6rem)] leading-[1.1] font-semibold text-[#f1e9d8]">
+            <h2 className="mt-2 font-display text-[clamp(1.4rem,2vw,1.75rem)] leading-[1.1] font-normal text-[#f1e9d8]">
               Reading the Instrument
             </h2>
           </div>
@@ -283,39 +239,16 @@ export default function SimulationLearningGuide({
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-px bg-[#f1e9d8]/10 md:grid-cols-2">
           {learningCards.map((card) => {
             const Icon = card.icon;
             return (
-              <div
-                key={card.key}
-                className="abyss-card relative overflow-hidden rounded-[4px] p-5 sm:p-6"
-              >
-                <div
-                  aria-hidden="true"
-                  className={cn(
-                    'pointer-events-none absolute -top-16 -right-12 h-40 w-40 rounded-full blur-[60px]',
-                    card.glow
-                  )}
-                />
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    'absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-current to-transparent opacity-40',
-                    card.accentText
-                  )}
-                />
-                <div className="relative flex items-center gap-2.5 text-sm font-semibold text-[#f1e9d8]">
-                  <span
-                    className={cn(
-                      'flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px]',
-                      card.accentBg,
-                      card.accentText
-                    )}
-                  >
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <h3 className="font-display text-base tracking-[-0.01em]">{card.title}</h3>
+              <div key={card.key} className="bg-[#0d1318] p-5 sm:p-6">
+                <div className="flex items-center gap-2.5">
+                  <Icon className="h-4 w-4 shrink-0 text-[#e3a64b]" aria-hidden="true" />
+                  <h3 className="font-display text-lg font-normal tracking-[-0.01em] text-[#f1e9d8]">
+                    {card.title}
+                  </h3>
                 </div>
                 {card.content}
               </div>
@@ -325,34 +258,30 @@ export default function SimulationLearningGuide({
       </section>
 
       {/* Explicit Model Assumptions & Scientific Boundaries */}
-      <div className="relative overflow-hidden rounded-[4px] border border-[#e3a64b]/25 bg-[#11171e]/80 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_18px_44px_-26px_rgba(5,_8,_11,0.92)] sm:p-6">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-20 -right-16 h-48 w-48 rounded-full bg-[#e3a64b]/10 blur-[70px]"
-        />
-        <div className="relative flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#f1e9d8]">
-            <span className="flex h-8 w-8 items-center justify-center rounded-[4px] bg-[#e3a64b]/12 text-[#e3a64b]">
-              <AlertCircle className="h-4 w-4" aria-hidden="true" />
-            </span>
-            <span>Model Assumptions &amp; Scientific Scope</span>
+      <section
+        aria-label="Model assumptions and scientific scope"
+        className="atlas-panel border-l-2 border-l-[#e3a64b] p-5 sm:p-6"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <AlertCircle className="h-4 w-4 text-[#e3a64b]" aria-hidden="true" />
+            <h2 className="text-sm font-medium text-[#f1e9d8]">
+              Model Assumptions &amp; Scientific Scope
+            </h2>
           </div>
-          <span className="abyss-pill rounded-full px-2.5 py-1 font-mono text-[10px] text-[#e3a64b]">
+          <span className="font-mono text-[11px] text-[#e3a64b]">
             {assumptions.length} explicit limits
           </span>
         </div>
-        <ul className="relative mt-3 grid grid-cols-1 gap-x-6 gap-y-2 text-xs leading-relaxed text-[#96a1aa] md:grid-cols-2">
+        <ul className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2 text-xs leading-relaxed text-[#96a1aa] md:grid-cols-2">
           {assumptions.map((note) => (
             <li key={note} className="flex items-start gap-2">
-              <span
-                aria-hidden="true"
-                className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#e3a64b]/80"
-              />
+              <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 bg-[#e3a64b]" />
               <span>{note}</span>
             </li>
           ))}
         </ul>
-      </div>
+      </section>
     </div>
   );
 }

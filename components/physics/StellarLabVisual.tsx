@@ -152,13 +152,13 @@ export default function StellarLabVisual({ params, metrics }: StellarLabVisualPr
           />
           {/* Planet orbital position marker */}
           <div
-            className="absolute top-1 bottom-1 w-1 rounded-full bg-[#f1e9d8] shadow"
+            className="absolute top-1 bottom-1 w-1 rounded-\[2px\] bg-[#f1e9d8]"
             style={{ left: `calc(${planetPct}% - 2px)` }}
             title={`Test planet at ${params.planetDistanceAu.toFixed(3)} AU`}
           />
         </div>
 
-        <div className="mt-2 flex justify-between font-mono text-[10px] text-[#96a1aa] tabular-nums">
+        <div className="mt-2 flex justify-between font-mono text-[11px] text-[#96a1aa] tabular-nums">
           <span>0.01 AU</span>
           <span>0.1 AU</span>
           <span>1.0 AU</span>

@@ -31,13 +31,11 @@ const BlackHoleScene = dynamic(() => import('@/components/journeys/JourneyBlackH
       <div aria-hidden="true" className="absolute inset-0 bg-[#070b0f]/55" />
       <div
         aria-hidden="true"
-        className="abyss-grid-lines absolute inset-0 opacity-30"
+        className="pointer-events-none absolute inset-0"
       />
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-2.5">
-        <span className="flex h-11 w-11 items-center justify-center rounded-[6px] border border-[#62c7d6]/25 bg-[#0e141a]/70 text-[#62c7d6] backdrop-blur-md">
-          <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
-        </span>
-        <span className="font-mono text-[10px] tracking-[0.18em] text-[#96a1aa] uppercase">
+        <Loader2 className="h-5 w-5 animate-spin text-[#8ad6e2]" aria-hidden="true" />
+        <span className="atlas-kicker bg-[#070b0f]/85 px-2 py-1">
           Resolving event-horizon scene…
         </span>
       </div>
@@ -73,7 +71,7 @@ class SceneErrorBoundary extends React.Component<
           />
           <p
             role="status"
-            className="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-[#e3a64b]/35 bg-[#070b0f]/75 px-3 py-1.5 font-mono text-[10px] text-[#e3a64b] backdrop-blur-md"
+            className="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-[2px] border border-[#e3a64b]/40 bg-[#070b0f]/90 px-3 py-1.5 font-mono text-[11px] text-[#e3a64b]"
           >
             <ImageOff className="h-3 w-3" aria-hidden="true" />
             Cinematic scene unavailable · showing observatory cover
@@ -197,9 +195,9 @@ export default function JourneyStageVisual({
   );
 
   return (
-    <div className="abyss-glass-flat overflow-hidden rounded-[4px]">
+    <div className="overflow-hidden rounded-[4px] border border-[#f1e9d8]/12 bg-[#0b1015]">
       {/* Cinematic Scene Hero (continuous black-hole backdrop / cover fallback) */}
-      <div className="relative h-[320px] w-full overflow-hidden bg-[#070b0f] sm:h-[400px] lg:h-[480px]">
+      <div className="relative h-[360px] w-full overflow-hidden bg-[#070b0f] sm:h-[440px] lg:h-[520px]">
         {isBlackHoleStage ? (
           <SceneErrorBoundary fallbackSrc={coverImage} fallbackAlt={journey.imageAlt}>
             <BlackHoleScene
@@ -227,7 +225,7 @@ export default function JourneyStageVisual({
             />
             <div
               aria-hidden="true"
-              className="abyss-grid-lines absolute inset-0 opacity-25"
+              className="pointer-events-none absolute inset-0"
             />
           </>
         )}
@@ -246,14 +244,11 @@ export default function JourneyStageVisual({
         {/* Scene HUD Overlay */}
         <div className="pointer-events-none absolute inset-0 flex flex-col justify-between p-4 sm:p-6">
           <div className="relative flex flex-wrap items-start justify-between gap-2">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-[#070b0f]/65 px-3 py-1.5 font-mono text-[10px] tracking-[0.14em] text-[#8ad6e2] uppercase backdrop-blur-md">
+            <span className="inline-flex items-center gap-2 rounded-[2px] border border-[#f1e9d8]/15 bg-[#070b0f]/90 px-3 py-1.5 font-mono text-[11px] tracking-[0.12em] text-[#8ad6e2] uppercase">
               <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
-                {!isPaused && !reducedMotion && (
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#62c7d6] opacity-60" />
-                )}
                 <span
                   className={cn(
-                    'relative inline-flex h-1.5 w-1.5 rounded-full',
+                    'relative inline-flex h-1.5 w-1.5',
                     isPaused ? 'bg-[#e3a64b]' : 'bg-[#62c7d6]'
                   )}
                 />
@@ -274,30 +269,30 @@ export default function JourneyStageVisual({
               </span>
             </span>
 
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e3a64b]/25 bg-[#070b0f]/65 px-3 py-1.5 font-mono text-[10px] text-[#e3a64b] backdrop-blur-md">
+            <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#e3a64b]/35 bg-[#070b0f]/90 px-3 py-1.5 font-mono text-[11px] text-[#e3a64b]">
               <Eye className="h-3 w-3" aria-hidden="true" />
               {stage.representationBasis}
             </span>
           </div>
 
           <div className="relative flex items-end justify-between gap-4">
-            <div className="max-w-2xl">
-              <p className="font-mono text-[10px] tracking-[0.18em] text-[#62c7d6] uppercase sm:text-[11px]">
+            <div className="max-w-2xl rounded-[2px] border border-[#f1e9d8]/10 bg-[#070b0f]/85 px-4 py-3.5 sm:px-5 sm:py-4">
+              <p className="font-mono text-[11px] tracking-[0.14em] text-[#8ad6e2] uppercase">
                 Stage {stage.chapterNumber} · {stage.coordinateLabel}
               </p>
-              <p className="mt-1.5 font-display text-[clamp(1.65rem,3.4vw,2.6rem)] leading-[1.04] font-bold tracking-[-0.025em] text-[#f1e9d8] [text-shadow:0_2px_24px_rgba(5,_8,_11,0.9)]">
+              <p className="mt-1.5 font-display text-[clamp(1.85rem,3.6vw,2.85rem)] leading-[1.02] font-normal tracking-[-0.025em] text-[#f1e9d8]">
                 {stage.title}
               </p>
-              <p className="mt-2 inline-flex items-center gap-2 font-mono text-[11px] text-[#c9c6b8] [text-shadow:0_1px_12px_rgba(5,_8,_11,0.9)]">
+              <p className="mt-2 inline-flex items-center gap-2 font-mono text-[11px] text-[#c9c6b8]">
                 {stage.distanceFromEarth}
               </p>
             </div>
 
             <div
               aria-hidden="true"
-              className="hidden shrink-0 flex-col items-end gap-1.5 sm:flex"
+              className="hidden shrink-0 flex-col items-end gap-1.5 rounded-[2px] border border-[#f1e9d8]/10 bg-[#070b0f]/85 px-3 py-2.5 sm:flex"
             >
-              <span className="font-mono text-[9px] tracking-[0.18em] text-[#96a1aa] uppercase">
+              <span className="font-mono text-[11px] tracking-[0.12em] text-[#96a1aa] uppercase">
                 Scene Sequence
               </span>
               <span className="flex items-center gap-1">
@@ -305,9 +300,9 @@ export default function JourneyStageVisual({
                   <span
                     key={idx}
                     className={cn(
-                      'h-1 rounded-full transition-all duration-500',
+                      'h-1 rounded-[1px] transition-all duration-500',
                       idx === stageIndex
-                        ? 'w-6 bg-[#62c7d6] shadow-[0_0_10px_rgba(98,_199,_214,0.75)]'
+                        ? 'w-6 bg-[#62c7d6]'
                         : idx < stageIndex
                           ? 'w-3 bg-[#e3a64b]/70'
                           : 'w-3 bg-white/15'
@@ -315,7 +310,7 @@ export default function JourneyStageVisual({
                   />
                 ))}
               </span>
-              <span className="font-mono text-[9px] tabular-nums text-[#96a1aa]/80">
+              <span className="font-mono text-[11px] tabular-nums text-[#96a1aa]">
                 {String(stageIndex + 1).padStart(2, '0')} /{' '}
                 {String(journey.chapters.length).padStart(2, '0')}
               </span>
@@ -326,12 +321,12 @@ export default function JourneyStageVisual({
 
       {/* Interactive Deterministic Diagram Header */}
       {hasInteractiveVisual && (
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#96a1aa]/12 bg-[#0f151b]/75 px-4 py-2.5 sm:px-6">
-          <p className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-[#e3a64b] uppercase">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#f1e9d8]/10 bg-[#0f151b] px-4 py-2.5 sm:px-6">
+          <p className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] text-[#e3a64b] uppercase">
             <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
             Interactive Demonstration · Deterministic Model
           </p>
-          <span className="font-mono text-[10px] text-[#96a1aa]/85">
+          <span className="font-mono text-[11px] text-[#96a1aa]">
             Adjust the control · readouts update live
           </span>
         </div>
@@ -346,7 +341,7 @@ export default function JourneyStageVisual({
                 viewBox="0 0 460 220"
                 role="img"
                 aria-label="Interactive approach schematic showing spacecraft distance from a supermassive black hole"
-                className="h-auto w-full rounded-[4px] border border-[#96a1aa]/12 bg-[#080c11]"
+                className="h-auto w-full rounded-[2px] border border-[#f1e9d8]/10 bg-[#080c11]"
               >
                 <defs>
                   <radialGradient id="bhApproachHalo" cx="50%" cy="50%" r="50%">
@@ -428,11 +423,11 @@ export default function JourneyStageVisual({
 
             <div className="space-y-4 lg:col-span-5">
               <div>
-                <div className="flex items-center justify-between text-xs">
-                  <label htmlFor="stage1-approach-slider" className="font-medium text-[#f1e9d8]">
+                <div className="flex items-center justify-between gap-3">
+                  <label htmlFor="stage1-approach-slider" className="text-xs font-medium text-[#f1e9d8]">
                     Spacecraft Orbital Distance
                   </label>
-                  <span className="font-mono text-[#62c7d6] tabular-nums">
+                  <span className="shrink-0 font-mono text-[11px] text-[#8ad6e2] tabular-nums">
                     {approachRs.toFixed(1)} R_s
                   </span>
                 </div>
@@ -445,21 +440,21 @@ export default function JourneyStageVisual({
                   onChange={(e) => setApproachRs(Number(e.target.value))}
                   className="mt-2 w-full accent-[#e3a64b]"
                 />
-                <div className="mt-0.5 flex justify-between font-mono text-[10px] text-[#96a1aa]">
+                <div className="mt-0.5 flex justify-between font-mono text-[11px] text-[#96a1aa]">
                   <span>3.2 R_s (near ISCO)</span>
                   <span>100 R_s (calm exterior)</span>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
-                <div className="abyss-neumo-inset rounded-[4px] p-3">
-                  <p className="text-[11px] text-[#96a1aa]">Escape Velocity</p>
-                  <p className="mt-1 font-mono text-base font-semibold text-[#62c7d6] tabular-nums">
+                <div className="rounded-[2px] border border-[#f1e9d8]/10 bg-[#070b0f] p-3">
+                  <p className="atlas-kicker">Escape Velocity</p>
+                  <p className="mt-1 font-mono text-base font-semibold text-[#8ad6e2] tabular-nums">
                     {(escapeSpeedFracC * 100).toFixed(1)}% c
                   </p>
                 </div>
-                <div className="abyss-neumo-inset rounded-[4px] p-3">
-                  <p className="text-[11px] text-[#96a1aa]">Clock Rate (dτ/dt)</p>
+                <div className="rounded-[2px] border border-[#f1e9d8]/10 bg-[#070b0f] p-3">
+                  <p className="atlas-kicker">Clock Rate (dτ/dt)</p>
                   <p className="mt-1 font-mono text-base font-semibold text-[#f1e9d8] tabular-nums">
                     {approachRelMetrics.timeDilationFactor.toFixed(3)}×
                   </p>
@@ -484,7 +479,7 @@ export default function JourneyStageVisual({
                 viewBox="0 0 460 220"
                 role="img"
                 aria-label="Interactive light-bending visualizer around a black hole photon sphere"
-                className="h-auto w-full rounded-[4px] border border-[#96a1aa]/12 bg-[#080c11]"
+                className="h-auto w-full rounded-[2px] border border-[#f1e9d8]/10 bg-[#080c11]"
               >
                 {/* Critical capture & photon sphere rings */}
                 <circle
@@ -558,11 +553,11 @@ export default function JourneyStageVisual({
 
             <div className="space-y-4 lg:col-span-5">
               <div>
-                <div className="flex items-center justify-between text-xs">
-                  <label htmlFor="stage2-impact-slider" className="font-medium text-[#f1e9d8]">
+                <div className="flex items-center justify-between gap-3">
+                  <label htmlFor="stage2-impact-slider" className="text-xs font-medium text-[#f1e9d8]">
                     Light-Ray Impact Parameter (b)
                   </label>
-                  <span className="font-mono text-[#62c7d6] tabular-nums">
+                  <span className="shrink-0 font-mono text-[11px] text-[#8ad6e2] tabular-nums">
                     {impactParamRs.toFixed(2)} R_s
                   </span>
                 </div>
@@ -575,7 +570,7 @@ export default function JourneyStageVisual({
                   onChange={(e) => setImpactParamRs(Number(e.target.value))}
                   className="mt-2 w-full accent-[#e3a64b]"
                 />
-                <div className="mt-0.5 flex justify-between font-mono text-[10px] text-[#96a1aa]">
+                <div className="mt-0.5 flex justify-between gap-2 font-mono text-[11px] text-[#96a1aa]">
                   <span>1.8 R_s (captured)</span>
                   <span>2.60 R_s (shadow edge)</span>
                   <span>7.5 R_s</span>
@@ -584,13 +579,13 @@ export default function JourneyStageVisual({
 
               <div
                 className={cn(
-                  'rounded-[3px] border p-3.5 text-xs leading-relaxed',
+                  'rounded-[2px] border p-3.5 text-xs leading-relaxed',
                   isPhotonCaptured
-                    ? 'border-rose-400/40 bg-rose-500/10 text-rose-100'
-                    : 'border-[#62c7d6]/35 bg-[#62c7d6]/10 text-[#f1e9d8]'
+                    ? 'border-rose-400/40 bg-rose-500/[0.08] text-rose-100'
+                    : 'border-[#62c7d6]/35 bg-[#62c7d6]/[0.06] text-[#f1e9d8]'
                 )}
               >
-                <p className="font-mono font-semibold">
+                <p className="font-mono text-[11px] font-semibold">
                   {isPhotonCaptured
                     ? 'Outcome: Photon Captured by Black Hole'
                     : 'Outcome: Deflected & Escapes to Distant Telescope'}
@@ -630,7 +625,7 @@ export default function JourneyStageVisual({
                 return (
                   <div
                     key={clock.label}
-                    className="abyss-neumo-inset flex flex-col items-center rounded-[6px] p-4 text-center"
+                    className="flex flex-col items-center rounded-[2px] border border-[#f1e9d8]/10 bg-[#070b0f] p-4 text-center"
                   >
                     <svg
                       viewBox="0 0 120 120"
@@ -673,7 +668,7 @@ export default function JourneyStageVisual({
                       />
                       <circle cx="60" cy="60" r="3.5" fill={clock.accent} />
                     </svg>
-                    <p className="mt-2 text-xs font-semibold text-[#f1e9d8]">
+                    <p className="mt-2 text-xs font-medium text-[#f1e9d8]">
                       {clock.label}
                     </p>
                     <p className="mt-0.5 font-mono text-[11px] text-[#96a1aa] tabular-nums">
@@ -686,11 +681,11 @@ export default function JourneyStageVisual({
 
             <div className="space-y-4 lg:col-span-5">
               <div>
-                <div className="flex items-center justify-between text-xs">
-                  <label htmlFor="stage3-dilation-slider" className="font-medium text-[#f1e9d8]">
+                <div className="flex items-center justify-between gap-3">
+                  <label htmlFor="stage3-dilation-slider" className="text-xs font-medium text-[#f1e9d8]">
                     Hovering Probe Altitude
                   </label>
-                  <span className="font-mono text-[#e3a64b] tabular-nums">
+                  <span className="shrink-0 font-mono text-[11px] text-[#e3a64b] tabular-nums">
                     {dilationRs.toFixed(2)} R_s
                   </span>
                 </div>
@@ -703,14 +698,14 @@ export default function JourneyStageVisual({
                   onChange={(e) => setDilationRs(Number(e.target.value))}
                   className="mt-2 w-full accent-[#e3a64b]"
                 />
-                <div className="mt-0.5 flex justify-between font-mono text-[10px] text-[#96a1aa]">
+                <div className="mt-0.5 flex justify-between font-mono text-[11px] text-[#96a1aa]">
                   <span>1.05 R_s (extreme)</span>
                   <span>20.0 R_s (mild)</span>
                 </div>
               </div>
 
-              <div className="abyss-neumo-inset rounded-[4px] p-3.5 text-xs leading-relaxed">
-                <p className="font-mono text-[#62c7d6] tabular-nums">
+              <div className="rounded-[2px] border border-[#f1e9d8]/10 bg-[#070b0f] p-3.5 text-xs leading-relaxed">
+                <p className="font-mono text-[11px] text-[#8ad6e2] tabular-nums">
                   1.00 hr distant = {(dilationMetrics.timeDilationFactor * 60).toFixed(1)} min on probe
                 </p>
                 <p className="mt-1.5 text-[#96a1aa]">
@@ -734,7 +729,7 @@ export default function JourneyStageVisual({
                 viewBox="0 0 460 220"
                 role="img"
                 aria-label="Spacetime light-cone diagram illustrating why no future path escapes inside the event horizon"
-                className="h-auto w-full rounded-[4px] border border-[#96a1aa]/12 bg-[#080c11]"
+                className="h-auto w-full rounded-[2px] border border-[#f1e9d8]/10 bg-[#080c11]"
               >
                 {/* Interior horizon shaded region */}
                 <rect x="20" y="16" width="150" height="170" fill="rgba(251,113,133,0.08)" />
@@ -804,14 +799,14 @@ export default function JourneyStageVisual({
 
             <div className="space-y-4 lg:col-span-5">
               <div>
-                <div className="flex items-center justify-between text-xs">
-                  <label htmlFor="stage4-cone-slider" className="font-medium text-[#f1e9d8]">
+                <div className="flex items-center justify-between gap-3">
+                  <label htmlFor="stage4-cone-slider" className="text-xs font-medium text-[#f1e9d8]">
                     Probe Radial Position (r)
                   </label>
                   <span
                     className={cn(
-                      'font-mono tabular-nums',
-                      insideHorizon ? 'text-rose-300' : 'text-[#62c7d6]'
+                      'shrink-0 font-mono text-[11px] tabular-nums',
+                      insideHorizon ? 'text-rose-300' : 'text-[#8ad6e2]'
                     )}
                   >
                     {coneRs.toFixed(2)} R_s
@@ -826,7 +821,7 @@ export default function JourneyStageVisual({
                   onChange={(e) => setConeRs(Number(e.target.value))}
                   className="mt-2 w-full accent-[#e3a64b]"
                 />
-                <div className="mt-0.5 flex justify-between font-mono text-[10px] text-[#96a1aa]">
+                <div className="mt-0.5 flex justify-between gap-2 font-mono text-[11px] text-[#96a1aa]">
                   <span>0.65 R_s (inside)</span>
                   <span>1.00 R_s (horizon)</span>
                   <span>4.00 R_s</span>
@@ -835,13 +830,13 @@ export default function JourneyStageVisual({
 
               <div
                 className={cn(
-                  'rounded-[3px] border p-3.5 text-xs leading-relaxed',
+                  'rounded-[2px] border p-3.5 text-xs leading-relaxed',
                   insideHorizon
-                    ? 'border-rose-400/40 bg-rose-500/10 text-rose-100'
-                    : 'border-[#62c7d6]/35 bg-[#62c7d6]/10 text-[#f1e9d8]'
+                    ? 'border-rose-400/40 bg-rose-500/[0.08] text-rose-100'
+                    : 'border-[#62c7d6]/35 bg-[#62c7d6]/[0.06] text-[#f1e9d8]'
                 )}
               >
-                <p className="font-mono font-semibold">
+                <p className="font-mono text-[11px] font-semibold">
                   {insideHorizon
                     ? 'Inside the Event Horizon: All Future Paths Point Inward'
                     : 'Outside the Horizon: Outward Light Can Still Escape'}
@@ -863,16 +858,16 @@ export default function JourneyStageVisual({
             <div
               role="group"
               aria-label="Choose observer perspective"
-              className="abyss-neumo-inset inline-flex flex-wrap gap-1 rounded-[4px] p-1"
+              className="inline-flex flex-wrap gap-1 rounded-[2px] border border-[#f1e9d8]/12 bg-[#070b0f] p-1"
             >
               <button
                 type="button"
                 aria-pressed={perspective === 'distant'}
                 onClick={() => setPerspective('distant')}
                 className={cn(
-                  'rounded-[3px] px-3 py-1.5 text-xs font-medium transition-all whitespace-nowrap',
+                  'rounded-[2px] px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap',
                   perspective === 'distant'
-                    ? 'abyss-liquid text-[#f1e9d8]'
+                    ? 'bg-[#e3a64b] text-[#0b0f13]'
                     : 'text-[#96a1aa] hover:text-[#f1e9d8]'
                 )}
               >
@@ -883,9 +878,9 @@ export default function JourneyStageVisual({
                 aria-pressed={perspective === 'infalling'}
                 onClick={() => setPerspective('infalling')}
                 className={cn(
-                  'rounded-[3px] px-3 py-1.5 text-xs font-medium transition-all whitespace-nowrap',
+                  'rounded-[2px] px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap',
                   perspective === 'infalling'
-                    ? 'abyss-liquid text-[#f1e9d8]'
+                    ? 'bg-[#e3a64b] text-[#0b0f13]'
                     : 'text-[#96a1aa] hover:text-[#f1e9d8]'
                 )}
               >
@@ -896,7 +891,7 @@ export default function JourneyStageVisual({
             <div
               role="group"
               aria-label="Mass scale selector"
-              className="inline-flex items-center gap-1.5 text-xs"
+              className="inline-flex flex-wrap items-center gap-1.5 text-xs"
             >
               <span className="text-[#96a1aa]">Mass scale:</span>
               <button
@@ -904,10 +899,10 @@ export default function JourneyStageVisual({
                 aria-pressed={massPreset === 'stellar'}
                 onClick={() => setMassPreset('stellar')}
                 className={cn(
-                  'rounded-[3px] border px-2.5 py-1 font-mono text-[11px] transition-all',
+                  'rounded-[2px] border px-2.5 py-1 font-mono text-[11px] transition-colors',
                   massPreset === 'stellar'
-                    ? 'border-[#62c7d6]/60 bg-[#62c7d6]/15 text-[#62c7d6]'
-                    : 'border-[#96a1aa]/20 text-[#96a1aa] hover:text-[#f1e9d8]'
+                    ? 'border-[#62c7d6]/60 bg-[#62c7d6]/10 text-[#8ad6e2]'
+                    : 'border-[#f1e9d8]/14 text-[#96a1aa] hover:text-[#f1e9d8]'
                 )}
               >
                 10 M☉ Stellar
@@ -917,10 +912,10 @@ export default function JourneyStageVisual({
                 aria-pressed={massPreset === 'supermassive'}
                 onClick={() => setMassPreset('supermassive')}
                 className={cn(
-                  'rounded-[3px] border px-2.5 py-1 font-mono text-[11px] transition-all',
+                  'rounded-[2px] border px-2.5 py-1 font-mono text-[11px] transition-colors',
                   massPreset === 'supermassive'
-                    ? 'border-[#62c7d6]/60 bg-[#62c7d6]/15 text-[#62c7d6]'
-                    : 'border-[#96a1aa]/20 text-[#96a1aa] hover:text-[#f1e9d8]'
+                    ? 'border-[#62c7d6]/60 bg-[#62c7d6]/10 text-[#8ad6e2]'
+                    : 'border-[#f1e9d8]/14 text-[#96a1aa] hover:text-[#f1e9d8]'
                 )}
               >
                 6.5B M☉ (M87*)
@@ -929,15 +924,15 @@ export default function JourneyStageVisual({
           </div>
 
           <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
-            <div className="abyss-neumo-inset rounded-[4px] p-4">
-              <p className="font-mono text-[11px] text-[#62c7d6]">What Is Observed</p>
+            <div className="rounded-[2px] border border-[#f1e9d8]/10 bg-[#070b0f] p-4">
+              <p className="font-mono text-[11px] text-[#8ad6e2]">What Is Observed</p>
               <p className="mt-1.5 text-xs leading-relaxed text-[#f1e9d8]">
                 {perspective === 'distant'
                   ? 'The infalling probe appears to decelerate, redden into infrared and radio wavelengths, and dim exponentially just outside r = R_s—never visibly crossing.'
                   : 'The probe’s onboard clock ticks completely normally. It crosses r = R_s smoothly in finite proper time with no physical wall or pause at the boundary.'}
               </p>
             </div>
-            <div className="abyss-neumo-inset rounded-[4px] p-4">
+            <div className="rounded-[2px] border border-[#f1e9d8]/10 bg-[#070b0f] p-4">
               <p className="font-mono text-[11px] text-[#e3a64b]">Horizon Scale (R_s)</p>
               <p className="mt-1.5 font-mono text-lg font-semibold text-[#f1e9d8] tabular-nums">
                 {massPreset === 'stellar'
@@ -950,7 +945,7 @@ export default function JourneyStageVisual({
                   : 'Wider than Pluto’s entire Solar System orbit'}
               </p>
             </div>
-            <div className="abyss-neumo-inset rounded-[4px] p-4">
+            <div className="rounded-[2px] border border-[#f1e9d8]/10 bg-[#070b0f] p-4">
               <p className="font-mono text-[11px] text-[#e3a64b]">Tidal Gradient at Horizon</p>
               <p className="mt-1.5 font-mono text-lg font-semibold text-[#f1e9d8] tabular-nums">
                 {(stage5Metrics.tidalAcceleration2mMS2 / 2).toExponential(1)} s⁻²
@@ -966,8 +961,8 @@ export default function JourneyStageVisual({
       )}
 
       {/* Honest Representation Disclosure Footer */}
-      <div className="flex items-start gap-2 border-t border-[#96a1aa]/12 bg-[#0e141a]/85 px-4 py-3 text-[11px] leading-relaxed text-[#96a1aa] sm:px-6">
-        <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#62c7d6]" aria-hidden="true" />
+      <div className="flex items-start gap-2 border-t border-[#f1e9d8]/10 bg-[#0e141a] px-4 py-3 text-[11px] leading-relaxed text-[#96a1aa] sm:px-6">
+        <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#8ad6e2]" aria-hidden="true" />
         <span>
           <strong className="font-medium text-[#f1e9d8]/90">
             Visual Note ({stage.representationBasis}):

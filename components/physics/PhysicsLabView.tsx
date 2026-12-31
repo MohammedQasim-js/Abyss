@@ -20,7 +20,7 @@ import {
 } from 'lucide-react';
 import SimulationLearningGuide from '@/components/physics/SimulationLearningGuide';
 import { cn } from '@/lib/utils';
-import { GlassTooltip, Range, FloatingToolbar } from '@/components/ui';
+import { GlassTooltip, Range } from '@/components/ui';
 
 function SimulationStageSkeleton({ label }: { label: string }) {
   return (
@@ -28,27 +28,15 @@ function SimulationStageSkeleton({ label }: { label: string }) {
       role="status"
       aria-live="polite"
       aria-label={label}
-      className="abyss-glass-flat relative flex min-h-[380px] w-full flex-col items-center justify-center gap-4 overflow-hidden rounded-[4px] p-6 text-center"
+      className="relative flex min-h-[380px] w-full flex-col items-center justify-center gap-4 bg-[#070b0f] p-6 text-center"
     >
-      <div
-        aria-hidden="true"
-        className="abyss-grid-lines pointer-events-none absolute inset-0 opacity-50"
-      />
-      <span className="relative flex h-14 w-14 items-center justify-center rounded-[6px] border border-[#62c7d6]/25 bg-[#62c7d6]/10 text-[#62c7d6] shadow-[0_0_36px_-8px_rgba(98,_199,_214,0.55)]">
-        <RefreshCw className="h-5 w-5 animate-spin" aria-hidden="true" />
-      </span>
-      <div className="relative space-y-1.5">
-        <p className="font-mono text-xs tracking-[0.06em] text-[#f1e9d8]">{label}</p>
-        <p className="font-mono text-[10px] tracking-[0.18em] text-[#96a1aa] uppercase">
-          Compiling deterministic solver
-        </p>
+      <RefreshCw className="h-5 w-5 animate-spin text-[#8ad6e2]" aria-hidden="true" />
+      <div className="space-y-1.5">
+        <p className="font-mono text-xs text-[#f1e9d8]">{label}</p>
+        <p className="atlas-kicker">Compiling deterministic solver</p>
       </div>
-      <div className="relative flex w-full max-w-[260px] flex-col gap-2" aria-hidden="true">
-        <div className="h-1.5 w-full animate-pulse overflow-hidden rounded-full bg-[#62c7d6]/10">
-          <div className="h-full w-2/3 animate-pulse rounded-full bg-gradient-to-r from-[#e3a64b]/70 via-[#e3a64b]/60 to-[#62c7d6]/70" />
-        </div>
-        <div className="h-1.5 w-4/5 animate-pulse rounded-full bg-[#96a1aa]/10" />
-        <div className="h-1.5 w-3/5 animate-pulse rounded-full bg-[#96a1aa]/10" />
+      <div className="atlas-progress w-56" aria-hidden="true">
+        <span className="w-1/2 animate-pulse" />
       </div>
     </div>
   );
@@ -333,35 +321,35 @@ function ControlSlider({
   children: React.ReactNode;
 }) {
   return (
-    <div className="abyss-neumo-inset rounded-[6px] px-3.5 py-3 transition-shadow duration-300 focus-within:shadow-[inset_0_2px_6px_rgba(5,_8,_11,0.5),0_0_0_1px_rgba(98,_199,_214,0.22)]">
-      <div className="flex items-center justify-between gap-3 text-xs">
+    <div className="atlas-panel-soft px-3.5 py-3 transition-colors focus-within:border-[#62c7d6]/50">
+      <div className="flex items-center justify-between gap-3">
         <GlassTooltip
           content={tooltip}
           side="top"
-          className="w-[220px] max-w-[calc(100vw-1.5rem)] text-left leading-relaxed whitespace-normal"
+          className="w-[240px] max-w-[calc(100vw-1.5rem)] text-left leading-relaxed whitespace-normal"
         >
           <span className="inline-flex items-center gap-1.5">
-            <label htmlFor={id} className="cursor-help text-[#f1e9d8]">
+            <label htmlFor={id} className="cursor-help text-xs text-[#f1e9d8]">
               {label}
             </label>
             <button
               type="button"
               aria-label={`Explain ${label}`}
-              className="inline-flex h-4 w-4 items-center justify-center rounded-full text-[#96a1aa]/70 transition-colors hover:text-[#62c7d6] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#62c7d6]"
+              className="inline-flex h-5 w-5 items-center justify-center rounded-[2px] text-[#96a1aa] transition-colors hover:text-[#8ad6e2] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#62c7d6]"
             >
-              <Info className="h-3 w-3" aria-hidden="true" />
+              <Info className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           </span>
         </GlassTooltip>
-        <span className="shrink-0 font-mono text-[#62c7d6] tabular-nums">
+        <span className="shrink-0 font-mono text-[11px] text-[#8ad6e2] tabular-nums">
           <AnimatedValue valueKey={valueKey}>{valueLabel}</AnimatedValue>
         </span>
       </div>
       {children}
       {(minLabel !== undefined || midLabel !== undefined || maxLabel !== undefined) && (
-        <div className="mt-0.5 flex flex-wrap justify-between gap-x-2 font-mono text-[10px] text-[#96a1aa]/75">
+        <div className="mt-0.5 flex flex-wrap justify-between gap-x-2 font-mono text-[11px] text-[#96a1aa]">
           <span>{minLabel}</span>
-          {midLabel !== undefined && <span className="text-[#96a1aa]/85">{midLabel}</span>}
+          {midLabel !== undefined && <span>{midLabel}</span>}
           <span>{maxLabel}</span>
         </div>
       )}
@@ -395,21 +383,15 @@ function MetricCard({
   return (
     <div
       className={cn(
-        'abyss-card group relative overflow-hidden rounded-[4px] p-4 transition-colors duration-300 hover:border-[#62c7d6]/25',
+        'atlas-panel-soft group min-w-0 px-4 py-3.5 transition-colors duration-200 hover:border-[#f1e9d8]/20',
         className
       )}
     >
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#62c7d6]/45 to-transparent opacity-60"
-      />
-      <p className="font-mono text-[10px] leading-snug tracking-[0.08em] text-[#96a1aa] uppercase">
-        {label}
-      </p>
+      <p className="atlas-kicker leading-snug">{label}</p>
       <p
         className={cn(
           'mt-1.5 tabular-nums',
-          mono ? 'font-mono text-xl font-semibold' : 'font-display text-base font-semibold',
+          mono ? 'font-mono text-xl font-semibold' : 'font-display text-lg font-normal',
           accent
         )}
       >
@@ -445,13 +427,11 @@ class StageErrorBoundary extends React.Component<
       return (
         <div
           role="alert"
-          className="flex min-h-[340px] w-full flex-col items-center justify-center gap-3 rounded-[4px] border border-rose-400/25 bg-[#0e141a]/80 p-6 text-center"
+          className="flex min-h-[340px] w-full flex-col items-center justify-center gap-3 border border-rose-400/30 bg-[#0d1318] p-6 text-center"
         >
-          <span className="flex h-12 w-12 items-center justify-center rounded-[6px] bg-rose-500/12 text-rose-300">
-            <AlertTriangle className="h-5 w-5" aria-hidden="true" />
-          </span>
+          <AlertTriangle className="h-5 w-5 text-rose-300" aria-hidden="true" />
           <div className="space-y-1">
-            <p className="font-display text-base font-semibold text-[#f1e9d8]">
+            <p className="font-display text-lg font-normal text-[#f1e9d8]">
               {this.props.labTitle} visualization could not load
             </p>
             <p className="max-w-md text-xs leading-relaxed text-[#96a1aa]">
@@ -462,9 +442,9 @@ class StageErrorBoundary extends React.Component<
           <button
             type="button"
             onClick={() => this.setState({ hasError: false })}
-            className="abyss-neumo abyss-neumo-hover inline-flex h-10 items-center gap-2 rounded-[4px] px-4 text-xs font-medium text-[#f1e9d8]"
+            className="atlas-cta atlas-cta-outline min-h-10 !text-xs"
           >
-            <RefreshCw className="h-3.5 w-3.5 text-[#62c7d6]" aria-hidden="true" />
+            <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Retry Visualization</span>
           </button>
         </div>
@@ -836,89 +816,75 @@ export default function PhysicsLabView({
   return (
     <section
       aria-label={`${activeModuleMeta.title} Simulation Workspace`}
-      className="abyss-stage-host relative isolate mx-auto max-w-[1360px] space-y-6 px-4 py-6 sm:px-6 lg:space-y-7 lg:px-8 lg:py-8"
+      className="abyss-stage-host relative mx-auto max-w-[1360px] space-y-6 px-4 py-6 sm:px-6 lg:space-y-7 lg:px-8 lg:py-8"
     >
-      {/* Ambient instrumentation glow behind glass panels */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
-      >
-        <div className="abyss-animate-glow absolute top-56 -left-24 h-80 w-80 rounded-full bg-[#e3a64b]/16 blur-[120px]" />
-        <div className="absolute top-24 right-0 h-72 w-72 rounded-full bg-[#62c7d6]/10 blur-[110px]" />
-      </div>
-
-      {/* Observatory Instrument Header & Module Switcher */}
-      <div className="abyss-card relative isolate flex flex-col gap-5 overflow-hidden rounded-[4px] px-5 py-5 sm:px-6">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -right-16 -z-10 h-56 w-56 rounded-full bg-[#e3a64b]/14 blur-[90px]"
-        />
-        <div className="relative flex flex-wrap items-start justify-between gap-4">
-          <div className="min-w-0 max-w-3xl space-y-3">
+      {/* Instrument Header & Module Switcher */}
+      <header className="atlas-panel overflow-hidden">
+        <div className="flex flex-col gap-5 p-5 sm:p-6 lg:flex-row lg:items-start lg:justify-between">
+          <div className="min-w-0 max-w-3xl">
             {onBackToLanding && (
-              <button
-                type="button"
-                onClick={onBackToLanding}
-                className="abyss-neumo abyss-neumo-hover inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-[#96a1aa] transition-colors hover:text-[#f1e9d8]"
-              >
+              <button type="button" onClick={onBackToLanding} className="atlas-link mb-4">
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>All Physics Lab Simulations</span>
               </button>
             )}
-
-            <div>
-              <p className="font-mono text-[11px] tracking-[0.18em] text-[#62c7d6] uppercase">
-                Instrument 0{activeModuleIndex >= 0 ? activeModuleIndex + 1 : 1} / 0
-                {PHYSICS_LAB_MODULES.length} · {activeModuleMeta.difficulty} ·{' '}
-                {activeModuleMeta.subtitle}
-              </p>
-              <h1 className="abyss-hero-title mt-2 text-[clamp(1.7rem,3vw,2.4rem)] text-[#f1e9d8]">
-                {activeModuleMeta.title}
-              </h1>
-              <p className="mt-2 max-w-2xl text-xs leading-relaxed text-[#96a1aa] sm:text-sm">
-                {activeModuleMeta.teaches}
-              </p>
-            </div>
-          </div>
-
-          <div className="abyss-neumo-inset hidden shrink-0 rounded-[6px] px-4 py-3 text-right sm:block">
-            <p className="font-mono text-[10px] tracking-[0.16em] text-[#96a1aa] uppercase">
-              Active solver
+            <p className="atlas-kicker !text-[#8ad6e2]">
+              Instrument 0{activeModuleIndex >= 0 ? activeModuleIndex + 1 : 1} / 0
+              {PHYSICS_LAB_MODULES.length} · {activeModuleMeta.difficulty} ·{' '}
+              {activeModuleMeta.subtitle}
             </p>
-            <p className="mt-1 font-mono text-xs text-[#62c7d6]">{annotation.solver}</p>
-            <p className="mt-1 font-mono text-[10px] text-[#96a1aa]/75">{annotation.frame}</p>
+            <h1 className="mt-2 font-display text-[clamp(1.9rem,3.2vw,2.75rem)] leading-[1.04] font-normal tracking-[-0.015em] text-[#f1e9d8]">
+              {activeModuleMeta.title}
+            </h1>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#96a1aa]">
+              {activeModuleMeta.teaches}
+            </p>
           </div>
+
+          <dl className="grid shrink-0 grid-cols-1 gap-2 border-t border-[#f1e9d8]/12 pt-4 text-left sm:min-w-[260px] lg:border-t-0 lg:border-l lg:pt-0 lg:pl-5">
+            <div>
+              <dt className="atlas-kicker">Active solver</dt>
+              <dd className="mt-0.5 font-mono text-xs text-[#8ad6e2]">{annotation.solver}</dd>
+            </div>
+            <div>
+              <dt className="atlas-kicker">Frame</dt>
+              <dd className="font-mono text-[11px] text-[#96a1aa]">{annotation.frame}</dd>
+            </div>
+            <div>
+              <dt className="atlas-kicker">Session</dt>
+              <dd className="font-mono text-[11px] text-[#96a1aa]">
+                {activeModuleMeta.durationLabel}
+              </dd>
+            </div>
+          </dl>
         </div>
 
-        <div className="relative flex flex-wrap items-center justify-between gap-3 border-t border-[#96a1aa]/12 pt-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#f1e9d8]/12 px-5 py-3 sm:px-6">
           <div
             role="group"
             aria-label="Physics Simulation Modules"
-            className="abyss-segmented relative max-w-full flex-wrap"
+            className="flex flex-wrap gap-1"
           >
-            {PHYSICS_LAB_MODULES.map((mod) => {
-              const active = activeLabId === mod.id;
-              return (
-                <button
-                  key={mod.id}
-                  aria-pressed={active}
-                  type="button"
-                  title={mod.subtitle}
-                  onClick={() => onChangeLab(mod.id)}
-                  className="abyss-segmented-item shrink-0 px-3.5 py-2 text-xs"
-                >
-                  {mod.title}
-                </button>
-              );
-            })}
+            {PHYSICS_LAB_MODULES.map((mod) => (
+              <button
+                key={mod.id}
+                aria-pressed={activeLabId === mod.id}
+                type="button"
+                title={mod.subtitle}
+                onClick={() => onChangeLab(mod.id)}
+                className="atlas-tab !min-h-9"
+              >
+                {mod.title}
+              </button>
+            ))}
           </div>
-          <span className="abyss-pill hidden rounded-full px-3 py-1.5 font-mono text-[10px] text-[#96a1aa] lg:inline-flex">
-            {activeModuleMeta.durationLabel}
+          <span className="atlas-kicker hidden lg:inline">
+            {PHYSICS_LAB_MODULES.length} instruments on this bench
           </span>
         </div>
-      </div>
+      </header>
 
-      {/* Main Split Scientific Instrument Console: Stage + Side Panel */}
+      {/* Main Split Instrument Console: Stage + Controls */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Large Visualization Stage + Deterministic Readouts */}
         <div className="order-1 min-w-0 space-y-5 lg:col-span-8">
@@ -926,39 +892,38 @@ export default function PhysicsLabView({
             ref={stageShellRef}
             data-stage-shell=""
             data-stage-fullscreen={isFullscreen ? 'true' : 'false'}
-            className="abyss-stage-shell abyss-glass relative isolate scroll-mt-24 rounded-[4px] p-2.5 transition-shadow duration-300 sm:p-3"
+            className={cn(
+              'abyss-stage-shell atlas-frame flex flex-col scroll-mt-24',
+              fallbackFullscreen && 'bg-[#070b0f]'
+            )}
           >
             {/* Stage HUD Header */}
-            <div className="flex flex-wrap items-center justify-between gap-2 px-2 pt-1 pb-2.5">
-              <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
-                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.16em] text-[#8ad6e2] uppercase">
-                  <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
-                    {isStageRunning && (
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#62c7d6] opacity-60" />
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#f1e9d8]/10 px-4 py-3">
+              <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.06em] text-[#8ad6e2] uppercase">
+                  <span
+                    className={cn(
+                      'h-1.5 w-1.5 shrink-0',
+                      isStageRunning ? 'bg-[#62c7d6]' : 'bg-[#e3a64b]'
                     )}
-                    <span
-                      className={cn(
-                        'relative inline-flex h-1.5 w-1.5 rounded-full',
-                        isStageRunning ? 'bg-[#62c7d6]' : 'bg-[#e3a64b]'
-                      )}
-                    />
-                  </span>
+                    aria-hidden="true"
+                  />
                   {annotation.instrumentCode}
                 </span>
                 <span
                   className={cn(
-                    'rounded-full border px-2 py-0.5 font-mono text-[10px] whitespace-nowrap',
+                    'border px-2 py-0.5 font-mono text-[11px] whitespace-nowrap',
                     isPlaybackLab && !isStageRunning
-                      ? 'border-[#e3a64b]/35 bg-[#e3a64b]/10 text-[#e3a64b]'
-                      : 'border-[#62c7d6]/25 bg-[#62c7d6]/08 text-[#8ad6e2]'
+                      ? 'border-[#e3a64b]/40 text-[#e3a64b]'
+                      : 'border-[#62c7d6]/35 text-[#8ad6e2]'
                   )}
                 >
                   {stageStatusLabel}
                 </span>
               </div>
 
-              <div className="flex items-center gap-2">
-                <span className="hidden font-mono text-[10px] tracking-[0.12em] text-[#96a1aa] uppercase sm:inline">
+              <div className="flex items-center gap-3">
+                <span className="hidden font-mono text-[11px] text-[#96a1aa] sm:inline">
                   {annotation.frame}
                 </span>
                 <button
@@ -971,22 +936,20 @@ export default function PhysicsLabView({
                       : 'Enter fullscreen simulation view'
                   }
                   title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen stage'}
-                  className="abyss-neumo abyss-neumo-hover inline-flex h-9 items-center gap-1.5 rounded-[4px] px-3 text-[11px] font-medium whitespace-nowrap text-[#f1e9d8]"
+                  className="atlas-chip !min-h-9"
                 >
                   {isFullscreen ? (
-                    <Minimize2 className="h-3.5 w-3.5 text-[#62c7d6]" aria-hidden="true" />
+                    <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
                   ) : (
-                    <Maximize2 className="h-3.5 w-3.5 text-[#62c7d6]" aria-hidden="true" />
+                    <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
                   )}
-                  <span className="hidden sm:inline">
-                    {isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
-                  </span>
+                  <span>{isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}</span>
                 </button>
               </div>
             </div>
 
             {/* Interactive Simulation Stage */}
-            <div className="abyss-stage-viewport relative overflow-hidden rounded-[4px]">
+            <div className="abyss-stage-viewport relative overflow-hidden bg-[#070b0f]">
               <StageErrorBoundary key={activeLabId} labTitle={activeModuleMeta.title}>
                 {activeLabId === 'orbital' && (
                   <OrbitalDynamicsCanvas
@@ -1025,23 +988,28 @@ export default function PhysicsLabView({
             </div>
 
             {/* Scientific Annotation Footer */}
-            <div className="abyss-stage-annotation flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-2 pt-3 pb-1 text-[11px] leading-snug text-[#96a1aa]">
+            <div className="abyss-stage-annotation flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-t border-[#f1e9d8]/10 px-4 py-3 text-[11px] leading-snug text-[#96a1aa]">
               <span className="inline-flex items-center gap-1.5">
-                <Info className="h-3.5 w-3.5 shrink-0 text-[#62c7d6]" aria-hidden="true" />
+                <Info className="h-3.5 w-3.5 shrink-0 text-[#8ad6e2]" aria-hidden="true" />
                 <span>{activeModuleMeta.modelSummary}</span>
               </span>
-              <span className="font-mono text-[#8ad6e2]/90">{annotation.formula}</span>
+              <span className="font-mono text-[#8ad6e2]">{annotation.formula}</span>
             </div>
           </div>
 
           {/* Deterministic Readout Metrics */}
-          <div className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-              <p className="abyss-eyebrow flex items-center gap-2 !text-[10px]">
-                <Activity className="h-3.5 w-3.5" aria-hidden="true" />
-                Deterministic Readouts
-              </p>
-              <span className="font-mono text-[10px] tracking-[0.1em] text-[#96a1aa]/70 uppercase">
+          <section aria-label="Calculated model outputs" className="space-y-3">
+            <div className="flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <p className="atlas-kicker flex items-center gap-2 !text-[#8ad6e2]">
+                  <Activity className="h-3.5 w-3.5" aria-hidden="true" />
+                  Calculated Readouts
+                </p>
+                <p className="mt-1 text-[11px] text-[#96a1aa]">
+                  Model outputs derived from the current parameters — not direct inputs.
+                </p>
+              </div>
+              <span className="font-mono text-[11px] text-[#96a1aa]">
                 {activeModuleMeta.difficulty} · live values update from model
               </span>
             </div>
@@ -1056,7 +1024,7 @@ export default function PhysicsLabView({
                   value={liveOrbitalTelemetry.speedKmS.toFixed(2)}
                   unit="km/s"
                   sub={`r = ${liveOrbitalTelemetry.radiusAu.toFixed(3)} AU`}
-                  accent="text-[#62c7d6]"
+                  accent="text-[#8ad6e2]"
                   animated={false}
                 />
                 <MetricCard
@@ -1120,7 +1088,7 @@ export default function PhysicsLabView({
                   label="Einstein Radius (θ_E)"
                   value={lensingMetrics.einsteinRadiusArcsec.toFixed(2)}
                   unit="arcsec"
-                  accent="text-[#62c7d6]"
+                  accent="text-[#8ad6e2]"
                   sub={`R_E ≈ ${lensingMetrics.einsteinRadiusKpc.toFixed(1)} kpc at 1 Gpc`}
                   animated={!autoSweepSource}
                 />
@@ -1143,7 +1111,7 @@ export default function PhysicsLabView({
                   label="Primary Image (θ₊)"
                   value={`${lensingMetrics.primaryImageArcsec >= 0 ? '+' : ''}${lensingMetrics.primaryImageArcsec.toFixed(2)}`}
                   unit="arcsec"
-                  accent="text-[#62c7d6]"
+                  accent="text-[#8ad6e2]"
                   animated={!autoSweepSource}
                 />
                 <MetricCard
@@ -1176,7 +1144,7 @@ export default function PhysicsLabView({
                 <MetricCard
                   label="Time Dilation (dτ / dt)"
                   value={relativityMetrics.timeDilationFactor.toFixed(4)}
-                  accent="text-[#62c7d6]"
+                  accent="text-[#8ad6e2]"
                   sub={`${(relativityMetrics.properSecondsPerDistantHour / 60).toFixed(1)} min / distant hr`}
                 />
                 <MetricCard
@@ -1226,34 +1194,29 @@ export default function PhysicsLabView({
                   label="Planet Equilibrium Temp"
                   value={Math.round(stellarMetrics.planetEquilibriumTempK)}
                   unit="K"
-                  accent="text-[#62c7d6]"
+                  accent="text-[#8ad6e2]"
                   sub={`${Math.round(stellarMetrics.planetEquilibriumTempK - 273.15)} °C (bare)`}
                 />
                 <MetricCard
                   label="Stellar Remnant Endpoint"
                   value={stellarMetrics.evolutionaryEndpoint}
                   mono={false}
-                  className="col-span-2 sm:col-span-2"
+                  className="col-span-2"
                 />
               </div>
             )}
-          </div>
+          </section>
         </div>
 
-        {/* Side Parameter & Playback Glass Console */}
+        {/* Side Parameter & Playback Console */}
         <div className="order-2 min-w-0 lg:col-span-4">
-          <div className="abyss-glass relative isolate space-y-5 overflow-visible rounded-[4px] p-5 sm:p-6">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-24 -left-16 -z-10 h-52 w-52 rounded-full bg-[#e3a64b]/12 blur-[80px]"
-            />
-
+          <div className="atlas-panel space-y-5 p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="abyss-eyebrow flex items-center gap-2 !text-[10px]">
+              <p className="atlas-kicker flex items-center gap-2 !text-[#8ad6e2]">
                 <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
-                Control Console
+                Control Console · Model Inputs
               </p>
-              <span className="abyss-pill rounded-full px-2.5 py-1 font-mono text-[10px] text-[#96a1aa]">
+              <span className="font-mono text-[11px] text-[#96a1aa]">
                 {activeModuleMeta.difficulty}
               </span>
             </div>
@@ -1261,7 +1224,7 @@ export default function PhysicsLabView({
             {activeLabId === 'orbital' && (
               <>
                 <div>
-                  <h2 className="font-display text-lg font-semibold tracking-[-0.015em] text-[#f1e9d8]">
+                  <h2 className="font-display text-xl font-normal tracking-[-0.01em] text-[#f1e9d8]">
                     Orbital Parameters
                   </h2>
                   <p className="mt-1 text-xs leading-relaxed text-[#96a1aa]">
@@ -1271,11 +1234,9 @@ export default function PhysicsLabView({
                 </div>
 
                 {/* Quick Presets */}
-                <div className="abyss-neumo-inset rounded-[6px] p-3">
-                  <p className="mb-2 font-mono text-[10px] tracking-[0.14em] text-[#96a1aa] uppercase">
-                    Quick Presets
-                  </p>
-                  <div className="flex flex-wrap gap-2">
+                <div className="atlas-panel-soft p-3">
+                  <p className="atlas-kicker mb-2">Quick Presets</p>
+                  <div className="flex flex-wrap gap-1.5">
                     {ORBITAL_QUICK_PRESETS.map((preset) => (
                       <button
                         key={preset.id}
@@ -1287,7 +1248,7 @@ export default function PhysicsLabView({
                           setOrbitalResetSignal((n) => n + 1);
                           onSimulationInteract();
                         }}
-                        className="abyss-neumo abyss-neumo-hover rounded-[4px] px-2.5 py-1.5 text-[11px] text-[#f1e9d8]"
+                        className="atlas-chip !min-h-9 !px-2.5 !text-[11px]"
                       >
                         {preset.label}
                       </button>
@@ -1321,7 +1282,6 @@ export default function PhysicsLabView({
                         }));
                         onSimulationInteract();
                       }}
-                      className="mt-2 w-full accent-[#e3a64b]"
                     />
                   </ControlSlider>
 
@@ -1348,7 +1308,6 @@ export default function PhysicsLabView({
                         }));
                         onSimulationInteract();
                       }}
-                      className="mt-2 w-full accent-[#e3a64b]"
                     />
                   </ControlSlider>
 
@@ -1375,7 +1334,6 @@ export default function PhysicsLabView({
                         }));
                         onSimulationInteract();
                       }}
-                      className="mt-2 w-full accent-[#e3a64b]"
                     />
                   </ControlSlider>
 
@@ -1400,24 +1358,22 @@ export default function PhysicsLabView({
                           simulationSpeed: Number(e.target.value),
                         }));
                       }}
-                      className="mt-2 w-full accent-[#e3a64b]"
                     />
                   </ControlSlider>
                 </div>
 
                 {/* Playback & Overlay Controls */}
-                <div className="space-y-2.5 border-t border-[#96a1aa]/14 pt-4">
-                  <p className="font-mono text-[10px] tracking-[0.14em] text-[#96a1aa] uppercase">
-                    Playback &amp; Overlays
-                  </p>
-                  <FloatingToolbar
-                    label="Orbital simulation playback"
-                    className="flex-wrap gap-2 p-1.5"
+                <div className="space-y-2.5 border-t border-[#f1e9d8]/12 pt-4">
+                  <p className="atlas-kicker">Playback &amp; Overlays</p>
+                  <div
+                    role="toolbar"
+                    aria-label="Orbital simulation playback"
+                    className="flex flex-wrap gap-2"
                   >
                     <button
                       type="button"
                       onClick={() => setOrbitalPlaying((p) => !p)}
-                      className="abyss-liquid inline-flex min-h-[40px] items-center gap-1.5 rounded-[4px] px-3.5 text-xs font-semibold whitespace-nowrap text-[#f1e9d8] transition-transform duration-200 hover:-translate-y-0.5"
+                      className="atlas-cta atlas-cta-outline min-h-10 !px-3.5 !text-xs"
                     >
                       {orbitalPlaying ? (
                         <Pause className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1436,12 +1392,12 @@ export default function PhysicsLabView({
                         setOrbitalResetSignal((n) => n + 1);
                       }}
                       aria-label="Reset orbital simulation"
-                      className="abyss-neumo abyss-neumo-hover inline-flex min-h-[40px] items-center gap-1.5 rounded-[4px] px-3 text-xs font-medium whitespace-nowrap text-[#f1e9d8]"
+                      className="atlas-cta atlas-cta-quiet min-h-10 !px-3 !text-xs"
                     >
                       <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Reset</span>
                     </button>
-                  </FloatingToolbar>
+                  </div>
 
                   <div className="flex flex-wrap items-center gap-2">
                     <button
@@ -1449,12 +1405,7 @@ export default function PhysicsLabView({
                       aria-pressed={showVectors}
                       title="Overlay instantaneous velocity and gravitational force vectors"
                       onClick={() => setShowVectors((v) => !v)}
-                      className={cn(
-                        'min-h-[36px] rounded-[4px] border px-3 py-1.5 text-xs font-medium transition-all whitespace-nowrap',
-                        showVectors
-                          ? 'border-[#62c7d6]/50 bg-[#62c7d6]/12 text-[#62c7d6] shadow-[inset_0_2px_6px_rgba(5,_8,_11,0.45)]'
-                          : 'abyss-neumo abyss-neumo-hover text-[#96a1aa] hover:text-[#f1e9d8]'
-                      )}
+                      className="atlas-tab !min-h-9"
                     >
                       Velocity &amp; Gravity Vectors
                     </button>
@@ -1463,12 +1414,7 @@ export default function PhysicsLabView({
                       aria-pressed={showPredictedPath}
                       title="Show the analytical conic-section prediction alongside the simulated path"
                       onClick={() => setShowPredictedPath((v) => !v)}
-                      className={cn(
-                        'min-h-[36px] rounded-[4px] border px-3 py-1.5 text-xs font-medium transition-all whitespace-nowrap',
-                        showPredictedPath
-                          ? 'border-[#e3a64b]/50 bg-[#e3a64b]/12 text-[#e3a64b] shadow-[inset_0_2px_6px_rgba(5,_8,_11,0.45)]'
-                          : 'abyss-neumo abyss-neumo-hover text-[#96a1aa] hover:text-[#f1e9d8]'
-                      )}
+                      className="atlas-tab !min-h-9"
                     >
                       Predicted Path
                     </button>
@@ -1480,7 +1426,7 @@ export default function PhysicsLabView({
             {activeLabId === 'lensing' && (
               <>
                 <div>
-                  <h2 className="font-display text-lg font-semibold tracking-[-0.015em] text-[#f1e9d8]">
+                  <h2 className="font-display text-xl font-normal tracking-[-0.01em] text-[#f1e9d8]">
                     Gravitational Lens Controls
                   </h2>
                   <p className="mt-1 text-xs leading-relaxed text-[#96a1aa]">
@@ -1489,11 +1435,9 @@ export default function PhysicsLabView({
                   </p>
                 </div>
 
-                <div className="abyss-neumo-inset rounded-[6px] p-3">
-                  <p className="mb-2 font-mono text-[10px] tracking-[0.14em] text-[#96a1aa] uppercase">
-                    Lensing Configurations
-                  </p>
-                  <div className="flex flex-wrap gap-2">
+                <div className="atlas-panel-soft p-3">
+                  <p className="atlas-kicker mb-2">Lensing Configurations</p>
+                  <div className="flex flex-wrap gap-1.5">
                     {LENSING_QUICK_PRESETS.map((preset) => (
                       <button
                         key={preset.id}
@@ -1504,7 +1448,7 @@ export default function PhysicsLabView({
                           setActiveLensingStepId(null);
                           onSimulationInteract();
                         }}
-                        className="abyss-neumo abyss-neumo-hover rounded-[4px] px-2.5 py-1.5 text-[11px] text-[#f1e9d8]"
+                        className="atlas-chip !min-h-9 !px-2.5 !text-[11px]"
                       >
                         {preset.label}
                       </button>
@@ -1536,7 +1480,6 @@ export default function PhysicsLabView({
                         }));
                         onSimulationInteract();
                       }}
-                      className="mt-2 w-full accent-[#e3a64b]"
                     />
                   </ControlSlider>
 
@@ -1565,7 +1508,6 @@ export default function PhysicsLabView({
                         }));
                         onSimulationInteract();
                       }}
-                      className="mt-2 w-full accent-[#e3a64b]"
                     />
                   </ControlSlider>
 
@@ -1592,7 +1534,6 @@ export default function PhysicsLabView({
                         }));
                         onSimulationInteract();
                       }}
-                      className="mt-2 w-full accent-[#e3a64b]"
                     />
                   </ControlSlider>
 
@@ -1617,24 +1558,22 @@ export default function PhysicsLabView({
                           rayCount: Number(e.target.value),
                         }));
                       }}
-                      className="mt-2 w-full accent-[#e3a64b]"
                     />
                   </ControlSlider>
                 </div>
 
                 {/* Animation & Overlay Controls */}
-                <div className="space-y-2.5 border-t border-[#96a1aa]/14 pt-4">
-                  <p className="font-mono text-[10px] tracking-[0.14em] text-[#96a1aa] uppercase">
-                    Playback &amp; Overlays
-                  </p>
-                  <FloatingToolbar
-                    label="Gravitational lensing playback"
-                    className="flex-wrap gap-2 p-1.5"
+                <div className="space-y-2.5 border-t border-[#f1e9d8]/12 pt-4">
+                  <p className="atlas-kicker">Playback &amp; Overlays</p>
+                  <div
+                    role="toolbar"
+                    aria-label="Gravitational lensing playback"
+                    className="flex flex-wrap gap-2"
                   >
                     <button
                       type="button"
                       onClick={() => setLensingPlaying((p) => !p)}
-                      className="abyss-liquid inline-flex min-h-[40px] items-center gap-1.5 rounded-[4px] px-3.5 text-xs font-semibold whitespace-nowrap text-[#f1e9d8] transition-transform duration-200 hover:-translate-y-0.5"
+                      className="atlas-cta atlas-cta-outline min-h-10 !px-3.5 !text-xs"
                     >
                       {lensingPlaying ? (
                         <Pause className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1653,12 +1592,12 @@ export default function PhysicsLabView({
                         setLensingPlaying(true);
                       }}
                       aria-label="Reset gravitational lensing parameters"
-                      className="abyss-neumo abyss-neumo-hover inline-flex min-h-[40px] items-center gap-1.5 rounded-[4px] px-3 text-xs font-medium whitespace-nowrap text-[#f1e9d8]"
+                      className="atlas-cta atlas-cta-quiet min-h-10 !px-3 !text-xs"
                     >
                       <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Reset</span>
                     </button>
-                  </FloatingToolbar>
+                  </div>
 
                   <div className="flex flex-wrap items-center gap-2">
                     <button
@@ -1669,12 +1608,7 @@ export default function PhysicsLabView({
                         setAutoSweepSource((v) => !v);
                         if (!lensingPlaying) setLensingPlaying(true);
                       }}
-                      className={cn(
-                        'inline-flex min-h-[36px] items-center gap-1.5 rounded-[4px] border px-3 py-1.5 text-xs font-medium transition-all whitespace-nowrap',
-                        autoSweepSource
-                          ? 'border-[#62c7d6]/50 bg-[#62c7d6]/12 text-[#62c7d6] shadow-[inset_0_2px_6px_rgba(5,_8,_11,0.45)]'
-                          : 'abyss-neumo abyss-neumo-hover text-[#96a1aa] hover:text-[#f1e9d8]'
-                      )}
+                      className="atlas-tab !min-h-9"
                     >
                       <Waves className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>{autoSweepSource ? 'Sweeping Source' : 'Sweep Alignment'}</span>
@@ -1685,12 +1619,7 @@ export default function PhysicsLabView({
                       aria-pressed={showApparentLines}
                       title="Toggle the apparent sightlines from the observer to the lensed images"
                       onClick={() => setShowApparentLines((v) => !v)}
-                      className={cn(
-                        'inline-flex min-h-[36px] items-center gap-1.5 rounded-[4px] border px-3 py-1.5 text-xs font-medium transition-all whitespace-nowrap',
-                        showApparentLines
-                          ? 'border-[#e3a64b]/50 bg-[#e3a64b]/12 text-[#e3a64b] shadow-[inset_0_2px_6px_rgba(5,_8,_11,0.45)]'
-                          : 'abyss-neumo abyss-neumo-hover text-[#96a1aa] hover:text-[#f1e9d8]'
-                      )}
+                      className="atlas-tab !min-h-9"
                     >
                       <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Apparent Sightlines</span>
@@ -1703,7 +1632,7 @@ export default function PhysicsLabView({
             {activeLabId === 'relativity' && (
               <>
                 <div>
-                  <h2 className="font-display text-lg font-semibold tracking-[-0.015em] text-[#f1e9d8]">
+                  <h2 className="font-display text-xl font-normal tracking-[-0.01em] text-[#f1e9d8]">
                     Schwarzschild Metric Controls
                   </h2>
                   <p className="mt-1 text-xs leading-relaxed text-[#96a1aa]">
@@ -1711,11 +1640,9 @@ export default function PhysicsLabView({
                   </p>
                 </div>
 
-                <div className="abyss-neumo-inset rounded-[6px] p-3">
-                  <p className="mb-2 font-mono text-[10px] tracking-[0.14em] text-[#96a1aa] uppercase">
-                    Observed Black Hole Presets
-                  </p>
-                  <div className="flex flex-wrap gap-2">
+                <div className="atlas-panel-soft p-3">
+                  <p className="atlas-kicker mb-2">Observed Black Hole Presets</p>
+                  <div className="flex flex-wrap gap-1.5">
                     {RELATIVITY_PRESETS.map((preset) => (
                       <button
                         key={preset.id}
@@ -1727,7 +1654,7 @@ export default function PhysicsLabView({
                           });
                           onSimulationInteract();
                         }}
-                        className="abyss-neumo abyss-neumo-hover rounded-[4px] px-2.5 py-1.5 text-[11px] text-[#f1e9d8]"
+                        className="atlas-chip !min-h-9 !px-2.5 !text-[11px]"
                       >
                         {preset.name}
                       </button>
@@ -1756,7 +1683,6 @@ export default function PhysicsLabView({
                         setRelativityParams((p) => ({ ...p, massSolar: nextM }));
                         onSimulationInteract();
                       }}
-                      className="mt-2 w-full accent-[#e3a64b]"
                     />
                   </ControlSlider>
 
@@ -1770,7 +1696,7 @@ export default function PhysicsLabView({
                     midLabel="ISCO 3.0 R_s"
                     maxLabel="12.00 R_s"
                     footer={
-                      <p className="mt-2 rounded-[3px] border border-[#96a1aa]/10 bg-[#0b0f14]/55 px-2.5 py-1.5 text-[11px] text-[#96a1aa]">
+                      <p className="mt-2 border border-[#f1e9d8]/10 bg-[#070b0f] px-2.5 py-1.5 text-[11px] text-[#96a1aa]">
                         Regime:{' '}
                         <span className="font-medium text-[#e3a64b]">
                           {relativityMetrics.zoneClassification}
@@ -1791,12 +1717,11 @@ export default function PhysicsLabView({
                         }));
                         onSimulationInteract();
                       }}
-                      className="mt-2 w-full accent-[#e3a64b]"
                     />
                   </ControlSlider>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#96a1aa]/14 pt-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#f1e9d8]/12 pt-4">
                   <button
                     type="button"
                     onClick={() => {
@@ -1806,12 +1731,12 @@ export default function PhysicsLabView({
                       });
                     }}
                     aria-label="Reset relativity parameters"
-                    className="abyss-neumo abyss-neumo-hover inline-flex min-h-[40px] items-center gap-1.5 rounded-[4px] px-3 text-xs font-medium whitespace-nowrap text-[#f1e9d8]"
+                    className="atlas-cta atlas-cta-quiet min-h-10 !px-3 !text-xs"
                   >
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Reset</span>
                   </button>
-                  <span className="font-mono text-[10px] text-[#96a1aa]/75">
+                  <span className="font-mono text-[11px] text-[#96a1aa]">
                     Non-rotating Schwarzschild metric
                   </span>
                 </div>
@@ -1821,7 +1746,7 @@ export default function PhysicsLabView({
             {activeLabId === 'stellar' && (
               <>
                 <div>
-                  <h2 className="font-display text-lg font-semibold tracking-[-0.015em] text-[#f1e9d8]">
+                  <h2 className="font-display text-xl font-normal tracking-[-0.01em] text-[#f1e9d8]">
                     Stellar &amp; Planetary Controls
                   </h2>
                   <p className="mt-1 text-xs leading-relaxed text-[#96a1aa]">
@@ -1829,11 +1754,9 @@ export default function PhysicsLabView({
                   </p>
                 </div>
 
-                <div className="abyss-neumo-inset rounded-[6px] p-3">
-                  <p className="mb-2 font-mono text-[10px] tracking-[0.14em] text-[#96a1aa] uppercase">
-                    Stellar System Presets
-                  </p>
-                  <div className="flex flex-wrap gap-2">
+                <div className="atlas-panel-soft p-3">
+                  <p className="atlas-kicker mb-2">Stellar System Presets</p>
+                  <div className="flex flex-wrap gap-1.5">
                     {STELLAR_PRESETS.map((preset) => (
                       <button
                         key={preset.id}
@@ -1842,7 +1765,7 @@ export default function PhysicsLabView({
                           setStellarParams(preset.params);
                           onSimulationInteract();
                         }}
-                        className="abyss-neumo abyss-neumo-hover rounded-[4px] px-2.5 py-1.5 text-[11px] text-[#f1e9d8]"
+                        className="atlas-chip !min-h-9 !px-2.5 !text-[11px]"
                       >
                         {preset.name}
                       </button>
@@ -1873,7 +1796,6 @@ export default function PhysicsLabView({
                         }));
                         onSimulationInteract();
                       }}
-                      className="mt-2 w-full accent-[#e3a64b]"
                     />
                   </ControlSlider>
 
@@ -1899,7 +1821,6 @@ export default function PhysicsLabView({
                         }));
                         onSimulationInteract();
                       }}
-                      className="mt-2 w-full accent-[#e3a64b]"
                     />
                   </ControlSlider>
 
@@ -1925,24 +1846,23 @@ export default function PhysicsLabView({
                         }));
                         onSimulationInteract();
                       }}
-                      className="mt-2 w-full accent-[#e3a64b]"
                     />
                   </ControlSlider>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#96a1aa]/14 pt-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#f1e9d8]/12 pt-4">
                   <button
                     type="button"
                     onClick={() => {
                       setStellarParams(STELLAR_PRESETS[0].params);
                     }}
                     aria-label="Reset stellar parameters"
-                    className="abyss-neumo abyss-neumo-hover inline-flex min-h-[40px] items-center gap-1.5 rounded-[4px] px-3 text-xs font-medium whitespace-nowrap text-[#f1e9d8]"
+                    className="atlas-cta atlas-cta-quiet min-h-10 !px-3 !text-xs"
                   >
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Reset</span>
                   </button>
-                  <span className="font-mono text-[10px] text-[#96a1aa]/75">
+                  <span className="font-mono text-[11px] text-[#96a1aa]">
                     Bare radiative balance · no atmosphere
                   </span>
                 </div>
@@ -1950,13 +1870,13 @@ export default function PhysicsLabView({
             )}
 
             {/* Contextual Companion Action */}
-            <div className="border-t border-[#96a1aa]/14 pt-4">
+            <div className="border-t border-[#f1e9d8]/12 pt-4">
               <button
                 type="button"
                 onClick={handleExplainSimulation}
-                className="abyss-neumo abyss-neumo-hover inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[4px] px-4 py-2.5 text-xs font-medium text-[#f1e9d8]"
+                className="atlas-cta w-full"
               >
-                <MessageSquare className="h-4 w-4 text-[#e3a64b]" aria-hidden="true" />
+                <MessageSquare className="h-4 w-4" aria-hidden="true" />
                 <span>Discuss Results with Companion</span>
               </button>
               <p className="mt-2 text-center text-[11px] leading-relaxed text-[#96a1aa]">

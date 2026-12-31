@@ -487,11 +487,11 @@ export default function OrbitalDynamicsCanvas({
         </div>
         <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] text-[#96a1aa]">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-[#62c7d6]" aria-hidden="true" />
+            <span className="h-2 w-2 bg-[#62c7d6]" aria-hidden="true" />
             Velocity (v)
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-[#e3a64b]" aria-hidden="true" />
+            <span className="h-2 w-2 bg-[#e3a64b]" aria-hidden="true" />
             Gravity (Fg)
           </span>
           <span className="inline-flex items-center gap-1.5">

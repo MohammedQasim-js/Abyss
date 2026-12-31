@@ -169,7 +169,7 @@ export default function RelativityLabVisual({
             {distantSeconds.toFixed(1)}
             <span className="ml-1.5 text-xs font-normal text-[#96a1aa]">s elapsed</span>
           </p>
-          <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#0b0f14]">
+          <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-\[2px\] bg-[#0b0f14]">
             <div
               className="h-full bg-[#e3a64b]"
               style={{ width: `${(distantSeconds / 60) * 100}%` }}
@@ -187,7 +187,7 @@ export default function RelativityLabVisual({
               s ({(metrics.timeDilationFactor * 100).toFixed(1)}% rate)
             </span>
           </p>
-          <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#0b0f14]">
+          <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-\[2px\] bg-[#0b0f14]">
             <div
               className="h-full bg-[#62c7d6]"
               style={{ width: `${(probeSeconds / 60) * 100}%` }}
