@@ -102,6 +102,24 @@ test('AbyssMarkdown blocks raw HTML and javascript/data URLs while escaping code
   assert.ok(inlineCode.includes('&lt;b&gt;tag&lt;/b&gt;'));
 });
 
+test('AbyssMarkdown renders safe inline and display LaTeX', () => {
+  const inline = renderMarkdown('Mass-energy equivalence is $E = mc^2$ in relativity.');
+  assert.ok(inline.includes('class="katex"'));
+  assert.ok(inline.includes('<math'));
+  assert.equal(inline.includes('$E = mc^2$'), false);
+
+  const display = renderMarkdown('$$\nr_s = \\frac{2GM}{c^2}\n$$');
+  assert.ok(display.includes('class="katex-display"'));
+  assert.ok(display.includes('<mfrac>'));
+  assert.equal(display.includes('$$'), false);
+
+  const unsafeCommand = renderMarkdown(
+    '$\\href{javascript:alert(1)}{click}$ $\\htmlClass{evil}{x}$'
+  );
+  assert.equal(unsafeCommand.includes('href="javascript:'), false);
+  assert.equal(unsafeCommand.includes('class="evil"'), false);
+});
+
 test('AbyssMarkdown never auto-loads markdown images', () => {
   const safeImage = renderMarkdown('![diagram](https://example.com/diagram.png)');
   assert.equal(safeImage.includes('<img'), false);

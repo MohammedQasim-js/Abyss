@@ -21,7 +21,7 @@ export default function JourneyDetailClient({
       <div className="mx-auto max-w-[1360px] px-4 pt-5 sm:px-6 lg:px-8">
         <Link
           href="/journeys"
-          className="atlas-link font-sans text-xs tracking-normal normal-case"
+          className="atlas-link min-h-10 font-sans text-xs tracking-normal normal-case"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>All Guided Journeys</span>

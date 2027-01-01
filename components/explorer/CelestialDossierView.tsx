@@ -178,7 +178,7 @@ export default function CelestialDossierView({
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#f1e9d8]/12 pb-4 pt-2">
         <Link
           href="/explorer"
-          className="group inline-flex items-center gap-2 text-xs font-medium text-[#c9c6b8] transition-colors hover:text-[#f1e9d8]"
+          className="group inline-flex min-h-10 items-center gap-2 text-xs font-medium text-[#c9c6b8] transition-colors hover:text-[#f1e9d8]"
         >
           <ArrowLeft
             className="h-3.5 w-3.5 text-[#62c7d6] transition-transform group-hover:-translate-x-0.5"

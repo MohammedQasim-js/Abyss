@@ -2,7 +2,9 @@
 
 import * as React from 'react';
 import Markdown from 'react-markdown';
+import rehypeKatex from 'rehype-katex';
 import remarkGfm from 'remark-gfm';
+import remarkMath from 'remark-math';
 
 const LINK_CLASS =
   'text-[#62c7d6] underline decoration-[#62c7d6]/40 underline-offset-2 transition-colors hover:text-[#8ad6e2]';
@@ -24,12 +26,15 @@ function safeHttpHref(href: unknown): string | undefined {
 
 /**
  * Renders assistant markdown with GFM tables, strict link protocol filtering,
- * no raw HTML injection, and no automatic remote image loading.
+ * safe KaTeX math, no raw HTML injection, and no automatic remote image loading.
  */
 export default function AbyssMarkdown({ content }: { content: string }) {
   return (
     <Markdown
-      remarkPlugins={[remarkGfm]}
+      remarkPlugins={[remarkGfm, remarkMath]}
+      rehypePlugins={[
+        [rehypeKatex, { throwOnError: false, strict: 'ignore', trust: false }],
+      ]}
       skipHtml
       components={{
         a: ({ href, children }) => {

@@ -456,7 +456,7 @@ export default function ProgressPage() {
               </span>
               <Link
                 href="/settings"
-                className="atlas-link group !text-[#E8BE7E]"
+                className="atlas-link group min-h-10 !text-[#E8BE7E]"
               >
                 <span>Manage profile &amp; data in Settings</span>
                 <ArrowRight

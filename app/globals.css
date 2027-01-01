@@ -1442,6 +1442,8 @@ html[data-reduced-motion="true"] .abyss-page-enter {
     font-size: 0.9375rem;
     line-height: 1.75;
     max-width: 72ch;
+    text-wrap: pretty;
+    overflow-wrap: break-word;
   }
 
   .legal-prose > * + * {
@@ -1805,6 +1807,13 @@ html[data-reduced-motion="true"] .landing-orbit-ring-reverse {
   color: #e4ddce;
   font-size: 0.8rem;
   line-height: 1.65;
+}
+
+.abyss-chat-content .katex-display {
+  margin: 0.75rem 0;
+  padding: 0.15rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
 }
 
 .abyss-chat-content blockquote {

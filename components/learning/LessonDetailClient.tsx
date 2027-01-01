@@ -121,7 +121,7 @@ export default function LessonDetailClient({
     >
       {/* Breadcrumb */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F1E9D8]/10 pb-4">
-        <Link href="/learning" className="atlas-link group text-[#C9C6B8]">
+        <Link href="/learning" className="atlas-link group min-h-10 text-[#C9C6B8]">
           <ArrowLeft
             className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5"
             aria-hidden="true"

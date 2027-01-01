@@ -520,7 +520,7 @@ export default function OverviewDashboard() {
           <aside className="atlas-panel min-w-0 p-4 sm:p-5 lg:col-span-5">
             <div className="flex items-center justify-between gap-3 border-b border-[#f1e9d8]/10 pb-3">
               <h2 className="atlas-kicker text-[#f1e9d8]">Current focus</h2>
-              <Link href="/explorer" className="atlas-link">
+              <Link href="/explorer" className="atlas-link min-h-10">
                 <span>Catalog</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>

@@ -416,7 +416,7 @@ export default function AuthView({
           <span>No account required to explore ABYSS.</span>
           <Link
             href="/app"
-            className="atlas-link inline-flex items-center gap-1.5"
+            className="atlas-link inline-flex min-h-10 items-center gap-1.5"
           >
             <span>Continue exploring as guest</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

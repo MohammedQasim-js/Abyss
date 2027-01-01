@@ -74,7 +74,8 @@ export default function CosmicExplorerSection() {
 
                 {/* Static orbit and reticle marks */}
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-                  <div className="absolute inset-0 bg-[radial-gradient(85%_80%_at_50%_50%,transparent_48%,rgba(5,_8,_11,0.55)_100%)]" />
+                  {/* Non-exact center keeps Lightning CSS from stripping `at`, which trips Autoprefixer's legacy radial-gradient warning. */}
+                  <div className="absolute inset-0 bg-[radial-gradient(85%_80%_at_50%_50.0001%,transparent_48%,rgba(5,_8,_11,0.55)_100%)]" />
                   <svg
                     viewBox="0 0 800 550"
                     preserveAspectRatio="xMidYMid slice"

@@ -157,7 +157,7 @@ export default function HeroSection() {
       <div className="relative z-10 mx-auto flex w-full max-w-[1440px] items-end justify-between gap-6 px-5 pb-7 sm:px-8 lg:px-12">
         <a
           href="#scale"
-          className="group inline-flex items-center gap-3 font-mono text-[11px] tracking-[0.22em] text-[#96a1aa] uppercase transition-colors duration-200 hover:text-[#f1e9d8]"
+          className="group inline-flex min-h-10 items-center gap-3 font-mono text-[11px] tracking-[0.22em] text-[#96a1aa] uppercase transition-colors duration-200 hover:text-[#f1e9d8]"
         >
           <ArrowDown
             className="h-3.5 w-3.5 text-[#62c7d6] transition-transform duration-200 group-hover:translate-y-0.5"
