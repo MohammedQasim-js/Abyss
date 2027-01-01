@@ -65,10 +65,10 @@ const THEME_OPTIONS: ReadonlyArray<{
     value: 'abyss-dark',
     label: 'Abyss Deep Space (Default)',
     description:
-      'Deep navy cosmos with subtle violet and cyan instrumentation accents.',
+      'Deep navy cosmos with subtle amber and cyan instrumentation accents.',
     previewStyle: {
       background:
-        'radial-gradient(circle at 22% 28%, rgba(227, 166, 75,0.55) 0, transparent 34%), radial-gradient(circle at 78% 68%, rgba(98, 199, 214,0.42) 0, transparent 38%), linear-gradient(135deg, #070b0f 0%, #11171e 58%, #1b242e 100%)',
+        'linear-gradient(135deg, #070b0f 0%, #11171e 58%, #1b242e 100%)',
     },
     swatches: ['#e3a64b', '#62c7d6', '#f1e9d8'],
   },
@@ -79,7 +79,7 @@ const THEME_OPTIONS: ReadonlyArray<{
       'Cooler indigo-black base tuned for low-light observing sessions.',
     previewStyle: {
       background:
-        'radial-gradient(circle at 26% 32%, rgba(139,92,246,0.55) 0, transparent 36%), radial-gradient(circle at 76% 64%, rgba(138, 214, 226,0.36) 0, transparent 36%), linear-gradient(135deg, #080c11 0%, #0d141a 58%, #17202a 100%)',
+        'linear-gradient(135deg, #05080b 0%, #0d141f 58%, #16202e 100%)',
     },
     swatches: ['#e3a64b', '#8ad6e2', '#e9e2d3'],
   },
@@ -127,27 +127,14 @@ function formatTimestamp(iso?: string): string {
 function SettingsCard({
   children,
   className,
-  glowClassName,
   ...props
-}: React.HTMLAttributes<HTMLDivElement> & { glowClassName?: string }) {
+}: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn(
-        'abyss-card abyss-border-glow relative overflow-hidden rounded-[4px] p-5 sm:p-7',
-        className
-      )}
+      className={cn('atlas-panel p-5 sm:p-7', className)}
       {...props}
     >
-      {glowClassName && (
-        <div
-          aria-hidden="true"
-          className={cn(
-            'pointer-events-none absolute h-56 w-56 rounded-full blur-[95px]',
-            glowClassName
-          )}
-        />
-      )}
-      <div className="relative">{children}</div>
+      {children}
     </div>
   );
 }
@@ -156,7 +143,7 @@ function CardHeading({
   icon: Icon,
   title,
   description,
-  accent = 'text-[#e8be7e]',
+  accent = 'text-[#E8BE7E]',
 }: {
   icon: React.ComponentType<{ className?: string; 'aria-hidden'?: boolean | 'true' | 'false' }>;
   title: string;
@@ -165,15 +152,15 @@ function CardHeading({
 }) {
   return (
     <div className="flex items-start gap-3">
-      <span className="abyss-neumo flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px]">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] border border-[#F1E9D8]/14 bg-[#070B0F]">
         <Icon className={cn('h-4 w-4', accent)} aria-hidden="true" />
       </span>
       <div className="min-w-0">
-        <h3 className="font-display text-lg leading-snug font-semibold tracking-tight text-[#f1e9d8]">
+        <h3 className="font-display text-lg leading-snug font-normal tracking-[-0.01em] text-[#F1E9D8]">
           {title}
         </h3>
         {description && (
-          <p className="mt-1 text-sm leading-relaxed text-[#96a1aa]">
+          <p className="mt-1 text-sm leading-relaxed text-[#96A1AA]">
             {description}
           </p>
         )}
@@ -194,14 +181,14 @@ function TabHeading({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#96a1aa]/12 pb-4">
+    <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#F1E9D8]/12 pb-4">
       <div className="min-w-0 max-w-2xl">
-        <p className="abyss-eyebrow">{eyebrow}</p>
-        <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-[#f1e9d8]">
+        <p className="atlas-kicker">{eyebrow}</p>
+        <h2 className="mt-2 font-display text-2xl leading-tight font-normal tracking-[-0.01em] text-[#F1E9D8]">
           {title}
         </h2>
         {description && (
-          <p className="mt-1.5 text-sm leading-relaxed text-[#96a1aa]">
+          <p className="mt-1.5 text-sm leading-relaxed text-[#96A1AA]">
             {description}
           </p>
         )}
@@ -448,152 +435,115 @@ export default function AccountSettingsView() {
     <div className="mx-auto max-w-[1280px] space-y-7 px-4 py-6 sm:px-6 lg:space-y-8 lg:px-8 lg:py-8">
       {/* Editorial Settings Hero */}
       <Reveal>
-        <header className="abyss-border-glow relative isolate overflow-hidden rounded-[4px] bg-[#070b0f] px-6 py-9 shadow-[0_50px_120px_-50px_rgba(5,_8,_11,0.95)] sm:px-10 sm:py-11 lg:px-12">
-          <div
-            aria-hidden="true"
-            className="abyss-grid-lines pointer-events-none absolute inset-0 opacity-55"
-          />
-          <div
-            aria-hidden="true"
-            className="abyss-animate-glow pointer-events-none absolute -top-28 -left-20 h-72 w-72 rounded-full bg-[#e3a64b]/28 blur-[110px]"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-16 bottom-0 h-64 w-64 rounded-full bg-[#62c7d6]/12 blur-[100px]"
-          />
+        <header className="atlas-frame grid grid-cols-1 gap-9 px-6 py-9 sm:px-10 sm:py-11 lg:grid-cols-12 lg:items-end lg:px-12">
+          <div className="lg:col-span-7">
+            <p className="atlas-kicker flex items-center gap-2.5 text-[#8AD6E2]">
+              <span className="h-1.5 w-1.5 bg-[#62C7D6]" aria-hidden="true" />
+              Account, Profile &amp; Observatory Configuration
+            </p>
 
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-5 left-5 h-6 w-6 border-t border-l border-[#8ad6e2]/40"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-5 right-5 h-6 w-6 border-t border-r border-[#e3a64b]/40"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-5 left-5 h-6 w-6 border-b border-l border-[#e3a64b]/40"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute right-5 bottom-5 h-6 w-6 border-r border-b border-[#8ad6e2]/40"
-          />
+            <h1 className="mt-5 font-display text-[clamp(2.4rem,5.4vw,4.1rem)] leading-[1.02] font-normal tracking-[-0.02em] text-[#F1E9D8]">
+              Settings &amp;{' '}
+              <span className="block text-[#E3A64B]">Profile.</span>
+            </h1>
 
-          <div className="relative z-10 grid grid-cols-1 gap-9 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <p className="abyss-pill inline-flex items-center gap-2.5 rounded-full px-3.5 py-2 font-mono text-[11px] tracking-[0.18em] text-[#8ad6e2] uppercase">
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#62c7d6] opacity-60" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#62c7d6]" />
+            <p className="mt-4 max-w-2xl text-[0.9375rem] leading-[1.68] text-[#C9C6B8]">
+              Manage your ABYSS account, avatar, learning preferences, real
+              learning activity, and cross-device cloud sync. Changes apply
+              immediately and stay in sync with your active storage mode.
+            </p>
+
+            <div className="mt-6 flex flex-wrap items-center gap-2.5">
+              <Badge
+                tone={persistenceProvider === 'supabase' ? 'technical' : 'neutral'}
+                className="rounded-[2px] px-3 py-1.5 font-mono text-[11px]"
+              >
+                <Cloud className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>
+                  {persistenceProvider === 'supabase'
+                    ? 'Supabase Cloud Sync'
+                    : 'Guest Local Storage'}
                 </span>
-                Account, Profile &amp; Observatory Configuration
-              </p>
-
-              <h1 className="abyss-hero-title mt-6 text-[clamp(2.4rem,5.4vw,4.1rem)] text-[#f1e9d8]">
-                Settings &amp;
-                <span className="abyss-gradient-text mt-1 block pb-2">
-                  Profile.
-                </span>
-              </h1>
-
-              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#c5c2b4] sm:text-base">
-                Manage your ABYSS account, avatar, learning preferences, real
-                learning activity, and cross-device cloud sync. Changes apply
-                immediately and stay in sync with your active storage mode.
-              </p>
-
-              <div className="mt-6 flex flex-wrap items-center gap-2.5">
+              </Badge>
+              {savedNotice && (
                 <Badge
-                  tone={persistenceProvider === 'supabase' ? 'technical' : 'neutral'}
-                  className="px-3 py-1.5 text-xs"
+                  tone="technical"
+                  role="status"
+                  data-testid="settings-saved-notice"
+                  className="rounded-[2px] border-[#7FC8A4]/40 bg-[#7FC8A4]/10 px-3 py-1.5 font-mono text-[11px] text-[#7FC8A4]"
                 >
-                  <Cloud className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>
-                    {persistenceProvider === 'supabase'
-                      ? 'Supabase Cloud Sync'
-                      : 'Guest Local Storage'}
-                  </span>
+                  <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{savedNotice}</span>
                 </Badge>
-                {savedNotice && (
-                  <Badge
-                    tone="technical"
-                    role="status"
-                    data-testid="settings-saved-notice"
-                    className="border-emerald-400/35 bg-emerald-400/10 px-3 py-1.5 text-xs text-emerald-200"
-                  >
-                    <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{savedNotice}</span>
-                  </Badge>
-                )}
-              </div>
+              )}
             </div>
+          </div>
 
-            <div className="min-w-0 lg:col-span-5">
-              <div className="rounded-[4px] border border-white/10 bg-[#0a0f14]/82 p-5 shadow-[0_30px_80px_-32px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:p-6">
-                <div className="flex items-center gap-4">
-                  <div className="relative h-14 w-14 shrink-0 rounded-full bg-gradient-to-br from-[#e3a64b] via-[#e3a64b] to-[#62c7d6] p-[2px] shadow-[0_0_26px_-8px_rgba(227,_166,_75,0.85)]">
-                    <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-[#1b242e] to-[#11171e]">
-                      {user && profile?.avatar_url ? (
-                        <Image
-                          src={profile.avatar_url}
-                          alt={currentDisplayName || 'Observer avatar'}
-                          fill
-                          sizes="56px"
-                          referrerPolicy="no-referrer"
-                          className="object-cover"
-                        />
-                      ) : (
-                        <UserIcon
-                          className="h-6 w-6 text-[#e8be7e]"
-                          aria-hidden="true"
-                        />
-                      )}
-                    </div>
-                  </div>
-                  <div className="min-w-0">
-                    <p className="abyss-eyebrow">
-                      {user ? 'Authenticated Observer' : 'Guest Session'}
-                    </p>
-                    <p className="mt-1 truncate font-display text-lg font-semibold tracking-tight text-[#f1e9d8]">
-                      {currentDisplayName || 'ABYSS Observer'}
-                    </p>
-                    <p className="truncate text-xs text-[#96a1aa]">
-                      {user
-                        ? user.email
-                        : supabaseConfigured
-                          ? 'Local browser profile'
-                          : 'Local browser profile · Supabase not configured'}
-                    </p>
-                  </div>
+          <div className="min-w-0 lg:col-span-5">
+            <div className="border border-[#F1E9D8]/12 bg-[#0D1318] p-5 sm:p-6">
+              <div className="flex items-center gap-4">
+                <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[2px] border border-[#E3A64B]/40 bg-[#070B0F]">
+                  {user && profile?.avatar_url ? (
+                    <Image
+                      src={profile.avatar_url}
+                      alt={currentDisplayName || 'Observer avatar'}
+                      fill
+                      sizes="56px"
+                      referrerPolicy="no-referrer"
+                      className="object-cover"
+                    />
+                  ) : (
+                    <span className="flex h-full w-full items-center justify-center">
+                      <UserIcon
+                        className="h-6 w-6 text-[#E8BE7E]"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  )}
                 </div>
-
-                <dl className="mt-5 grid grid-cols-3 gap-2 border-t border-white/10 pt-4">
-                  <div className="rounded-[4px] bg-[#0e141a]/70 px-3 py-2.5">
-                    <dt className="text-[10px] leading-tight text-[#96a1aa]">
-                      Mastery
-                    </dt>
-                    <dd className="mt-1 font-mono text-sm font-semibold text-[#f1e9d8] tabular-nums">
-                      {masteryPercent}%
-                    </dd>
-                  </div>
-                  <div className="rounded-[4px] bg-[#0e141a]/70 px-3 py-2.5">
-                    <dt className="text-[10px] leading-tight text-[#96a1aa]">
-                      Lessons
-                    </dt>
-                    <dd className="mt-1 font-mono text-sm font-semibold text-[#f1e9d8] tabular-nums">
-                      {progress.completedLessonIds.length}/{ASTRONOMY_LESSONS.length}
-                    </dd>
-                  </div>
-                  <div className="rounded-[4px] bg-[#0e141a]/70 px-3 py-2.5">
-                    <dt className="text-[10px] leading-tight text-[#96a1aa]">
-                      Journeys
-                    </dt>
-                    <dd className="mt-1 font-mono text-sm font-semibold text-[#f1e9d8] tabular-nums">
-                      {progress.completedJourneyIds.length}/{COSMIC_JOURNEYS.length}
-                    </dd>
-                  </div>
-                </dl>
+                <div className="min-w-0">
+                  <p className="atlas-kicker">
+                    {user ? 'Authenticated Observer' : 'Guest Session'}
+                  </p>
+                  <p className="mt-1 truncate font-display text-lg leading-snug font-normal tracking-[-0.01em] text-[#F1E9D8]">
+                    {currentDisplayName || 'ABYSS Observer'}
+                  </p>
+                  <p className="truncate text-xs text-[#96A1AA]">
+                    {user
+                      ? user.email
+                      : supabaseConfigured
+                        ? 'Local browser profile'
+                        : 'Local browser profile · Supabase not configured'}
+                  </p>
+                </div>
               </div>
+
+              <dl className="mt-5 grid grid-cols-3 gap-px border-t border-[#F1E9D8]/10 bg-[#F1E9D8]/10 pt-px">
+                <div className="bg-[#070B0F] px-3 py-2.5">
+                  <dt className="text-[11px] leading-tight text-[#96A1AA]">
+                    Mastery
+                  </dt>
+                  <dd className="mt-1 font-mono text-sm font-medium text-[#F1E9D8] tabular-nums">
+                    {masteryPercent}%
+                  </dd>
+                </div>
+                <div className="bg-[#070B0F] px-3 py-2.5">
+                  <dt className="text-[11px] leading-tight text-[#96A1AA]">
+                    Lessons
+                  </dt>
+                  <dd className="mt-1 font-mono text-sm font-medium text-[#F1E9D8] tabular-nums">
+                    {progress.completedLessonIds.length}/{ASTRONOMY_LESSONS.length}
+                  </dd>
+                </div>
+                <div className="bg-[#070B0F] px-3 py-2.5">
+                  <dt className="text-[11px] leading-tight text-[#96A1AA]">
+                    Journeys
+                  </dt>
+                  <dd className="mt-1 font-mono text-sm font-medium text-[#F1E9D8] tabular-nums">
+                    {progress.completedJourneyIds.length}/{COSMIC_JOURNEYS.length}
+                  </dd>
+                </div>
+              </dl>
             </div>
           </div>
         </header>
@@ -602,10 +552,10 @@ export default function AccountSettingsView() {
       {errorNotice && (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-[6px] border border-rose-400/35 bg-rose-500/10 p-4 text-sm leading-relaxed text-rose-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md"
+          className="flex items-start gap-2.5 rounded-[2px] border border-[#E0797B]/35 bg-[#E0797B]/10 p-4 text-sm leading-relaxed text-[#F1E9D8]"
         >
           <AlertCircle
-            className="mt-0.5 h-4 w-4 shrink-0 text-rose-300"
+            className="mt-0.5 h-4 w-4 shrink-0 text-[#E0797B]"
             aria-hidden="true"
           />
           <span>{errorNotice}</span>
@@ -616,19 +566,18 @@ export default function AccountSettingsView() {
         <Reveal>
           <SettingsCard
             data-testid="settings-guest-migration-card"
-            className="border-[#62c7d6]/30 bg-gradient-to-br from-[#151c24]/90 via-[#0f151b]/85 to-[#0b0f14]/90"
-            glowClassName="-top-16 -right-12 bg-[#62c7d6]/12"
+            className="border-[#62C7D6]/30"
           >
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-start gap-3.5">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] bg-[#62c7d6]/12 text-[#8ad6e2]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[2px] border border-[#62C7D6]/35 bg-[#62C7D6]/10 text-[#8AD6E2]">
                   <CloudUpload className="h-4.5 w-4.5" aria-hidden="true" />
                 </span>
                 <div className="space-y-1">
-                  <p className="font-display text-base font-semibold text-[#f1e9d8]">
+                  <p className="font-display text-base leading-snug font-normal tracking-[-0.01em] text-[#F1E9D8]">
                     Local Guest Progress Ready to Import
                   </p>
-                  <p className="max-w-2xl text-sm leading-relaxed text-[#96a1aa]">
+                  <p className="max-w-2xl text-sm leading-relaxed text-[#96A1AA]">
                     Found local browser activity (
                     {pendingGuestMigration.completedLessons} lessons,{' '}
                     {pendingGuestMigration.completedJourneys} journeys,{' '}
@@ -667,7 +616,7 @@ export default function AccountSettingsView() {
         <div className="min-w-0 space-y-4 lg:sticky lg:top-24">
           <TabsList
             label="Account and settings categories"
-            className="grid w-full grid-cols-2 gap-1.5 rounded-[4px] border border-white/8 bg-gradient-to-b from-[#0f151b] to-[#0b0f14] p-2 shadow-[0_24px_60px_-40px_rgba(0,0,0,0.95)] lg:flex lg:flex-col lg:gap-1 lg:rounded-[4px] lg:p-2.5"
+            className="grid w-full grid-cols-2 gap-1.5 rounded-[2px] border border-[#F1E9D8]/12 bg-[#0D1318] p-2 lg:flex lg:flex-col lg:gap-1 lg:p-2.5"
           >
             {SETTINGS_TAB_ITEMS.map((tab) => {
               const Icon = tab.icon;
@@ -675,7 +624,7 @@ export default function AccountSettingsView() {
                 <TabsTrigger
                   key={tab.value}
                   value={tab.value}
-                  className="h-auto w-full items-start justify-start gap-2.5 rounded-[6px] px-3 py-2.5 text-left text-xs leading-snug font-semibold whitespace-normal lg:px-3.5 lg:py-3"
+                  className="h-auto w-full items-start justify-start gap-2.5 rounded-[2px] px-3 py-2.5 text-left text-xs leading-snug font-semibold whitespace-normal lg:px-3.5 lg:py-3"
                 >
                   <Icon
                     className="mt-0.5 h-4 w-4 shrink-0"
@@ -692,44 +641,44 @@ export default function AccountSettingsView() {
             })}
           </TabsList>
 
-          <div className="hidden rounded-[4px] border border-white/8 bg-[#0e141a]/70 p-4 lg:block">
-            <p className="flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-[#8ad6e2] uppercase">
+          <div className="hidden rounded-[3px] border border-[#F1E9D8]/10 bg-[#0D1318] p-4 lg:block">
+            <p className="atlas-kicker flex items-center gap-2 text-[#8AD6E2]">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
               Active Configuration
             </p>
             <dl className="mt-3 space-y-2.5 text-xs">
               <div className="flex items-center justify-between gap-2">
-                <dt className="text-[#96a1aa]">Theme</dt>
-                <dd className="truncate text-right font-medium text-[#f1e9d8]">
+                <dt className="text-[#96A1AA]">Theme</dt>
+                <dd className="truncate text-right font-medium text-[#F1E9D8]">
                   {settings.preferredTheme === 'midnight-indigo'
                     ? 'Midnight Indigo'
                     : 'Abyss Deep Space'}
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <dt className="text-[#96a1aa]">Difficulty</dt>
-                <dd className="font-medium text-[#f1e9d8]">
+                <dt className="text-[#96A1AA]">Difficulty</dt>
+                <dd className="font-medium text-[#F1E9D8]">
                   {settings.learningDifficulty}
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <dt className="text-[#96a1aa]">Distance</dt>
-                <dd className="font-medium text-[#f1e9d8]">
+                <dt className="text-[#96A1AA]">Distance</dt>
+                <dd className="font-medium text-[#F1E9D8]">
                   {settings.distanceUnit === 'metric'
                     ? 'Metric / SI'
                     : 'Astronomical'}
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <dt className="text-[#96a1aa]">Motion</dt>
-                <dd className="font-medium text-[#f1e9d8]">
+                <dt className="text-[#96A1AA]">Motion</dt>
+                <dd className="font-medium text-[#F1E9D8]">
                   {settings.reducedMotion ? 'Reduced' : 'Standard'}
                 </dd>
               </div>
             </dl>
             <Link
               href="/progress"
-              className="mt-4 inline-flex w-full items-center justify-between gap-2 rounded-[4px] border border-white/8 bg-[#0f151b]/80 px-3 py-2.5 text-xs font-medium text-[#e8be7e] transition-colors hover:border-[#e3a64b]/40 hover:text-white"
+              className="atlas-link mt-4 flex w-full items-center justify-between gap-2 border border-[#F1E9D8]/12 bg-[#070B0F] px-3 py-2.5 !text-[#E8BE7E] transition-colors hover:border-[#E3A64B]/45 hover:!text-[#F1E9D8]"
             >
               <span>Open Progress Dashboard</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -752,40 +701,37 @@ export default function AccountSettingsView() {
 
             {user ? (
               <>
-                <SettingsCard
-                  className="bg-gradient-to-br from-[#151c24]/90 via-[#11171e]/85 to-[#0e141a]/90"
-                  glowClassName="-top-24 -right-16 bg-[#e3a64b]/18"
-                >
+                <SettingsCard>
                   <div className="flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
                     <div className="flex min-w-0 items-center gap-4 sm:gap-5">
-                      <div className="relative h-20 w-20 shrink-0 rounded-full bg-gradient-to-br from-[#e3a64b] via-[#e3a64b] to-[#62c7d6] p-[2px] shadow-[0_0_32px_-8px_rgba(227,_166,_75,0.85)] sm:h-24 sm:w-24">
-                        <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-[#1b242e] to-[#11171e]">
-                          {profile?.avatar_url ? (
-                            <Image
-                              src={profile.avatar_url}
-                              alt={currentDisplayName || 'Observer avatar'}
-                              fill
-                              sizes="96px"
-                              referrerPolicy="no-referrer"
-                              className="object-cover"
-                            />
-                          ) : (
+                      <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-[2px] border border-[#E3A64B]/40 bg-[#070B0F] sm:h-24 sm:w-24">
+                        {profile?.avatar_url ? (
+                          <Image
+                            src={profile.avatar_url}
+                            alt={currentDisplayName || 'Observer avatar'}
+                            fill
+                            sizes="96px"
+                            referrerPolicy="no-referrer"
+                            className="object-cover"
+                          />
+                        ) : (
+                          <span className="flex h-full w-full items-center justify-center">
                             <UserIcon
-                              className="h-8 w-8 text-[#e8be7e]"
+                              className="h-8 w-8 text-[#E8BE7E]"
                               aria-hidden="true"
                             />
-                          )}
-                        </div>
+                          </span>
+                        )}
                       </div>
                       <div className="min-w-0">
-                        <p className="abyss-eyebrow">Observer Profile</p>
-                        <h3 className="mt-1.5 truncate font-display text-xl font-semibold tracking-tight text-[#f1e9d8] sm:text-2xl">
+                        <p className="atlas-kicker">Observer Profile</p>
+                        <h3 className="mt-1.5 truncate font-display text-xl leading-snug font-normal tracking-[-0.01em] text-[#F1E9D8] sm:text-2xl">
                           {currentDisplayName || 'ABYSS Observer'}
                         </h3>
-                        <p className="mt-0.5 truncate text-sm text-[#96a1aa]">
+                        <p className="mt-0.5 truncate text-sm text-[#96A1AA]">
                           {user.email}
                         </p>
-                        <p className="abyss-pill mt-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-[10px] text-[#8ad6e2]">
+                        <p className="mt-2 inline-flex items-center gap-1.5 border border-[#7FC8A4]/35 bg-[#7FC8A4]/10 px-2.5 py-1 font-mono text-[11px] text-[#7FC8A4]">
                           <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
                           Authenticated · Synced with Supabase
                         </p>
@@ -835,9 +781,9 @@ export default function AccountSettingsView() {
                     </div>
                   </div>
 
-                  <div className="mt-5 flex items-start gap-2 rounded-[6px] border border-white/8 bg-[#0e141a]/60 px-3.5 py-3 text-xs leading-relaxed text-[#96a1aa]">
+                  <div className="mt-5 flex items-start gap-2 border border-[#F1E9D8]/10 bg-[#070B0F]/60 px-3.5 py-3 text-xs leading-relaxed text-[#96A1AA]">
                     <Camera
-                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#8ad6e2]"
+                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#8AD6E2]"
                       aria-hidden="true"
                     />
                     <span>
@@ -848,7 +794,7 @@ export default function AccountSettingsView() {
 
                   <form
                     onSubmit={(e) => void handleSaveProfile(e)}
-                    className="mt-6 flex flex-col gap-3 border-t border-[#96a1aa]/12 pt-5 sm:flex-row sm:items-end"
+                    className="mt-6 flex flex-col gap-3 border-t border-[#F1E9D8]/10 pt-5 sm:flex-row sm:items-end"
                   >
                     <div className="flex-1">
                       <Input
@@ -866,7 +812,7 @@ export default function AccountSettingsView() {
                   </form>
                 </SettingsCard>
 
-                <SettingsCard glowClassName="-bottom-20 -left-16 bg-[#62c7d6]/10">
+                <SettingsCard>
                   <CardHeading
                     icon={KeyRound}
                     title="Account Security"
@@ -874,7 +820,7 @@ export default function AccountSettingsView() {
                   />
                   <form
                     onSubmit={(e) => void handleUpdatePassword(e)}
-                    className="mt-5 grid grid-cols-1 gap-4 border-t border-[#96a1aa]/12 pt-5 sm:grid-cols-2"
+                    className="mt-5 grid grid-cols-1 gap-4 border-t border-[#F1E9D8]/10 pt-5 sm:grid-cols-2"
                     noValidate
                   >
                     <Input
@@ -908,32 +854,28 @@ export default function AccountSettingsView() {
               </>
             ) : (
               <>
-                <SettingsCard
-                  data-testid="guest-account-card"
-                  className="bg-gradient-to-br from-[#151c24]/90 via-[#11171e]/85 to-[#0e141a]/90"
-                  glowClassName="-top-24 -right-16 bg-[#e3a64b]/20"
-                >
+                <SettingsCard data-testid="guest-account-card">
                   <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
                     <div className="space-y-3">
                       <div className="flex items-center gap-3">
-                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[6px] bg-gradient-to-br from-[#e3a64b] via-[#e3a64b] to-[#62c7d6] text-white shadow-[0_0_26px_-8px_rgba(227,_166,_75,0.95)]">
+                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] border border-[#62C7D6]/35 bg-[#62C7D6]/10 text-[#8AD6E2]">
                           <UserIcon className="h-5 w-5" aria-hidden="true" />
                         </span>
                         <div>
-                          <p className="abyss-eyebrow">Guest Session</p>
-                          <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-[#f1e9d8]">
+                          <p className="atlas-kicker">Guest Session</p>
+                          <h3 className="mt-1 font-display text-xl leading-snug font-normal tracking-[-0.01em] text-[#F1E9D8]">
                             Exploring as Guest
                           </h3>
                         </div>
                       </div>
-                      <p className="max-w-xl text-sm leading-relaxed text-[#96a1aa]">
+                      <p className="max-w-xl text-sm leading-relaxed text-[#96A1AA]">
                         You can explore Cosmic Explorer, Physics Lab, Journey Mode,
                         and the Learning Hub without an account. Sign in whenever you
                         want to upload an avatar, protect your account settings, and
                         sync learning progress across devices.
                       </p>
                       {!supabaseConfigured && (
-                        <p className="flex items-start gap-2 rounded-[4px] border border-[#e3a64b]/25 bg-[#e3a64b]/[0.06] px-3.5 py-2.5 text-xs leading-relaxed text-[#e9c48c]">
+                        <p className="flex items-start gap-2 border border-[#E3A64B]/25 bg-[#E3A64B]/[0.06] px-3.5 py-2.5 text-xs leading-relaxed text-[#E8BE7E]">
                           <AlertCircle
                             className="mt-0.5 h-3.5 w-3.5 shrink-0"
                             aria-hidden="true"
@@ -954,16 +896,16 @@ export default function AccountSettingsView() {
                   </div>
                 </SettingsCard>
 
-                <SettingsCard glowClassName="-bottom-20 -left-16 bg-[#62c7d6]/10">
+                <SettingsCard>
                   <CardHeading
                     icon={UserIcon}
                     title="Local Observer Name"
                     description="Optional greeting name stored locally in this browser until you sign in."
-                    accent="text-[#8ad6e2]"
+                    accent="text-[#8AD6E2]"
                   />
                   <form
                     onSubmit={(e) => void handleSaveProfile(e)}
-                    className="mt-5 flex flex-col gap-3 border-t border-[#96a1aa]/12 pt-5 sm:flex-row sm:items-end"
+                    className="mt-5 flex flex-col gap-3 border-t border-[#F1E9D8]/10 pt-5 sm:flex-row sm:items-end"
                   >
                     <div className="flex-1">
                       <Input
@@ -995,17 +937,17 @@ export default function AccountSettingsView() {
               }
             />
 
-            <SettingsCard glowClassName="-top-24 -left-16 bg-[#e3a64b]/16">
+            <SettingsCard>
               <CardHeading
                 icon={Palette}
                 title="Observatory Theme"
                 description="Choose the visual atmosphere for the ABYSS interface."
-                accent="text-[#e3a64b]"
+                accent="text-[#E3A64B]"
               />
               <div
                 role="radiogroup"
                 aria-label="Observatory Theme"
-                className="mt-5 grid grid-cols-1 gap-3 border-t border-[#96a1aa]/12 pt-5 sm:grid-cols-2"
+                className="mt-5 grid grid-cols-1 gap-3 border-t border-[#F1E9D8]/10 pt-5 sm:grid-cols-2"
               >
                 {THEME_OPTIONS.map((theme) => {
                   const active = settings.preferredTheme === theme.value;
@@ -1020,77 +962,77 @@ export default function AccountSettingsView() {
                         showConfirmation('Observatory theme updated.');
                       }}
                       className={cn(
-                        'group relative overflow-hidden rounded-[6px] border p-3.5 text-left transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#62c7d6]',
+                        'group relative overflow-hidden rounded-[2px] border p-3.5 text-left transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#62C7D6]',
                         active
-                          ? 'border-[#e3a64b]/55 bg-[#e3a64b]/12 shadow-[0_0_30px_-14px_rgba(227,_166,_75,0.95)]'
-                          : 'abyss-neumo abyss-neumo-hover'
+                          ? 'border-[#E3A64B]/60 bg-[#E3A64B]/[0.08]'
+                          : 'border-[#F1E9D8]/10 bg-[#070B0F]/60 hover:border-[#F1E9D8]/25'
                       )}
                     >
                       <span
                         aria-hidden="true"
-                        className="block h-24 w-full overflow-hidden rounded-[4px] border border-white/10 shadow-[inset_0_0_24px_rgba(0,0,0,0.45)]"
+                        className="block h-24 w-full overflow-hidden rounded-[2px] border border-[#F1E9D8]/10"
                         style={theme.previewStyle}
                       >
                         <span className="flex h-full flex-col justify-between p-2.5">
                           <span className="flex items-center gap-1.5">
-                            <span className="h-1.5 w-8 rounded-full bg-white/70" />
-                            <span className="h-1.5 w-4 rounded-full bg-white/30" />
+                            <span className="h-1.5 w-8 bg-white/70" />
+                            <span className="h-1.5 w-4 bg-white/30" />
                           </span>
                           <span className="flex items-center justify-between">
                             <span className="flex items-center gap-1">
                               {theme.swatches.map((swatch) => (
                                 <span
                                   key={swatch}
-                                  className="h-2.5 w-2.5 rounded-full border border-white/25"
+                                  className="h-2.5 w-2.5 border border-white/25"
                                   style={{ backgroundColor: swatch }}
                                 />
                               ))}
                             </span>
-                            <span className="h-2 w-12 rounded-full border border-white/25 bg-white/10" />
+                            <span className="h-2 w-12 border border-white/25 bg-white/10" />
                           </span>
                         </span>
                       </span>
 
                       <span className="mt-3 flex items-start justify-between gap-2">
-                        <span className="text-sm leading-snug font-semibold text-[#f1e9d8]">
+                        <span className="text-sm leading-snug font-semibold text-[#F1E9D8]">
                           {theme.label}
                         </span>
                         <span
                           aria-hidden="true"
                           className={cn(
-                            'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border',
+                            'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] border',
                             active
-                              ? 'border-[#e3a64b] bg-[#e3a64b] text-white shadow-[0_0_14px_-4px_rgba(227,_166,_75,0.95)]'
-                              : 'border-white/15 text-transparent'
+                              ? 'border-[#E3A64B] bg-[#E3A64B] text-[#0B0F14]'
+                              : 'border-[#F1E9D8]/20 text-transparent'
                           )}
                         >
                           <CheckCircle2 className="h-3.5 w-3.5" />
                         </span>
                       </span>
-                      <span className="mt-1.5 block text-xs leading-relaxed text-[#96a1aa]">
+                      <span className="mt-1.5 block text-xs leading-relaxed text-[#96A1AA]">
                         {theme.description}
                       </span>
                     </button>
                   );
                 })}
               </div>
-              <p className="mt-4 flex items-center gap-2 text-xs leading-relaxed text-[#808c96]">
+              <p className="mt-4 flex items-center gap-2 text-xs leading-relaxed text-[#7C8892]">
                 <CheckCircle2
-                  className="h-3.5 w-3.5 shrink-0 text-[#62c7d6]"
+                  className="h-3.5 w-3.5 shrink-0 text-[#62C7D6]"
                   aria-hidden="true"
                 />
                 Synced across devices in user_preferences when signed in.
               </p>
             </SettingsCard>
 
-            <SettingsCard glowClassName="-top-24 -right-16 bg-[#62c7d6]/10">
+            <SettingsCard>
               <CardHeading
                 icon={SlidersHorizontal}
                 title="Learning Defaults"
                 description="Tailor how concepts, notation, and explanations are presented across ABYSS."
-                accent="text-[#8ad6e2]"
+                accent="text-[#8AD6E2]"
               />
-              <div className="mt-5 grid grid-cols-1 gap-5 border-t border-[#96a1aa]/12 pt-5 sm:grid-cols-2">
+              <div className="mt-5 grid grid-cols-1 gap-5 border-t border-[#F1E9D8]/10 pt-5 sm:grid-cols-2">
                 <Select
                   label="Preferred Learning Difficulty"
                   value={settings.learningDifficulty}
@@ -1144,15 +1086,15 @@ export default function AccountSettingsView() {
               </div>
             </SettingsCard>
 
-            <SettingsCard glowClassName="-bottom-24 -left-16 bg-[#e3a64b]/14">
+            <SettingsCard>
               <CardHeading
                 icon={ShieldCheck}
                 title="Interface & Accessibility"
                 description="Control navigation density, motion, and scientific references."
-                accent="text-[#e3a64b]"
+                accent="text-[#E3A64B]"
               />
-              <div className="mt-5 space-y-3 border-t border-[#96a1aa]/12 pt-5">
-                <div className="abyss-neumo-inset rounded-[6px] p-4 sm:p-5">
+              <div className="mt-5 space-y-3 border-t border-[#F1E9D8]/10 pt-5">
+                <div className="border border-[#F1E9D8]/10 bg-[#070B0F]/60 p-4 sm:p-5">
                   <Switch
                     label="Compact desktop sidebar"
                     description="Collapse the left navigation sidebar to an icon rail with tooltips to maximize viewport width."
@@ -1166,7 +1108,7 @@ export default function AccountSettingsView() {
                   />
                 </div>
 
-                <div className="abyss-neumo-inset rounded-[6px] p-4 sm:p-5">
+                <div className="border border-[#F1E9D8]/10 bg-[#070B0F]/60 p-4 sm:p-5">
                   <Switch
                     label="Reduce interface motion"
                     description="Minimize page transitions and CSS animations across the ABYSS shell."
@@ -1182,7 +1124,7 @@ export default function AccountSettingsView() {
                   />
                 </div>
 
-                <div className="abyss-neumo-inset rounded-[6px] p-4 sm:p-5">
+                <div className="border border-[#F1E9D8]/10 bg-[#070B0F]/60 p-4 sm:p-5">
                   <Switch
                     label="Display scientific source citations"
                     description="Show NASA, ESA, JPL, and Event Horizon Telescope references on object dossiers."
@@ -1206,7 +1148,7 @@ export default function AccountSettingsView() {
               action={
                 <Link
                   href="/progress"
-                  className="abyss-pill inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium text-[#8ad6e2] transition-colors hover:border-[#62c7d6]/45 hover:text-[#f1e9d8]"
+                  className="atlas-link inline-flex shrink-0 items-center gap-1.5"
                 >
                   <span>Open Full Progress Dashboard</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1214,47 +1156,47 @@ export default function AccountSettingsView() {
               }
             />
 
-            <SettingsCard glowClassName="-top-24 -right-16 bg-[#e3a64b]/16">
+            <SettingsCard>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <p className="abyss-eyebrow">Overview</p>
-                  <h3 className="mt-2 font-display text-lg font-semibold tracking-tight text-[#f1e9d8]">
+                  <p className="atlas-kicker">Overview</p>
+                  <h3 className="mt-2 font-display text-lg leading-snug font-normal tracking-[-0.01em] text-[#F1E9D8]">
                     Overall Learning Activity
                   </h3>
                 </div>
-                <span className="abyss-pill rounded-full px-3 py-1 font-mono text-[11px] text-[#8ad6e2] tabular-nums">
+                <span className="border border-[#F1E9D8]/14 px-3 py-1 font-mono text-[11px] text-[#8AD6E2] tabular-nums">
                   {masteryPercent}% mastery
                 </span>
               </div>
 
-              <div className="mt-5 grid grid-cols-2 gap-3 border-t border-[#96a1aa]/12 pt-5 sm:grid-cols-4">
-                <div className="abyss-neumo-inset rounded-[6px] px-4 py-3.5">
-                  <p className="text-xs text-[#96a1aa]">Overall Mastery</p>
-                  <p className="mt-1 font-mono text-xl font-semibold text-[#f1e9d8] tabular-nums">
+              <div className="mt-5 grid grid-cols-2 gap-px border border-[#F1E9D8]/10 bg-[#F1E9D8]/10 sm:grid-cols-4">
+                <div className="bg-[#070B0F] px-4 py-3.5">
+                  <p className="text-[11px] text-[#96A1AA]">Overall Mastery</p>
+                  <p className="mt-1 font-mono text-xl font-medium text-[#F1E9D8] tabular-nums">
                     {masteryPercent}%
                   </p>
                 </div>
-                <div className="abyss-neumo-inset rounded-[6px] px-4 py-3.5">
-                  <p className="text-xs text-[#96a1aa]">Completed Lessons</p>
-                  <p className="mt-1 font-mono text-xl font-semibold text-[#f1e9d8] tabular-nums">
+                <div className="bg-[#070B0F] px-4 py-3.5">
+                  <p className="text-[11px] text-[#96A1AA]">Completed Lessons</p>
+                  <p className="mt-1 font-mono text-xl font-medium text-[#F1E9D8] tabular-nums">
                     {progress.completedLessonIds.length}{' '}
-                    <span className="text-xs font-normal text-[#96a1aa]">
+                    <span className="text-xs font-normal text-[#96A1AA]">
                       / {ASTRONOMY_LESSONS.length}
                     </span>
                   </p>
                 </div>
-                <div className="abyss-neumo-inset rounded-[6px] px-4 py-3.5">
-                  <p className="text-xs text-[#96a1aa]">Completed Journeys</p>
-                  <p className="mt-1 font-mono text-xl font-semibold text-[#f1e9d8] tabular-nums">
+                <div className="bg-[#070B0F] px-4 py-3.5">
+                  <p className="text-[11px] text-[#96A1AA]">Completed Journeys</p>
+                  <p className="mt-1 font-mono text-xl font-medium text-[#F1E9D8] tabular-nums">
                     {progress.completedJourneyIds.length}{' '}
-                    <span className="text-xs font-normal text-[#96a1aa]">
+                    <span className="text-xs font-normal text-[#96A1AA]">
                       / {COSMIC_JOURNEYS.length}
                     </span>
                   </p>
                 </div>
-                <div className="abyss-neumo-inset rounded-[6px] px-4 py-3.5">
-                  <p className="text-xs text-[#96a1aa]">Quiz Submissions</p>
-                  <p className="mt-1 font-mono text-xl font-semibold text-[#f1e9d8] tabular-nums">
+                <div className="bg-[#070B0F] px-4 py-3.5">
+                  <p className="text-[11px] text-[#96A1AA]">Quiz Submissions</p>
+                  <p className="mt-1 font-mono text-xl font-medium text-[#F1E9D8] tabular-nums">
                     {totalQuizAttempts}
                   </p>
                 </div>
@@ -1266,20 +1208,14 @@ export default function AccountSettingsView() {
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-valuenow={masteryPercent}
-                className="mt-5 h-1.5 w-full overflow-hidden rounded-full bg-[#0a0f14] shadow-[inset_0_1px_3px_rgba(0,0,0,0.65)]"
+                className="atlas-progress mt-5 w-full"
               >
-                <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#e3a64b] via-[#e3a64b] to-[#62c7d6] transition-all duration-500"
-                  style={{ width: `${masteryPercent}%` }}
-                />
+                <span style={{ width: `${masteryPercent}%` }} />
               </div>
-              <p className="mt-2 text-xs text-[#808c96]">
+              <p className="mt-2 text-xs leading-relaxed text-[#7C8892]">
                 Mastery blends explored objects (25%), journey stages (30%),
                 completed lessons (30%), and simulations run (15%).{' '}
-                <Link
-                  href="/progress"
-                  className="text-[#8ad6e2] underline decoration-[#62c7d6]/40 underline-offset-2 hover:text-white"
-                >
+                <Link href="/progress" className="atlas-link">
                   See the full breakdown
                 </Link>
                 .
@@ -1291,10 +1227,10 @@ export default function AccountSettingsView() {
                 <CardHeading
                   icon={BookOpen}
                   title="Completed Lessons"
-                  accent="text-[#62c7d6]"
+                  accent="text-[#8AD6E2]"
                 />
                 {progress.completedLessonIds.length === 0 ? (
-                  <p className="mt-4 text-sm leading-relaxed text-[#96a1aa]">
+                  <p className="mt-4 text-sm leading-relaxed text-[#96A1AA]">
                     No lessons completed yet. Complete lessons in the Learning Hub to
                     record them here.
                   </p>
@@ -1306,19 +1242,19 @@ export default function AccountSettingsView() {
                         <li key={id}>
                           <Link
                             href={`/learning/${lesson?.id ?? id}`}
-                            className="group flex items-center justify-between gap-2 rounded-[6px] border border-white/8 bg-[#0e141a]/60 px-3.5 py-3 text-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#62c7d6]/40"
+                            className="group flex items-center justify-between gap-2 border border-[#F1E9D8]/10 bg-[#070B0F]/60 px-3.5 py-3 text-xs transition-colors hover:border-[#E3A64B]/45"
                           >
                             <span className="flex min-w-0 items-center gap-2.5">
                               <CheckCircle2
-                                className="h-4 w-4 shrink-0 text-[#62c7d6]"
+                                className="h-4 w-4 shrink-0 text-[#7FC8A4]"
                                 aria-hidden="true"
                               />
-                              <span className="truncate text-sm font-medium text-[#f1e9d8]">
+                              <span className="truncate text-sm font-medium text-[#F1E9D8]">
                                 {lesson?.title ?? id}
                               </span>
                             </span>
                             <ArrowRight
-                              className="h-3.5 w-3.5 shrink-0 text-[#62c7d6] transition-transform duration-300 group-hover:translate-x-0.5"
+                              className="h-3.5 w-3.5 shrink-0 text-[#E3A64B] transition-transform duration-200 group-hover:translate-x-0.5"
                               aria-hidden="true"
                             />
                           </Link>
@@ -1333,10 +1269,10 @@ export default function AccountSettingsView() {
                 <CardHeading
                   icon={Route}
                   title="Completed Journeys"
-                  accent="text-[#e3a64b]"
+                  accent="text-[#E3A64B]"
                 />
                 {progress.completedJourneyIds.length === 0 ? (
-                  <p className="mt-4 text-sm leading-relaxed text-[#96a1aa]">
+                  <p className="mt-4 text-sm leading-relaxed text-[#96A1AA]">
                     No guided journeys completed yet. Finish all stages of a journey
                     to record it here.
                   </p>
@@ -1348,19 +1284,19 @@ export default function AccountSettingsView() {
                         <li key={id}>
                           <Link
                             href={`/journeys/${journey?.id ?? id}`}
-                            className="group flex items-center justify-between gap-2 rounded-[6px] border border-white/8 bg-[#0e141a]/60 px-3.5 py-3 text-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#e3a64b]/40"
+                            className="group flex items-center justify-between gap-2 border border-[#F1E9D8]/10 bg-[#070B0F]/60 px-3.5 py-3 text-xs transition-colors hover:border-[#E3A64B]/45"
                           >
                             <span className="flex min-w-0 items-center gap-2.5">
                               <CheckCircle2
-                                className="h-4 w-4 shrink-0 text-[#e3a64b]"
+                                className="h-4 w-4 shrink-0 text-[#E3A64B]"
                                 aria-hidden="true"
                               />
-                              <span className="truncate text-sm font-medium text-[#f1e9d8]">
+                              <span className="truncate text-sm font-medium text-[#F1E9D8]">
                                 {journey?.title ?? id}
                               </span>
                             </span>
                             <ArrowRight
-                              className="h-3.5 w-3.5 shrink-0 text-[#e3a64b] transition-transform duration-300 group-hover:translate-x-0.5"
+                              className="h-3.5 w-3.5 shrink-0 text-[#E3A64B] transition-transform duration-200 group-hover:translate-x-0.5"
                               aria-hidden="true"
                             />
                           </Link>
@@ -1372,22 +1308,22 @@ export default function AccountSettingsView() {
               </SettingsCard>
             </div>
 
-            <SettingsCard glowClassName="-bottom-24 -left-16 bg-[#e3a64b]/10">
+            <SettingsCard>
               <CardHeading
                 icon={Award}
                 title="Quiz History"
                 description="Best recorded score for each lesson or journey knowledge check."
-                accent="text-[#e3a64b]"
+                accent="text-[#E3A64B]"
               />
-              <div className="mt-4 border-t border-[#96a1aa]/12 pt-4">
+              <div className="mt-4 border-t border-[#F1E9D8]/10 pt-4">
                 {progress.quizAttempts.length === 0 &&
                 quizEntries.length === 0 ? (
-                  <p className="text-sm leading-relaxed text-[#96a1aa]">
+                  <p className="text-sm leading-relaxed text-[#96A1AA]">
                     No quizzes attempted yet. Submit any lesson or journey quiz to
                     track scores here.
                   </p>
                 ) : (
-                  <ul className="divide-y divide-[#96a1aa]/10 rounded-[6px] abyss-neumo-inset px-4 text-xs">
+                  <ul className="divide-y divide-[#F1E9D8]/10 text-xs">
                     {(progress.quizAttempts.length > 0
                       ? progress.quizAttempts.slice(0, 8)
                       : quizEntries.map((r) => ({
@@ -1408,23 +1344,25 @@ export default function AccountSettingsView() {
                           className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-3"
                         >
                           <span className="min-w-0 flex-1">
-                            <span className="block truncate text-sm font-medium text-[#f1e9d8]">
+                            <span className="block truncate text-sm font-medium text-[#F1E9D8]">
                               {attempt.title}
                             </span>
                             {timestamp && (
-                              <span className="mt-0.5 block font-mono text-[10px] text-[#808c96]">
+                              <span className="mt-0.5 block font-mono text-[11px] text-[#7C8892]">
                                 {timestamp}
                               </span>
                             )}
                           </span>
                           <span className="flex shrink-0 items-center gap-2.5">
-                            <span className="hidden h-1.5 w-20 overflow-hidden rounded-full bg-[#0a0f14] sm:block">
-                              <span
-                                className="block h-full rounded-full bg-gradient-to-r from-[#e3a64b] via-[#e3a64b] to-[#62c7d6]"
-                                style={{ width: `${pct}%` }}
-                              />
+                            <span className="hidden w-20 sm:block">
+                              <span className="atlas-progress block w-full">
+                                <span
+                                  className="block h-full"
+                                  style={{ width: `${pct}%` }}
+                                />
+                              </span>
                             </span>
-                            <span className="font-mono text-xs text-[#8ad6e2] tabular-nums">
+                            <span className="font-mono text-xs text-[#8AD6E2] tabular-nums">
                               {attempt.score}/{attempt.totalQuestions} ({pct}%)
                             </span>
                           </span>
@@ -1450,7 +1388,7 @@ export default function AccountSettingsView() {
               action={
                 <Badge
                   tone={user ? 'technical' : 'neutral'}
-                  className="px-3 py-1.5 text-xs"
+                  className="rounded-[2px] px-3 py-1.5 font-mono text-[11px]"
                 >
                   {user ? (
                     <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1464,43 +1402,43 @@ export default function AccountSettingsView() {
               }
             />
 
-            <SettingsCard glowClassName="-top-24 -left-16 bg-[#62c7d6]/10">
+            <SettingsCard>
               <CardHeading
                 icon={Database}
                 title="Stored Data Summary"
                 description="A real-time count of what is currently saved in your active storage."
-                accent="text-[#8ad6e2]"
+                accent="text-[#8AD6E2]"
               />
-              <div className="mt-5 grid grid-cols-2 gap-3 border-t border-[#96a1aa]/12 pt-5 sm:grid-cols-4">
-                <div className="abyss-neumo-inset rounded-[6px] px-4 py-3.5">
-                  <p className="text-xs text-[#96a1aa]">Explored</p>
-                  <p className="mt-1 font-mono text-xl font-semibold text-[#f1e9d8] tabular-nums">
+              <div className="mt-5 grid grid-cols-2 gap-px border border-[#F1E9D8]/10 bg-[#F1E9D8]/10 sm:grid-cols-4">
+                <div className="bg-[#070B0F] px-4 py-3.5">
+                  <p className="text-[11px] text-[#96A1AA]">Explored</p>
+                  <p className="mt-1 font-mono text-xl font-medium text-[#F1E9D8] tabular-nums">
                     {progress.exploredObjectIds.length}
                   </p>
                 </div>
-                <div className="abyss-neumo-inset rounded-[6px] px-4 py-3.5">
-                  <p className="text-xs text-[#96a1aa]">Chapters</p>
-                  <p className="mt-1 font-mono text-xl font-semibold text-[#f1e9d8] tabular-nums">
+                <div className="bg-[#070B0F] px-4 py-3.5">
+                  <p className="text-[11px] text-[#96A1AA]">Chapters</p>
+                  <p className="mt-1 font-mono text-xl font-medium text-[#F1E9D8] tabular-nums">
                     {progress.completedChapterIds.length}
                   </p>
                 </div>
-                <div className="abyss-neumo-inset rounded-[6px] px-4 py-3.5">
-                  <p className="text-xs text-[#96a1aa]">Lessons</p>
-                  <p className="mt-1 font-mono text-xl font-semibold text-[#f1e9d8] tabular-nums">
+                <div className="bg-[#070B0F] px-4 py-3.5">
+                  <p className="text-[11px] text-[#96A1AA]">Lessons</p>
+                  <p className="mt-1 font-mono text-xl font-medium text-[#F1E9D8] tabular-nums">
                     {progress.completedLessonIds.length}
                   </p>
                 </div>
-                <div className="abyss-neumo-inset rounded-[6px] px-4 py-3.5">
-                  <p className="text-xs text-[#96a1aa]">Bookmarks</p>
-                  <p className="mt-1 font-mono text-xl font-semibold text-[#f1e9d8] tabular-nums">
+                <div className="bg-[#070B0F] px-4 py-3.5">
+                  <p className="text-[11px] text-[#96A1AA]">Bookmarks</p>
+                  <p className="mt-1 font-mono text-xl font-medium text-[#F1E9D8] tabular-nums">
                     {progress.bookmarkedObjectIds.length}
                   </p>
                 </div>
               </div>
 
-              <div className="mt-5 flex items-start gap-2.5 rounded-[6px] border border-white/8 bg-[#0e141a]/60 px-4 py-3.5 text-xs leading-relaxed text-[#96a1aa]">
+              <div className="mt-5 flex items-start gap-2.5 border border-[#F1E9D8]/10 bg-[#070B0F]/60 px-4 py-3.5 text-xs leading-relaxed text-[#96A1AA]">
                 <ShieldCheck
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#62c7d6]"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#62C7D6]"
                   aria-hidden="true"
                 />
                 <span>
@@ -1511,17 +1449,14 @@ export default function AccountSettingsView() {
               </div>
             </SettingsCard>
 
-            <SettingsCard
-              className="border-rose-400/20 bg-gradient-to-br from-[#151c24]/85 via-[#0b0f14]/85 to-[#0e141a]/90"
-              glowClassName="-bottom-24 -left-16 bg-[#e3a64b]/10"
-            >
+            <SettingsCard className="border-[#E0797B]/25">
               <CardHeading
                 icon={RotateCcw}
                 title="Reset & Recovery"
                 description="Restore interface settings to defaults or clear stored learning progress. These actions are separate."
-                accent="text-[#e9c48c]"
+                accent="text-[#E8BE7E]"
               />
-              <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-[#96a1aa]/12 pt-5">
+              <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-[#F1E9D8]/10 pt-5">
                 <Button
                   variant="outline"
                   onClick={() => {
@@ -1538,7 +1473,7 @@ export default function AccountSettingsView() {
                   <span>Reset Learning Progress</span>
                 </Button>
               </div>
-              <p className="mt-3 text-xs leading-relaxed text-[#808c96]">
+              <p className="mt-3 text-xs leading-relaxed text-[#7C8892]">
                 Restoring default preferences keeps your progress intact. Resetting
                 learning progress keeps your account profile and interface preferences
                 intact.
@@ -1572,7 +1507,7 @@ export default function AccountSettingsView() {
           </>
         }
       >
-        <p className="text-sm leading-relaxed text-[#96a1aa]">
+        <p className="text-sm leading-relaxed text-[#96A1AA]">
           This action cannot be undone. Your account profile and interface preferences
           will remain intact.
         </p>

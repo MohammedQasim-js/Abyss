@@ -6,7 +6,7 @@ export function AssistantGlyph({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        'flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] bg-gradient-to-br from-[#e3a64b] via-[#e3a64b] to-[#62c7d6] text-white shadow-[0_0_22px_-8px_rgba(227,_166,_75,0.95)]',
+        'flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border border-[#62C7D6]/35 bg-[#62C7D6]/10 text-[#8AD6E2]',
         className
       )}
       aria-hidden="true"
@@ -24,12 +24,12 @@ export function CompanionLoadingIndicator() {
       className="abyss-message-enter flex items-start gap-2.5"
     >
       <AssistantGlyph />
-      <div className="rounded-[4px] rounded-bl-md border border-white/10 bg-[#11171e]/80 px-4 py-3 backdrop-blur-md">
-        <div className="flex items-center gap-2.5 text-xs text-[#b8b4a6]">
+      <div className="rounded-[2px] border border-[#F1E9D8]/12 border-l-2 border-l-[#62C7D6]/60 bg-[#0D1318] px-4 py-3">
+        <div className="flex items-center gap-2.5 text-xs text-[#C9C6B8]">
           <span className="flex items-center gap-1" aria-hidden="true">
-            <span className="abyss-typing-dot h-1.5 w-1.5 rounded-full bg-[#8ad6e2]" />
-            <span className="abyss-typing-dot h-1.5 w-1.5 rounded-full bg-[#e3a64b]" />
-            <span className="abyss-typing-dot h-1.5 w-1.5 rounded-full bg-[#62c7d6]" />
+            <span className="abyss-typing-dot h-1.5 w-1.5 rounded-full bg-[#8AD6E2]" />
+            <span className="abyss-typing-dot h-1.5 w-1.5 rounded-full bg-[#E3A64B]" />
+            <span className="abyss-typing-dot h-1.5 w-1.5 rounded-full bg-[#62C7D6]" />
           </span>
           <span>Abyss AI is thinking through the astronomy...</span>
         </div>

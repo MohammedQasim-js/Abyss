@@ -32,9 +32,9 @@ interface LessonDetailClientProps {
 }
 
 const DIFFICULTY_TEXT: Record<LearningDifficulty, string> = {
-  Beginner: 'text-[#62c7d6]',
-  Intermediate: 'text-[#e3a64b]',
-  Advanced: 'text-[#e3a64b]',
+  Beginner: 'text-[#8AD6E2]',
+  Intermediate: 'text-[#E8BE7E]',
+  Advanced: 'text-[#E8BE7E]',
 };
 
 export default function LessonDetailClient({
@@ -120,25 +120,22 @@ export default function LessonDetailClient({
       className="mx-auto max-w-[1240px] space-y-8 px-4 py-6 sm:px-6 lg:px-8 lg:py-8"
     >
       {/* Breadcrumb */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <Link
-          href="/learning"
-          className="group abyss-pill inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-medium text-[#96a1aa] transition-colors hover:border-[#e3a64b]/40 hover:text-[#f1e9d8]"
-        >
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F1E9D8]/10 pb-4">
+        <Link href="/learning" className="atlas-link group text-[#C9C6B8]">
           <ArrowLeft
-            className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-x-0.5"
+            className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5"
             aria-hidden="true"
           />
           <span>Back to Learning Hub</span>
         </Link>
-        <span className="font-mono text-[11px] tracking-[0.14em] text-[#96a1aa] uppercase">
+        <span className="font-mono text-[11px] tracking-[0.12em] text-[#96A1AA] uppercase">
           {lesson.category} · Lesson Dossier
         </span>
       </div>
 
       {/* Editorial Lesson Hero */}
       <Reveal>
-        <header className="abyss-border-glow relative isolate overflow-hidden rounded-[4px] bg-[#070b0f] px-6 py-9 shadow-[0_50px_120px_-50px_rgba(5,_8,_11,0.95)] sm:px-10 sm:py-12">
+        <header className="atlas-frame grid grid-cols-1 gap-8 px-6 py-8 sm:px-10 sm:py-10 lg:grid-cols-12 lg:px-12">
           <Image
             src={cover}
             alt=""
@@ -146,83 +143,71 @@ export default function LessonDetailClient({
             priority
             sizes="(max-width: 1240px) 100vw, 1240px"
             referrerPolicy="no-referrer"
-            className="-z-20 object-cover opacity-40"
+            className="-z-20 object-cover opacity-25"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(105deg,#070b0f_20%,rgba(9,_13,_18,0.9)_50%,rgba(9,_13,_18,0.5)_100%)]"
+            className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(100deg,#070B0F_22%,rgba(7,11,15,0.88)_55%,rgba(7,11,15,0.62)_100%)]"
           />
           <div
             aria-hidden="true"
-            className="abyss-grid-lines pointer-events-none absolute inset-0 -z-10 opacity-60"
-          />
-          <div
-            aria-hidden="true"
-            className="abyss-animate-glow pointer-events-none absolute -top-28 -left-16 -z-10 h-72 w-72 rounded-full bg-[#e3a64b]/30 blur-[110px]"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-24 bottom-0 -z-10 h-64 w-64 rounded-full bg-[#62c7d6]/12 blur-[100px]"
+            className="pointer-events-none absolute inset-0 -z-10 opacity-40 [background-image:linear-gradient(rgba(241,233,216,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(241,233,216,0.06)_1px,transparent_1px)] [background-size:64px_64px]"
           />
 
-          <div aria-hidden="true" className="pointer-events-none absolute top-5 left-5 h-6 w-6 border-t border-l border-[#8ad6e2]/40" />
-          <div aria-hidden="true" className="pointer-events-none absolute top-5 right-5 h-6 w-6 border-t border-r border-[#e3a64b]/40" />
-          <div aria-hidden="true" className="pointer-events-none absolute bottom-5 left-5 h-6 w-6 border-b border-l border-[#e3a64b]/40" />
-          <div aria-hidden="true" className="pointer-events-none absolute right-5 bottom-5 h-6 w-6 border-r border-b border-[#8ad6e2]/40" />
+          <div className="relative z-10 flex flex-col justify-between gap-6 lg:col-span-7">
+            <div>
+              <p className="atlas-kicker text-[#E8BE7E]">{lesson.category}</p>
 
-          <div className="relative z-10 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-            <div className="max-w-3xl space-y-4">
-              <p className="abyss-eyebrow">{lesson.category}</p>
-
-              <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-[#c9c6b8]">
-                <span className="abyss-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5">
+              <div className="mt-4 flex flex-wrap items-center gap-2 font-mono text-[11px] text-[#C9C6B8]">
+                <span className="inline-flex items-center gap-1.5 border border-[#F1E9D8]/14 px-2.5 py-1">
                   <span
                     aria-hidden="true"
                     className={cn(
-                      'h-1.5 w-1.5 rounded-full',
+                      'h-1.5 w-1.5',
                       lesson.difficulty === 'Beginner'
-                        ? 'bg-[#62c7d6]'
-                        : lesson.difficulty === 'Intermediate'
-                          ? 'bg-[#e3a64b]'
-                          : 'bg-[#e3a64b]'
+                        ? 'bg-[#62C7D6]'
+                        : 'bg-[#E3A64B]'
                     )}
                   />
                   <span className={DIFFICULTY_TEXT[lesson.difficulty]}>
                     {lesson.difficulty}
                   </span>
                 </span>
-                <span className="abyss-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5">
-                  <Clock className="h-3 w-3 text-[#8ad6e2]" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 border border-[#F1E9D8]/14 px-2.5 py-1">
+                  <Clock className="h-3 w-3 text-[#8AD6E2]" aria-hidden="true" />
                   {totalMinutes} min read
                 </span>
-                <span className="abyss-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5">
-                  <Target className="h-3 w-3 text-[#e3a64b]" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 border border-[#F1E9D8]/14 px-2.5 py-1">
+                  <Target className="h-3 w-3 text-[#E3A64B]" aria-hidden="true" />
                   {lesson.quiz.length} knowledge checks
                 </span>
                 {isCompleted && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-1.5 text-emerald-200">
+                  <span className="inline-flex items-center gap-1.5 border border-[#7FC8A4]/40 bg-[#7FC8A4]/10 px-2.5 py-1 text-[#7FC8A4]">
                     <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
                     Completed
                   </span>
                 )}
               </div>
 
-              <h1 className="abyss-hero-title text-[clamp(2rem,4.6vw,3.4rem)] text-[#f1e9d8]">
+              <h1 className="mt-5 max-w-2xl font-display text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.06] font-normal tracking-[-0.015em] text-[#F1E9D8]">
                 {lesson.title}
               </h1>
 
-              <p className="max-w-2xl text-sm leading-relaxed text-[#c5c2b4] sm:text-base">
+              <p className="mt-4 max-w-2xl text-[0.9375rem] leading-[1.68] text-[#C9C6B8]">
                 {lesson.summary}
               </p>
             </div>
 
-            <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
                 onClick={handleAskCompanion}
-                className="abyss-neumo abyss-neumo-hover inline-flex h-11 items-center gap-2 rounded-[4px] px-4 text-sm font-medium whitespace-nowrap text-[#f1e9d8] transition-colors hover:text-white"
+                className="atlas-cta atlas-cta-outline !min-h-11 !px-4 !text-sm"
               >
-                <MessageSquare className="h-4 w-4 text-[#e3a64b]" aria-hidden="true" />
+                <MessageSquare
+                  className="h-4 w-4 text-[#E3A64B]"
+                  aria-hidden="true"
+                />
                 <span>Ask Abyss AI</span>
               </button>
 
@@ -230,16 +215,33 @@ export default function LessonDetailClient({
                 type="button"
                 onClick={() => completeLesson(lesson.id)}
                 data-testid="mark-lesson-complete-btn"
+                aria-pressed={isCompleted}
                 className={cn(
-                  'inline-flex h-11 items-center gap-2 rounded-[4px] px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap',
+                  'inline-flex min-h-11 items-center gap-2 rounded-[2px] px-4 text-sm font-semibold whitespace-nowrap transition-colors',
                   isCompleted
-                    ? 'border border-emerald-400/45 bg-emerald-500/12 text-emerald-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
-                    : 'abyss-liquid text-white hover:-translate-y-0.5'
+                    ? 'border border-[#7FC8A4]/45 bg-[#7FC8A4]/10 text-[#7FC8A4]'
+                    : 'atlas-cta'
                 )}
               >
                 <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                <span>{isCompleted ? 'Lesson Completed' : 'Mark Lesson Complete'}</span>
+                <span>
+                  {isCompleted ? 'Lesson Completed' : 'Mark Lesson Complete'}
+                </span>
               </button>
+            </div>
+          </div>
+
+          <div className="relative z-10 flex min-w-0 flex-col justify-end lg:col-span-5">
+            <div className="atlas-panel bg-[#0D1318]/90 p-3">
+              <LessonIllustration
+                illustrationKey={lesson.illustrationKey}
+                caption={lesson.illustrationCaption}
+                basis={lesson.illustrationBasis}
+                compact
+              />
+              <p className="mt-2 border-t border-[#F1E9D8]/10 px-1 pt-2 font-mono text-[11px] leading-relaxed text-[#8AD6E2]">
+                {lesson.illustrationBasis}
+              </p>
             </div>
           </div>
         </header>
@@ -252,39 +254,35 @@ export default function LessonDetailClient({
           <Reveal>
             <section
               aria-labelledby="objectives-heading"
-              className="abyss-glass abyss-border-glow relative overflow-hidden rounded-[4px] p-5 sm:p-7"
+              className="atlas-panel p-5 sm:p-7"
             >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-16 -right-12 h-44 w-44 rounded-full bg-[#62c7d6]/10 blur-[70px]"
-              />
-              <div className="relative flex items-center gap-3">
-                <span className="abyss-liquid flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] text-white">
+              <div className="flex items-center gap-3 border-b border-[#F1E9D8]/10 pb-4">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-[#62C7D6]/35 bg-[#62C7D6]/10 text-[#8AD6E2]">
                   <Target className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="abyss-eyebrow">What You Will Learn</p>
+                  <p className="atlas-kicker">What You Will Learn</p>
                   <h2
                     id="objectives-heading"
-                    className="mt-1 font-display text-xl font-semibold tracking-tight text-[#f1e9d8]"
+                    className="mt-1 font-display text-xl leading-snug font-normal tracking-[-0.01em] text-[#F1E9D8]"
                   >
                     Learning Objectives
                   </h2>
                 </div>
               </div>
-              <ul className="relative mt-5 grid grid-cols-1 gap-3">
+              <ul className="mt-4 grid grid-cols-1 gap-2.5">
                 {lesson.learningObjectives.map((objective, index) => (
                   <li
                     key={objective}
-                    className="flex items-start gap-3 rounded-[6px] border border-[#96a1aa]/10 bg-[#0b0f14]/40 px-4 py-3"
+                    className="flex items-start gap-3 border border-[#F1E9D8]/8 bg-[#070B0F]/60 px-4 py-3"
                   >
                     <span
                       aria-hidden="true"
-                      className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[3px] bg-[#62c7d6]/10 font-mono text-[11px] font-semibold text-[#8ad6e2]"
+                      className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center border border-[#62C7D6]/30 font-mono text-[11px] text-[#8AD6E2]"
                     >
                       {String(index + 1).padStart(2, '0')}
                     </span>
-                    <span className="text-sm leading-relaxed text-[#e9e2d3] sm:text-[15px]">
+                    <span className="text-sm leading-relaxed text-[#E9E2D3]">
                       {objective}
                     </span>
                   </li>
@@ -297,16 +295,12 @@ export default function LessonDetailClient({
           <Reveal>
             <section
               aria-labelledby="intro-heading"
-              className="abyss-card relative overflow-hidden rounded-[4px] p-5 sm:p-7"
+              className="border-y border-[#F1E9D8]/12 py-6"
             >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-20 -right-16 h-44 w-44 rounded-full bg-[#e3a64b]/12 blur-[80px]"
-              />
-              <p id="intro-heading" className="abyss-eyebrow">
+              <p id="intro-heading" className="atlas-kicker">
                 Introduction
               </p>
-              <p className="relative mt-3 text-base leading-[1.8] text-[#f1e9d8]/92">
+              <p className="mt-3 max-w-[70ch] text-base leading-[1.8] text-[#F1E9D8]/92">
                 {lesson.introExplanation}
               </p>
             </section>
@@ -316,12 +310,15 @@ export default function LessonDetailClient({
           <Reveal>
             <div className="space-y-3">
               <div className="flex items-center gap-2.5">
-                <span className="abyss-neumo flex h-8 w-8 items-center justify-center rounded-[4px]">
-                  <Sparkles className="h-4 w-4 text-[#e3a64b]" aria-hidden="true" />
+                <span className="flex h-8 w-8 items-center justify-center border border-[#E3A64B]/35 bg-[#E3A64B]/10">
+                  <Sparkles className="h-4 w-4 text-[#E3A64B]" aria-hidden="true" />
                 </span>
-                <h2 className="font-display text-xl font-semibold tracking-tight text-[#f1e9d8]">
-                  Visual Explanation
-                </h2>
+                <div>
+                  <p className="atlas-kicker">Diagram</p>
+                  <h2 className="mt-0.5 font-display text-xl leading-snug font-normal tracking-[-0.01em] text-[#F1E9D8]">
+                    Visual Explanation
+                  </h2>
+                </div>
               </div>
               <LessonIllustration
                 illustrationKey={lesson.illustrationKey}
@@ -333,32 +330,32 @@ export default function LessonDetailClient({
 
           {/* Main Lesson Sections */}
           <section aria-label="Main lesson content" className="space-y-5">
-            <Stagger className="space-y-5">
+            <Stagger className="atlas-panel divide-y divide-[#F1E9D8]/10">
               {lesson.sections.map((section, index) => (
                 <StaggerItem key={section.heading}>
-                  <div className="abyss-card relative space-y-4 overflow-hidden rounded-[4px] p-5 sm:p-7">
+                  <div className="space-y-4 px-5 py-6 sm:px-7">
                     <div className="flex items-start gap-3.5">
                       <span
                         aria-hidden="true"
-                        className="mt-0.5 font-mono text-xs font-semibold tracking-[0.12em] text-[#8ad6e2]"
+                        className="mt-1 font-mono text-[11px] tracking-[0.12em] text-[#8AD6E2]"
                       >
                         {String(index + 1).padStart(2, '0')}
                       </span>
-                      <h2 className="font-display text-xl leading-snug font-semibold tracking-tight text-[#f1e9d8] sm:text-[22px]">
+                      <h2 className="font-display text-xl leading-snug font-normal tracking-[-0.01em] text-[#F1E9D8] sm:text-[1.375rem]">
                         {section.heading}
                       </h2>
                     </div>
-                    <p className="text-base leading-[1.8] text-[#f1e9d8]/88">
+                    <p className="max-w-[70ch] text-base leading-[1.8] text-[#F1E9D8]/88">
                       {section.body}
                     </p>
 
                     {section.formula && (
-                      <div className="abyss-neumo-inset rounded-[6px] px-4 py-4 sm:px-5">
-                        <p className="font-mono text-sm font-semibold tracking-wide text-[#8ad6e2] sm:text-[15px]">
+                      <div className="atlas-panel-soft px-4 py-4 sm:px-5">
+                        <p className="font-mono text-sm font-medium tracking-wide text-[#8AD6E2] sm:text-[15px]">
                           {section.formula}
                         </p>
                         {section.formulaLabel && (
-                          <p className="mt-1.5 text-sm leading-relaxed text-[#96a1aa]">
+                          <p className="mt-1.5 text-sm leading-relaxed text-[#96A1AA]">
                             {section.formulaLabel}
                           </p>
                         )}
@@ -366,7 +363,7 @@ export default function LessonDetailClient({
                     )}
 
                     {section.keyPoint && (
-                      <p className="rounded-[6px] border border-[#e3a64b]/25 bg-[#e3a64b]/8 px-4 py-3.5 text-sm leading-relaxed font-medium text-[#e9c48c]">
+                      <p className="border-l-2 border-[#E3A64B]/70 bg-[#E3A64B]/[0.06] px-4 py-3.5 text-sm leading-relaxed font-medium text-[#E8BE7E]">
                         Key takeaway: {section.keyPoint}
                       </p>
                     )}
@@ -375,7 +372,7 @@ export default function LessonDetailClient({
               ))}
             </Stagger>
 
-            <p className="font-mono text-xs leading-relaxed text-[#96a1aa]">
+            <p className="font-mono text-xs leading-relaxed text-[#96A1AA]">
               Scientific Reference: {lesson.sourceCitation}
             </p>
           </section>
@@ -405,53 +402,54 @@ export default function LessonDetailClient({
 
           {/* Completion & Next Lesson Footer */}
           {nextLesson && (
-            <div className="abyss-border-glow relative flex flex-wrap items-center justify-between gap-5 overflow-hidden rounded-[4px] bg-gradient-to-br from-[#1b242e]/90 via-[#151c24]/85 to-[#11171e]/90 p-5 shadow-[0_28px_64px_-32px_rgba(5,_8,_11,0.95)] sm:p-7">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-20 -right-12 h-48 w-48 rounded-full bg-[#e3a64b]/20 blur-[80px]"
-              />
-              <div className="relative flex min-w-0 items-center gap-4">
+            <div className="atlas-panel flex flex-wrap items-center justify-between gap-5 p-5 sm:p-7">
+              <div className="flex min-w-0 items-center gap-4">
                 {nextLessonCover && (
-                  <div className="relative hidden h-16 w-24 shrink-0 overflow-hidden rounded-[4px] border border-white/10 bg-[#0b0f14] sm:block">
+                  <div className="relative hidden h-16 w-24 shrink-0 overflow-hidden border border-[#F1E9D8]/12 bg-[#070B0F] sm:block">
                     <Image
                       src={nextLessonCover}
                       alt=""
                       fill
                       sizes="96px"
                       referrerPolicy="no-referrer"
-                      className="object-cover opacity-75"
+                      className="object-cover opacity-65"
                     />
                   </div>
                 )}
                 <div className="min-w-0">
-                  <p className="abyss-eyebrow">Up Next in Learning Hub</p>
-                  <p className="mt-2 font-display text-lg font-semibold tracking-tight text-[#f1e9d8]">
+                  <p className="atlas-kicker text-[#E8BE7E]">
+                    Up Next in Learning Hub
+                  </p>
+                  <p className="mt-2 font-display text-lg leading-snug font-normal tracking-[-0.01em] text-[#F1E9D8]">
                     {nextLesson.title}
                   </p>
-                  <p className="mt-1 font-mono text-[11px] text-[#96a1aa] tabular-nums">
+                  <p className="mt-1 font-mono text-[11px] text-[#96A1AA] tabular-nums">
                     {nextLesson.category} · {nextLesson.readMinutes} min read
                   </p>
                 </div>
               </div>
 
-              <div className="relative flex flex-wrap items-center gap-2.5">
+              <div className="flex flex-wrap items-center gap-2.5">
                 {!isCompleted && (
                   <button
                     type="button"
                     onClick={() => completeLesson(lesson.id)}
-                    className="abyss-neumo abyss-neumo-hover inline-flex h-11 items-center gap-2 rounded-[4px] px-4 text-sm font-medium whitespace-nowrap text-[#f1e9d8] transition-colors hover:text-white"
+                    className="atlas-cta atlas-cta-outline !min-h-11 !px-4 !text-sm"
                   >
-                    <CheckCircle2 className="h-4 w-4 text-[#8ad6e2]" aria-hidden="true" />
+                    <CheckCircle2
+                      className="h-4 w-4 text-[#8AD6E2]"
+                      aria-hidden="true"
+                    />
                     <span>Mark Complete</span>
                   </button>
                 )}
                 <Link
                   href={`/learning/${nextLesson.id}`}
-                  className="abyss-liquid group inline-flex h-11 items-center gap-2 rounded-[4px] px-5 text-sm font-semibold whitespace-nowrap text-white transition-transform duration-200 hover:-translate-y-0.5"
+                  className="atlas-cta atlas-cta-outline group !min-h-11 !px-5 !text-sm"
                 >
                   <span>Next Lesson</span>
                   <ArrowRight
-                    className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5"
+                    className="h-3.5 w-3.5 text-[#E3A64B] transition-transform duration-200 group-hover:translate-x-0.5"
                     aria-hidden="true"
                   />
                 </Link>
@@ -462,43 +460,42 @@ export default function LessonDetailClient({
 
         {/* Right Sidebar: Related Physics Simulations & Celestial Targets */}
         <aside className="min-w-0 space-y-5 lg:col-span-4">
-          <div className="abyss-card abyss-border-glow relative overflow-hidden rounded-[4px] p-5 sm:p-6">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-16 -right-12 h-40 w-40 rounded-full bg-[#e3a64b]/12 blur-[70px]"
-            />
-            <div className="relative flex items-center gap-2.5">
-              <span className="abyss-neumo flex h-9 w-9 items-center justify-center rounded-[4px]">
-                <FlaskConical className="h-4 w-4 text-[#e3a64b]" aria-hidden="true" />
+          <div className="atlas-panel p-5 sm:p-6">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-9 w-9 items-center justify-center border border-[#E3A64B]/35 bg-[#E3A64B]/10">
+                <FlaskConical className="h-4 w-4 text-[#E3A64B]" aria-hidden="true" />
               </span>
-              <h2 className="font-display text-lg font-semibold tracking-tight text-[#f1e9d8]">
-                Related Simulations
-              </h2>
+              <div>
+                <p className="atlas-kicker">Physics Lab</p>
+                <h2 className="mt-0.5 font-display text-lg leading-snug font-normal tracking-[-0.01em] text-[#F1E9D8]">
+                  Related Simulations
+                </h2>
+              </div>
             </div>
-            <p className="relative mt-2 text-sm leading-relaxed text-[#96a1aa]">
+            <p className="mt-3 text-[0.8125rem] leading-relaxed text-[#96A1AA]">
               Experiment with the deterministic equations from this lesson live in the
               Physics Lab.
             </p>
 
-            <div className="relative mt-4 space-y-3">
+            <div className="mt-4 space-y-2.5 border-t border-[#F1E9D8]/10 pt-4">
               {lesson.relatedSimulations.map((sim) => (
                 <Link
                   key={`${sim.labId}-${sim.title}`}
                   href={`/physics-lab?lab=${sim.labId}${
                     sim.presetId ? `&preset=${sim.presetId}` : ''
                   }`}
-                  className="abyss-neumo abyss-neumo-hover group block rounded-[6px] p-4"
+                  className="group block border border-[#F1E9D8]/10 bg-[#070B0F]/60 p-3.5 transition-colors hover:border-[#E3A64B]/45"
                 >
-                  <p className="text-sm font-semibold text-[#f1e9d8] transition-colors group-hover:text-[#e8be7e]">
+                  <p className="text-sm font-semibold text-[#F1E9D8] transition-colors group-hover:text-[#E8BE7E]">
                     {sim.title}
                   </p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#96a1aa]">
+                  <p className="mt-1 text-[0.8125rem] leading-relaxed text-[#96A1AA]">
                     {sim.description}
                   </p>
-                  <span className="mt-3 inline-flex items-center gap-1.5 font-mono text-[11px] text-[#8ad6e2]">
+                  <span className="atlas-link mt-2.5">
                     Launch Simulation
                     <ArrowRight
-                      className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-0.5"
+                      className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5"
                       aria-hidden="true"
                     />
                   </span>
@@ -508,32 +505,35 @@ export default function LessonDetailClient({
           </div>
 
           {relatedObjects.length > 0 && (
-            <div className="abyss-card relative overflow-hidden rounded-[4px] p-5 sm:p-6">
+            <div className="atlas-panel p-5 sm:p-6">
               <div className="flex items-center gap-2.5">
-                <span className="abyss-neumo flex h-9 w-9 items-center justify-center rounded-[4px]">
-                  <Compass className="h-4 w-4 text-[#8ad6e2]" aria-hidden="true" />
+                <span className="flex h-9 w-9 items-center justify-center border border-[#62C7D6]/30 bg-[#62C7D6]/10">
+                  <Compass className="h-4 w-4 text-[#8AD6E2]" aria-hidden="true" />
                 </span>
-                <h2 className="font-display text-lg font-semibold tracking-tight text-[#f1e9d8]">
-                  Related Celestial Objects
-                </h2>
+                <div>
+                  <p className="atlas-kicker">Cosmic Explorer</p>
+                  <h2 className="mt-0.5 font-display text-lg leading-snug font-normal tracking-[-0.01em] text-[#F1E9D8]">
+                    Related Celestial Objects
+                  </h2>
+                </div>
               </div>
-              <ul className="mt-4 space-y-2">
+              <ul className="mt-4 space-y-2 border-t border-[#F1E9D8]/10 pt-4">
                 {relatedObjects.map((obj) => (
                   <li key={obj.slug}>
                     <Link
                       href={`/explorer/${obj.slug}`}
-                      className="group abyss-neumo abyss-neumo-hover flex items-center justify-between gap-2 rounded-[4px] px-3.5 py-3 text-sm"
+                      className="group flex items-center justify-between gap-2 border border-[#F1E9D8]/10 bg-[#070B0F]/60 px-3.5 py-2.5 text-sm transition-colors hover:border-[#62C7D6]/40"
                     >
                       <div className="min-w-0">
-                        <p className="truncate font-medium text-[#f1e9d8] transition-colors group-hover:text-[#e8be7e]">
+                        <p className="truncate font-medium text-[#F1E9D8] transition-colors group-hover:text-[#E8BE7E]">
                           {obj.name}
                         </p>
-                        <p className="mt-0.5 truncate text-xs text-[#96a1aa]">
+                        <p className="mt-0.5 truncate text-xs text-[#96A1AA]">
                           {obj.classification}
                         </p>
                       </div>
                       <ArrowRight
-                        className="h-3.5 w-3.5 shrink-0 text-[#8ad6e2] transition-transform duration-300 group-hover:translate-x-0.5"
+                        className="h-3.5 w-3.5 shrink-0 text-[#8AD6E2] transition-transform duration-200 group-hover:translate-x-0.5"
                         aria-hidden="true"
                       />
                     </Link>
@@ -544,26 +544,22 @@ export default function LessonDetailClient({
           )}
 
           {/* Featured Journey Cross-Link */}
-          <div className="abyss-border-glow relative overflow-hidden rounded-[4px] bg-gradient-to-br from-[#1b242e]/85 via-[#151c24]/85 to-[#11171e]/90 p-5 shadow-[0_24px_54px_-30px_rgba(5,_8,_11,0.95)] sm:p-6">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-12 -bottom-16 h-44 w-44 rounded-full bg-[#e3a64b]/10 blur-[80px]"
-            />
-            <p className="abyss-eyebrow relative !text-[#e3a64b]">Guided Expedition</p>
-            <h2 className="relative mt-2 font-display text-lg leading-snug font-semibold tracking-tight text-[#f1e9d8]">
+          <div className="atlas-panel p-5 sm:p-6">
+            <p className="atlas-kicker text-[#E8BE7E]">Guided Expedition</p>
+            <h2 className="mt-2 font-display text-lg leading-snug font-normal tracking-[-0.01em] text-[#F1E9D8]">
               Into the Abyss: A Journey Around a Black Hole
             </h2>
-            <p className="relative mt-2 text-sm leading-relaxed text-[#96a1aa]">
+            <p className="mt-2 text-[0.8125rem] leading-relaxed text-[#96A1AA]">
               Experience relativistic light bending, time dilation, and the event horizon
               across 5 interactive stages.
             </p>
             <Link
               href="/journeys/into-the-abyss"
-              className="abyss-liquid group relative mt-4 inline-flex h-10 items-center gap-1.5 rounded-[4px] px-4 text-sm font-semibold text-white transition-transform duration-200 hover:-translate-y-0.5"
+              className="atlas-cta atlas-cta-outline group mt-4 !min-h-10 !px-4 !text-sm"
             >
               <span>Open Journey</span>
               <ArrowRight
-                className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5"
+                className="h-3.5 w-3.5 text-[#E3A64B] transition-transform duration-200 group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
             </Link>

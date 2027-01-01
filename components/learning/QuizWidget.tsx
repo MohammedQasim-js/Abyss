@@ -160,10 +160,10 @@ function QuizWidgetInner({
                   if (isAnswered) {
                     if (isRight) {
                       buttonClasses =
-                        'border-emerald-400/55 bg-emerald-500/[0.08] text-[#f1e9d8]';
+                        'border-[#7FC8A4]/55 bg-[#7FC8A4]/[0.08] text-[#F1E9D8]';
                     } else if (isPicked && !isRight) {
                       buttonClasses =
-                        'border-rose-400/60 bg-rose-500/[0.08] text-rose-100';
+                        'border-[#E0797B]/60 bg-[#E0797B]/[0.08] text-[#F1E9D8]';
                     } else {
                       buttonClasses =
                         'border-[#f1e9d8]/8 bg-[#070b0f]/60 text-[#96a1aa]';
@@ -186,9 +186,9 @@ function QuizWidgetInner({
                         className={cn(
                           'mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] font-mono text-[11px] font-semibold transition-colors',
                           isAnswered && isRight
-                            ? 'bg-emerald-400/20 text-emerald-200'
+                            ? 'bg-[#7FC8A4]/20 text-[#7FC8A4]'
                             : isAnswered && isPicked && !isRight
-                              ? 'bg-rose-500/25 text-rose-200'
+                              ? 'bg-[#E0797B]/25 text-[#E0797B]'
                               : isPicked
                                 ? 'bg-[#e3a64b] text-[#0b0f13]'
                                 : 'bg-[#0b0f14] text-[#96a1aa]'
@@ -200,13 +200,13 @@ function QuizWidgetInner({
                       {isAnswered && isRight && (
                         <CheckCircle2
                           aria-label="Correct answer"
-                          className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[#7FC8A4]"
                         />
                       )}
                       {isAnswered && isPicked && !isRight && (
                         <AlertCircle
                           aria-label="Incorrect selection"
-                          className="mt-0.5 h-4 w-4 shrink-0 text-rose-300"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[#E0797B]"
                         />
                       )}
                     </button>
@@ -222,26 +222,26 @@ function QuizWidgetInner({
                   className={cn(
                     'space-y-2 rounded-[2px] border p-4 text-sm leading-relaxed',
                     evaluation.isCorrect
-                      ? 'border-emerald-400/35 bg-emerald-500/[0.06]'
-                      : 'border-rose-400/35 bg-rose-500/[0.06]'
+                      ? 'border-[#7FC8A4]/35 bg-[#7FC8A4]/[0.06]'
+                      : 'border-[#E0797B]/35 bg-[#E0797B]/[0.06]'
                   )}
                 >
                   <div className="flex items-center gap-2 font-semibold">
                     {evaluation.isCorrect ? (
                       <>
                         <CheckCircle2
-                          className="h-4 w-4 shrink-0 text-emerald-300"
+                          className="h-4 w-4 shrink-0 text-[#7FC8A4]"
                           aria-hidden="true"
                         />
-                        <span className="text-emerald-200">Correct</span>
+                        <span className="text-[#7FC8A4]">Correct</span>
                       </>
                     ) : (
                       <>
                         <AlertCircle
-                          className="h-4 w-4 shrink-0 text-rose-300"
+                          className="h-4 w-4 shrink-0 text-[#E0797B]"
                           aria-hidden="true"
                         />
-                        <span className="text-rose-200">
+                        <span className="text-[#E0797B]">
                           Not quite — why option{' '}
                           {OPTION_LETTERS[evaluation.selectedIndex]} is incorrect
                         </span>
@@ -255,7 +255,7 @@ function QuizWidgetInner({
 
                   {!evaluation.isCorrect && (
                     <div className="border-t border-[#96a1aa]/15 pt-2.5 text-[#96a1aa]">
-                      <span className="font-semibold text-emerald-300">
+                      <span className="font-semibold text-[#7FC8A4]">
                         Correct answer ({OPTION_LETTERS[evaluation.correctIndex]}
                         ):{' '}
                       </span>
@@ -285,7 +285,7 @@ function QuizWidgetInner({
               <p className="font-mono text-[11px] tracking-[0.14em] text-[#8ad6e2] uppercase">
                 Quiz Complete · {summary.masteryLabel}
               </p>
-              <p className="mt-1 font-display text-xl font-semibold text-[#f1e9d8] tabular-nums">
+              <p className="mt-1 font-display text-xl font-normal tracking-[-0.01em] text-[#f1e9d8] tabular-nums">
                 Final Score: {summary.score} / {summary.totalQuestions} (
                 {summary.percent}%)
               </p>

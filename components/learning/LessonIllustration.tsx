@@ -353,23 +353,23 @@ export default function LessonIllustration({
   };
 
   return (
-    <figure className="abyss-card abyss-border-glow overflow-hidden rounded-[4px]">
+    <figure className="atlas-panel overflow-hidden">
       <div
         className={
           compact
-            ? 'bg-[radial-gradient(80%_90%_at_50%_0%,rgba(227,_166,_75,0.10),transparent_70%)] p-2'
-            : 'overflow-x-auto overscroll-x-contain bg-[radial-gradient(70%_80%_at_50%_0%,rgba(227,_166,_75,0.12),transparent_70%)] p-4'
+            ? 'bg-[#070B0F] p-1'
+            : 'overflow-x-auto overscroll-x-contain bg-[#070B0F] p-4'
         }
       >
         {renderDiagram()}
       </div>
       {!compact && (
-        <figcaption className="flex flex-col gap-2 border-t border-[#96a1aa]/12 bg-[#0f151b]/60 px-4 py-3.5 text-sm leading-relaxed text-[#96a1aa] sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-4 sm:gap-y-1.5">
+        <figcaption className="flex flex-col gap-2 border-t border-[#F1E9D8]/10 bg-[#0D1318] px-4 py-3.5 text-[0.8125rem] leading-relaxed text-[#96A1AA] sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-4 sm:gap-y-1.5">
           <span className="min-w-0 sm:flex-1">{caption}</span>
-          <span className="shrink-0 font-mono text-xs text-[#8ad6e2]">
+          <span className="shrink-0 font-mono text-[11px] text-[#8AD6E2]">
             {basis}
           </span>
-          <span className="w-full font-mono text-[10px] tracking-[0.08em] text-[#808c96] uppercase lg:hidden">
+          <span className="w-full font-mono text-[11px] tracking-[0.08em] text-[#7C8892] uppercase lg:hidden">
             Swipe diagram to pan
           </span>
         </figcaption>
