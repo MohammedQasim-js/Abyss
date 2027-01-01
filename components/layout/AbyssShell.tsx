@@ -531,6 +531,7 @@ export default function AbyssShell({ children }: { children: React.ReactNode }) 
         {/* Main Content Viewport */}
         <main
           id="main-content"
+          tabIndex={-1}
           className={cn('flex-1', !isFullBleedExplorer && 'pb-24 lg:pb-12')}
         >
           <PageTransition disabled={settings.reducedMotion} className="min-h-full">

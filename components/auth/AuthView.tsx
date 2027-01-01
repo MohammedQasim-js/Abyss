@@ -264,6 +264,7 @@ export default function AuthView({
 
           {errorMessage && (
             <div
+              id="auth-error-alert"
               role="alert"
               data-testid="auth-error-alert"
               className="mt-4 flex items-start gap-2.5 rounded-[2px] border border-[#E0797B]/35 bg-[#E0797B]/10 p-3.5 text-xs leading-relaxed text-[#F1E9D8]"
@@ -293,6 +294,10 @@ export default function AuthView({
                 placeholder="observer@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                aria-invalid={errorMessage && /email/i.test(errorMessage) ? true : undefined}
+                aria-describedby={
+                  errorMessage && /email/i.test(errorMessage) ? 'auth-error-alert' : undefined
+                }
                 required
               />
               <Input
@@ -302,6 +307,14 @@ export default function AuthView({
                 placeholder="Enter your password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                aria-invalid={
+                  errorMessage && /(password|character|match)/i.test(errorMessage) ? true : undefined
+                }
+                aria-describedby={
+                  errorMessage && /(password|character|match)/i.test(errorMessage)
+                    ? 'auth-error-alert'
+                    : undefined
+                }
                 required
               />
               <Button
@@ -334,6 +347,10 @@ export default function AuthView({
                 placeholder="observer@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                aria-invalid={errorMessage && /email/i.test(errorMessage) ? true : undefined}
+                aria-describedby={
+                  errorMessage && /email/i.test(errorMessage) ? 'auth-error-alert' : undefined
+                }
                 required
               />
               <Input
@@ -344,6 +361,14 @@ export default function AuthView({
                 helperText="Use at least 8 characters. Your guest progress can be migrated after signing in."
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                aria-invalid={
+                  errorMessage && /(password|character|match)/i.test(errorMessage) ? true : undefined
+                }
+                aria-describedby={
+                  errorMessage && /(password|character|match)/i.test(errorMessage)
+                    ? 'auth-error-alert'
+                    : undefined
+                }
                 required
               />
               <Button
@@ -368,6 +393,10 @@ export default function AuthView({
                 helperText="We will email you a secure password recovery link."
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                aria-invalid={errorMessage && /email/i.test(errorMessage) ? true : undefined}
+                aria-describedby={
+                  errorMessage && /email/i.test(errorMessage) ? 'auth-error-alert' : undefined
+                }
                 required
               />
               <Button

@@ -459,7 +459,7 @@ export default function OverviewDashboard() {
                 </>
               ) : (
                 <>
-                  <span className="block">Your window into the</span>
+                  <span className="block">Your window into the</span>{' '}
                   <span className="mt-1 block text-[#e3a64b]">
                     deep universe.
                   </span>

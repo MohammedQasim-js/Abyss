@@ -1,4 +1,9 @@
+import type { Metadata } from 'next';
 import ResetPasswordView from '@/components/auth/ResetPasswordView';
+
+export const metadata: Metadata = {
+  title: 'Set a New Password — ABYSS',
+};
 
 function firstParam(value: string | string[] | undefined): string | null {
   if (Array.isArray(value)) return value[0] ?? null;

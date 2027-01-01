@@ -135,6 +135,7 @@ export default function ResetPasswordView({
             <form onSubmit={handleSubmit} className="space-y-4" noValidate>
               {error && (
                 <div
+                  id="reset-password-error"
                   role="alert"
                   className="flex items-start gap-2 rounded-[2px] border border-[#E0797B]/35 bg-[#E0797B]/10 p-3.5 text-xs leading-relaxed text-[#F1E9D8]"
                 >
@@ -159,6 +160,8 @@ export default function ResetPasswordView({
                 placeholder="At least 8 characters"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
+                aria-invalid={error ? true : undefined}
+                aria-describedby={error ? 'reset-password-error' : undefined}
                 required
               />
               <Input
@@ -168,6 +171,8 @@ export default function ResetPasswordView({
                 placeholder="Re-enter your new password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
+                aria-invalid={error ? true : undefined}
+                aria-describedby={error ? 'reset-password-error' : undefined}
                 required
               />
               <Button type="submit" variant="primary" className="w-full" isLoading={submitting}>

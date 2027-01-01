@@ -51,7 +51,7 @@ export default function LandingPage() {
       <LandingHeader />
 
       <PageTransition className="relative">
-        <main id="main-content">
+        <main id="main-content" tabIndex={-1}>
           <HeroSection />
           <ScaleSection />
           <ProblemSection />

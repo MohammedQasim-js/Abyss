@@ -1,4 +1,9 @@
+import type { Metadata } from 'next';
 import PhysicsLabPageClient from '@/components/physics/PhysicsLabPageClient';
+
+export const metadata: Metadata = {
+  title: 'Physics Lab — ABYSS',
+};
 
 export default async function PhysicsLabPage({
   searchParams,

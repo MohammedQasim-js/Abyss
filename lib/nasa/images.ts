@@ -224,7 +224,7 @@ const LESSON_NASA_MEDIA_TARGETS: Record<
       fallbackBasis: 'observed',
     },
   },
-  'galaxies-rotation': {
+  'galaxies-cosmic-web': {
     category: 'Galaxies',
     config: {
       query: 'spiral galaxy Andromeda',
@@ -248,7 +248,7 @@ const LESSON_NASA_MEDIA_TARGETS: Record<
       fallbackBasis: 'artistic',
     },
   },
-  'gravitational-lensing': {
+  'gravitational-lensing-optics': {
     category: 'Gravitational Lensing',
     config: {
       query: 'gravitational lensing',
@@ -260,7 +260,7 @@ const LESSON_NASA_MEDIA_TARGETS: Record<
       fallbackBasis: 'observed',
     },
   },
-  'black-hole-anatomy': {
+  'black-holes-relativity': {
     category: 'Black Holes',
     config: {
       query: 'black hole jet',
@@ -272,7 +272,7 @@ const LESSON_NASA_MEDIA_TARGETS: Record<
       fallbackBasis: 'observed',
     },
   },
-  'relativity-spacetime': {
+  'spacetime-relativity': {
     category: 'Space-Time & Relativity',
     config: {
       query: 'spacetime relativity probe',

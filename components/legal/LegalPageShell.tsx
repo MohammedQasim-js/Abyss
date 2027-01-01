@@ -37,7 +37,7 @@ export default function LegalPageShell({
 
       <LandingHeader />
 
-      <main id="legal-content" className="relative overflow-hidden pt-[72px]">
+      <main id="legal-content" tabIndex={-1} className="relative overflow-hidden pt-[72px]">
         <div
           aria-hidden="true"
           className="abyss-grid-lines pointer-events-none absolute inset-0 opacity-60"
@@ -56,7 +56,7 @@ export default function LegalPageShell({
           </Link>
 
           <header className="mt-8 border-b border-[#f1e9d8]/10 pb-8">
-            <p className="font-mono text-[10px] tracking-[0.18em] text-[#e3a64b] uppercase">
+            <p className="font-mono text-[11px] tracking-[0.18em] text-[#e3a64b] uppercase">
               {eyebrow}
             </p>
             <h1 className="abyss-hero-title mt-5 text-[clamp(2.4rem,5.5vw,4rem)] text-[#f1e9d8]">
@@ -65,7 +65,7 @@ export default function LegalPageShell({
             <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-[#96a1aa] sm:text-base">
               {description}
             </p>
-            <p className="mt-5 font-mono text-[10px] tracking-[0.14em] text-[#62c7d6] uppercase">
+            <p className="mt-5 font-mono text-[11px] tracking-[0.14em] text-[#62c7d6] uppercase">
               Last updated &middot; {lastUpdated}
             </p>
           </header>
