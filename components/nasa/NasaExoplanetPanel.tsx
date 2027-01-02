@@ -90,10 +90,10 @@ export default function NasaExoplanetPanel({
       )}
     >
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#f1e9d8]/12 pb-5">
-        <div className="space-y-2">
+        <div className="min-w-0 flex-1 basis-full space-y-2 sm:basis-80">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 font-mono text-xs font-medium tracking-[0.03em] text-[#8ad6e2]">
-              <Database className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="inline-flex max-w-full items-start gap-1.5 font-mono text-xs font-medium tracking-[0.03em] text-[#8ad6e2]">
+              <Database className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>NASA Exoplanet Archive (Caltech/IPAC TAP)</span>
             </span>
             {data && <NasaSourceModeBadge mode={data.sourceMode} />}
@@ -113,18 +113,18 @@ export default function NasaExoplanetPanel({
           </p>
         </div>
 
-        <div className="flex flex-col items-start gap-2.5 sm:items-end">
+        <div className="flex min-w-0 max-w-full shrink-0 flex-col items-start gap-2.5 sm:items-end">
           {data && (
             <span className="font-mono text-xs text-[#96a1aa]">
               Retrieved: {formatRetrievedTimestamp(data.retrievedAt)}
             </span>
           )}
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:justify-end">
             <a
               href="https://eyes.nasa.gov/apps/exo/"
               target="_blank"
               rel="noopener noreferrer"
-              className="atlas-cta atlas-cta-outline h-10 min-h-0 px-3.5 text-xs whitespace-nowrap"
+              className="atlas-cta atlas-cta-outline h-10 min-h-0 max-w-full px-3.5 text-xs whitespace-nowrap"
             >
               <span>NASA Eyes on Exoplanets</span>
               <ExternalLink className="h-3 w-3 text-[#e3a64b]" aria-hidden="true" />

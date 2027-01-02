@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import 'katex/dist/katex.min.css';
 import './globals.css';
 
@@ -6,6 +6,12 @@ import './globals.css';
 // prerendering would freeze scripts without that nonce and break hydration, so
 // all routes render dynamically per request.
 export const dynamic = 'force-dynamic';
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+};
 
 export const metadata: Metadata = {
   title: 'ABYSS — Learn the depths of the Universe',

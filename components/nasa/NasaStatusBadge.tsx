@@ -73,7 +73,7 @@ export function VisualBasisBadge({
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-[2px] border px-2 py-0.5 font-mono text-xs font-medium leading-relaxed tracking-[0.03em]',
+        'inline-flex max-w-full items-center rounded-[2px] border px-2 py-0.5 text-left font-mono text-xs font-medium leading-relaxed tracking-[0.03em] whitespace-normal',
         tone
       )}
     >

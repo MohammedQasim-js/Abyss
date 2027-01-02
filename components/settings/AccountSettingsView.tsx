@@ -74,7 +74,7 @@ const THEME_OPTIONS: ReadonlyArray<{
   },
   {
     value: 'midnight-indigo',
-    label: 'Midnight Indigo Observatory',
+    label: 'Observatory Atlas',
     description:
       'Cooler indigo-black base tuned for low-light observing sessions.',
     previewStyle: {
@@ -482,24 +482,26 @@ export default function AccountSettingsView() {
           <div className="min-w-0 lg:col-span-5">
             <div className="border border-[#F1E9D8]/12 bg-[#0D1318] p-5 sm:p-6">
               <div className="flex items-center gap-4">
-                <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[2px] border border-[#E3A64B]/40 bg-[#070B0F]">
-                  {user && profile?.avatar_url ? (
-                    <Image
-                      src={profile.avatar_url}
-                      alt={currentDisplayName || 'Observer avatar'}
-                      fill
-                      sizes="56px"
-                      referrerPolicy="no-referrer"
-                      className="object-cover"
-                    />
-                  ) : (
-                    <span className="flex h-full w-full items-center justify-center">
-                      <UserIcon
-                        className="h-6 w-6 text-[#E8BE7E]"
-                        aria-hidden="true"
+                <div className="relative h-16 w-16 shrink-0 rounded-[3px] border border-[#F1E9D8]/14 bg-gradient-to-br from-[#1B242E] to-[#070B0F] p-1 shadow-[0_10px_24px_-16px_rgba(0,0,0,0.9)]">
+                  <div className="relative h-full w-full overflow-hidden rounded-[2px] border border-[#E3A64B]/45 bg-[#070B0F]">
+                    {user && profile?.avatar_url ? (
+                      <Image
+                        src={profile.avatar_url}
+                        alt={currentDisplayName || 'Observer avatar'}
+                        fill
+                        sizes="56px"
+                        referrerPolicy="no-referrer"
+                        className="object-cover"
                       />
-                    </span>
-                  )}
+                    ) : (
+                      <span className="flex h-full w-full items-center justify-center">
+                        <UserIcon
+                          className="h-6 w-6 text-[#E8BE7E]"
+                          aria-hidden="true"
+                        />
+                      </span>
+                    )}
+                  </div>
                 </div>
                 <div className="min-w-0">
                   <p className="atlas-kicker">
@@ -651,7 +653,7 @@ export default function AccountSettingsView() {
                 <dt className="text-[#96A1AA]">Theme</dt>
                 <dd className="truncate text-right font-medium text-[#F1E9D8]">
                   {settings.preferredTheme === 'midnight-indigo'
-                    ? 'Midnight Indigo'
+                    ? 'Observatory Atlas'
                     : 'Abyss Deep Space'}
                 </dd>
               </div>
@@ -704,24 +706,26 @@ export default function AccountSettingsView() {
                 <SettingsCard>
                   <div className="flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
                     <div className="flex min-w-0 items-center gap-4 sm:gap-5">
-                      <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-[2px] border border-[#E3A64B]/40 bg-[#070B0F] sm:h-24 sm:w-24">
-                        {profile?.avatar_url ? (
-                          <Image
-                            src={profile.avatar_url}
-                            alt={currentDisplayName || 'Observer avatar'}
-                            fill
-                            sizes="96px"
-                            referrerPolicy="no-referrer"
-                            className="object-cover"
-                          />
-                        ) : (
-                          <span className="flex h-full w-full items-center justify-center">
-                            <UserIcon
-                              className="h-8 w-8 text-[#E8BE7E]"
-                              aria-hidden="true"
+                      <div className="relative h-24 w-24 shrink-0 rounded-[3px] border border-[#F1E9D8]/14 bg-gradient-to-br from-[#1B242E] to-[#070B0F] p-1.5 shadow-[0_14px_32px_-20px_rgba(0,0,0,0.95)] sm:h-28 sm:w-28">
+                        <div className="relative h-full w-full overflow-hidden rounded-[2px] border border-[#E3A64B]/45 bg-[#070B0F]">
+                          {profile?.avatar_url ? (
+                            <Image
+                              src={profile.avatar_url}
+                              alt={currentDisplayName || 'Observer avatar'}
+                              fill
+                              sizes="96px"
+                              referrerPolicy="no-referrer"
+                              className="object-cover"
                             />
-                          </span>
-                        )}
+                          ) : (
+                            <span className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_35%_25%,rgba(98,199,214,0.12),transparent_60%)]">
+                              <UserIcon
+                                className="h-9 w-9 text-[#E8BE7E]"
+                                aria-hidden="true"
+                              />
+                            </span>
+                          )}
+                        </div>
                       </div>
                       <div className="min-w-0">
                         <p className="atlas-kicker">Observer Profile</p>
